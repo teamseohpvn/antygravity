@@ -1,6 +1,6 @@
 ---
 active: true
-title: "Dầu Thủy Lực 68, 46, 32 Chính Hãng Castrol, ENEOS, EMI, VHP"
+title: "Dầu Thủy Lực, Nhớt Thủy Lực 68, 46, 32"
 nav_label: "Dầu thủy lực"
 order: 1
 summary: "Máy ép nhựa, máy công trình, hệ thống thủy lực"
