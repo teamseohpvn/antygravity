@@ -39,7 +39,14 @@ export async function getStaticPaths() {
 const { category } = Astro.params;
 // Danh mục có trang báo giá riêng: một link chữ rõ nghĩa trước lưới; các nút "Báo giá" là <button> (NutBaoGia).
 const trangGia = trangBaoGiaCua(category);
-const { products, categoryInfo } = Astro.props;
+const { products: dsSanPham, categoryInfo } = Astro.props;
+// Thứ tự hãng trong lưới (29/11/2026): các hãng ưu tiên lên đầu, hãng khác giữ thứ tự cũ phía sau.
+const THU_TU_HANG: Record<string, string[]> = {
+  'dau-thuy-luc': ['AIO', 'Castrol', 'ENEOS', 'EMI', 'X-One', 'EMER'],
+};
+const uuTien = THU_TU_HANG[category!] ?? [];
+const viTri = (brand: string) => (uuTien.indexOf(brand) === -1 ? uuTien.length : uuTien.indexOf(brand));
+const products = [...dsSanPham].sort((a, b) => viTri(a.data.brand) - viTri(b.data.brand));
 const { Content } = await render(categoryInfo);
 // Danh mục không có bảng giá gộp: phần trên dòng <!-- phan-sau --> (đoạn trả lời ngắn) hiện trước lưới sản phẩm.
 const coTachDau = Boolean(categoryInfo.body?.includes('<!-- phan-sau -->'));
