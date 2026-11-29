@@ -177,7 +177,8 @@ const schemaData = [
       )}
       <p>{description}</p>
       {!bangGia && trangGia && <p class="link-bang-gia"><a href={trangGia.href}>{trangGia.chuDanhMuc} →</a></p>}
-      <QuoteCta item={nav_label ?? title} danhMuc={category} compact bangGia={bangGia} />
+      {/* 29/11/2026: /dau-thuy-luc bỏ 3 nút Báo giá/Gọi/Zalo dưới H1 (khối liên hệ đầy đủ vẫn ở cuối trang). */}
+      {category !== 'dau-thuy-luc' && <QuoteCta item={nav_label ?? title} danhMuc={category} compact bangGia={bangGia} />}
     </header>
 
     {bang_gia && (
