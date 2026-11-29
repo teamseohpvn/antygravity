@@ -1,6 +1,6 @@
 ---
 active: true
-title: "Dầu Thủy Lực (Dầu Nhớt Thủy Lực) 32, 46, 68"
+title: "Dầu Thủy Lực 68, 46 - Nhớt Thủy Lực 68, 46"
 nav_label: "Dầu thủy lực"
 order: 1
 summary: "Máy ép nhựa, máy công trình, hệ thống thủy lực"
@@ -105,7 +105,7 @@ EMI AW 68, EMER LAW 68, APEX TL 68 và Maxima 68 chưa có TDS công bố đủ 
 - **Điểm chớp cháy** của mọi mã từ 200 °C trở lên, cao hơn nhiều so với nhiệt độ dầu trong thùng khi máy chạy bình thường (thường 40–60 °C). Chỉ tiêu này không quyết định nên chọn mã nào.
 - **Điểm đông đặc** chỉ đáng xem khi máy khởi động ở nơi lạnh. Ở miền Bắc, mức −15 °C trở xuống là đủ cho máy trong nhà xưởng.
 
-## Đối chiếu hướng dẫn sử dụng của máy trước khi chọn mã
+## Đối chiếu hướng dẫn sử dụng của máy trước khi chọn loại dầu
 
 Mở tài liệu hướng dẫn sử dụng kèm theo máy (hoặc nhãn trên thùng dầu) và xem ba thông tin: **cấp độ nhớt**, **loại dầu** và **phê duyệt của hãng bơm**.
 

@@ -4,7 +4,6 @@ import ContentBody from '../../components/ContentBody.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import NoiDungBai from '../../components/NoiDungBai.astro';
 import QuoteCta from '../../components/QuoteCta.astro';
-import PromoBanner from '../../components/PromoBanner.astro';
 import StockTable from '../../components/StockTable.astro';
 import NutBaoGia from '../../components/NutBaoGia.astro';
 import PriceTable from '../../components/PriceTable.astro';
@@ -171,10 +170,10 @@ const schemaData = [
       )}
       <p>{description}</p>
       {!bangGia && trangGia && <p class="link-bang-gia"><a href={trangGia.href}>{trangGia.chuDanhMuc} →</a></p>}
-      <QuoteCta item={nav_label ?? title} danhMuc={category} compact bangGia={bangGia} />
+      {/* 29/11/2026: /dau-thuy-luc bỏ 3 nút Báo giá/Gọi/Zalo dưới H1 (nút liên hệ đã có ở thanh dưới và cuối trang). */}
+      {category !== 'dau-thuy-luc' && <QuoteCta item={nav_label ?? title} danhMuc={category} compact bangGia={bangGia} />}
     </header>
 
-    {category === 'dau-thuy-luc' && <PromoBanner />}
 
     {bang_gia && (
       <div class="seo-content markdown-body gop-truoc">
