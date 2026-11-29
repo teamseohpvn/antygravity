@@ -4,7 +4,7 @@ active: true
 loai: "huong-dan-su-dung"
 title: "Mua Dầu Thủy Lực Tại Hải Phòng: Kho Kiến An, ENEOS Pha Chế Ngay Tại Đình Vũ"
 seo_title: "Mua Dầu Thủy Lực Tại Hải Phòng: Kho Kiến An, Giao Nhanh"
-description: "Mua dầu thủy lực 68, 46 tại Hải Phòng: kho Kiến An, giao trong ngày KCN Nomura, Tràng Duệ. ENEOS pha chế tại Đình Vũ, AIO, APEX: so TDS, giá mỗi lít."
+description: "Mua dầu thủy lực 68, 46 tại Hải Phòng: kho Kiến An, giao trong ngày KCN Nomura, Tràng Duệ. ENEOS pha chế tại Đình Vũ, AIO, APEX: chọn theo máy, có TDS."
 keywords: ["dầu thủy lực hải phòng", "mua dầu thủy lực hải phòng", "dầu thủy lực 68 hải phòng", "dầu nhớt thủy lực hải phòng", "dầu công nghiệp hải phòng"]
 category: "dau-thuy-luc"
 duong_dan: "/dau-thuy-luc-hai-phong"

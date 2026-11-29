@@ -4,7 +4,7 @@ active: true
 loai: "huong-dan-su-dung"
 title: "Mua Dầu Thủy Lực Tại Hưng Yên: Kho Như Quỳnh Trên QL5, Giao Trong Ngày Phố Nối"
 seo_title: "Mua Dầu Thủy Lực Tại Hưng Yên: Kho Như Quỳnh, Giao Nhanh"
-description: "Mua dầu thủy lực 68, 46 tại Hưng Yên: kho Như Quỳnh trên QL5, giao trong ngày KCN Phố Nối. ENEOS, AIO, APEX: so TDS, HM và AW, giá mỗi lít."
+description: "Mua dầu thủy lực 68, 46 tại Hưng Yên: kho Như Quỳnh trên QL5, giao trong ngày KCN Phố Nối. ENEOS, AIO, APEX: hồ sơ SDS, COA cho nhà máy."
 keywords: ["dầu thủy lực hưng yên", "mua dầu thủy lực hưng yên", "dầu thủy lực phố nối", "dầu thủy lực như quỳnh", "dầu công nghiệp hưng yên"]
 category: "dau-thuy-luc"
 duong_dan: "/dau-thuy-luc-hung-yen"

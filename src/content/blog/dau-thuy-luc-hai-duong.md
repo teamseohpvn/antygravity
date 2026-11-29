@@ -4,7 +4,7 @@ active: true
 loai: "huong-dan-su-dung"
 title: "Mua Dầu Thủy Lực Tại Hải Dương: Kho Thanh Bình, Giao Trong Ngày Các KCN"
 seo_title: "Mua Dầu Thủy Lực Tại Hải Dương: Kho Sẵn, Giao Trong Ngày"
-description: "Mua dầu thủy lực 68, 46 tại Hải Dương (cũ): kho 108 Thanh Bình, giao trong ngày KCN Đại An, Nam Sách, Phúc Điền. ENEOS, AIO, APEX, so TDS và giá."
+description: "Mua dầu thủy lực 68, 46 tại Hải Dương (cũ): kho 108 Thanh Bình, giao trong ngày KCN Đại An, Nam Sách, Phúc Điền. ENEOS, AIO, APEX: chọn theo máy, có TDS."
 keywords: ["dầu thủy lực hải dương", "mua dầu thủy lực hải dương", "dầu thủy lực 68 hải dương", "dầu nhớt hải dương", "dầu công nghiệp hải dương"]
 category: "dau-thuy-luc"
 duong_dan: "/dau-thuy-luc-hai-duong"
