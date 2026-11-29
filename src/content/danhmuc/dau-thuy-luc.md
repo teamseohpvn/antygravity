@@ -12,10 +12,16 @@ tags: ["dau-thuy-luc", "shell-tellus", "castrol-hyspin", "iso-vg-68", "iso-vg-46
 image: "/images/danh-muc/dau-thuy-luc-kho.webp"
 image_alt: "Phuy 200 lít dầu thủy lực ENEOS Super Hyrando 68 bọc màng co, xếp trong kho HT VINA tại Hải Phòng"
 date: "2026-09-21"
-updated: "2026-11-22"
+updated: "2026-11-29"
 ---
 
-**Dầu thủy lực** (còn gọi là **dầu nhớt thủy lực** hay **nhớt thủy lực**) là chất lỏng truyền áp lực trong bơm, van và xi-lanh, đồng thời bôi trơn, làm mát và chống gỉ cho hệ thống. Ba cấp phổ biến nhất là **ISO VG 32, 46 và 68**. Chọn cấp nào phụ thuộc vào nhiệt độ dầu khi máy chạy và khuyến cáo của nhà sản xuất bơm. Với máy ép nhựa và máy ép thủy lực chạy liên tục trong nhà xưởng ở miền Bắc, **dầu thủy lực 68** là lựa chọn thường gặp nhất. Máy công trình và hệ thống làm việc ngoài trời hay dùng **dầu thủy lực 46**.
+**Dầu thủy lực** (còn gọi là **dầu nhớt thủy lực** hay **nhớt thủy lực**) là chất lỏng truyền áp lực trong bơm, van và xi-lanh, đồng thời bôi trơn, làm mát và chống gỉ cho hệ thống. Phần lớn dầu thủy lực công nghiệp được pha từ **dầu gốc khoáng nhóm I hoặc nhóm II** cùng gói phụ gia.
+
+- **Theo độ nhớt:** ba cấp phổ biến là **ISO VG 32, 46 và 68**, đo ở 40 °C, số càng lớn dầu càng đặc. Máy ép nhựa, máy ép thủy lực trong xưởng hay dùng **dầu thủy lực 68**. Máy công trình, xe nâng hay dùng **dầu thủy lực 46**. Máy CNC và hệ thống điều khiển chính xác dùng cấp **32**.
+- **Theo tiêu chuẩn:** **ISO VG** là cấp độ nhớt theo ISO 3448, không nói lên chất lượng dầu. **HM** là loại dầu chống mài mòn theo ISO 11158, tương đương **HLP** theo DIN 51524-2. **AW** (anti-wear) là cách gọi thông dụng của dầu có phụ gia chống mài mòn, gần tương đương HM. Máy làm việc ngoài trời, nhiệt độ thay đổi nhiều dùng loại [HV](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs).
+- **Theo phụ gia kẽm:** dầu **có kẽm** (phụ gia ZDDP) chống mài mòn tốt, dùng cho phần lớn hệ thống thủy lực công nghiệp. Dầu [**không kẽm**](/ho-tro-ky-thuat/dau-thuy-luc-khong-kem-ashless-zddp) (zinc-free) dùng khi bơm có chi tiết mạ bạc hoặc khi nhà sản xuất bơm yêu cầu.
+
+**Dầu Công Nghiệp HP** cung cấp dầu thủy lực và hướng dẫn bạn chọn loại có độ nhớt, chất lượng, tiêu chuẩn và phụ gia kẽm phù hợp với máy của bạn.
 
 <!-- phan-sau -->
 
