@@ -217,7 +217,8 @@ const schemas = [...organizationSchema(), websiteSchema(), ...pageSchemas];
       /* Footer */
       .site-footer { background: var(--color-primary); color: white; padding: 40px 0; margin-top: 60px; }
       .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
-      .site-footer h2 { font-size: 1.05rem; margin-bottom: 12px; }
+      /* Tiêu đề cột footer dùng <p> (không phải h2) để không lẫn vào dàn ý heading của từng trang. */
+      .site-footer .footer-tieu-de { font-size: 1.05rem; font-weight: 700; line-height: 1.3; margin: 0 0 12px; color: white; }
       .site-footer ul { list-style: none; }
       .site-footer li { margin-bottom: 6px; }
       .site-footer .footer-kho { margin-bottom: 12px; }
@@ -309,7 +310,7 @@ const schemas = [...organizationSchema(), websiteSchema(), ...pageSchemas];
       <div class="container">
         <div class="footer-grid">
           <div>
-            <h2>{SITE_NAME}</h2>
+            <p class="footer-tieu-de">{SITE_NAME}</p>
             <p>{LEGAL_NAME}<br />MST: {TAX_ID}</p>
             <p>Kho: {ADDRESS_FULL}<br /><a href={BUSINESS.gbpUrl} target="_blank" rel="noopener" data-track="click_directions">Chỉ đường đến kho</a></p>
             <p>Kho giao hàng khác:</p>
@@ -322,13 +323,13 @@ const schemas = [...organizationSchema(), websiteSchema(), ...pageSchemas];
             <p><a href={BUSINESS.zaloUrl} target="_blank" rel="noopener" data-track="click_zalo">Nhắn Zalo</a> · <a href={BUSINESS.facebookUrl} target="_blank" rel="noopener me" data-track="click_facebook">Facebook</a> · <a href={linkBaoGia}>Gửi yêu cầu báo giá</a></p>
           </div>
           <div>
-            <h2>Sản phẩm</h2>
+            <p class="footer-tieu-de">Sản phẩm</p>
             <ul>
               {categories.map((c) => <li><a href={`/${c.id}`}>{c.data.nav_label ?? c.data.title}</a></li>)}
             </ul>
           </div>
           <div>
-            <h2>Thông tin</h2>
+            <p class="footer-tieu-de">Thông tin</p>
             <ul>
               <li><a href="/about">Giới thiệu HT VINA</a></li>
               <li><a href="/ho-tro-ky-thuat">Hỗ trợ kỹ thuật</a></li>
@@ -339,7 +340,7 @@ const schemas = [...organizationSchema(), websiteSchema(), ...pageSchemas];
             </ul>
           </div>
           <div>
-            <h2>Chính sách</h2>
+            <p class="footer-tieu-de">Chính sách</p>
             <ul>
               {POLICY_LINKS.map((l) => <li><a href={l.href} rel={l.rel}>{l.label}</a></li>)}
             </ul>
