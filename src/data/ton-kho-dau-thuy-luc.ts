@@ -16,4 +16,9 @@ export const TON_KHO: Record<string, KhoId[]> = {};
 // Dòng tạm hết hàng: vẫn hiện trên bảng giá với nhãn "Tạm hết hàng", không tính vào số tóm tắt và mô tả meta.
 // Khóa giống TON_KHO. Bỏ khóa khi hàng về.
 // 15/11/2026: người dùng báo Cosmo Hydro AW 68 hết hàng.
-export const HET_HANG = new Set<string>(['cosmo-hydro-aw-68|Phuy 200 L']);
+// 01/12/2026: người dùng báo Maxima 68 hết hàng (cả phuy và xô).
+export const HET_HANG = new Set<string>([
+  'cosmo-hydro-aw-68|Phuy 200 L',
+  'maxima-68|Phuy 200 L',
+  'maxima-68|Xô 18 L',
+]);
