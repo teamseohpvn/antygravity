@@ -7,7 +7,7 @@
 export const GIA_DA_DUYET = true;
 
 /** Kỳ hiệu lực (YYYY-MM-DD). Chỉ điền sau khi giám đốc duyệt; quá ngày `den` trang tự báo đang rà lại. */
-export const HIEU_LUC: { tu: string; den: string } | null = { tu: '2026-11-01', den: '2026-11-30' };
+export const HIEU_LUC: { tu: string; den: string } | null = { tu: '2026-12-01', den: '2026-12-31' }  // 01/12/2026: kỳ giá theo báo giá văn bản 01/12/2026 có chữ ký giám đốc;
 
 /**
  * Dòng giá tạm ẩn, theo tên trên bảng giá.

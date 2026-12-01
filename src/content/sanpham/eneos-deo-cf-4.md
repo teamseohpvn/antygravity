@@ -50,6 +50,7 @@ images:
   - { src: "/images/san-pham/eneos-deo-cf-4-20w50-xo-18l.webp", alt: "Xô 18 lít dầu động cơ diesel ENEOS CF-4 20W-50" }
   - { src: "/images/san-pham/eneos-deo-cf-4-20w50-nhan.webp", alt: "Nhãn xô ENEOS Long-life Diesel Engine Oil 20W-50 CF-4" }
   - { src: "/images/san-pham/eneos-deo-cf-4-nhan.webp", alt: "Nhãn xô ENEOS Long-life Diesel Engine Oil 15W-40 CF-4" }
+  - { src: "/images/san-pham/eneos-deo-cf-4-15w40-xo-18l-kho-t12-2026.webp", alt: "Xô 18 lít dầu động cơ diesel ENEOS CF-4 15W-40 trong kho HT VINA, ảnh chụp tháng 12/2026" }
 
 doc_gia: "Trang này dành cho chủ xe tải, máy công trình, máy phát đời cũ cần dầu động cơ diesel đúng cấp API CF-4."
 tom_tat:

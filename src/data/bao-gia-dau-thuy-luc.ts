@@ -2,7 +2,7 @@
 
 /** Thời hạn hiệu lực của bảng giá (YYYY-MM-DD). Chỉ điền sau khi giám đốc duyệt giá của kỳ đó; quá ngày `den` trang tự báo đang rà lại. */
 // Kỳ hiệu lực đang hiện trên trang. Đổi khi có kỳ giá mới.
-export const HIEU_LUC: { tu: string; den: string } | null = { tu: '2026-11-01', den: '2026-11-30' };
+export const HIEU_LUC: { tu: string; den: string } | null = { tu: '2026-12-01', den: '2026-12-31' }  // 01/12/2026: kỳ giá theo báo giá văn bản 01/12/2026 có chữ ký giám đốc;
 
 export interface AnhGiaoHang { src: string; alt: string; width: number; height: number; chuThich: string }
 

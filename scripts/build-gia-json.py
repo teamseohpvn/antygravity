@@ -213,10 +213,12 @@ def tang_gia(dm, hang, qc):
 # Mỗi mã có trong báo giá dùng đúng con số đó, thay cho file kho, GHI_DE_KHOANG và mức tăng TANG_GIA_*.
 # Một số = một giá (web hiện một con số); cặp (thấp, cao) khi báo giá ghi hai mức cho cùng mã.
 # Khi có báo giá văn bản mới: sửa bảng này, thay ảnh + PDF, chạy lại script.
+# 01/12/2026: báo giá văn bản mới lập 01/12/2026. So với 15/11: mỡ không đổi giá; dầu thủy lực chỉ AIO HM46/HM68 đổi.
 GIA_BAO_GIA = {
     # Dầu thủy lực
-    ("AIO HM 68", "Phuy 200 L"): 12_500_000,  # 19/11/2026: người dùng báo giá
-    ("AIO HM 46", "Phuy 200 L"): 12_500_000,  # 19/11/2026: cùng giá phuy với HM 68
+    # 01/12/2026: báo giá văn bản mới ghi AIO HM46, HM68 phuy 200L 12.000.000 đ (19/11 là 12.500.000 đ).
+    ("AIO HM 68", "Phuy 200 L"): 12_000_000,
+    ("AIO HM 46", "Phuy 200 L"): 12_000_000,
     ("APEX TL 68", "Phuy 200 L"): 7_000_000,
     ("Castrol Hyspin AWS 46", "Phuy 209 L"): 13_000_000,
     ("Castrol Hyspin AWS 68", "Phuy 209 L"): 12_000_000,
