@@ -178,8 +178,8 @@ export const NHAN_SU: NhanSu[] = [
   {
     id: 'nguyen-thi-hong',
     name: 'Nguyễn Thị Hồng',
-    // Chờ chị Hồng gửi (12/10/2026): ảnh chân dung, trang cá nhân, số điện thoại. Có rồi thì bỏ // và điền:
-    // photo: '/images/nhan-su/nguyen-thi-hong.webp',
+    // 01/12/2026: ảnh chân dung người dùng gửi (anh-goc/nhan_vien). Còn chờ trang cá nhân, số điện thoại:
+    photo: '/images/nhan-su/nguyen-thi-hong.webp',
     // sameAs: ['<link trang cá nhân>'],
     // telephone: '<số điện thoại>',
     role: 'Quản lý bán hàng',
@@ -201,7 +201,16 @@ export const NHAN_SU: NhanSu[] = [
     id: 'pham-van-huu',
     name: 'Phạm Văn Hữu',
     role: 'Nhân viên kho vận',
+    photo: '/images/nhan-su/pham-van-huu.webp', // 01/12/2026: ảnh người dùng gửi (anh-goc/nhan_vien)
     desc: 'Xuất hàng hóa tại kho và vận chuyển hàng hóa tới khách hàng.',
+  },
+  {
+    // 01/12/2026: người dùng thêm nhân viên marketing. Chưa có bio nên không có trang /author riêng.
+    id: 'tran-minh-viet',
+    name: 'Trần Minh Việt',
+    role: 'Nhân viên marketing',
+    photo: '/images/nhan-su/tran-minh-viet.webp',
+    desc: 'Phụ trách marketing của công ty.',
   },
 ];
 
