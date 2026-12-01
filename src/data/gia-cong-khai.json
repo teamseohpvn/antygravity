@@ -3,7 +3,7 @@
   "cau_hinh": {
     "he_so_tren": 1.15,
     "gom_vat": false,
-    "ngay_ra_soat": "2026-11-15",
+    "ngay_ra_soat": "2026-12-01",
     "nhan_dinh": ""
   },
   "rows": [
@@ -92,10 +92,10 @@
       "trang": "aio-hm-68",
       "don_vi_do": "L",
       "thu_tu": 0,
-      "thap": 12500000,
-      "cao": 12500000,
-      "thap_don_vi": 62500,
-      "cao_don_vi": 62500
+      "thap": 12000000,
+      "cao": 12000000,
+      "thap_don_vi": 60000,
+      "cao_don_vi": 60000
     },
     {
       "danh_muc": "dau-thuy-luc",
@@ -107,10 +107,10 @@
       "trang": "aio-hm-68",
       "don_vi_do": "L",
       "thu_tu": 0,
-      "thap": 12500000,
-      "cao": 12500000,
-      "thap_don_vi": 62500,
-      "cao_don_vi": 62500
+      "thap": 12000000,
+      "cao": 12000000,
+      "thap_don_vi": 60000,
+      "cao_don_vi": 60000
     },
     {
       "danh_muc": "dau-thuy-luc",

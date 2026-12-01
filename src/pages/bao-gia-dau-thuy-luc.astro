@@ -30,11 +30,12 @@ const CATEGORY = 'dau-thuy-luc';
 const pagePath = '/bao-gia-dau-thuy-luc';
 // 17/11/2026 (người dùng quyết định): ảnh đại diện = ảnh báo giá văn bản có dấu, chữ ký, lập ngày 15/11/2026
 // (anh-goc/bao-gia-dau-thuy-luc.jpg/.pdf), để Google hiện ảnh báo giá khi tìm "báo giá dầu thủy lực". Ảnh ghi giá đúng, chưa VAT.
-const IMAGE = '/images/bao-gia/bao-gia-dau-thuy-luc-ht-vina-15-11-2026.webp';
-const IMAGE_W = 1600;
-const IMAGE_H = 1301;
-const IMAGE_ALT = 'Báo giá dầu thủy lực HT VINA cập nhật 15/11/2026, giá chưa VAT phuy 200L và xô 18L: Apex 68, Castrol Hyspin AWS 46 và 68, Emi AW68, ENEOS Super Hyrando 46 và 68, VHP Spinax AW68, Xone 68, Amer LAW68, Maxima 68, AIO HM46 và HM68, có dấu công ty và chữ ký giám đốc';
-const IMAGE_NGAY = '2026-11-15';
+// 01/12/2026: thay bằng báo giá văn bản lập 01/12/2026 (anh-goc/bao-gia-dau-thuy-luc.webp/.pdf). So với 15/11 chỉ AIO HM46/HM68 đổi giá.
+const IMAGE = '/images/bao-gia/bao-gia-dau-thuy-luc-ht-vina-01-12-2026.webp';
+const IMAGE_W = 1456;
+const IMAGE_H = 1088;
+const IMAGE_ALT = 'Báo giá dầu thủy lực HT VINA cập nhật 01/12/2026, giá chưa VAT phuy 200L và xô 18L: Apex 68, Castrol Hyspin AWS 46 và 68, Emi AW68, ENEOS Super Hyrando 46 và 68, VHP Spinax AW68, Xone 68, Amer LAW68, Maxima 68, AIO HM46 và HM68, có dấu công ty và chữ ký giám đốc';
+const IMAGE_NGAY = '2026-12-01';
 const PDF_BAO_GIA = '/tai-lieu/bao-gia/bao-gia-dau-thuy-luc.pdf';
 
 // 01/11/2026 (quyết định của người dùng): báo giá là tài liệu kinh tế và trách nhiệm kinh doanh.
@@ -206,11 +207,15 @@ const kqMacDinh = tinhLuongDau(TINH_MAC_DINH);
 const fmtLit = (n: number) => n.toLocaleString('vi-VN', { maximumFractionDigits: 1 });
 const yeuCauTinh = (mua: string, tong: number) => `Dầu thủy lực 68: ${mua} (tính trên trang báo giá, tổng ${fmtLit(tong)} L)`;
 
-// Ảnh kho do người dùng cung cấp, chụp cập nhật ngày 01/11/2026.
+// 01/12/2026: ảnh kho tháng 12/2026 (người dùng cung cấp, anh-goc/ảnh tháng 12), thay bộ ảnh 01/11/2026.
+// Chỉ mô tả đúng những gì thấy trong ảnh. Ảnh giao hàng không ghi tên khách (chưa có đồng ý công khai).
 const ANH_KHO = [
-  { src: '/images/blog/kho-ht-vina-thanh-binh-1.webp', alt: 'Lối đi trong kho với xe nâng tay, hai bên là phuy và xô dầu các hãng, kệ hàng ở cuối kho' },
-  { src: '/images/blog/kho-ht-vina-thanh-binh-2.webp', alt: 'Phuy dầu ENEOS màu đỏ và phuy dầu Castrol màu xanh xếp trong kho, phía sau là kệ hàng' },
-  { src: '/images/blog/kho-ht-vina-thanh-binh-3.webp', alt: 'Các xô dầu ENEOS màu xanh dương xếp chồng trong kho' },
+  { src: '/images/blog/kho-ht-vina-t12-2026-xo-emi-hydra-aw-68.webp', alt: 'Xô 18 lít dầu thủy lực Emi Oil Hydra AW 68 xếp chồng trong kho HT VINA, tháng 12/2026' },
+  { src: '/images/blog/kho-ht-vina-t12-2026-phuy-emi.webp', alt: 'Phuy 200 lít dầu Emi Oil màu cam trắng bọc màng co trong kho HT VINA, tháng 12/2026' },
+  { src: '/images/blog/kho-ht-vina-t12-2026-phuy-eneos.webp', alt: 'Phuy 200 lít dầu ENEOS màu đỏ trắng trong kho HT VINA, phía sau là kệ hàng, tháng 12/2026' },
+  { src: '/images/blog/kho-ht-vina-t12-2026-phuy-emi-eneos-shell.webp', alt: 'Phuy dầu Emi Oil, ENEOS và Shell Spirax xếp sát nhau trong kho HT VINA, tháng 12/2026' },
+  { src: '/images/blog/kho-ht-vina-t12-2026-xo-emi-eneos.webp', alt: 'Góc kho HT VINA tháng 12/2026: xô dầu thủy lực Emi Oil Hydra AW, thùng B-N Spray, xô dầu ENEOS CF-4 15W-40' },
+  { src: '/images/blog/giao-hang-01-12-2026-phuy-castrol-emi-aio.webp', alt: 'Phuy dầu Castrol, Emi Oil và hai phuy dầu thủy lực AIO giao tới xưởng khách hàng ngày 01/12/2026' },
 ];
 
 // Ảnh kho chụp ngày 15/11/2026 (người dùng cung cấp, anh-goc/ảnh kho). Chỉ mô tả đúng những gì thấy trong ảnh,
@@ -467,8 +472,8 @@ const schemaData = [
 
       <figure class="anh-bao-gia" id="anh-bao-gia">
         <p class="anh-bao-gia__goi-y" aria-hidden="true">Vuốt ngang để xem hết bảng, chạm vào ảnh để phóng to.</p>
-        <div class="anh-bao-gia__khung"><a href={IMAGE} target="_blank" rel="noopener"><img src={IMAGE} srcset={`${IMAGE.replace('.webp', '-800.webp')} 800w, ${IMAGE} 1600w`} sizes="(max-width: 700px) 680px, 820px" alt={IMAGE_ALT} width={IMAGE_W} height={IMAGE_H} loading="eager" fetchpriority="high" decoding="async" /></a></div>
-        <figcaption>Báo giá dầu thủy lực bằng văn bản do HT VINA lập ngày <time datetime={IMAGE_NGAY}>15/11/2026</time>, giá chưa VAT, có dấu công ty và chữ ký giám đốc. Bấm vào ảnh để xem cỡ lớn hoặc <a href={PDF_BAO_GIA} download>tải bản PDF</a>.</figcaption>
+        <div class="anh-bao-gia__khung"><a href={IMAGE} target="_blank" rel="noopener"><img src={IMAGE} srcset={`${IMAGE.replace('.webp', '-800.webp')} 800w, ${IMAGE} ${IMAGE_W}w`} sizes="(max-width: 700px) 680px, 820px" alt={IMAGE_ALT} width={IMAGE_W} height={IMAGE_H} loading="eager" fetchpriority="high" decoding="async" /></a></div>
+        <figcaption>Báo giá dầu thủy lực bằng văn bản do HT VINA lập ngày <time datetime={IMAGE_NGAY}>01/12/2026</time>, giá chưa VAT, có dấu công ty và chữ ký giám đốc. Bấm vào ảnh để xem cỡ lớn hoặc <a href={PDF_BAO_GIA} download>tải bản PDF</a>.</figcaption>
       </figure>
 
 
@@ -570,7 +575,7 @@ const schemaData = [
             </a>
           ))}
         </div>
-        <figcaption>Ảnh kho 108 Đường Thanh Bình, P. Lê Thanh Nghị, TP Hải Phòng. Cập nhật ngày 01/11/2026.</figcaption>
+        <figcaption>Ảnh kho HT VINA chụp tháng 12/2026: xô và phuy dầu thủy lực Emi Oil, phuy ENEOS; ảnh cuối là phuy giao tới xưởng khách hàng ngày 01/12/2026.</figcaption>
       </figure>
 
       <figure class="photo">

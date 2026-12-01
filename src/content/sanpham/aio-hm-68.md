@@ -71,6 +71,7 @@ images:
   - { src: "/images/san-pham/aio-hm-68-phuy-200l-nha-xuong.webp", alt: "Phuy 200 lít dầu thủy lực AIO logo xanh trên nền nhà xưởng, phía sau là máy ép gạch" }
   - { src: "/images/san-pham/aio-hm-68-xo-18l.webp", alt: "Hình minh họa xô 18 lít dầu thủy lực chống mài mòn AIO HM 68, ISO VG 68, L-HM" }
   - { src: "/images/san-pham/aio-hm-68-xo-18l-cap-46.webp", alt: "Hình minh họa xô 18 lít dầu thủy lực chống mài mòn AIO HM 46, ISO VG 46" }
+  - { src: "/images/san-pham/aio-hm-68-phuy-200l-giao-01-12-2026.webp", alt: "Hai phuy 200 lít dầu thủy lực AIO giao tới xưởng khách hàng ngày 01/12/2026, cạnh phuy Emi Oil" }
 
 doc_gia: "Trang này dành cho tổ bảo trì và người mua hàng cần một mã dầu thủy lực HM 46 hoặc 68 sản xuất trong nước, có số liệu thử nghiệm công khai và phiếu kiểm nghiệm theo lô."
 tom_tat:
@@ -83,14 +84,14 @@ tom_tat:
 related_posts: ["dau-thuy-luc-32-46-68-khac-nhau", "dau-thuy-luc-hm-hv-hg-hs"]
 tags: ["iso-vg-68", "iso-vg-46", "chong-mai-mon", "san-xuat-viet-nam"]
 date: "2026-11-19"
-updated: "2026-11-19"
+updated: "2026-12-01"
 ---
 
 **AIO HM 68** và **AIO HM 46** là [dầu thủy lực](/dau-thuy-luc) chống mài mòn cấp độ nhớt ISO VG 68 và ISO VG 46, pha từ dầu gốc khoáng paraffin hydro hóa cùng phụ gia chống mài mòn, chống gỉ, chống oxy hóa và chống tạo bọt. Dầu được công bố đạt cấp chất lượng **L-HM** theo [ISO 6743-4](https://www.iso.org/obp/ui/#iso:std:iso:6743:-4) (tương đương [TCVN 8939-4:2019](https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+8939-4%3A2019)), sản xuất tại Việt Nam theo tiêu chuẩn cơ sở TCCS 01:2026/HTVINA, chính thức bán ra từ ngày 30/10/2026.
 
 **Xin nói rõ trước:** AIO (AI OIL) là thương hiệu của chính Công ty Cổ phần Thương mại Dịch vụ HT VINA, đơn vị vận hành website này. Công thức do AI LUBRICANT LAB, bộ phận nghiên cứu phát triển của HT VINA, xây dựng; dầu được sản xuất tại nhà máy ở KCN Hải Sơn, Đức Hòa, Tây Ninh. Vì là hàng của mình, chúng tôi chỉ đưa số liệu in trong [TDS](/tai-lieu/tds/aio-hm-68.pdf) và để bạn tự so với các hãng khác bằng số, không dùng lời khen.
 
-Hiện chúng tôi có sẵn **phuy 200 lít** (khoảng 170 kg dầu) cho cả cấp 68 và cấp 46, cùng giá theo báo giá ngày 19/11/2026 là **12,5 triệu đồng/phuy, chưa VAT**, tức khoảng 62.500 đ/lít; giá chính thức xác nhận khi đặt hàng, theo [chính sách kiểm chứng giá và tồn kho](#chinh-sach-gia-kho). **Xô 18 lít tạm hết hàng.** Mỗi lô có hóa đơn VAT và phiếu kiểm nghiệm (COA) theo số lô in trên bao bì. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ). Miễn phí vận chuyển trong 80 km kể từ kho của chúng tôi.
+Hiện chúng tôi có sẵn **phuy 200 lít** (khoảng 170 kg dầu) cho cả cấp 68 và cấp 46, cùng giá theo báo giá ngày 01/12/2026 là **12 triệu đồng/phuy, chưa VAT**, tức khoảng 60.000 đ/lít; giá chính thức xác nhận khi đặt hàng, theo [chính sách kiểm chứng giá và tồn kho](#chinh-sach-gia-kho). **Xô 18 lít tạm hết hàng.** Mỗi lô có hóa đơn VAT và phiếu kiểm nghiệm (COA) theo số lô in trên bao bì. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ). Miễn phí vận chuyển trong 80 km kể từ kho của chúng tôi.
 
 ## AIO HM có hợp với máy của bạn không? {#hop-may}
 
@@ -155,9 +156,9 @@ Cả ba mã cùng loại HM, cùng cấp 68 và đều có tại kho HT VINA. S�
 | Phê duyệt của hãng bơm | Không công bố | Parker Denison HF-0/HF-1/HF-2, Eaton | Không công bố |
 | Xuất xứ | Việt Nam | Thương hiệu Anh | Thương hiệu Nhật Bản |
 | Quy cách đang bán | Phuy 200 L (xô 18 L tạm hết) | Phuy 209 L | Xô 18 L, phuy 200 L |
-| Giá phuy, chưa VAT | 12,50 triệu đ/phuy, khoảng 62.500 đ/L (báo giá 19/11/2026) | 12,00 triệu đ/phuy, khoảng 57.400 đ/L (báo giá 15/11/2026) | 13,00 triệu đ/phuy, khoảng 65.000 đ/L (báo giá 15/11/2026) |
+| Giá phuy, chưa VAT | 12,00 triệu đ/phuy, khoảng 60.000 đ/L (báo giá 01/12/2026) | 12,00 triệu đ/phuy, khoảng 57.400 đ/L (báo giá 01/12/2026) | 13,00 triệu đ/phuy, khoảng 65.000 đ/L (báo giá 01/12/2026) |
 
-**So giá theo lít:** AIO HM 68 rẻ hơn ENEOS khoảng 4% nhưng đắt hơn Castrol khoảng 9%, vì phuy Castrol chứa 209 L. Với cấp 46 thì khác: AIO HM 46 cùng giá với HM 68, còn phuy ENEOS 46 và Castrol 46 đắt hơn phuy 68 của chính hãng đó 1 triệu đồng (bảng giá 15/11/2026).
+**So giá theo lít:** AIO HM 68 rẻ hơn ENEOS khoảng 8% nhưng đắt hơn Castrol khoảng 4,5%, vì phuy Castrol chứa 209 L. Với cấp 46 thì khác: AIO HM 46 cùng giá với HM 68, còn phuy ENEOS 46 và Castrol 46 đắt hơn phuy 68 của chính hãng đó 1 triệu đồng (bảng giá 01/12/2026).
 
 > **Nhận định của HT VINA:** Chọn **Castrol Hyspin AWS 68** khi máy bắt buộc dầu được hãng bơm phê duyệt hoặc bạn cần số TOST để lập kế hoạch bảo trì. Chọn **ENEOS Super Hyrando 68** khi cần điểm chớp cháy và điểm đông đặc rộng nhất trong ba mã. Chọn **AIO HM 68** khi máy chỉ ghi HM/AW 68, bạn muốn có COA theo từng lô, hoặc xưởng dùng cả cấp 46 lẫn 68 và muốn cùng một giá phuy. Máy đang chạy ổn với một mã thì cứ giữ mã đó, không cần đổi.
 
@@ -209,7 +210,7 @@ Theo MSDS, hạn sử dụng là 4 năm khi chưa mở nắp, bảo quản trong
 
 - **Quy cách:** phuy 200 L (khoảng 170 kg) có sẵn cho cả cấp 68 và cấp 46. Xô 18 L (khoảng 15,3 kg) tạm hết hàng; cần xô thì [để lại yêu cầu](/bao-gia?sp=AIO%20HM%2068), chúng tôi báo lại khi có hàng.
 - **Giấy tờ:** hóa đơn VAT; COA theo số lô; [TDS](/tai-lieu/tds/aio-hm-68.pdf) và [MSDS](/tai-lieu/sds/aio-hm-68.pdf) tải ngay trên trang này.
-- **Giá:** phuy 200 L cấp 68 và cấp 46 cùng giá 12,5 triệu đồng/phuy, chưa VAT (báo giá 19/11/2026). Giá thay đổi theo số lượng và nơi giao; giá chính thức xác nhận khi đặt hàng, theo [chính sách kiểm chứng giá và tồn kho](#chinh-sach-gia-kho).
+- **Giá:** phuy 200 L cấp 68 và cấp 46 cùng giá 12 triệu đồng/phuy, chưa VAT (báo giá 01/12/2026). Giá thay đổi theo số lượng và nơi giao; giá chính thức xác nhận khi đặt hàng, theo [chính sách kiểm chứng giá và tồn kho](#chinh-sach-gia-kho).
 - **Giao hàng:** từ kho tại TP Hải Phòng (Hải Dương cũ) đi các tỉnh miền Bắc, theo [chính sách giao hàng](/chinh-sach-giao-hang).
 - **Vận chuyển:** miễn phí 80 km từ kho 108 đường Thanh Bình, P. Lê Thanh Nghị.
 - **Trang thương hiệu:** thông tin gốc của AIO tại [aioil.vn](https://aioil.vn/).

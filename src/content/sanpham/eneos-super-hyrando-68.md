@@ -49,6 +49,7 @@ storage: "Để phuy trong kho có mái che, tránh nước và nắng trực ti
 images:
   - { src: "/images/san-pham/eneos-super-hyrando-68-phuy-200l.webp", alt: "Các phuy 200 lít dầu thủy lực ENEOS Super Hyrando 68 bọc màng co, xếp trong kho HT VINA" }
   - { src: "/images/san-pham/eneos-super-hyrando-68-nhan.webp", alt: "Nhãn nắp phuy dầu thủy lực ENEOS Super Hyrando 68 ghi thể tích 200 lít, sản xuất tại Đình Vũ, Hải Phòng" }
+  - { src: "/images/san-pham/eneos-super-hyrando-68-phuy-200l-kho-t12-2026.webp", alt: "Phuy 200 lít dầu thủy lực ENEOS đỏ trắng trong kho HT VINA, cạnh một phuy Huy Phát, tháng 12/2026" }
 
 doc_gia: "Trang này dành cho kỹ thuật viên và người mua hàng cần kiểm tra kỹ thuật thông số dầu trước khi chọn mã."
 tom_tat:

@@ -24,11 +24,11 @@ const HUB = '/mo-boi-tron-cong-nghiep';
 const HUB_NHIET = '/mo-chiu-nhiet';
 // 17/11/2026 (người dùng quyết định): ảnh đại diện = ảnh báo giá văn bản có dấu, chữ ký, lập ngày 15/11/2026
 // (anh-goc/bao-gia-mo-boi-tron.jpg/.pdf), để Google hiện ảnh báo giá khi tìm "báo giá mỡ". Ảnh ghi giá đúng, chưa VAT.
-const IMAGE = '/images/bao-gia/bao-gia-mo-boi-tron-ht-vina-15-11-2026.webp';
-const IMAGE_W = 1600;
+const IMAGE = '/images/bao-gia/bao-gia-mo-boi-tron-ht-vina-01-12-2026.webp';
+const IMAGE_W = 1456;
 const IMAGE_H = 1416;
-const IMAGE_ALT = 'Báo giá mỡ bôi trơn HT VINA cập nhật 15/11/2026, giá chưa VAT theo ống, xô và phuy: mỡ Liplex EP NLGI 3, Lithium Grease L00, L0, L3, L4, MP Grease L00 đến L4, Licas Grease No2, No3, Opal Grease, Caxilium No3, có dấu công ty và chữ ký giám đốc';
-const IMAGE_NGAY = '2026-11-15';
+const IMAGE_ALT = 'Báo giá mỡ bôi trơn HT VINA cập nhật 01/12/2026, giá chưa VAT theo ống, xô và phuy: mỡ Liplex EP NLGI 3, Lithium Grease L00, L0, L3, L4, MP Grease L00 đến L4, Licas Grease No2, No3, Opal Grease, Caxilium No3, có dấu công ty và chữ ký giám đốc';
+const IMAGE_NGAY = '2026-12-01';
 const PDF_BAO_GIA = '/tai-lieu/bao-gia/bao-gia-mo-boi-tron.pdf';
 const ANH_KHO_VHP = '/images/san-pham/vhp-lithium-grease-l4-xo-kho.webp';
 const ANH_KHO_VHP_ALT = 'Xô mỡ VHP Lithium Grease L4 màu vàng nâu xếp chồng trong kho, phía trước là thẻ thông tin HT VINA có địa chỉ và số điện thoại';
@@ -158,8 +158,8 @@ const schemaData = [
       </p>
       <figure class="anh-bao-gia" id="top-bao-gia">
         <p class="anh-bao-gia__goi-y" aria-hidden="true">Vuốt ngang để xem hết bảng, chạm vào ảnh để phóng to.</p>
-        <div class="anh-bao-gia__khung"><a href={IMAGE} target="_blank" rel="noopener"><img src={IMAGE} srcset={`${IMAGE.replace('.webp', '-800.webp')} 800w, ${IMAGE} 1600w`} sizes="(max-width: 700px) 680px, 820px" alt={IMAGE_ALT} width={IMAGE_W} height={IMAGE_H} loading="eager" fetchpriority="high" decoding="async" /></a></div>
-        <figcaption>Báo giá mỡ bôi trơn bằng văn bản do HT VINA lập ngày <time datetime={IMAGE_NGAY}>15/11/2026</time>, giá chưa VAT, có dấu công ty và chữ ký giám đốc. Bấm vào ảnh để xem cỡ lớn hoặc <a href={PDF_BAO_GIA} download>tải bản PDF</a>.</figcaption>
+        <div class="anh-bao-gia__khung"><a href={IMAGE} target="_blank" rel="noopener"><img src={IMAGE} srcset={`${IMAGE.replace('.webp', '-800.webp')} 800w, ${IMAGE} ${IMAGE_W}w`} sizes="(max-width: 700px) 680px, 820px" alt={IMAGE_ALT} width={IMAGE_W} height={IMAGE_H} loading="eager" fetchpriority="high" decoding="async" /></a></div>
+        <figcaption>Báo giá mỡ bôi trơn bằng văn bản do HT VINA lập ngày <time datetime={IMAGE_NGAY}>01/12/2026</time>, giá chưa VAT, có dấu công ty và chữ ký giám đốc. Bấm vào ảnh để xem cỡ lớn hoặc <a href={PDF_BAO_GIA} download>tải bản PDF</a>.</figcaption>
       </figure>
 
       <div class="summary">
@@ -193,7 +193,7 @@ const schemaData = [
       </div>
       <p>Để phòng vật tư và ban lãnh đạo nhà máy dễ đối chiếu, HT VINA công khai cách lập bảng giá này:</p>
       <ul>
-        <li><strong>Nguồn giá:</strong> giá bán tại kho của HT VINA vào ngày rà soát {ngay}, không lấy từ giá niêm yết của hãng hay giá của nơi bán khác. Bảng trên trang ghi khoảng giá; giá từng mã theo đơn lẻ có trong <a href="#top-bao-gia">ảnh báo giá văn bản ngày 15/11/2026</a> ở đầu trang (chưa VAT). Đơn nhiều phuy hoặc giao xa được báo giá riêng.</li>
+        <li><strong>Nguồn giá:</strong> giá bán tại kho của HT VINA vào ngày rà soát {ngay}, không lấy từ giá niêm yết của hãng hay giá của nơi bán khác. Bảng trên trang ghi khoảng giá; giá từng mã theo đơn lẻ có trong <a href="#top-bao-gia">ảnh báo giá văn bản ngày 01/12/2026</a> ở đầu trang (chưa VAT). Đơn nhiều phuy hoặc giao xa được báo giá riêng.</li>
         <li><strong>Đơn vị tính:</strong> mỗi mức giá tính cho <strong>một đơn vị đóng gói</strong> (một phuy, một xô hoặc một thùng ống). <strong>Không có đơn tối thiểu</strong>; quy cách nhỏ nhất là thùng 30 ống 400 g.</li>
         <li><strong>Giá công bố không phải giá hợp đồng:</strong> mỡ bôi trơn làm từ dầu gốc và xà phòng kim loại (lithium, canxi), giá nguyên liệu đổi theo thị trường. Giá chính thức được chốt trên báo giá bằng văn bản có thời hạn do HT VINA gửi vào lúc chốt đơn.</li>
       </ul>
@@ -212,6 +212,10 @@ const schemaData = [
       <figure class="anh-giua">
         <img src={ANH_KHO_VHP} srcset={`${ANH_KHO_VHP.replace('.webp', '-600.webp')} 600w, ${ANH_KHO_VHP} 1200w`} sizes="(max-width: 760px) 100vw, 560px" alt={ANH_KHO_VHP_ALT} width="1200" height="900" loading="lazy" decoding="async" />
         <figcaption>Xô mỡ VHP Lithium Grease L4 17 kg tại kho HT VINA.</figcaption>
+      </figure>
+      <figure class="anh-giua">
+        <img src="/images/san-pham/licas-grease-no2-xo-kho-t12-2026.webp" srcset="/images/san-pham/licas-grease-no2-xo-kho-t12-2026-600.webp 600w, /images/san-pham/licas-grease-no2-xo-kho-t12-2026.webp 960w" sizes="(max-width: 760px) 100vw, 420px" alt="Xô mỡ VHP Licas Grease No2 màu nâu xếp chồng cạnh xô mỡ VHP màu đỏ trong kho HT VINA, tháng 12/2026" width="960" height="1280" loading="lazy" decoding="async" />
+        <figcaption>Xô mỡ VHP Licas Grease No2 tại kho HT VINA, ảnh chụp tháng 12/2026.</figcaption>
       </figure>
     </section>
 
@@ -270,8 +274,8 @@ const schemaData = [
         </table>
       </div>
       <figure class="anh-giua">
-        <img src="/images/blog/kho-ht-vina-15-11-thung-mo-vhp.webp" alt="Thùng carton mỡ bôi trơn VHP NLGI 3 xếp chồng trong kho HT VINA, bên trái là xô dầu Amer và thùng dầu ENEOS" width="440" height="800" loading="lazy" decoding="async" />
-        <figcaption>Thùng mỡ bôi trơn VHP NLGI 3 tại kho HT VINA, ảnh chụp ngày 15/11/2026.</figcaption>
+        <img src="/images/blog/giao-hang-01-12-2026-phuy-mo-vhp.webp" srcset="/images/blog/giao-hang-01-12-2026-phuy-mo-vhp-600.webp 600w, /images/blog/giao-hang-01-12-2026-phuy-mo-vhp.webp 960w" sizes="(max-width: 760px) 100vw, 420px" alt="Nhân viên HT VINA đẩy phuy mỡ VHP màu xanh vàng lên thùng xe tải, bên cạnh là xô màu đỏ, ngày 01/12/2026" width="960" height="1100" loading="lazy" decoding="async" />
+        <figcaption>Xếp phuy mỡ VHP lên xe giao hàng ngày 01/12/2026.</figcaption>
       </figure>
       <p class="small">Xem chi tiết ở <a href="/chinh-sach-giao-hang">chính sách giao hàng</a>, hoặc <a href="/contact">liên hệ</a> để đề nghị vận chuyển đơn hàng lớn.</p>
       <DanhGiaGoogle level={3} heading="Khách hàng nói gì về giao hàng và chất lượng (đánh giá trên Google)" chuDe={['mo', 'giao-hang', 'phuc-vu', 'chat-luong']} moTaNhom="nói về mỡ bôi trơn, tốc độ phục vụ và chất lượng hàng" />

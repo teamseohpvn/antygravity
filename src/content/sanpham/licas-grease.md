@@ -38,6 +38,7 @@ so_sanh_chon_khi: "Sát xi, bản lề, đầu trục tải vừa; cần ống 4
 images:
   - { src: "/images/san-pham/licas-grease-no3-ong-400g.webp", alt: "Ống 400 g mỡ VHP Licas Grease No3" }
   - { src: "/images/san-pham/licas-grease-no2-phuy-180kg.webp", alt: "Nắp phuy 180 kg mỡ VHP Licas Grease No2 có nhãn sản phẩm" }
+  - { src: "/images/san-pham/licas-grease-no2-xo-kho-t12-2026.webp", alt: "Xô mỡ VHP Licas Grease No2 xếp chồng trong kho HT VINA, ảnh chụp tháng 12/2026" }
 
 applications:
   - "Vòng bi, ổ đỡ, bản lề, góc trượt của máy móc nhà xưởng"

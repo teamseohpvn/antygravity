@@ -40,6 +40,9 @@ images:
   - { src: "/images/san-pham/emi-aw-68-nhan-phuy.webp", alt: "Nhãn phuy Emi Oil Hydra AW 68 ghi thông số điển hình, dung tích 200 L, cạnh danh thiếp Dầu Công Nghiệp HP" }
   - { src: "/images/san-pham/emi-aw-68-xo-18l.webp", alt: "Xô 18 lít dầu thủy lực Emi Oil Hydra AW 68 xếp chồng" }
   - { src: "/images/san-pham/emi-aw-68-nhan-xo.webp", alt: "Nhãn xô Emi Oil Hydra AW 68 ghi thông số điển hình" }
+  - { src: "/images/san-pham/emi-aw-68-xo-18l-kho-t12-2026.webp", alt: "Xô 18 lít Emi Oil Hydra AW 68 xếp chồng trong kho HT VINA, ảnh chụp tháng 12/2026" }
+  - { src: "/images/san-pham/emi-aw-68-xo-18l-can-t12-2026.webp", alt: "Cận cảnh xô 18 lít dầu thủy lực chống mài mòn Emi Oil Hydra AW tại kho HT VINA, tháng 12/2026" }
+  - { src: "/images/san-pham/emi-aw-68-phuy-200l-kho-t12-2026.webp", alt: "Phuy 200 lít dầu Emi Oil bọc màng co trong kho HT VINA, ảnh chụp tháng 12/2026" }
 
 doc_gia: "Trang này dành cho người mua hàng và tổ bảo trì cần một mã dầu thủy lực 68 giá vừa phải cho nhiều máy không yêu cầu dầu được hãng bơm chấp thuận."
 tom_tat:
