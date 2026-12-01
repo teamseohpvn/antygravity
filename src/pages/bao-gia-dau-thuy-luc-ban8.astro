@@ -1,7 +1,7 @@
 ---
-// BẢN NHÁP 8 (01/12/2026, noindex, không merge): ghép bản hiện tại + bản 3 (title, H1, meta, mục Shell/Mobil/Total, bảng đối chiếu
-// hướng dẫn sử dụng của máy) + bản 2 (thứ tự: bảng giá → đối chiếu → vì sao giá chênh). Đầu trang giữ gọn như bản hiện tại (không có menu nút),
-// tin giá dầu chuyển xuống gần cuối, bảo quản gộp vào FAQ.
+// BẢN NHÁP 8 (01/12/2026, noindex, không merge), theo người dùng chốt: title, H1, meta kiểu bản 2; nội dung và thứ tự mục theo bản 3;
+// tin giá dầu gộp vào mục cách giữ giá, đặt ở vị trí mục giữ giá của bản 3. Đầu trang giữ gọn như bản hiện tại (không có menu nút).
+// Dữ liệu, 4 bảng phuy/xô, ảnh báo giá 01/12, ảnh kho tháng 12, FAQ GSC lấy từ bản hiện tại.
 // Báo giá dầu thủy lực 68. Giá đọc từ src/data/gia-cong-khai.json (sinh bởi scripts/build-gia-json.py), xem src/lib/gia-json.ts.
 // URL cũ /bang-gia-dau-thuy-luc và /bao-gia-dau-thuy-luc-68 chuyển 301 về đây (public/_redirects, 10/10/2026).
 import { KHO_NGAN, TON_KHO, TON_KHO_CAP_NHAT, HET_HANG } from '../data/ton-kho-dau-thuy-luc';
@@ -241,7 +241,7 @@ const quyTrinh = [
 
 // 12/11/2026 (người dùng chốt): tiêu đề nhắm "báo giá dầu thủy lực" + giá sỉ, H1 nhắm "giá dầu thủy lực 46, 68".
 // 20/11/2026 (người dùng chốt): H1 thêm "Mới Cập Nhật", thứ tự 68, 46 như title. Title giữ nguyên vì Google lúc lấy title, lúc lấy H1.
-// Bản 8: title, H1 theo kiểu bản 2, bản 3 (vị trí từ khóa "giá dầu thủy lực" tốt nhất theo GSC 10–11/2026).
+// Bản 8: title, H1 theo bản 2 (vị trí từ khóa "giá dầu thủy lực" tốt nhất theo GSC 10–11/2026).
 const title = `Báo Giá Dầu Thủy Lực 68${thang ? ` Tháng ${thang}` : ''}`;
 const seoTitle = `Báo Giá Dầu Thủy Lực 68${thang ? ` Tháng ${thang}` : ''} – Phuy 200 L, Xô 18 L`;
 // Giữ cụm miễn phí vận chuyển trong mô tả và ở dòng 2 tóm tắt để lọt vào đoạn Google hiển thị.
@@ -255,10 +255,10 @@ const xoThap = xo.length ? minOf(xo.map((r) => r.thap)) : null;
 const xoCao = xo.length ? maxOf(xo.map((r) => r.cao)) : null;
 const tien = (n: number) => n >= 1_000_000 ? `${(Math.round(n / 100_000) / 10).toString().replace('.', ',')} triệu` : `${Math.round(n / 1000)} nghìn`;
 const khoang = (a: number, b: number) => a >= 1_000_000 && b >= 1_000_000 ? `${tien(a).replace(' triệu', '')} – ${tien(b)}` : `${tien(a)} – ${tien(b)}`;
-// Bản 8: mô tả kiểu bản 3 (nêu nội dung: giá phuy thấp nhất, số mã, hãng, kho, hiệu lực và người duyệt).
+// Bản 8: mô tả kiểu bản 2 (giá phuy thấp nhất, số mã, hãng, kho, giữ giá đầu tháng).
 const description = coGia && phuyThap
-  ? `Báo giá dầu thủy lực 68${thang ? ` tháng ${thang}` : ''}: phuy từ ${fmtVnd(phuyThap)} đ (${vat}), ${soMa} mã ${hangs.slice(0, 3).join(', ')}… sẵn kho TP Hải Phòng (Hải Dương cũ). Ghi rõ hiệu lực, người duyệt.`
-  : `Báo giá dầu thủy lực 68, 46 phuy 200 L, xô 18 L sẵn kho TP Hải Phòng (Hải Dương cũ). Ghi rõ hiệu lực, người duyệt.`;
+  ? `Báo giá dầu thủy lực 68${thang ? ` tháng ${thang}` : ''}: phuy từ ${fmtVnd(phuyThap)} đ (${vat}), ${soMa} mã ${hangs.slice(0, 3).join(', ')}… sẵn kho TP Hải Phòng (Hải Dương cũ). Giữ giá đầu tháng.`
+  : `Báo giá dầu thủy lực 68, 46 phuy 200 L, xô 18 L sẵn kho TP Hải Phòng (Hải Dương cũ). Giữ giá đầu tháng.`;
 
 // FAQ: một mảng dùng chung cho phần hiển thị và schema FAQPage, nên chữ trên trang và trong schema luôn khớp nhau.
 // 21/11/2026: thêm 6 câu từ truy vấn GSC 90 ngày (giá 1 lít, giá phuy 68, giá 46, Castrol/ENEOS 68, giá rẻ, giao KCN).
@@ -322,7 +322,7 @@ const FAQ: { hoi: string; dap: string }[] = [
   },
   {
     hoi: 'Dầu thủy lực để trong kho được bao lâu?',
-    dap: 'Phuy còn nguyên niêm, để trong nhà khô ráo thường dùng tốt khoảng 5 năm theo khuyến cáo của ExxonMobil. Hạn trên nhãn phuy là con số chính thức. Phuy đã mở nên dùng hết sớm và luôn đậy kín. Buộc phải để ngoài trời thì đặt phuy nằm ngang, hai lỗ nắp ở vị trí 3 giờ và 9 giờ để nước mưa không đọng rồi bị hút vào.',
+    dap: 'Phuy còn nguyên niêm, để trong nhà khô ráo thường dùng tốt khoảng 5 năm theo khuyến cáo của ExxonMobil. Hạn trên nhãn phuy là con số chính thức. Phuy đã mở nên dùng hết sớm và luôn đậy kín.',
   },
   {
     hoi: 'Máy đang dùng dầu 46, có dùng dầu 68 cho rẻ được không?',
@@ -593,67 +593,6 @@ const schemaData = [
       </figure>
     </section>
 
-    <section class="price-body" id="truoc-khi-so-gia">
-      <h2>Trước khi so giá: đối chiếu hướng dẫn sử dụng của máy</h2>
-      <p>Mã rẻ nhất trong bảng chỉ có lợi khi nó đúng loại máy cần. Mở hướng dẫn sử dụng của máy* (hoặc nhãn trên thùng dầu) và xem ba thông tin: <strong>cấp độ nhớt</strong>, <strong>loại dầu</strong> và <strong>phê duyệt của hãng bơm</strong>.</p>
-      <div class="table-wrap">
-        <table class="match">
-          <thead>
-            <tr><th scope="col">Hướng dẫn sử dụng của máy* ghi</th><th scope="col">Mã nên xem trong bảng</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>ISO VG 68, HM, HLP 68, AW 68, DIN 51524-2</td>
-              <td>Các mã trong bảng đều là dầu thủy lực chống mài mòn cấp 68. <a href="/dau-thuy-luc/eneos-super-hyrando-68">ENEOS Super Hyrando 68</a> và <a href="/dau-thuy-luc/castrol-hyspin-aws-68">Castrol Hyspin AWS 68</a> có TDS công bố đạt DIN 51524-2; mã khác chúng tôi gửi TDS kèm báo giá để bạn đối chiếu.</td>
-            </tr>
-            <tr>
-              <td>Bắt buộc phê duyệt Parker Denison HF-0/HF-1/HF-2 hoặc Eaton</td>
-              <td><a href="/dau-thuy-luc/castrol-hyspin-aws-68">Castrol Hyspin AWS 68</a> (TDS công bố các phê duyệt này). ENEOS Super Hyrando 68 không công bố phê duyệt Denison hay Eaton.</td>
-            </tr>
-            <tr>
-              <td>ISO VG 46 hoặc VG 32</td>
-              <td>Không thay bằng 68. Cấp 46 xem <a href="#bang-gia-46">bảng giá dầu 46</a> ở trên; mã 32 nhận đặt theo yêu cầu. Chưa chắc cấp nào thì đọc <a href="/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau">dầu thủy lực 32, 46, 68 khác nhau thế nào</a>.</td>
-            </tr>
-            <tr>
-              <td>Không còn hướng dẫn sử dụng của máy*</td>
-              <td>Chụp nhãn phuy dầu đang dùng hoặc tên, đời máy, gửi qua <a href={FORM} data-sp="Dầu thủy lực 68">form báo giá</a> hoặc Zalo để chúng tôi đối chiếu.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      {iso11158 && (
-        <p class="small">Loại HM theo <a href={iso11158.url} rel="noopener">ISO 11158</a> (tương đương {iso11158.tcvnUrl ? <a href={iso11158.tcvnUrl} rel="noopener">{iso11158.tcvn}</a> : iso11158.tcvn}, tra trên cổng tiêu chuẩn quốc gia VSQI) và HLP theo DIN 51524-2 là hai cách gọi cùng một nhóm dầu thủy lực khoáng có phụ gia chống mài mòn.</p>
-      )}
-    </section>
-
-    <section class="price-body" id="doi-chieu">
-      <h2>Đang dùng Shell, Mobil hay Total: đối chiếu mã tại kho</h2>
-      <p>Ba mã dưới đây kho không bán, chỉ nêu để tra cứu. Chúng cùng cấp ISO VG 68 và cùng nhóm dầu với các mã bên cột phải theo tài liệu của hãng, và hai mã tại kho đều công bố đạt DIN 51524-2. Cùng nhóm không có nghĩa là thay thế được trong mọi trường hợp, nên hãy đối chiếu với yêu cầu trong hướng dẫn sử dụng của máy*.</p>
-      <div class="table-wrap">
-        <table class="match">
-          <thead>
-            <tr><th scope="col">Mã đang dùng</th><th scope="col">Hãng công bố</th><th scope="col">Mã cùng nhóm tại kho</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Shell Tellus S2 MX 68</td><td><a href="https://www.shell.us/business-customers/lubricants-for-business/products/shellandwhitmore/shell-tellus-s2-mx.html" rel="noopener">ISO 11158 HM, DIN 51524-2 HLP</a></td><td><a href="/dau-thuy-luc/eneos-super-hyrando-68">ENEOS Super Hyrando 68</a>, <a href="/dau-thuy-luc/castrol-hyspin-aws-68">Castrol Hyspin AWS 68</a></td></tr>
-            <tr><td>Mobil DTE 26</td><td><a href="https://www.mobil.com/en/lubricants/for-businesses/industrial/lubricants/product-series/mobil-dte-20-series" rel="noopener">DIN 51524-2</a></td><td><a href="/dau-thuy-luc/eneos-super-hyrando-68">ENEOS Super Hyrando 68</a>, <a href="/dau-thuy-luc/castrol-hyspin-aws-68">Castrol Hyspin AWS 68</a></td></tr>
-            <tr><td>TotalEnergies Azolla ZS 68</td><td><a href="https://lubricants.catalog.totalenergies.com/catalog-vn/vi_VN/164_azolla-zs-68" rel="noopener">ISO 6743-4 HM</a></td><td><a href="/dau-thuy-luc/eneos-super-hyrando-68">ENEOS Super Hyrando 68</a>, <a href="/dau-thuy-luc/castrol-hyspin-aws-68">Castrol Hyspin AWS 68</a></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Nếu máy bắt buộc phê duyệt riêng của hãng bơm, hãy kiểm tra phê duyệt đó trên TDS của mã mới. Trước khi đổi hãng, hỏi chúng tôi về việc thêm dầu mới vào dầu cũ hay súc rửa, vì câu trả lời phụ thuộc tình trạng dầu đang có trong máy. Các bước làm có trong <a href="/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc">hướng dẫn thay dầu thủy lực</a>.</p>
-    </section>
-
-    <section class="price-body">
-      <h2>Vì sao cùng dầu thủy lực 68 mà giá chênh nhau</h2>
-      <ul>
-        <li><strong>Thương hiệu và phê duyệt.</strong> Các mã thương hiệu quốc tế (ENEOS, Castrol) thường cao hơn mã thương hiệu trong nước (EMER, X-One, EMI, APEX), như bạn thấy ở bảng trên. Phần chênh đáng trả khi hướng dẫn sử dụng của máy* bắt buộc phê duyệt hãng bơm; máy ép, máy dập chỉ ghi HM hoặc HLP thì không cần trả thêm cho phê duyệt mình không dùng tới.</li>
-        <li><strong>Quy cách.</strong> Tính theo lít, phuy 200–209 L rẻ hơn xô 18 L. So ở cột "Quy đổi".</li>
-        <li><strong>Số lượng và hợp đồng.</strong> Đơn nhiều phuy hoặc hợp đồng cung cấp định kỳ được báo giá riêng.</li>
-        <li><strong>Giá dầu gốc.</strong> Khi giá dầu gốc thế giới thay đổi, các hãng điều chỉnh giá bán và bảng này được rà lại.</li>
-      </ul>
-    </section>
-
     <section class="price-body discount" id="chiet-khau">
       <h2>Doanh nghiệp cần chiết khấu hoặc giá linh hoạt</h2>
       <p>Bảng giá trên trang này là <strong>báo giá sơ bộ</strong>. Nếu muốn chiết khấu hoặc có chính sách giá linh hoạt riêng, bạn có thể liên lạc để đàm phán giá theo mã, sản lượng và thời hạn thanh toán. Để nhận được mức sát nhất ngay lần đầu, hãy gửi kèm:</p>
@@ -805,6 +744,77 @@ const schemaData = [
       <DanhGiaGoogle heading="Khách hàng đánh giá trên Google: giao hàng, phục vụ, chất lượng" chuDe={['giao-hang', 'phuc-vu', 'chat-luong']} moTaNhom="nói về tốc độ phục vụ, cách phục vụ và chất lượng hàng" />
     </section>
 
+    <section class="price-body" id="doi-chieu">
+      <h2>Đang dùng Shell, Mobil hay Total: đối chiếu mã tại kho</h2>
+      <p>Ba mã dưới đây kho không bán, chỉ nêu để tra cứu. Chúng cùng cấp ISO VG 68 và cùng nhóm dầu với các mã bên cột phải theo tài liệu của hãng, và hai mã tại kho đều công bố đạt DIN 51524-2. Cùng nhóm không có nghĩa là thay thế được trong mọi trường hợp, nên hãy đối chiếu với yêu cầu trong hướng dẫn sử dụng của máy*.</p>
+      <div class="table-wrap">
+        <table class="match">
+          <thead>
+            <tr><th scope="col">Mã đang dùng</th><th scope="col">Hãng công bố</th><th scope="col">Mã cùng nhóm tại kho</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Shell Tellus S2 MX 68</td><td><a href="https://www.shell.us/business-customers/lubricants-for-business/products/shellandwhitmore/shell-tellus-s2-mx.html" rel="noopener">ISO 11158 HM, DIN 51524-2 HLP</a></td><td><a href="/dau-thuy-luc/eneos-super-hyrando-68">ENEOS Super Hyrando 68</a>, <a href="/dau-thuy-luc/castrol-hyspin-aws-68">Castrol Hyspin AWS 68</a></td></tr>
+            <tr><td>Mobil DTE 26</td><td><a href="https://www.mobil.com/en/lubricants/for-businesses/industrial/lubricants/product-series/mobil-dte-20-series" rel="noopener">DIN 51524-2</a></td><td><a href="/dau-thuy-luc/eneos-super-hyrando-68">ENEOS Super Hyrando 68</a>, <a href="/dau-thuy-luc/castrol-hyspin-aws-68">Castrol Hyspin AWS 68</a></td></tr>
+            <tr><td>TotalEnergies Azolla ZS 68</td><td><a href="https://lubricants.catalog.totalenergies.com/catalog-vn/vi_VN/164_azolla-zs-68" rel="noopener">ISO 6743-4 HM</a></td><td><a href="/dau-thuy-luc/eneos-super-hyrando-68">ENEOS Super Hyrando 68</a>, <a href="/dau-thuy-luc/castrol-hyspin-aws-68">Castrol Hyspin AWS 68</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Nếu máy bắt buộc phê duyệt riêng của hãng bơm, hãy kiểm tra phê duyệt đó trên TDS của mã mới. Trước khi đổi hãng, hỏi chúng tôi về việc thêm dầu mới vào dầu cũ hay súc rửa, vì câu trả lời phụ thuộc tình trạng dầu đang có trong máy. Các bước làm có trong <a href="/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc">hướng dẫn thay dầu thủy lực</a>.</p>
+    </section>
+
+    <section class="price-body" id="truoc-khi-so-gia">
+      <h2>Trước khi so giá: đối chiếu hướng dẫn sử dụng của máy</h2>
+      <p>Mã rẻ nhất trong bảng chỉ có lợi khi nó đúng loại máy cần. Mở hướng dẫn sử dụng của máy* (hoặc nhãn trên thùng dầu) và xem ba thông tin: <strong>cấp độ nhớt</strong>, <strong>loại dầu</strong> và <strong>phê duyệt của hãng bơm</strong>.</p>
+      <div class="table-wrap">
+        <table class="match">
+          <thead>
+            <tr><th scope="col">Hướng dẫn sử dụng của máy* ghi</th><th scope="col">Mã nên xem trong bảng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ISO VG 68, HM, HLP 68, AW 68, DIN 51524-2</td>
+              <td>Các mã trong bảng đều là dầu thủy lực chống mài mòn cấp 68. <a href="/dau-thuy-luc/eneos-super-hyrando-68">ENEOS Super Hyrando 68</a> và <a href="/dau-thuy-luc/castrol-hyspin-aws-68">Castrol Hyspin AWS 68</a> có TDS công bố đạt DIN 51524-2; mã khác chúng tôi gửi TDS kèm báo giá để bạn đối chiếu.</td>
+            </tr>
+            <tr>
+              <td>Bắt buộc phê duyệt Parker Denison HF-0/HF-1/HF-2 hoặc Eaton</td>
+              <td><a href="/dau-thuy-luc/castrol-hyspin-aws-68">Castrol Hyspin AWS 68</a> (TDS công bố các phê duyệt này). ENEOS Super Hyrando 68 không công bố phê duyệt Denison hay Eaton.</td>
+            </tr>
+            <tr>
+              <td>ISO VG 46 hoặc VG 32</td>
+              <td>Không thay bằng 68. Cấp 46 xem <a href="#bang-gia-46">bảng giá dầu 46</a> ở trên; mã 32 nhận đặt theo yêu cầu. Chưa chắc cấp nào thì đọc <a href="/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau">dầu thủy lực 32, 46, 68 khác nhau thế nào</a>.</td>
+            </tr>
+            <tr>
+              <td>Không còn hướng dẫn sử dụng của máy*</td>
+              <td>Chụp nhãn phuy dầu đang dùng hoặc tên, đời máy, gửi qua <a href={FORM} data-sp="Dầu thủy lực 68">form báo giá</a> hoặc Zalo để chúng tôi đối chiếu.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      {iso11158 && (
+        <p class="small">Loại HM theo <a href={iso11158.url} rel="noopener">ISO 11158</a> (tương đương {iso11158.tcvnUrl ? <a href={iso11158.tcvnUrl} rel="noopener">{iso11158.tcvn}</a> : iso11158.tcvn}, tra trên cổng tiêu chuẩn quốc gia VSQI) và HLP theo DIN 51524-2 là hai cách gọi cùng một nhóm dầu thủy lực khoáng có phụ gia chống mài mòn.</p>
+      )}
+    </section>
+
+    <section class="price-body">
+      <h2>Vì sao cùng dầu thủy lực 68 mà giá chênh nhau</h2>
+      <ul>
+        <li><strong>Thương hiệu và phê duyệt.</strong> Các mã thương hiệu quốc tế (ENEOS, Castrol) thường cao hơn mã thương hiệu trong nước (EMER, X-One, EMI, APEX), như bạn thấy ở bảng trên. Phần chênh đáng trả khi hướng dẫn sử dụng của máy* bắt buộc phê duyệt hãng bơm; máy ép, máy dập chỉ ghi HM hoặc HLP thì không cần trả thêm cho phê duyệt mình không dùng tới.</li>
+        <li><strong>Quy cách.</strong> Tính theo lít, phuy 200–209 L rẻ hơn xô 18 L. So ở cột "Quy đổi".</li>
+        <li><strong>Số lượng và hợp đồng.</strong> Đơn nhiều phuy hoặc hợp đồng cung cấp định kỳ được báo giá riêng.</li>
+        <li><strong>Giá dầu gốc.</strong> Khi giá dầu gốc thế giới thay đổi, các hãng điều chỉnh giá bán và bảng này được rà lại.</li>
+      </ul>
+    </section>
+
+    <section class="price-body" id="bao-quan">
+      <h2>Bảo quản dầu đã mua để không mất tiền oan</h2>
+      <ul>
+        <li><strong>Hạn dùng:</strong> theo <a href="https://www.mobil.com/lubricants/-/media/project/wep/mobil/mobil-row-us-1/new-pdf/shelf-life-recommendations.pdf" rel="noopener">khuyến cáo của ExxonMobil</a>, dầu nhờn thường dùng tốt trong khoảng 5 năm nếu còn nguyên thùng niêm và bảo quản đúng cách. Hạn ghi trên nhãn của từng phuy là con số chính thức.</li>
+        <li><strong>Để phuy trong nhà,</strong> khô, tránh nắng mưa. Buộc phải để ngoài trời thì đặt phuy nằm ngang, hai lỗ nắp ở vị trí 3 giờ và 9 giờ để nước mưa không đọng trên nắp rồi bị hút vào (theo <a href="https://petrocanadalubricants.com/lube-source-handbook/introduction/lubricants-handling-and-storage" rel="noopener">sổ tay bảo quản của Petro-Canada</a>).</li>
+        <li><strong>Nhập trước dùng trước.</strong> Ghi ngày nhận lên phuy, lấy phuy cũ trước.</li>
+        <li><strong>Phuy đã mở:</strong> đậy kín sau mỗi lần lấy, dùng bơm, can, phễu riêng cho dầu thủy lực. Dầu bẩn từ dụng cụ dùng chung làm hỏng cả phuy.</li>
+      </ul>
+    </section>
+
     <section class="price-body" id="giu-gia">
       <h2>Giá dầu biến động: cách giữ giá cho đơn hàng của bạn</h2>
       <p>Giá dầu thủy lực chịu ảnh hưởng của giá dầu gốc thế giới và tỷ giá. Dầu gốc và phụ gia để pha dầu nhờn tại Việt Nam phần lớn phải nhập khẩu: <a href="https://plc.petrolimex.com.vn/nd/tt-co-dong/bao-cao-thuong-nien-2025.html" rel="noopener">báo cáo thường niên 2025 của Petrolimex (PLC)</a> ghi dầu gốc và phụ gia của họ "đều phải nhập khẩu", và tỷ giá tăng từ đầu năm 2025 làm giá nguyên liệu tăng theo. Nhà máy dùng dầu đều đặn có thể giảm rủi ro này bằng ba cách:</p>
@@ -821,53 +831,52 @@ const schemaData = [
         <li>Cách xử lý khi lấy không hết số lượng trong thời hạn, và khi giá thị trường giảm mạnh trong kỳ.</li>
       </ul>
       <p>Mức cọc, thời hạn và các điều khoản trên được thỏa thuận theo số lượng của từng khách. Mục tiêu là bạn có giá ổn định để lập ngân sách, mà không phải trữ dầu quá nhu cầu. Gọi <a href={`tel:${BUSINESS.phone}`}>{BUSINESS.phoneDisplay}</a> hoặc gửi <a href={FORM} data-sp="Dầu thủy lực 68">form báo giá</a> với ghi chú "giữ giá" để nhận phương án cụ thể.</p>
-    </section>
-
-    <section class="price-body tin-gia" id="nhan-dinh" aria-labelledby="tieu-de-tin">
-      <h2 id="tieu-de-tin">Tin giá dầu thế giới và dầu gốc tháng 11/2026</h2>
-      <h3 id={TIN_MOI.id}>{TIN_MOI.tieuDe}</h3>
-      <p class="tin-gio">Cập nhật lúc <time datetime={TIN_MOI.capNhatLuc}>{TIN_MOI.capNhatLuc.slice(11, 16)}, {fmtNgay(TIN_MOI.capNhatLuc)}</time> (giờ Việt Nam)</p>
-      <p class="tin-tom-tat">Brent quanh 91–93 USD/thùng, giảm khoảng 21% từ đầu tháng; dầu gốc châu Á chưa giảm theo. Bảng giá dầu thủy lực tháng 11 ở trên chưa thay đổi.</p>
-      <details class="tin-chi-tiet">
-        <summary data-track="click_tin_gia_dau">Đọc chi tiết: số liệu, biểu đồ Brent và nhận định</summary>
-      <ul>
-        <li><strong>Dầu thô Brent quanh 91–93 USD/thùng,</strong> giảm khoảng 21% từ đầu tháng vì kỳ vọng đàm phán chấm dứt chiến sự Mỹ – Iran. Phiên 11/11 chốt 92,76 USD/thùng, sáng 12/11 khoảng 91,62 USD/thùng (<a href={TIN.reuters1111} rel="noopener">Reuters</a>, <a href={TIN.reuters1211} rel="noopener">Reuters</a>).</li>
-        <li><strong>Dầu gốc chưa giảm theo dầu thô.</strong> Báo cáo ngày 9/11: dầu gốc nhóm I ở châu Á tăng khoảng 10 USD/tấn, nhóm II đi ngang hoặc giảm nhẹ (<a href={TIN.lubes0911} rel="noopener">Lubes'N'Greases</a>). Dầu thủy lực gốc khoáng thường pha từ dầu gốc nhóm I và nhóm II.</li>
-        <li><strong>Với người mua:</strong> bảng giá tháng 11 trên trang này chưa thay đổi. Nếu đã rõ lượng dầu dùng trong tháng, có thể <a href="#giu-gia">chốt giá và lấy hàng chia đợt</a>; chưa rõ thì <a href="#dat-bao-nhieu">tính theo nhu cầu của máy</a> thay vì mua trữ.</li>
-      </ul>
-      <div class="table-wrap">
-        <table class="match">
-          <caption>Giá dầu gốc châu Á (FOB Asia, USD/tấn), báo cáo ngày 2/11 và 9/11/2026 của <a href={TIN.lubes0911} rel="noopener">Lubes'N'Greases</a></caption>
-          <thead><tr><th scope="col">Loại dầu gốc</th><th scope="col">Tuần 2/11</th><th scope="col">Tuần 9/11</th><th scope="col">Thay đổi (USD/tấn)</th></tr></thead>
-          <tbody>
-            {DAU_GOC.map((d) => (
-              <tr><td>{d.loai}</td><td>{d.tuanTruoc}</td><td>{d.tuanNay}</td><td>{d.xuHuong}</td></tr>
-            ))}
-          </tbody>
-        </table>
+      <div class="tin-gia" id="nhan-dinh" aria-labelledby="tieu-de-tin">
+        <h3 id="tieu-de-tin">Tin giá dầu thế giới và dầu gốc tháng 11/2026</h3>
+        <h4 id={TIN_MOI.id}>{TIN_MOI.tieuDe}</h4>
+        <p class="tin-gio">Cập nhật lúc <time datetime={TIN_MOI.capNhatLuc}>{TIN_MOI.capNhatLuc.slice(11, 16)}, {fmtNgay(TIN_MOI.capNhatLuc)}</time> (giờ Việt Nam)</p>
+        <p class="tin-tom-tat">Brent quanh 91–93 USD/thùng, giảm khoảng 21% từ đầu tháng; dầu gốc châu Á chưa giảm theo. Bảng giá dầu thủy lực tháng 11 ở trên chưa thay đổi.</p>
+        <details class="tin-chi-tiet">
+          <summary data-track="click_tin_gia_dau">Đọc chi tiết: số liệu, biểu đồ Brent và nhận định</summary>
+        <ul>
+          <li><strong>Dầu thô Brent quanh 91–93 USD/thùng,</strong> giảm khoảng 21% từ đầu tháng vì kỳ vọng đàm phán chấm dứt chiến sự Mỹ – Iran. Phiên 11/11 chốt 92,76 USD/thùng, sáng 12/11 khoảng 91,62 USD/thùng (<a href={TIN.reuters1111} rel="noopener">Reuters</a>, <a href={TIN.reuters1211} rel="noopener">Reuters</a>).</li>
+          <li><strong>Dầu gốc chưa giảm theo dầu thô.</strong> Báo cáo ngày 9/11: dầu gốc nhóm I ở châu Á tăng khoảng 10 USD/tấn, nhóm II đi ngang hoặc giảm nhẹ (<a href={TIN.lubes0911} rel="noopener">Lubes'N'Greases</a>). Dầu thủy lực gốc khoáng thường pha từ dầu gốc nhóm I và nhóm II.</li>
+          <li><strong>Với người mua:</strong> bảng giá tháng 11 trên trang này chưa thay đổi. Nếu đã rõ lượng dầu dùng trong tháng, có thể <a href="#giu-gia">chốt giá và lấy hàng chia đợt</a>; chưa rõ thì <a href="#dat-bao-nhieu">tính theo nhu cầu của máy</a> thay vì mua trữ.</li>
+        </ul>
+        <div class="table-wrap">
+          <table class="match">
+            <caption>Giá dầu gốc châu Á (FOB Asia, USD/tấn), báo cáo ngày 2/11 và 9/11/2026 của <a href={TIN.lubes0911} rel="noopener">Lubes'N'Greases</a></caption>
+            <thead><tr><th scope="col">Loại dầu gốc</th><th scope="col">Tuần 2/11</th><th scope="col">Tuần 9/11</th><th scope="col">Thay đổi (USD/tấn)</th></tr></thead>
+            <tbody>
+              {DAU_GOC.map((d) => (
+                <tr><td>{d.loai}</td><td>{d.tuanTruoc}</td><td>{d.tuanNay}</td><td>{d.xuHuong}</td></tr>
+              ))}
+            </tbody>
+          </table>
       </div>
-      <figure class="brent-chart">
-        <figcaption class="brent-chart__tieu-de">Giá dầu Brent các phiên gần đây (USD/thùng)</figcaption>
-        <svg viewBox={`0 0 ${BD.rong} ${BD.cao}`} role="img" aria-label={`Giá Brent giảm từ ${fmtUsd(diemBrent[0].gia)} USD/thùng ngày ${ngayNgan(diemBrent[0].ngay)} xuống ${fmtUsd(diemBrent.at(-1)!.gia)} USD/thùng ngày ${ngayNgan(diemBrent.at(-1)!.ngay)}.`}>
-          <line x1={BD.trai} x2={BD.rong - BD.phai} y1={BD.cao - BD.duoi + 8} y2={BD.cao - BD.duoi + 8} class="brent-chart__truc" />
-          <polyline points={duongBrent} class="brent-chart__duong" />
-          {diemBrent.map((p, i) => (
-            <g>
-              <title>{`${fmtNgay(p.ngay)}: ${fmtUsd(p.gia)} USD/thùng (${p.loai === 'chot' ? 'giá chốt' : 'giá CFD tham khảo'})`}</title>
-              <circle cx={p.x} cy={p.y} r="14" fill="transparent" />
-              <circle cx={p.x} cy={p.y} r="5" class={p.loai === 'chot' ? 'brent-chart__diem' : 'brent-chart__diem brent-chart__diem--mo'} />
-              {(i === 0 || i === diemBrent.length - 1) && <text x={p.x} y={p.y - 11} text-anchor="middle" class="brent-chart__gia">{fmtUsd(p.gia)}</text>}
-              <text x={p.x} y={BD.cao - 6} text-anchor="middle" class="brent-chart__ngay">{ngayNgan(p.ngay)}</text>
-            </g>
-          ))}
-        </svg>
-        <figcaption class="brent-chart__ghi-chu">Chấm đặc là giá chốt phiên, chấm rỗng là giá CFD tham khảo trong ngày. HT VINA vẽ từ các mức giá có nguồn, trục giá không bắt đầu từ 0. <a href={TIN.tradingEconomics} rel="noopener" data-track="click_brent_chart">Xem biểu đồ đầy đủ trên Trading Economics</a>.</figcaption>
-      </figure>
-      <blockquote class="market-note">
-        <p>Tuy giá xăng dầu nhiên liệu đã giảm trong những ngày gần đây nhưng hiện tại các sản phẩm liên quan tới dầu gốc vẫn giữ giá chưa giảm ngay do độ delay của sản xuất.</p>
-        <footer>Nhận định chủ quan của {displayName(nguoiGia)}, {nguoiGia.role.toLowerCase()}, ngày {fmtNgay(NGAY_NHAN_DINH)}. Đây không phải dự báo chắc chắn.</footer>
-      </blockquote>
-      </details>
+        <figure class="brent-chart">
+          <figcaption class="brent-chart__tieu-de">Giá dầu Brent các phiên gần đây (USD/thùng)</figcaption>
+          <svg viewBox={`0 0 ${BD.rong} ${BD.cao}`} role="img" aria-label={`Giá Brent giảm từ ${fmtUsd(diemBrent[0].gia)} USD/thùng ngày ${ngayNgan(diemBrent[0].ngay)} xuống ${fmtUsd(diemBrent.at(-1)!.gia)} USD/thùng ngày ${ngayNgan(diemBrent.at(-1)!.ngay)}.`}>
+            <line x1={BD.trai} x2={BD.rong - BD.phai} y1={BD.cao - BD.duoi + 8} y2={BD.cao - BD.duoi + 8} class="brent-chart__truc" />
+            <polyline points={duongBrent} class="brent-chart__duong" />
+            {diemBrent.map((p, i) => (
+              <g>
+                <title>{`${fmtNgay(p.ngay)}: ${fmtUsd(p.gia)} USD/thùng (${p.loai === 'chot' ? 'giá chốt' : 'giá CFD tham khảo'})`}</title>
+                <circle cx={p.x} cy={p.y} r="14" fill="transparent" />
+                <circle cx={p.x} cy={p.y} r="5" class={p.loai === 'chot' ? 'brent-chart__diem' : 'brent-chart__diem brent-chart__diem--mo'} />
+                {(i === 0 || i === diemBrent.length - 1) && <text x={p.x} y={p.y - 11} text-anchor="middle" class="brent-chart__gia">{fmtUsd(p.gia)}</text>}
+                <text x={p.x} y={BD.cao - 6} text-anchor="middle" class="brent-chart__ngay">{ngayNgan(p.ngay)}</text>
+              </g>
+            ))}
+          </svg>
+          <figcaption class="brent-chart__ghi-chu">Chấm đặc là giá chốt phiên, chấm rỗng là giá CFD tham khảo trong ngày. HT VINA vẽ từ các mức giá có nguồn, trục giá không bắt đầu từ 0. <a href={TIN.tradingEconomics} rel="noopener" data-track="click_brent_chart">Xem biểu đồ đầy đủ trên Trading Economics</a>.</figcaption>
+        </figure>
+        <blockquote class="market-note">
+          <p>Tuy giá xăng dầu nhiên liệu đã giảm trong những ngày gần đây nhưng hiện tại các sản phẩm liên quan tới dầu gốc vẫn giữ giá chưa giảm ngay do độ delay của sản xuất.</p>
+          <footer>Nhận định chủ quan của {displayName(nguoiGia)}, {nguoiGia.role.toLowerCase()}, ngày {fmtNgay(NGAY_NHAN_DINH)}. Đây không phải dự báo chắc chắn.</footer>
+        </blockquote>
+        </details>
+      </div>
     </section>
 
     <section class="price-body">
@@ -1004,7 +1013,8 @@ const schemaData = [
   .co-thu-gon > .doc-them { display: block; margin-top: 14px; min-height: 44px; padding: 8px 18px; background: #fff; color: var(--color-primary); border: 1px solid var(--color-primary); border-radius: 6px; font: inherit; font-weight: 700; cursor: pointer; }
   .doc-them:hover { background: #f1f5f9; }
   .tin-gia { border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 18px; background: #f8fafc; }
-  .tin-gia h2 { font-size: 1.15rem; margin-bottom: 6px; }
+  .tin-gia h2, .tin-gia h3#tieu-de-tin { font-size: 1.15rem; margin-bottom: 6px; }
+  .tin-gia { margin-top: 18px; }
   .tin-gia h3 { margin-top: 4px; font-size: 1rem; }
   .tin-tom-tat { margin-bottom: 6px; }
   .tin-chi-tiet > summary { display: inline-block; margin-top: 6px; min-height: 44px; padding: 10px 18px; background: #fff; color: var(--color-primary); border: 1px solid var(--color-primary); border-radius: 6px; font-weight: 700; cursor: pointer; list-style: none; }
