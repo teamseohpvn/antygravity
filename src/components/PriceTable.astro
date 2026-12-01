@@ -26,9 +26,11 @@ interface Props {
   nhanXo?: string;
   /** Link trang sản phẩm theo từng dòng, khi các dòng thuộc nhiều danh mục (ví dụ mỡ chịu nhiệt nằm ở /mo-chiu-nhiet). */
   hrefSp?: (r: DongGiaCongKhai) => string | undefined;
+  /** Có truyền thì không in tiêu đề H3 cấp độ nhớt (khi H2 phía trên đã ghi cấp, tránh lặp tiêu đề). */
+  anCap?: boolean;
 }
 
-const { rows, activePages, category, gomVat, tds, khoCuaDong, hetHang, boLoc, gon, nhanPhuy = 'Phuy 200–209 L', nhanXo = 'Xô 18–20 L', hrefSp } = Astro.props;
+const { rows, activePages, category, gomVat, tds, khoCuaDong, hetHang, boLoc, gon, nhanPhuy = 'Phuy 200–209 L', nhanXo = 'Xô 18–20 L', hrefSp, anCap } = Astro.props;
 const linkSp = (r: DongGiaCongKhai) => hrefSp ? hrefSp(r) : (r.trang && activePages.has(r.trang) ? `/${category}/${r.trang}` : undefined);
 // Link PDF ghi là tải về; link trang web của hãng ghi là xem, không hứa có file.
 const laPdf = (u: string) => /\.pdf($|\?)|docFormat=PDF/i.test(u);
@@ -69,7 +71,7 @@ const nutLoc = [
 
 {sortedGroups.map(([cap, list]) => (
   <section class="price-group">
-    <h3>{cap}</h3>
+    {!anCap && <h3>{cap}</h3>}
     <div class="table-wrap">
       <table class:list={['price-table', { 'price-table--gon': gon }]}>
         <thead>
