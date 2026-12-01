@@ -29,9 +29,14 @@ const IMAGE_W = 1456;
 const IMAGE_H = 1088;
 const IMAGE_ALT = 'Báo giá mỡ bôi trơn HT VINA cập nhật 01/12/2026, giá chưa VAT theo ống, xô và phuy: mỡ Liplex EP NLGI 3, Lithium Grease L00, L0, L3, L4, MP Grease L00 đến L4, Licas Grease No2, No3, Opal Grease, Caxilium No3, có dấu công ty và chữ ký giám đốc';
 const IMAGE_NGAY = '2026-12-01';
+// 01/12/2026 (người dùng yêu cầu): gom ảnh mỡ trong kho tháng 12/2026 thành một cụm dưới bảng giá, để bảng giá lên cao hơn.
+// Ảnh xô VHP L4 (chụp 10/2026) bỏ khỏi trang vì không phải ảnh tháng 12.
+const ANH_MO_T12 = [
+  { src: '/images/san-pham/licas-grease-no2-xo-kho-t12-2026.webp', width: 960, height: 1280, alt: 'Xô mỡ VHP Licas Grease No2 màu nâu xếp chồng cạnh xô mỡ VHP màu đỏ trong kho HT VINA, tháng 12/2026' },
+  { src: '/images/blog/kho-ht-vina-t12-2026-xo-mo-licas-vhp.webp', width: 720, height: 721, alt: 'Góc kho HT VINA tháng 12/2026: xô mỡ Licas Grease No2, xô mỡ VHP màu đỏ, xô dầu ENEOS CF-4 15W-40' },
+  { src: '/images/blog/giao-hang-01-12-2026-phuy-mo-vhp.webp', width: 960, height: 1100, alt: 'Nhân viên HT VINA đẩy phuy mỡ VHP màu xanh vàng lên thùng xe tải, ngày 01/12/2026' },
+];
 const PDF_BAO_GIA = '/tai-lieu/bao-gia/bao-gia-mo-boi-tron.pdf';
-const ANH_KHO_VHP = '/images/san-pham/vhp-lithium-grease-l4-xo-kho.webp';
-const ANH_KHO_VHP_ALT = 'Xô mỡ VHP Lithium Grease L4 màu vàng nâu xếp chồng trong kho, phía trước là thẻ thông tin HT VINA có địa chỉ và số điện thoại';
 
 const nguoiGia = timNhanSu('nguyen-thi-hong')!;
 const nguoiDuyet = timNhanSu('vu-minh-toan')!;
@@ -210,14 +215,6 @@ const schemaData = [
           </tbody>
         </table>
       </div>
-      <figure class="anh-giua">
-        <img src={ANH_KHO_VHP} srcset={`${ANH_KHO_VHP.replace('.webp', '-600.webp')} 600w, ${ANH_KHO_VHP} 1200w`} sizes="(max-width: 760px) 100vw, 560px" alt={ANH_KHO_VHP_ALT} width="1200" height="900" loading="lazy" decoding="async" />
-        <figcaption>Xô mỡ VHP Lithium Grease L4 17 kg tại kho HT VINA.</figcaption>
-      </figure>
-      <figure class="anh-giua">
-        <img src="/images/san-pham/licas-grease-no2-xo-kho-t12-2026.webp" srcset="/images/san-pham/licas-grease-no2-xo-kho-t12-2026-600.webp 600w, /images/san-pham/licas-grease-no2-xo-kho-t12-2026.webp 960w" sizes="(max-width: 760px) 100vw, 420px" alt="Xô mỡ VHP Licas Grease No2 màu nâu xếp chồng cạnh xô mỡ VHP màu đỏ trong kho HT VINA, tháng 12/2026" width="960" height="1280" loading="lazy" decoding="async" />
-        <figcaption>Xô mỡ VHP Licas Grease No2 tại kho HT VINA, ảnh chụp tháng 12/2026.</figcaption>
-      </figure>
     </section>
 
     <section class="price-body" id="bang-gia">
@@ -242,6 +239,15 @@ const schemaData = [
       <div class="ghi-chu-nhiet">
         <p><strong>Về mỡ chịu nhiệt:</strong> chúng tôi chỉ gọi một mã là mỡ chịu nhiệt khi TDS ghi chất làm đặc loại phức hợp (complex), polyurea hoặc bentonite <strong>và</strong> nhiệt độ nhỏ giọt từ 230 °C trở lên. Trong bảng hiện chỉ có <a href="/mo-chiu-nhiet/shell-gadus-s3-v220c-2">Shell Gadus S3 V220C 2</a> đạt (lithium complex, nhỏ giọt 240 °C). Cách chọn theo nhiệt độ vỏ ổ xem ở trang <a href={HUB_NHIET}>mỡ chịu nhiệt</a>.</p>
       </div>
+      <h3 id="anh-kho-t12">Mỡ bôi trơn trong kho tháng 12/2026</h3>
+      <figure class="anh-kho-t12">
+        <div class="anh-kho-t12__luoi">
+          {ANH_MO_T12.map((a) => (
+            <a href={a.src} target="_blank" rel="noopener"><img src={a.src} srcset={`${a.src.replace('.webp', '-600.webp')} 600w, ${a.src} ${a.width}w`} sizes="(max-width: 700px) 100vw, 280px" alt={a.alt} width={a.width} height={a.height} loading="lazy" decoding="async" /></a>
+          ))}
+        </div>
+        <figcaption>Ảnh chụp tại kho HT VINA tháng 12/2026: xô mỡ VHP Licas Grease No2 17 kg, góc kho có xô mỡ Licas và VHP, phuy mỡ VHP được xếp lên xe giao hàng ngày 01/12/2026. Bấm vào ảnh để xem cỡ lớn.</figcaption>
+      </figure>
     </section>
 
     <section class="price-body" id="chua-gom">
@@ -274,10 +280,6 @@ const schemaData = [
           </tbody>
         </table>
       </div>
-      <figure class="anh-giua">
-        <img src="/images/blog/giao-hang-01-12-2026-phuy-mo-vhp.webp" srcset="/images/blog/giao-hang-01-12-2026-phuy-mo-vhp-600.webp 600w, /images/blog/giao-hang-01-12-2026-phuy-mo-vhp.webp 960w" sizes="(max-width: 760px) 100vw, 420px" alt="Nhân viên HT VINA đẩy phuy mỡ VHP màu xanh vàng lên thùng xe tải, bên cạnh là xô màu đỏ, ngày 01/12/2026" width="960" height="1100" loading="lazy" decoding="async" />
-        <figcaption>Xếp phuy mỡ VHP lên xe giao hàng ngày 01/12/2026.</figcaption>
-      </figure>
       <p class="small">Xem chi tiết ở <a href="/chinh-sach-giao-hang">chính sách giao hàng</a>, hoặc <a href="/contact">liên hệ</a> để đề nghị vận chuyển đơn hàng lớn.</p>
       <DanhGiaGoogle level={3} heading="Khách hàng nói gì về giao hàng và chất lượng (đánh giá trên Google)" chuDe={['mo', 'giao-hang', 'phuc-vu', 'chat-luong']} moTaNhom="nói về mỡ bôi trơn, tốc độ phục vụ và chất lượng hàng" />
     </section>
@@ -457,6 +459,11 @@ const schemaData = [
   }
   .anh-dau img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
   .anh-dau figcaption, .anh-giua figcaption { font-size: .85rem; color: var(--color-text-light); margin-top: .4rem; }
+  .anh-kho-t12 { margin: 12px 0 18px; }
+  .anh-kho-t12__luoi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .anh-kho-t12__luoi img { display: block; width: 100%; aspect-ratio: 3 / 4; height: auto; object-fit: cover; border-radius: 8px; }
+  .anh-kho-t12 figcaption { font-size: .85rem; color: var(--color-text-light); margin-top: .4rem; }
+  @media (max-width: 560px) { .anh-kho-t12__luoi { grid-template-columns: 1fr 1fr; } }
   .anh-giua { margin: 18px auto; max-width: 420px; }
   .anh-giua img { display: block; width: 100%; height: auto; border-radius: 8px; }
   .price-hero, .price-body { background: white; border: 1px solid var(--border-color, #e2e8f0); border-radius: 8px; padding: clamp(16px, 4vw, 32px); margin-bottom: 24px; }
