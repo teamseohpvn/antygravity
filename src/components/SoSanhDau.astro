@@ -1,24 +1,28 @@
 ---
 // Hộp "So sánh các mã dầu đã chọn": ô tích và nút nằm trong PriceTable (prop soSanh), bảng dựng bằng JS khi bấm.
 // Tích một mã ở bảng phuy thì ô của mã đó ở bảng xô cũng được tích (mỗi mã một hàng trong bảng so sánh).
-import { COT_KY_THUAT, type DongSoSanh } from '../lib/so-sanh-bang-gia';
+import type { DongSoSanh } from '../lib/so-sanh-bang-gia';
 
-interface Props { ds: DongSoSanh[]; gomVat: boolean }
-const { ds, gomVat } = Astro.props;
+interface Props {
+  ds: DongSoSanh[]; cot: string[]; gomVat: boolean;
+  /** "dầu thủy lực", "mỡ bôi trơn" */
+  ten: string; donVi: 'lít' | 'kg'; tenCap: string; canhBao: string;
+}
+const { ds, cot, gomVat, ten, donVi, tenCap, canhBao } = Astro.props;
 ---
 
 <dialog class="ss-hop" id="ss-hop" aria-labelledby="ss-tieu-de">
   <div class="ss-dau">
-    <p class="ss-tieu-de" id="ss-tieu-de">So sánh mã dầu</p>
+    <p class="ss-tieu-de" id="ss-tieu-de">So sánh {ten}</p>
     <button type="button" class="ss-dong" data-ss-dong aria-label="Đóng">×</button>
   </div>
   <div class="ss-than">
-    <p class="ss-canh-bao" id="ss-canh-bao" hidden>Bạn đang chọn cả cấp 46 và 68. Hai cấp này không thay cho nhau, hãy chọn theo hướng dẫn sử dụng của máy.</p>
+    <p class="ss-canh-bao" id="ss-canh-bao" hidden>{canhBao}</p>
     <p class="ss-meo">Vuốt ngang để xem hết các cột.</p>
     <div class="ss-cuon" tabindex="0" role="region" aria-labelledby="ss-tieu-de"><table class="ss-bang"><thead><tr></tr></thead><tbody></tbody></table></div>
     <ul class="ss-ghi">
-      <li>Giá mỗi lít, {gomVat ? 'đã gồm' : 'chưa gồm'} VAT. Xếp từ mã có giá phuy thấp nhất, mã tạm hết hàng ở cuối.</li>
-      <li>Thông số là giá trị điển hình chép từ TDS của hãng. Dấu "–" là hãng không công bố hoặc chúng tôi chưa có số, không có nghĩa là dầu kém hơn.</li>
+      <li>Giá mỗi {donVi}, {gomVat ? 'đã gồm' : 'chưa gồm'} VAT. Xếp từ mã có giá phuy thấp nhất, mã tạm hết hàng ở cuối.</li>
+      <li>Thông số là giá trị điển hình chép từ TDS của hãng. Dấu "–" là hãng không công bố hoặc chúng tôi chưa có số, không có nghĩa là sản phẩm kém hơn.</li>
       <li>Mỗi hãng có thể đo theo phương pháp khác nhau, chênh lệch nhỏ giữa hai mã chưa nói lên mã nào tốt hơn.</li>
     </ul>
   </div>
@@ -27,12 +31,12 @@ const { ds, gomVat } = Astro.props;
     <button type="button" class="ss-nut" data-ss-gui data-track="add_to_quote">Nhận báo giá các mã này</button>
   </div>
 </dialog>
-<script type="application/json" id="du-lieu-so-sanh" set:html={JSON.stringify({ cot: COT_KY_THUAT, ds }).replace(/</g, '\\u003c')} />
+<script type="application/json" id="du-lieu-so-sanh" set:html={JSON.stringify({ cot, ds, ten, donVi, tenCap }).replace(/</g, '\\u003c')} />
 
 <script>
   type Gia = { chu: string; thap: number; het: boolean };
   type Dong = { ten: string; hang: string; nguon: string; vg: string; url?: string; phuy?: Gia; xo?: Gia; so: string[]; tds?: string; xemNhanh?: string };
-  const { cot, ds }: { cot: string[]; ds: Dong[] } = JSON.parse(document.getElementById('du-lieu-so-sanh')!.textContent!);
+  const { cot, ds, ten, donVi, tenCap }: { cot: string[]; ds: Dong[]; ten: string; donVi: string; tenCap: string } = JSON.parse(document.getElementById('du-lieu-so-sanh')!.textContent!);
   const hop = document.getElementById('ss-hop') as HTMLDialogElement;
   const bang = hop.querySelector<HTMLTableElement>('.ss-bang')!;
   const chon = new Set<string>();
@@ -60,7 +64,7 @@ const { ds, gomVat } = Astro.props;
     const td = tao('td', undefined, 'ss-gia');
     if (!g) td.textContent = '–';
     else {
-      td.append(tao('strong', `${g.chu} đ/lít`));
+      td.append(tao('strong', g.chu.split('\n').map((x) => x.replace(/^[^(]*[^( ]/, `$& đ/${donVi}`)).join('\n')));
       if (g.het) td.append(tao('small', 'Tạm hết hàng'));
     }
     return td;
@@ -71,8 +75,8 @@ const { ds, gomVat } = Astro.props;
     const ds2 = ds.filter((d) => chon.has(d.ten))
       .sort((a, b) => Number(hetCa(a)) - Number(hetCa(b)) || (a.phuy?.thap ?? Infinity) - (b.phuy?.thap ?? Infinity) || (a.xo?.thap ?? Infinity) - (b.xo?.thap ?? Infinity) || a.ten.localeCompare(b.ten));
     document.getElementById('ss-canh-bao')!.hidden = new Set(ds2.map((d) => d.vg)).size < 2;
-    document.getElementById('ss-tieu-de')!.textContent = `So sánh ${ds2.length} mã dầu thủy lực`;
-    bang.tHead!.rows[0].replaceChildren(...['Mã dầu', 'Giá phuy', 'Giá xô', 'Cấp ISO VG', 'Nguồn hàng', ...cot, 'TDS', 'Bỏ'].map((c) => th(c, 'col')));
+    document.getElementById('ss-tieu-de')!.textContent = `So sánh ${ds2.length} mã ${ten}`;
+    bang.tHead!.rows[0].replaceChildren(...['Mã', 'Giá phuy', donVi === 'kg' ? 'Giá xô, ống' : 'Giá xô', tenCap, 'Nguồn hàng', ...cot, 'TDS', 'Bỏ'].map((c) => th(c, 'col')));
     bang.tBodies[0].replaceChildren(...ds2.map((d) => {
       const tr = tao('tr');
       const ma = th('', 'row');
@@ -138,7 +142,7 @@ const { ds, gomVat } = Astro.props;
   .ss-bang :global(thead th) { background: #f1f5f9; min-width: 62px; font-size: .84rem; }
   .ss-bang :global(tr > :first-child) { position: sticky; left: 0; z-index: 1; min-width: 124px; box-shadow: 2px 0 4px rgba(15, 23, 42, .08); }
   .ss-bang :global(th a), .ss-bang :global(td a) { color: var(--color-primary); text-decoration: underline; }
-  .ss-bang :global(.ss-gia) { min-width: 104px; font-variant-numeric: tabular-nums; }
+  .ss-bang :global(.ss-gia) { min-width: 104px; font-variant-numeric: tabular-nums; white-space: pre-line; }
   .ss-bang :global(.ss-gia small) { display: block; color: #9a3412; }
   .ss-bang :global(.ss-chuan) { min-width: 136px; font-size: .82rem; }
   .ss-bang :global(.ss-tds) { padding: 6px 10px; border: 1px solid var(--color-primary); border-radius: 999px; background: #fff; color: var(--color-primary); font: inherit; font-size: .82rem; white-space: nowrap; cursor: pointer; }

@@ -30,11 +30,15 @@ interface Props {
   anCap?: boolean;
   /** Slug các trang sản phẩm có nút "Xem & tải TDS" (mở hộp thoại trên trang thay cho link tải; trang gọi tự dựng hộp thoại). */
   xemNhanh?: Set<string>;
+  /** Khóa hộp TDS theo từng dòng (khi một trang sản phẩm có nhiều độ đặc). Có truyền thì thay cho xemNhanh. */
+  khoaTds?: (r: DongGiaCongKhai) => string | undefined;
   /** Có truyền thì mỗi dòng có ô tích và cuối bảng có nút so sánh. Trang gọi phải đặt <SoSanhDau />. */
   soSanh?: boolean;
+  /** Chữ trên nút so sánh, trang mỡ truyền "So sánh các mã mỡ đã chọn". */
+  nutSoSanh?: string;
 }
 
-const { rows, activePages, category, gomVat, tds, khoCuaDong, hetHang, boLoc, gon, nhanPhuy = 'Phuy 200–209 L', nhanXo = 'Xô 18–20 L', hrefSp, anCap, xemNhanh, soSanh } = Astro.props;
+const { rows, activePages, category, gomVat, tds, khoCuaDong, hetHang, boLoc, gon, nhanPhuy = 'Phuy 200–209 L', nhanXo = 'Xô 18–20 L', hrefSp, anCap, xemNhanh, khoaTds, soSanh, nutSoSanh = 'So sánh các mã dầu đã chọn' } = Astro.props;
 const linkSp = (r: DongGiaCongKhai) => hrefSp ? hrefSp(r) : (r.trang && activePages.has(r.trang) ? `/${category}/${r.trang}` : undefined);
 // Link PDF ghi là tải về; link trang web của hãng ghi là xem, không hứa có file.
 const laPdf = (u: string) => /\.pdf($|\?)|docFormat=PDF/i.test(u);
@@ -98,7 +102,9 @@ const nutLoc = [
                   ? <a href={linkSp(r)}>{r.ten}</a>
                   : <span>{r.ten}</span>}
                 <small>{r.hang} · {NGUON[r.nguon]}</small>
-                {tds && r.trang && (tds[r.trang]
+                {khoaTds?.(r)
+                  ? <button type="button" class="tds-link tds-nhanh" data-tds-sp={khoaTds(r)} aria-haspopup="dialog">{tds?.[r.trang ?? '']?.startsWith('/') ? 'Xem & tải TDS' : 'Xem TDS'}</button>
+                  : tds && r.trang && (tds[r.trang]
                   ? (xemNhanh?.has(r.trang)
                     ? <button type="button" class="tds-link tds-nhanh" data-tds-sp={r.trang} aria-haspopup="dialog">Xem &amp; tải TDS</button>
                     : <a href={tds[r.trang]} class="tds-link" target="_blank" rel="noopener" data-track="download_tds">{laPdf(tds[r.trang]!) ? 'Tải TDS' : 'Xem TDS'}</a>)
@@ -136,7 +142,7 @@ const nutLoc = [
   <div class="ss-thanh">
     <span data-ss-dem role="status">Tích từ 2 mã trở lên để so sánh</span>
     <button type="button" class="ss-thanh__xoa" data-ss-xoa hidden>Bỏ chọn</button>
-    <button type="button" class="ss-thanh__mo" data-ss-mo disabled>So sánh các mã dầu đã chọn</button>
+    <button type="button" class="ss-thanh__mo" data-ss-mo disabled>{nutSoSanh}</button>
   </div>
 )}
 </div>

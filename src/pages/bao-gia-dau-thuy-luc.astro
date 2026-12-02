@@ -9,8 +9,9 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import QuoteCta from '../components/QuoteCta.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import PriceTable from '../components/PriceTable.astro';
+import HopTds from '../components/HopTds.astro';
 import SoSanhDau from '../components/SoSanhDau.astro';
-import { dsSoSanh } from '../lib/so-sanh-bang-gia';
+import { dsSoSanh, COT_KY_THUAT } from '../lib/so-sanh-bang-gia';
 import { getActiveProducts } from '../lib/content';
 import { fmtNgay, fmtVnd } from '../lib/gia-tinh';
 import type { DongGiaCongKhai, CauHinh } from '../lib/gia';
@@ -1111,116 +1112,10 @@ const schemaData = [
       <p class="small"><a href="/chinh-sach">Chính sách mua hàng</a></p>
     </section>
 
-    {/* 02/12/2026: hộp "Xem & tải TDS". Máy tính: hộp giữa màn hình, tab Tóm tắt / Xem PDF, nút Download TDS góc dưới phải.
-        Điện thoại: tấm trượt từ cạnh dưới (bottom sheet), chỉ hiện tóm tắt dạng thẻ, thanh nút cố định dưới cùng. */}
-    <dialog class="tds-hop" id="tds-hop" aria-labelledby="tds-hop-tieu-de">
-      <div class="tds-hop__dau">
-        <span class="tds-hop__keo" aria-hidden="true"></span>
-        <p class="tds-hop__tieu-de" id="tds-hop-tieu-de"></p>
-        <button type="button" class="tds-hop__dong" data-tds-dong aria-label="Đóng">×</button>
-      </div>
-      <div class="tds-hop__tab" role="tablist" id="tds-hop-tab" hidden>
-        <button type="button" role="tab" aria-selected="true" data-tds-tab="tom-tat">Tóm tắt thông số</button>
-        <button type="button" role="tab" aria-selected="false" data-tds-tab="pdf">Xem PDF</button>
-      </div>
-      <div class="tds-hop__than" id="tds-hop-than"></div>
-      <div class="tds-hop__chan">
-        <a class="tds-hop__nut tds-hop__nut--phu" id="tds-hop-sp" href="#">Trang sản phẩm</a>
-        <a class="tds-hop__nut" id="tds-hop-tai" href="#" target="_blank" rel="noopener" data-track="download_tds">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>
-          Download TDS
-        </a>
-      </div>
-    </dialog>
-    {/* Dữ liệu TDS dạng JSON, chỉ dựng bảng khi người xem bấm "Xem & tải TDS" (không in sẵn bảng vào trang). */}
-    {coGia && <SoSanhDau ds={dsSS} gomVat={cauHinh.gom_vat} />}
-    <script type="application/json" id="du-lieu-tds" set:html={JSON.stringify(tdsNhanh).replace(/</g, '\\u003c')} />
+    <HopTds ds={tdsNhanh} />
+    {coGia && <SoSanhDau ds={dsSS} cot={COT_KY_THUAT} gomVat={cauHinh.gom_vat} ten="dầu thủy lực" donVi="lít" tenCap="Cấp ISO VG" canhBao="Bạn đang chọn cả cấp 46 và 68. Hai cấp này không thay cho nhau, hãy chọn theo hướng dẫn sử dụng của máy." />}
   </div>
 </Layout>
-
-<script>
-  // Xem & tải TDS: mở hộp thoại ngay trên trang, bảng dựng từ JSON #du-lieu-tds (thông số của trang sản phẩm) khi bấm.
-  const hop = document.getElementById('tds-hop') as HTMLDialogElement | null;
-  const than = document.getElementById('tds-hop-than')!;
-  const tieuDe = document.getElementById('tds-hop-tieu-de')!;
-  const tab = document.getElementById('tds-hop-tab')!;
-  const nutTai = document.getElementById('tds-hop-tai') as HTMLAnchorElement;
-  const nutSp = document.getElementById('tds-hop-sp') as HTMLAnchorElement;
-  type Tds = { ten: string; url: string; tdsUrl: string; pdfNoiBo: boolean; tdsNgay?: string; chuan: string[]; vg?: number; goc?: string; specs: { name: string; value: string; method?: string }[] };
-  const TDS: Record<string, Tds> = JSON.parse(document.getElementById('du-lieu-tds')?.textContent || '{}');
-  let tplHienTai: Tds | null = null;
-  const tao = <K extends keyof HTMLElementTagNameMap>(the: K, lop?: string, chu?: string) => {
-    const e = document.createElement(the);
-    if (lop) e.className = lop;
-    if (chu != null) e.textContent = chu;
-    return e;
-  };
-  const dongTomTat = (nhan: string, giaTri: string) => {
-    const li = tao('li');
-    li.append(tao('strong', undefined, `${nhan}: `), giaTri);
-    return li;
-  };
-  const dungTomTat = (t: Tds) => {
-    const ul = tao('ul', 'tds-tom-tat');
-    if (t.vg) ul.append(dongTomTat('Cấp độ nhớt', `ISO VG ${t.vg}`));
-    if (t.goc) ul.append(dongTomTat('Dầu gốc', t.goc));
-    if (t.chuan.length) ul.append(dongTomTat('Tiêu chuẩn đạt', t.chuan.join(', ')));
-    ul.append(dongTomTat('Bản TDS', `${t.tdsNgay ?? 'không ghi ngày'}. Bảng dưới chép từ TDS, không thêm số tự đoán.`));
-    const bang = tao('table', 'tds-bang');
-    const dau = tao('tr');
-    ['Chỉ tiêu', 'Giá trị', 'Phương pháp'].forEach((x) => dau.append(Object.assign(tao('th', undefined, x), { scope: 'col' })));
-    bang.append(tao('thead'), tao('tbody'));
-    bang.tHead!.append(dau);
-    t.specs.forEach((x) => {
-      const tr = tao('tr');
-      const gt = tao('td'); gt.append(tao('strong', undefined, x.value));
-      tr.append(tao('td', undefined, x.name), gt, tao('td', undefined, x.method ?? ''));
-      bang.tBodies[0].append(tr);
-    });
-    const kq: Node[] = [ul, bang];
-    if (!t.pdfNoiBo) kq.push(tao('p', 'small tds-hop__ghi', 'Bản PDF gốc của hãng không cho xem trong khung trên trang khác, bấm Download TDS để mở.'));
-    return kq;
-  };
-  const laDienThoai = () => window.matchMedia('(max-width: 700px)').matches;
-  const chonTab = (ten: string) => {
-    tab.querySelectorAll<HTMLButtonElement>('[data-tds-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tdsTab === ten)));
-    if (!tplHienTai) return;
-    if (ten === 'pdf' && tplHienTai.pdfNoiBo) {
-      const f = document.createElement('iframe');
-      f.src = `${tplHienTai.tdsUrl}#view=FitH`;
-      f.title = `TDS ${tplHienTai.ten}`;
-      f.className = 'tds-hop__khung-pdf';
-      than.replaceChildren(f);
-    } else {
-      than.replaceChildren(...dungTomTat(tplHienTai));
-    }
-  };
-  document.addEventListener('click', (e) => {
-    const nut = (e.target as HTMLElement).closest<HTMLElement>('[data-tds-sp]');
-    if (!nut || !hop) return;
-    const tpl = TDS[nut.dataset.tdsSp ?? ''];
-    if (!tpl) return;
-    tplHienTai = tpl;
-    tieuDe.textContent = `TDS ${tpl.ten}`;
-    nutTai.href = tpl.tdsUrl;
-    nutSp.href = tpl.url;
-    // Tab Xem PDF chỉ có trên máy tính và với PDF lưu trên website (PDF của hãng chặn nhúng khung).
-    tab.hidden = !tpl.pdfNoiBo || laDienThoai();
-    chonTab('tom-tat');
-    hop.showModal();
-    hop.scrollTop = 0;
-    const gtag = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
-    if (typeof gtag === 'function') gtag('event', 'view_tds_quick', { product: nut.dataset.tdsSp });
-  });
-  tab.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-tds-tab]');
-    if (b) chonTab(b.dataset.tdsTab!);
-  });
-  hop?.addEventListener('click', (e) => {
-    // Bấm nút đóng hoặc bấm ra nền tối ngoài hộp thoại thì đóng.
-    if ((e.target as HTMLElement).closest('[data-tds-dong]') || e.target === hop) hop.close();
-  });
-</script>
 
 <script>
   // Khối thông tin đầu trang trên điện thoại: bấm để mở hoặc thu gọn.
@@ -1438,48 +1333,7 @@ const schemaData = [
   .ttdn-gon dt { color: #555; font-weight: 600; }
   .ttdn-gon dd { margin: 0; }
   .ttdn-gon a, .cvb-gon a { color: var(--color-accent); text-decoration: underline; }
-  .tds-hop__nut { white-space: nowrap; }
   @media (max-width: 640px) { .ttdn-gon dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
-  .tds-hop { position: fixed; inset: 0; margin: auto; height: fit-content; width: min(820px, 94vw); max-height: 88vh; padding: 0; border: 0; border-radius: 10px; box-shadow: 0 20px 50px rgba(15, 23, 42, .35); overflow: hidden; }
-  .tds-hop[open] { display: flex; flex-direction: column; }
-  .tds-hop::backdrop { background: rgba(15, 23, 42, .55); }
-  .tds-hop__dau { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 8px 10px 18px; background: var(--color-primary); color: #fff; }
-  .tds-hop__keo { display: none; }
-  .tds-hop__tieu-de { margin: 0; font-weight: 700; }
-  .tds-hop__dong { min-width: 44px; min-height: 44px; border: 0; background: transparent; color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; }
-  .tds-hop__tab { display: flex; gap: 4px; padding: 8px 16px 0; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
-  .tds-hop__tab[hidden] { display: none; }
-  .tds-hop__tab button { min-height: 40px; padding: 6px 14px; border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; background: transparent; font: inherit; font-weight: 600; color: var(--color-text-light); cursor: pointer; }
-  .tds-hop__tab button[aria-selected="true"] { background: #fff; border-color: #e2e8f0; color: var(--color-primary); margin-bottom: -1px; }
-  .tds-hop__than { flex: 1; overflow: auto; padding: 14px 18px; }
-  :global(.tds-bang) { width: 100%; border-collapse: collapse; font-size: .95rem; }
-  :global(.tds-bang th), :global(.tds-bang td) { padding: 7px 10px; border-bottom: 1px solid #eef1f4; text-align: left; vertical-align: top; }
-  :global(.tds-bang thead th) { background: #f1f5f9; }
-  :global(.tds-hop__ghi) { margin-top: 10px; }
-  :global(.tds-tom-tat) { margin: 0 0 12px 18px; line-height: 1.6; }
-  :global(.tds-hop__khung-pdf) { display: block; width: 100%; height: 62vh; border: 1px solid #e2e8f0; border-radius: 6px; }
-  .tds-hop__chan { display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 12px 18px; border-top: 1px solid #e2e8f0; background: #fff; }
-  .tds-hop__nut { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border: 1px solid #c2410c; border-radius: 6px; background: #c2410c; color: #fff !important; font-weight: 700; text-decoration: none; }
-  .tds-hop__nut:hover { filter: brightness(1.08); }
-  .tds-hop__nut--phu { background: #fff; color: var(--color-primary) !important; border-color: var(--color-primary); margin-right: auto; }
-  /* Điện thoại: tấm trượt từ cạnh dưới, bảng thông số thành thẻ 2 dòng, thanh nút cố định. */
-  @media (max-width: 700px) {
-    .tds-hop { width: 100vw; max-width: 100vw; max-height: 86vh; margin: auto 0 0; inset: auto 0 0 0; border-radius: 14px 14px 0 0; animation: tds-len .22s ease-out; }
-    .tds-hop__dau { padding-top: 14px; }
-    .tds-hop__keo { display: block; position: absolute; top: 6px; left: 50%; width: 44px; height: 4px; margin-left: -22px; border-radius: 4px; background: rgba(255, 255, 255, .6); }
-    .tds-hop__than { padding: 10px 14px; }
-    :global(.tds-bang thead) { display: none; }
-    :global(.tds-bang), :global(.tds-bang tbody), :global(.tds-bang tr), :global(.tds-bang td) { display: block; width: auto; }
-    :global(.tds-bang tr) { padding: 8px 0; border-bottom: 1px solid #eef1f4; }
-    :global(.tds-bang td) { padding: 0; border: 0; }
-    :global(.tds-bang td:first-child) { font-size: .85rem; color: var(--color-text-light); }
-    :global(.tds-bang td:last-child:not(:empty)::before) { content: 'Phương pháp: '; }
-    :global(.tds-bang td:last-child) { font-size: .8rem; color: var(--color-text-light); }
-    .tds-hop__chan { padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); }
-    .tds-hop__chan .tds-hop__nut { flex: 1; justify-content: center; }
-    .tds-hop__nut--phu { margin-right: 0; }
-  }
-  @keyframes tds-len { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
   .cvb-gon { margin: 24px 0; padding: 18px clamp(14px, 3vw, 24px); background: #f7f9fb; border: 1px solid var(--border-color, #e2e8f0); border-left: 4px solid var(--color-primary); border-radius: 8px; }
   .cvb-gon h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.3; color: var(--color-primary); }
   .cvb-gon ul { margin: 0 0 0 20px; line-height: 1.7; }
