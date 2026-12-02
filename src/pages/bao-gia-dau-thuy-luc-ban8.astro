@@ -6,7 +6,6 @@
 // URL cũ /bang-gia-dau-thuy-luc và /bao-gia-dau-thuy-luc-68 chuyển 301 về đây (public/_redirects, 10/10/2026).
 import { KHO_NGAN, TON_KHO, TON_KHO_CAP_NHAT, HET_HANG } from '../data/ton-kho-dau-thuy-luc';
 import Layout from '../layouts/Layout.astro';
-import NoiDungBai from '../components/NoiDungBai.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import QuoteCta from '../components/QuoteCta.astro';
 import QuoteForm from '../components/QuoteForm.astro';
@@ -350,9 +349,11 @@ const quyTrinh = [
 // 12/11/2026 (người dùng chốt): tiêu đề nhắm "báo giá dầu thủy lực" + giá sỉ, H1 nhắm "giá dầu thủy lực 46, 68".
 // 20/11/2026 (người dùng chốt): H1 thêm "Mới Cập Nhật", thứ tự 68, 46 như title. Title giữ nguyên vì Google lúc lấy title, lúc lấy H1.
 // Bản 8: title, H1 theo bản 2 (vị trí từ khóa "giá dầu thủy lực" tốt nhất theo GSC 10–11/2026).
-const title = `Báo Giá Dầu Thủy Lực 68${thang ? ` Tháng ${thang}` : ''}`;
+// 02/12/2026 (người dùng chốt): H1, schema, meta đồng bộ "68, 46" với title.
+const title = `Báo Giá Dầu Thủy Lực 68, 46${thang ? ` Tháng ${thang}` : ''}`;
 // 02/12/2026 (người dùng chốt): title thêm 46 sau 68. H1 giữ dạng bản 2.
-const seoTitle = `Báo Giá Dầu Thủy Lực 68, 46${thang ? ` Tháng ${thang}` : ''} – Phuy 200 L, Xô 18 L`;
+// Title rút gọn "(12/2026)", viết liền 200L, 18L: khoảng 549 px với Arial 20 px, dưới ngưỡng khoảng 600 px Google cắt trên máy tính.
+const seoTitle = `Báo Giá Dầu Thủy Lực 68, 46${thang ? ` (${thang})` : ''} – Phuy 200L, Xô 18L`;
 // Giữ cụm miễn phí vận chuyển trong mô tả và ở dòng 2 tóm tắt để lọt vào đoạn Google hiển thị.
 const BA_KHO = 'Hải Dương cũ, Kiến An, Như Quỳnh (Hưng Yên)';
 // Làm tròn 1 chữ số thập phân: 5.410.000 -> 5.4; 10.590.000 -> 10.6.
@@ -366,7 +367,7 @@ const tien = (n: number) => n >= 1_000_000 ? `${(Math.round(n / 100_000) / 10).t
 const khoang = (a: number, b: number) => a >= 1_000_000 && b >= 1_000_000 ? `${tien(a).replace(' triệu', '')} – ${tien(b)}` : `${tien(a)} – ${tien(b)}`;
 // Bản 8: mô tả kiểu bản 2 (giá phuy thấp nhất, số mã, hãng, kho, giữ giá đầu tháng).
 const description = coGia && phuyThap
-  ? `Báo giá dầu thủy lực 68${thang ? ` tháng ${thang}` : ''}: phuy từ ${fmtVnd(phuyThap)} đ (${vat}), ${soMa} mã ${hangs.slice(0, 3).join(', ')}… sẵn kho TP Hải Phòng (Hải Dương cũ). Giữ giá đầu tháng.`
+  ? `Báo giá dầu thủy lực 68, 46${thang ? ` tháng ${thang}` : ''}: phuy từ ${fmtVnd(phuyThap)} đ (${vat}), ${soMa} mã ${hangs.slice(0, 3).join(', ')}… sẵn kho TP Hải Phòng (Hải Dương cũ). Giữ giá đầu tháng.`
   : `Báo giá dầu thủy lực 68, 46 phuy 200 L, xô 18 L sẵn kho TP Hải Phòng (Hải Dương cũ). Giữ giá đầu tháng.`;
 
 // FAQ: một mảng dùng chung cho phần hiển thị và schema FAQPage, nên chữ trên trang và trong schema luôn khớp nhau.
@@ -471,7 +472,7 @@ const schemaData = [
     ...(cauHinh.ngay_ra_soat ? { lastReviewed: cauHinh.ngay_ra_soat } : {}),
     author: personRef(tacGia),
     reviewedBy: personRef(nguoiDuyet),
-    about: { '@type': 'Thing', name: 'Dầu thủy lực ISO VG 68' },
+    about: [{ '@type': 'Thing', name: 'Dầu thủy lực ISO VG 68' }, { '@type': 'Thing', name: 'Dầu thủy lực ISO VG 46' }],
     primaryImageOfPage: anhBaoGia,
     isPartOf: { '@id': absUrl('/') + '#website' },
     publisher: { '@id': ORG_ID },
@@ -533,7 +534,7 @@ const schemaData = [
   <div class="container price-page">
     <Breadcrumbs items={crumbs} />
 
-    <NoiDungBai articleId={ARTICLE_ID}>
+    {/* 02/12/2026: bỏ NoiDungBai trên bản 8, trang chỉ còn 1 khối Article (không lặp articleBody khoảng 47 KB). */}
     <header class="price-hero">
       <h1>{title}</h1>
       <p class="sapo">Bảng giá sỉ dầu thủy lực chống mài mòn (ISO VG 68, 46) quy cách Phuy 200L và Xô 18L phân phối trực tiếp cho nhà máy, xưởng ép nhựa, đội xe cơ giới và công trình tại Hải Phòng, Hải Dương, Hưng Yên.</p>
@@ -1132,59 +1133,79 @@ const schemaData = [
         </a>
       </div>
     </dialog>
-    {Object.entries(tdsNhanh).map(([slug, t]) => (
-      <template id={`tds-${slug}`} data-ten={t.ten} data-tai={t.tdsUrl} data-sp={t.url} data-pdf={t.pdfNoiBo ? t.tdsUrl : undefined}>
-        <ul class="tds-tom-tat">
-          {t.vg && <li><strong>Cấp độ nhớt:</strong> ISO VG {t.vg}</li>}
-          {t.goc && <li><strong>Dầu gốc:</strong> {t.goc}</li>}
-          {t.chuan.length > 0 && <li><strong>Tiêu chuẩn đạt:</strong> {t.chuan.join(', ')}</li>}
-          <li><strong>Bản TDS:</strong> {t.tdsNgay ?? 'không ghi ngày'}. Bảng dưới chép từ TDS, không thêm số tự đoán.</li>
-        </ul>
-        <table class="tds-bang">
-          <thead><tr><th scope="col">Chỉ tiêu</th><th scope="col">Giá trị</th><th scope="col">Phương pháp</th></tr></thead>
-          <tbody>{t.specs.map((x) => <tr><td data-nhan="Chỉ tiêu">{x.name}</td><td data-nhan="Giá trị"><strong>{x.value}</strong></td><td data-nhan="Phương pháp">{x.method ?? ''}</td></tr>)}</tbody>
-        </table>
-        {!t.pdfNoiBo && <p class="small tds-hop__ghi">Bản PDF gốc của hãng không cho xem trong khung trên trang khác, bấm Download TDS để mở.</p>}
-      </template>
-    ))}
-    </NoiDungBai>
+    {/* Dữ liệu TDS dạng JSON, chỉ dựng bảng khi người xem bấm "Xem & tải TDS" (không in sẵn bảng vào trang). */}
+    <script type="application/json" id="du-lieu-tds" set:html={JSON.stringify(tdsNhanh).replace(/</g, '\\u003c')} />
   </div>
 </Layout>
 
 <script>
-  // Xem & tải TDS: mở hộp thoại ngay trên trang, nội dung lấy từ <template> dựng sẵn từ bảng thông số của trang sản phẩm.
+  // Xem & tải TDS: mở hộp thoại ngay trên trang, bảng dựng từ JSON #du-lieu-tds (thông số của trang sản phẩm) khi bấm.
   const hop = document.getElementById('tds-hop') as HTMLDialogElement | null;
   const than = document.getElementById('tds-hop-than')!;
   const tieuDe = document.getElementById('tds-hop-tieu-de')!;
   const tab = document.getElementById('tds-hop-tab')!;
   const nutTai = document.getElementById('tds-hop-tai') as HTMLAnchorElement;
   const nutSp = document.getElementById('tds-hop-sp') as HTMLAnchorElement;
-  let tplHienTai: HTMLTemplateElement | null = null;
+  type Tds = { ten: string; url: string; tdsUrl: string; pdfNoiBo: boolean; tdsNgay?: string; chuan: string[]; vg?: number; goc?: string; specs: { name: string; value: string; method?: string }[] };
+  const TDS: Record<string, Tds> = JSON.parse(document.getElementById('du-lieu-tds')?.textContent || '{}');
+  let tplHienTai: Tds | null = null;
+  const tao = <K extends keyof HTMLElementTagNameMap>(the: K, lop?: string, chu?: string) => {
+    const e = document.createElement(the);
+    if (lop) e.className = lop;
+    if (chu != null) e.textContent = chu;
+    return e;
+  };
+  const dongTomTat = (nhan: string, giaTri: string) => {
+    const li = tao('li');
+    li.append(tao('strong', undefined, `${nhan}: `), giaTri);
+    return li;
+  };
+  const dungTomTat = (t: Tds) => {
+    const ul = tao('ul', 'tds-tom-tat');
+    if (t.vg) ul.append(dongTomTat('Cấp độ nhớt', `ISO VG ${t.vg}`));
+    if (t.goc) ul.append(dongTomTat('Dầu gốc', t.goc));
+    if (t.chuan.length) ul.append(dongTomTat('Tiêu chuẩn đạt', t.chuan.join(', ')));
+    ul.append(dongTomTat('Bản TDS', `${t.tdsNgay ?? 'không ghi ngày'}. Bảng dưới chép từ TDS, không thêm số tự đoán.`));
+    const bang = tao('table', 'tds-bang');
+    const dau = tao('tr');
+    ['Chỉ tiêu', 'Giá trị', 'Phương pháp'].forEach((x) => dau.append(Object.assign(tao('th', undefined, x), { scope: 'col' })));
+    bang.append(tao('thead'), tao('tbody'));
+    bang.tHead!.append(dau);
+    t.specs.forEach((x) => {
+      const tr = tao('tr');
+      const gt = tao('td'); gt.append(tao('strong', undefined, x.value));
+      tr.append(tao('td', undefined, x.name), gt, tao('td', undefined, x.method ?? ''));
+      bang.tBodies[0].append(tr);
+    });
+    const kq: Node[] = [ul, bang];
+    if (!t.pdfNoiBo) kq.push(tao('p', 'small tds-hop__ghi', 'Bản PDF gốc của hãng không cho xem trong khung trên trang khác, bấm Download TDS để mở.'));
+    return kq;
+  };
   const laDienThoai = () => window.matchMedia('(max-width: 700px)').matches;
   const chonTab = (ten: string) => {
     tab.querySelectorAll<HTMLButtonElement>('[data-tds-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tdsTab === ten)));
     if (!tplHienTai) return;
-    if (ten === 'pdf' && tplHienTai.dataset.pdf) {
+    if (ten === 'pdf' && tplHienTai.pdfNoiBo) {
       const f = document.createElement('iframe');
-      f.src = `${tplHienTai.dataset.pdf}#view=FitH`;
-      f.title = `TDS ${tplHienTai.dataset.ten ?? ''}`;
+      f.src = `${tplHienTai.tdsUrl}#view=FitH`;
+      f.title = `TDS ${tplHienTai.ten}`;
       f.className = 'tds-hop__khung-pdf';
       than.replaceChildren(f);
     } else {
-      than.replaceChildren(tplHienTai.content.cloneNode(true));
+      than.replaceChildren(...dungTomTat(tplHienTai));
     }
   };
   document.addEventListener('click', (e) => {
     const nut = (e.target as HTMLElement).closest<HTMLElement>('[data-tds-sp]');
     if (!nut || !hop) return;
-    const tpl = document.getElementById(`tds-${nut.dataset.tdsSp}`) as HTMLTemplateElement | null;
+    const tpl = TDS[nut.dataset.tdsSp ?? ''];
     if (!tpl) return;
     tplHienTai = tpl;
-    tieuDe.textContent = `TDS ${tpl.dataset.ten ?? ''}`;
-    nutTai.href = tpl.dataset.tai ?? '#';
-    nutSp.href = tpl.dataset.sp ?? '#';
+    tieuDe.textContent = `TDS ${tpl.ten}`;
+    nutTai.href = tpl.tdsUrl;
+    nutSp.href = tpl.url;
     // Tab Xem PDF chỉ có trên máy tính và với PDF lưu trên website (PDF của hãng chặn nhúng khung).
-    tab.hidden = !tpl.dataset.pdf || laDienThoai();
+    tab.hidden = !tpl.pdfNoiBo || laDienThoai();
     chonTab('tom-tat');
     hop.showModal();
     hop.scrollTop = 0;
@@ -1429,11 +1450,11 @@ const schemaData = [
   .tds-hop__tab button { min-height: 40px; padding: 6px 14px; border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; background: transparent; font: inherit; font-weight: 600; color: var(--color-text-light); cursor: pointer; }
   .tds-hop__tab button[aria-selected="true"] { background: #fff; border-color: #e2e8f0; color: var(--color-primary); margin-bottom: -1px; }
   .tds-hop__than { flex: 1; overflow: auto; padding: 14px 18px; }
-  .tds-bang { width: 100%; border-collapse: collapse; font-size: .95rem; }
-  .tds-bang th, .tds-bang td { padding: 7px 10px; border-bottom: 1px solid #eef1f4; text-align: left; vertical-align: top; }
-  .tds-bang thead th { background: #f1f5f9; }
-  .tds-hop__ghi { margin-top: 10px; }
-  .tds-tom-tat { margin: 0 0 12px 18px; line-height: 1.6; }
+  :global(.tds-bang) { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  :global(.tds-bang th), :global(.tds-bang td) { padding: 7px 10px; border-bottom: 1px solid #eef1f4; text-align: left; vertical-align: top; }
+  :global(.tds-bang thead th) { background: #f1f5f9; }
+  :global(.tds-hop__ghi) { margin-top: 10px; }
+  :global(.tds-tom-tat) { margin: 0 0 12px 18px; line-height: 1.6; }
   :global(.tds-hop__khung-pdf) { display: block; width: 100%; height: 62vh; border: 1px solid #e2e8f0; border-radius: 6px; }
   .tds-hop__chan { display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 12px 18px; border-top: 1px solid #e2e8f0; background: #fff; }
   .tds-hop__nut { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border: 1px solid #c2410c; border-radius: 6px; background: #c2410c; color: #fff !important; font-weight: 700; text-decoration: none; }
@@ -1445,13 +1466,13 @@ const schemaData = [
     .tds-hop__dau { padding-top: 14px; }
     .tds-hop__keo { display: block; position: absolute; top: 6px; left: 50%; width: 44px; height: 4px; margin-left: -22px; border-radius: 4px; background: rgba(255, 255, 255, .6); }
     .tds-hop__than { padding: 10px 14px; }
-    .tds-bang thead { display: none; }
-    .tds-bang, .tds-bang tbody, .tds-bang tr, .tds-bang td { display: block; width: auto; }
-    .tds-bang tr { padding: 8px 0; border-bottom: 1px solid #eef1f4; }
-    .tds-bang td { padding: 0; border: 0; }
-    .tds-bang td:first-child { font-size: .85rem; color: var(--color-text-light); }
-    .tds-bang td:last-child:not(:empty)::before { content: 'Phương pháp: '; }
-    .tds-bang td:last-child { font-size: .8rem; color: var(--color-text-light); }
+    :global(.tds-bang thead) { display: none; }
+    :global(.tds-bang), :global(.tds-bang tbody), :global(.tds-bang tr), :global(.tds-bang td) { display: block; width: auto; }
+    :global(.tds-bang tr) { padding: 8px 0; border-bottom: 1px solid #eef1f4; }
+    :global(.tds-bang td) { padding: 0; border: 0; }
+    :global(.tds-bang td:first-child) { font-size: .85rem; color: var(--color-text-light); }
+    :global(.tds-bang td:last-child:not(:empty)::before) { content: 'Phương pháp: '; }
+    :global(.tds-bang td:last-child) { font-size: .8rem; color: var(--color-text-light); }
     .tds-hop__chan { padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); }
     .tds-hop__chan .tds-hop__nut { flex: 1; justify-content: center; }
     .tds-hop__nut--phu { margin-right: 0; }
