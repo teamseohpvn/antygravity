@@ -88,17 +88,15 @@ const BIEU_DO = rows.filter((r) => laPhuy(r) && r.thap_don_vi).sort((a, b) => a.
 const bdMax = Math.max(...BIEU_DO.map((r) => r.thap_don_vi!));
 // 20 động cơ × 2 vòng bi 6310, mỗi lần 15 g (0,005 × 110 × 27), 4 lần/năm = 2,4 kg. Số lần tra là giả định minh họa.
 const KG_NAM = 2.4;
-const CP_NAM = ['VHP Licas Grease No3|Xô 15 kg', 'VHP MP Grease L3|Xô 17 kg', 'Sinopec Crystal Grease NLGI 3|Xô 17 kg', 'Shell Gadus S2 V220 2|Xô 18 kg']
-  .map((k) => rows.find((r) => `${r.ten}|${r.quy_cach}` === k)).filter((r): r is DongGiaCongKhai => !!r);
+const dongCP = (ten: string, qc: string) => rows.find((r) => r.ten === ten && r.quy_cach === qc)!;
+const CP_THAP = dongCP('VHP MP Grease L3', 'Xô 17 kg');
+const CP_CAO = dongCP('Shell Gadus S2 V220 2', 'Xô 18 kg');
 const lamNghin = (n: number) => Math.round(n / 1000) * 1000;
 // LỜI KHÁCH MẪU để chấm điểm bản nháp (người dùng yêu cầu 02/12/2026), không phải khách thật.
 // Chỉ in khi build nhánh khác main (__PREVIEW_BUILD__), lên main là tự mất. Thay bằng lời khách thật hoặc xóa trước khi đăng.
 const HIEN_MAU = __PREVIEW_BUILD__;
 const DS_CHON = dsChonMo(rows, sanPham, kgTrongTen);
 const CAP_CHON = [...new Set(DS_CHON.flatMap((m) => m.nlgi.split(', ')))].sort();
-const vdPhuy = rows.find((r) => r.ten === 'VHP Caxilium Grease No2' && /phuy/i.test(r.quy_cach));
-const vdXo = rows.find((r) => r.ten === 'VHP MP Grease L3' && r.quy_cach === 'Xô 17 kg');
-const VD = vdPhuy && vdXo ? [{ r: vdPhuy, n: 2, dv: 'phuy' }, { r: vdXo, n: 5, dv: 'xô' }] : null;
 const tien = (a: number, b: number) => `${fmtKhoang(a, b)} đ`;
 const soNamHoatDong = Math.floor((Date.now() - Date.parse(DKKD.lanDau)) / 31557600000);
 const DAUTHAU_URL = 'https://dauthau.net/vi/dn/DAUCONGNGHIEPHP/';
@@ -237,7 +235,6 @@ const schemaData = [
       <ul class="notes">
         <li><strong>Độ đặc NLGI chưa đủ để chọn mỡ.</strong> Hai mã cùng NLGI 2 vẫn có thể khác hẳn nhau. Hãy kiểm tra thêm độ nhớt dầu gốc, điểm nhỏ giọt và nhiệt độ làm việc trên TDS.</li>
         <li>Cột "Quy đổi" là giá cả gói chia cho khối lượng tịnh ghi trên bao bì, làm tròn tới trăm đồng. Thùng 30 ống 400 g được tính là 12 kg.</li>
-        <li>NLGI 2 thường dùng cho vòng bi, moay-ơ, gối đỡ; NLGI 3 cho vòng bi trục đứng, chỗ rung lắc; T3 (loại riêng của Sinopec, giữa NLGI 3 và 4) và NLGI 4 cho vòng bi quay chậm, chỗ cần mỡ ít chảy.</li>
         <li>Mã ghi "NLGI 2, 3" có cùng khoảng giá cho hai độ đặc. Khi hỏi giá, hãy ghi rõ độ đặc cần mua.</li>
         <li>Mã không có trong bảng vẫn có thể nhận đặt: gửi tên mỡ đang dùng, chúng tôi báo giá mã đó hoặc mã có thông số tương đương.</li>
       </ul>
@@ -248,7 +245,7 @@ const schemaData = [
           <tbody>
             <tr><td>Bơm bằng súng tay, vú mỡ nhỏ, đường dẫn mỡ dài</td><td>Trục đứng, mỡ dễ chảy xuống</td></tr>
             <tr><td>Máy khởi động lúc trời lạnh</td><td>Chỗ rung lắc, mỡ dễ văng ra</td></tr>
-            <tr><td>Vòng bi, gối đỡ thông thường</td><td>Vòng bi lớn</td></tr>
+            <tr><td>Vòng bi, moay-ơ, gối đỡ thông thường</td><td>Vòng bi lớn</td></tr>
           </tbody>
         </table>
       </div>
@@ -259,7 +256,7 @@ const schemaData = [
           <footer>Khách mẫu, phụ trách bảo trì một xưởng cơ khí</footer>
         </blockquote>
       )}
-      <p class="small">Hướng dẫn sử dụng của máy ghi độ đặc nào thì dùng đúng độ đặc đó. Đọc thêm: <a href="/ho-tro-ky-thuat/mo-boi-tron-vong-bi">chọn mỡ bôi trơn vòng bi</a>.</p>
+      <p class="small">Hướng dẫn sử dụng của máy ghi độ đặc nào thì dùng đúng độ đặc đó. T3 (loại riêng của Sinopec, giữa NLGI 3 và 4) và NLGI 4 dùng cho vòng bi quay chậm, chỗ cần mỡ ít chảy. Đọc thêm: <a href="/ho-tro-ky-thuat/mo-boi-tron-vong-bi">chọn mỡ bôi trơn vòng bi</a>.</p>
 
       <details class="nguon-tds" id="nguon-tds">
         <summary>Link TDS gốc của từng mã ({NGUON_TDS.filter((t) => t.url).length} tài liệu)</summary>
@@ -366,26 +363,6 @@ const schemaData = [
       <DanhGiaGoogle level={3} heading="Khách hàng nói gì về giao hàng và chất lượng (đánh giá trên Google)" chuDe={['mo', 'giao-hang', 'phuc-vu', 'chat-luong']} moTaNhom="nói về mỡ bôi trơn, tốc độ phục vụ và chất lượng hàng" />
     </section>
 
-    {VD && (
-      <section class="price-body">
-        <div class="vd-don" id="vi-du-chi-phi">
-          <h2>Ví dụ tính chi phí một đơn mỡ bôi trơn</h2>
-          <p>Ví dụ minh họa với số lượng giả định, tính theo bảng giá tháng 12/2026, giao trong 80 km kể từ kho có hàng.</p>
-          <div class="table-wrap">
-            <table class="match">
-              <thead><tr><th scope="col">Hạng mục</th><th scope="col">Số lượng</th><th scope="col">Đơn giá ({vat})</th><th scope="col">Thành tiền</th></tr></thead>
-              <tbody>
-                {VD.map(({ r, n, dv }) => <tr><td>{r.ten}, {r.quy_cach.toLowerCase()}</td><td>{n} {dv}</td><td>{tien(r.thap!, r.cao!)}</td><td>{tien(r.thap! * n, r.cao! * n)}</td></tr>)}
-                <tr><td>Vận chuyển</td><td>1 chuyến</td><td>Miễn phí</td><td>0 đ</td></tr>
-                <tr class="vd-don__tong"><th scope="row" colspan="3">Tổng tiền hàng ({vat})</th><td>{tien(VD.reduce((t, x) => t + x.r.thap! * x.n, 0), VD.reduce((t, x) => t + x.r.cao! * x.n, 0))}</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="small">Thuế VAT ghi riêng trên hóa đơn điện tử. Con số chốt nằm trong báo giá bằng văn bản gửi cho đơn hàng.</p>
-        </div>
-      </section>
-    )}
-
     <section class="price-body" id="vi-sao-chenh">
       <h2>Vì sao giá mỡ bôi trơn chênh nhau gần sáu lần?</h2>
       <p>Nhìn vào cột quy đổi, giá đi từ <strong>{nghin(tatCa.kgThap)} đ/kg</strong> (PVOIL phuy) tới <strong>{nghin(tatCa.kgCao)} đ/kg</strong> (Shell Gadus S2 xô), chênh khoảng 5,8 lần. Chênh lệch này đến từ ba yếu tố.</p>
@@ -465,22 +442,8 @@ const schemaData = [
         <li><strong>Nên mua phuy 180 kg</strong> khi nhà máy có nhiều máy chạy liên tục, có hệ thống bơm mỡ tập trung, hoặc dùng hết một phuy trong khoảng 6–9 tháng.</li>
         <li><strong>Nên mua xô 15–17 kg</strong> khi xưởng chỉ tra mỡ bảo dưỡng định kỳ, lượng dùng ít. Tránh để phuy mỡ mở nắp cả năm trong mùa nồm ẩm, lớp mỡ phía trên dễ tách dầu, nhiễm bẩn trước khi kịp tra vào máy. Xưởng nhỏ dùng súng bơm nạp ống thì thùng ống 400 g là gọn nhất.</li>
       </ul>
+      <p id="chi-phi-nam"><strong>Tiền mỡ một năm có lớn không?</strong> Ví dụ xưởng có 20 động cơ, mỗi động cơ 2 vòng bi 6310, mỗi lần tra 15 g, bốn lần một năm thì dùng hết khoảng 2,4 kg. Số tiền khoảng {tien(lamNghin(CP_THAP.thap_don_vi! * KG_NAM), lamNghin(CP_THAP.cao_don_vi! * KG_NAM))} với {CP_THAP.ten} và {tien(lamNghin(CP_CAO.thap_don_vi! * KG_NAM), lamNghin(CP_CAO.cao_don_vi! * KG_NAM))} với {CP_CAO.ten} ({vat}, số lần tra là giả định). Vì vậy hãy chọn đúng loại trước rồi mới so giá, xem cách tính ở <a href={`${HUB}#chi-phi`}>chi phí mỡ cho một vòng bi</a>.</p>
       <p class="small">Lượng mỡ cho mỗi vị trí và chu kỳ tra xem ở mục <a href={`${HUB}#tra-mo`}>tra mỡ bao nhiêu và bao lâu một lần</a>.</p>
-    </section>
-
-    <section class="price-body" id="chi-phi-nam">
-      <h2>Ví dụ: tiền mỡ một năm cho 20 động cơ</h2>
-      <p>Giả sử xưởng có 20 động cơ, mỗi động cơ 2 vòng bi 6310. Mỗi lần tra khoảng 15 g cho một vòng bi, tính theo <a href="/ho-tro-ky-thuat/mo-boi-tron-vong-bi#bao-nhieu-gam">công thức G = 0,005 × D × B</a>. Tra 4 lần một năm thì cả xưởng dùng: 40 × 15 g × 4 = <strong>2,4 kg mỡ</strong>.</p>
-      <div class="table-wrap">
-        <table class="match">
-          <thead><tr><th scope="col">Mã, quy cách</th><th scope="col">Giá mỗi kg ({vat})</th><th scope="col">Tiền mỡ dùng hết một năm</th></tr></thead>
-          <tbody>
-            {CP_NAM.map((r) => <tr><td>{r.ten}, {r.quy_cach.toLowerCase()}</td><td>{tien(r.thap_don_vi!, r.cao_don_vi!)}</td><td>khoảng {tien(lamNghin(r.thap_don_vi! * KG_NAM), lamNghin(r.cao_don_vi! * KG_NAM))}</td></tr>)}
-          </tbody>
-        </table>
-      </div>
-      <p>Giữa mã rẻ nhất và đắt nhất trong bảng, tiền mỡ chênh khoảng <strong>{tien(lamNghin((CP_NAM.at(-1)!.thap_don_vi! - CP_NAM[0].thap_don_vi!) * KG_NAM), lamNghin((CP_NAM.at(-1)!.thap_don_vi! - CP_NAM[0].thap_don_vi!) * KG_NAM))} một năm</strong> cho cả 20 động cơ. Vì vậy, hãy chọn đúng loại trước rồi mới so giá.</p>
-      <p class="small">Đây là phép tính minh họa của HT VINA, chỉ tính phần mỡ dùng hết, không tính mỡ còn lại trong xô. Các mã trong bảng khác nhau về độ đặc và nhiệt độ làm việc, không phải mã nào cũng thay được cho nhau. Số lần tra thật phụ thuộc tốc độ, nhiệt độ và bụi.</p>
     </section>
 
     <section class="price-body" id="chon-mo">
@@ -765,8 +728,6 @@ const schemaData = [
   .nut-pdf { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 14px; font-size: .9rem; background: #c2410c; color: #fff !important; border-radius: 999px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 18px rgba(194, 65, 12, .45); }
   .nut-pdf:hover { filter: brightness(1.08); }
   .nut-pdf svg { width: 16px; height: 16px; }
-  .vd-don { margin-top: 20px; padding: 16px 18px; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid var(--color-primary); border-radius: 8px; }
-  .price-body .vd-don h2 { margin-top: 0; }
   .ttdn-gon { margin: 24px 0; padding: 18px clamp(14px, 3vw, 24px); background: #fff; border: 1px solid var(--border-color, #e2e8f0); border-radius: 8px; }
   .ttdn-gon h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.3; color: var(--color-primary); }
   .ttdn-gon p { line-height: 1.7; }
@@ -803,7 +764,6 @@ const schemaData = [
   .calc__result { background: #fff; border-left: 4px solid var(--color-primary); border-radius: 4px; padding: 10px 14px; margin-bottom: 12px; }
   .price-body .calc__result p { margin-bottom: 4px; }
   .nut-pdf__ghi { font-weight: 400; font-size: .78rem; opacity: .92; }
-  .vd-don__tong th, .vd-don__tong td { font-weight: 700; background: #eef2f7; }
   .goi-y :global(a) { color: var(--color-primary); text-decoration: underline; }
   .nguon-tds { margin: 12px 0; border: 1px solid #e2e8f0; border-radius: 6px; padding: 4px 14px; }
   .nguon-tds summary { min-height: 44px; line-height: 44px; cursor: pointer; font-weight: 600; color: var(--color-primary); }
