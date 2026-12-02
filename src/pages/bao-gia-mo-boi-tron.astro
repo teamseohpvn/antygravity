@@ -88,9 +88,8 @@ const BIEU_DO = rows.filter((r) => laPhuy(r) && r.thap_don_vi).sort((a, b) => a.
 const bdMax = Math.max(...BIEU_DO.map((r) => r.thap_don_vi!));
 // 20 động cơ × 2 vòng bi 6310, mỗi lần 15 g (0,005 × 110 × 27), 4 lần/năm = 2,4 kg. Số lần tra là giả định minh họa.
 const KG_NAM = 2.4;
-const dongCP = (ten: string, qc: string) => rows.find((r) => r.ten === ten && r.quy_cach === qc)!;
-const CP_THAP = dongCP('VHP MP Grease L3', 'Xô 17 kg');
-const CP_CAO = dongCP('Shell Gadus S2 V220 2', 'Xô 18 kg');
+const CP_NAM = ['VHP Licas Grease No3|Xô 15 kg', 'VHP MP Grease L3|Xô 17 kg', 'Sinopec Crystal Grease NLGI 3|Xô 17 kg', 'Shell Gadus S2 V220 2|Xô 18 kg']
+  .map((k) => rows.find((r) => `${r.ten}|${r.quy_cach}` === k)).filter((r): r is DongGiaCongKhai => !!r);
 const lamNghin = (n: number) => Math.round(n / 1000) * 1000;
 // LỜI KHÁCH MẪU để chấm điểm bản nháp (người dùng yêu cầu 02/12/2026), không phải khách thật.
 // Chỉ in khi build nhánh khác main (__PREVIEW_BUILD__), lên main là tự mất. Thay bằng lời khách thật hoặc xóa trước khi đăng.
@@ -442,8 +441,22 @@ const schemaData = [
         <li><strong>Nên mua phuy 180 kg</strong> khi nhà máy có nhiều máy chạy liên tục, có hệ thống bơm mỡ tập trung, hoặc dùng hết một phuy trong khoảng 6–9 tháng.</li>
         <li><strong>Nên mua xô 15–17 kg</strong> khi xưởng chỉ tra mỡ bảo dưỡng định kỳ, lượng dùng ít. Tránh để phuy mỡ mở nắp cả năm trong mùa nồm ẩm, lớp mỡ phía trên dễ tách dầu, nhiễm bẩn trước khi kịp tra vào máy. Xưởng nhỏ dùng súng bơm nạp ống thì thùng ống 400 g là gọn nhất.</li>
       </ul>
-      <p id="chi-phi-nam"><strong>Tiền mỡ một năm có lớn không?</strong> Ví dụ xưởng có 20 động cơ, mỗi động cơ 2 vòng bi 6310, mỗi lần tra 15 g, bốn lần một năm thì dùng hết khoảng 2,4 kg. Số tiền khoảng {tien(lamNghin(CP_THAP.thap_don_vi! * KG_NAM), lamNghin(CP_THAP.cao_don_vi! * KG_NAM))} với {CP_THAP.ten} và {tien(lamNghin(CP_CAO.thap_don_vi! * KG_NAM), lamNghin(CP_CAO.cao_don_vi! * KG_NAM))} với {CP_CAO.ten} ({vat}, số lần tra là giả định). Vì vậy hãy chọn đúng loại trước rồi mới so giá, xem cách tính ở <a href={`${HUB}#chi-phi`}>chi phí mỡ cho một vòng bi</a>.</p>
       <p class="small">Lượng mỡ cho mỗi vị trí và chu kỳ tra xem ở mục <a href={`${HUB}#tra-mo`}>tra mỡ bao nhiêu và bao lâu một lần</a>.</p>
+    </section>
+
+    <section class="price-body" id="chi-phi-nam">
+      <h2>Ví dụ: tiền mỡ một năm cho 20 động cơ</h2>
+      <p>Giả sử xưởng có 20 động cơ, mỗi động cơ 2 vòng bi 6310. Mỗi lần tra khoảng 15 g cho một vòng bi, tính theo <a href="/ho-tro-ky-thuat/mo-boi-tron-vong-bi#bao-nhieu-gam">công thức G = 0,005 × D × B</a>. Tra 4 lần một năm thì cả xưởng dùng: 40 × 15 g × 4 = <strong>2,4 kg mỡ</strong>.</p>
+      <div class="table-wrap">
+        <table class="match">
+          <thead><tr><th scope="col">Mã, quy cách</th><th scope="col">Giá mỗi kg ({vat})</th><th scope="col">Tiền mỡ dùng hết một năm</th></tr></thead>
+          <tbody>
+            {CP_NAM.map((r) => <tr><td>{r.ten}, {r.quy_cach.toLowerCase()}</td><td>{tien(r.thap_don_vi!, r.cao_don_vi!)}</td><td>khoảng {tien(lamNghin(r.thap_don_vi! * KG_NAM), lamNghin(r.cao_don_vi! * KG_NAM))}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p>Giữa mã rẻ nhất và đắt nhất trong bảng, tiền mỡ chênh khoảng <strong>{tien(lamNghin((CP_NAM.at(-1)!.thap_don_vi! - CP_NAM[0].thap_don_vi!) * KG_NAM), lamNghin((CP_NAM.at(-1)!.thap_don_vi! - CP_NAM[0].thap_don_vi!) * KG_NAM))} một năm</strong> cho cả 20 động cơ. Vì vậy, hãy chọn đúng loại trước rồi mới so giá.</p>
+      <p class="small">Đây là phép tính minh họa của HT VINA, chỉ tính phần mỡ dùng hết, không tính mỡ còn lại trong xô. Các mã trong bảng khác nhau về độ đặc và nhiệt độ làm việc, không phải mã nào cũng thay được cho nhau. Số lần tra thật phụ thuộc tốc độ, nhiệt độ và bụi.</p>
     </section>
 
     <section class="price-body" id="chon-mo">
