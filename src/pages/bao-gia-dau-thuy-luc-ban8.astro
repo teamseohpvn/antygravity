@@ -9,7 +9,6 @@ import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import QuoteCta from '../components/QuoteCta.astro';
 import QuoteForm from '../components/QuoteForm.astro';
-import NutBaoGia from '../components/NutBaoGia.astro';
 import PriceTable from '../components/PriceTable.astro';
 import { getActiveProducts } from '../lib/content';
 import { fmtNgay, fmtVnd } from '../lib/gia-tinh';
@@ -416,7 +415,7 @@ const FAQ: { hoi: string; dap: string }[] = [
   },
   {
     hoi: 'Mua bao nhiêu thì được giá tốt?',
-    dap: 'Mua theo phuy tiết kiệm hơn mua xô. Đơn từ vài phuy trở lên hoặc hợp đồng định kỳ được báo giá riêng. Đừng mua vượt nhu cầu chỉ để được giá: cách tính lượng cần mua có ở mục <a href="#dat-bao-nhieu">nên đặt bao nhiêu dầu</a>. Doanh nghiệp cần mức riêng xem mục <a href="#chiet-khau">chiết khấu doanh nghiệp</a>.',
+    dap: 'Mua theo phuy tiết kiệm hơn mua xô. Đơn từ vài phuy trở lên hoặc hợp đồng định kỳ được báo giá riêng. Đừng mua vượt nhu cầu chỉ để được giá: cách tính lượng cần mua có ở mục <a href="#dat-bao-nhieu">nên đặt bao nhiêu dầu</a>. Doanh nghiệp cần mức riêng ghi thêm sản lượng, điểm giao và thời hạn thanh toán ở mục <a href="#gui-yeu-cau">gửi yêu cầu báo giá</a>.',
   },
   {
     hoi: 'Đơn nào được miễn phí vận chuyển?',
@@ -640,15 +639,6 @@ const schemaData = [
           </ul>
         </>
       )}
-      <details class="gui-yeu-cau" id="gui-yeu-cau">
-        <summary>
-          <span class="gui-yeu-cau__tieu-de">Gửi yêu cầu báo giá dầu thủy lực</span>
-          <span class="gui-yeu-cau__goi-y">Điền mã, quy cách và số lượng, nhân viên kinh doanh gọi lại trong giờ làm việc.</span>
-          <span class="gui-yeu-cau__nut" aria-hidden="true"><span class="mo">Mở mẫu gửi yêu cầu ▾</span><span class="dong">Thu gọn ▴</span></span>
-        </summary>
-        <p>Bấm "Báo giá" ở dòng nào trong bảng, mã đó được điền sẵn vào form dưới đây; bấm thêm dòng khác để hỏi nhiều mã một lần. Nhân viên kinh doanh gọi lại hoặc nhắn Zalo trong giờ làm việc.</p>
-        <QuoteForm />
-      </details>
 
       {coGia && rowsXo68.length > 0 && (
         <>
@@ -668,6 +658,26 @@ const schemaData = [
           </ul>
         </>
       )}
+
+      <details class="gui-yeu-cau" id="gui-yeu-cau">
+        <summary>
+          <span class="gui-yeu-cau__tieu-de">Gửi yêu cầu báo giá dầu thủy lực</span>
+          <span class="gui-yeu-cau__goi-y">Điền mã, quy cách và số lượng. Doanh nghiệp cần chiết khấu hoặc giá linh hoạt thì ghi thêm sản lượng mỗi tháng, số điểm giao và thời hạn thanh toán.</span>
+          <span class="gui-yeu-cau__nut" aria-hidden="true"><span class="mo">Mở mẫu gửi yêu cầu ▾</span><span class="dong">Thu gọn ▴</span></span>
+        </summary>
+        <p>Bấm "Báo giá" ở dòng nào trong bảng, mã đó được điền sẵn vào form dưới đây; bấm thêm dòng khác để hỏi nhiều mã một lần. Nhân viên kinh doanh gọi lại hoặc nhắn Zalo trong giờ làm việc.</p>
+        <p>Cần chiết khấu hoặc chính sách giá riêng, gửi kèm các ý sau để nhận mức sát nhất ngay lần đầu:</p>
+        <ul class="gui-yeu-cau__kem">
+          <li>Mã dầu và sản lượng dự kiến mỗi tháng hoặc mỗi quý.</li>
+          <li>Số điểm giao và lịch giao mong muốn.</li>
+          <li>Thời hạn thanh toán đề nghị, tên công ty và mã số thuế.</li>
+        </ul>
+        <QuoteForm />
+        <div class="discount__actions">
+          <a href={`tel:${BUSINESS.phone}`} class="btn-secondary" data-track="click_tel">Gọi {BUSINESS.phoneDisplay}</a>
+          <a href={BUSINESS.zaloUrl} class="btn-secondary" target="_blank" rel="noopener" data-track="click_zalo">Zalo</a>
+        </div>
+      </details>
 
       <figure class="photo">
         <div class="delivery-grid">
@@ -690,21 +700,6 @@ const schemaData = [
         </div>
         <figcaption>Phuy dầu ENEOS tại kho HT VINA, ảnh chụp ngày 15/11/2026.</figcaption>
       </figure>
-    </section>
-
-    <section class="price-body discount" id="chiet-khau">
-      <h2>Doanh nghiệp cần chiết khấu hoặc giá linh hoạt</h2>
-      <p>Bảng giá trên trang này là <strong>báo giá sơ bộ</strong>. Nếu muốn chiết khấu hoặc có chính sách giá linh hoạt riêng, bạn có thể liên lạc để đàm phán giá theo mã, sản lượng và thời hạn thanh toán. Để nhận được mức sát nhất ngay lần đầu, hãy gửi kèm:</p>
-      <ul>
-        <li>Mã dầu và sản lượng dự kiến mỗi tháng hoặc mỗi quý.</li>
-        <li>Số điểm giao và lịch giao mong muốn.</li>
-        <li>Thời hạn thanh toán đề nghị, tên công ty và mã số thuế.</li>
-      </ul>
-      <div class="discount__actions">
-        <NutBaoGia sp="Dầu thủy lực 68 (đề nghị chiết khấu doanh nghiệp)" danhMuc={CATEGORY} class="btn-primary">Gửi yêu cầu riêng</NutBaoGia>
-        <a href={`tel:${BUSINESS.phone}`} class="btn-secondary" data-track="click_tel">Gọi {BUSINESS.phoneDisplay}</a>
-        <a href={BUSINESS.zaloUrl} class="btn-secondary" target="_blank" rel="noopener" data-track="click_zalo">Zalo</a>
-      </div>
     </section>
 
     <section class="price-body" id="dat-bao-nhieu">
@@ -1540,7 +1535,7 @@ const schemaData = [
   .doc-info dd { margin: 0; font-weight: 600; }
   .doc-info a { color: var(--color-primary); text-decoration: underline; }
   .price-page section[id] { scroll-margin-top: 90px; }
-  .discount { background: #fff7ed; border-color: #fed7aa; }
+  .gui-yeu-cau__kem { color: var(--color-text-light); font-size: 0.95rem; margin: 0 0 14px 1.2em; }
   .discount__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
   .price-body .discount__actions a { text-decoration: none; }
   .delivery-video { width: 100%; max-width: 720px; aspect-ratio: 16 / 9; height: auto; border: 0; display: block; border-radius: 8px; margin: 12px 0; background: #000; }
