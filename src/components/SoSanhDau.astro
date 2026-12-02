@@ -1,0 +1,159 @@
+---
+// Hộp "So sánh các mã dầu đã chọn": ô tích và nút nằm trong PriceTable (prop soSanh), bảng dựng bằng JS khi bấm.
+// Tích một mã ở bảng phuy thì ô của mã đó ở bảng xô cũng được tích (mỗi mã một hàng trong bảng so sánh).
+import { COT_KY_THUAT, type DongSoSanh } from '../lib/so-sanh-bang-gia';
+
+interface Props { ds: DongSoSanh[]; gomVat: boolean }
+const { ds, gomVat } = Astro.props;
+---
+
+<dialog class="ss-hop" id="ss-hop" aria-labelledby="ss-tieu-de">
+  <div class="ss-dau">
+    <p class="ss-tieu-de" id="ss-tieu-de">So sánh mã dầu</p>
+    <button type="button" class="ss-dong" data-ss-dong aria-label="Đóng">×</button>
+  </div>
+  <div class="ss-than">
+    <p class="ss-canh-bao" id="ss-canh-bao" hidden>Bạn đang chọn cả cấp 46 và 68. Hai cấp này không thay cho nhau, hãy chọn theo hướng dẫn sử dụng của máy.</p>
+    <p class="ss-meo">Vuốt ngang để xem hết các cột.</p>
+    <div class="ss-cuon" tabindex="0" role="region" aria-labelledby="ss-tieu-de"><table class="ss-bang"><thead><tr></tr></thead><tbody></tbody></table></div>
+    <ul class="ss-ghi">
+      <li>Giá mỗi lít, {gomVat ? 'đã gồm' : 'chưa gồm'} VAT. Xếp từ mã có giá phuy thấp nhất, mã tạm hết hàng ở cuối.</li>
+      <li>Thông số là giá trị điển hình chép từ TDS của hãng. Dấu "–" là hãng không công bố hoặc chúng tôi chưa có số, không có nghĩa là dầu kém hơn.</li>
+      <li>Mỗi hãng có thể đo theo phương pháp khác nhau, chênh lệch nhỏ giữa hai mã chưa nói lên mã nào tốt hơn.</li>
+    </ul>
+  </div>
+  <div class="ss-chan">
+    <button type="button" class="ss-nut ss-nut--phu" data-ss-xoa>Bỏ chọn tất cả</button>
+    <button type="button" class="ss-nut" data-ss-gui data-track="add_to_quote">Nhận báo giá các mã này</button>
+  </div>
+</dialog>
+<script type="application/json" id="du-lieu-so-sanh" set:html={JSON.stringify({ cot: COT_KY_THUAT, ds }).replace(/</g, '\\u003c')} />
+
+<script>
+  type Gia = { chu: string; thap: number; het: boolean };
+  type Dong = { ten: string; hang: string; nguon: string; vg: string; url?: string; phuy?: Gia; xo?: Gia; so: string[]; tds?: string; xemNhanh?: string };
+  const { cot, ds }: { cot: string[]; ds: Dong[] } = JSON.parse(document.getElementById('du-lieu-so-sanh')!.textContent!);
+  const hop = document.getElementById('ss-hop') as HTMLDialogElement;
+  const bang = hop.querySelector<HTMLTableElement>('.ss-bang')!;
+  const chon = new Set<string>();
+  const oTich = [...document.querySelectorAll<HTMLInputElement>('input[data-so-sanh]')];
+
+  const capNhat = () => {
+    oTich.forEach((o) => { o.checked = chon.has(o.dataset.soSanh!); });
+    document.querySelectorAll<HTMLElement>('.ss-thanh').forEach((t) => {
+      t.classList.toggle('ss-thanh--co', chon.size > 0);
+      t.querySelector<HTMLButtonElement>('[data-ss-mo]')!.disabled = chon.size < 2;
+      t.querySelector('[data-ss-dem]')!.textContent =
+        chon.size === 0 ? 'Tích từ 2 mã trở lên để so sánh' : chon.size === 1 ? 'Đã chọn 1 mã, chọn thêm 1 mã nữa' : `Đã chọn ${chon.size} mã`;
+      t.querySelector<HTMLElement>('[data-ss-xoa]')!.hidden = chon.size === 0;
+    });
+  };
+
+  const tao = <K extends keyof HTMLElementTagNameMap>(the: K, chu?: string, lop?: string) => {
+    const e = document.createElement(the);
+    if (chu != null) e.textContent = chu;
+    if (lop) e.className = lop;
+    return e;
+  };
+  const th = (chu: string, scope: string) => Object.assign(tao('th', chu), { scope });
+  const oGia = (g?: Gia) => {
+    const td = tao('td', undefined, 'ss-gia');
+    if (!g) td.textContent = '–';
+    else {
+      td.append(tao('strong', `${g.chu} đ/lít`));
+      if (g.het) td.append(tao('small', 'Tạm hết hàng'));
+    }
+    return td;
+  };
+
+  const hetCa = (d: Dong) => [d.phuy, d.xo].every((g) => !g || g.het);
+  const dung = () => {
+    const ds2 = ds.filter((d) => chon.has(d.ten))
+      .sort((a, b) => Number(hetCa(a)) - Number(hetCa(b)) || (a.phuy?.thap ?? Infinity) - (b.phuy?.thap ?? Infinity) || (a.xo?.thap ?? Infinity) - (b.xo?.thap ?? Infinity) || a.ten.localeCompare(b.ten));
+    document.getElementById('ss-canh-bao')!.hidden = new Set(ds2.map((d) => d.vg)).size < 2;
+    document.getElementById('ss-tieu-de')!.textContent = `So sánh ${ds2.length} mã dầu thủy lực`;
+    bang.tHead!.rows[0].replaceChildren(...['Mã dầu', 'Giá phuy', 'Giá xô', 'Cấp ISO VG', 'Nguồn hàng', ...cot, 'TDS', 'Bỏ'].map((c) => th(c, 'col')));
+    bang.tBodies[0].replaceChildren(...ds2.map((d) => {
+      const tr = tao('tr');
+      const ma = th('', 'row');
+      ma.append(d.url ? Object.assign(tao('a', d.ten), { href: d.url, target: '_blank' }) : d.ten);
+      const tds = tao('td');
+      if (d.xemNhanh) {
+        const b = Object.assign(tao('button', 'Xem TDS', 'ss-tds'), { type: 'button' });
+        b.dataset.tdsSp = d.xemNhanh;
+        tds.append(b);
+      } else if (d.tds) tds.append(Object.assign(tao('a', 'Xem TDS'), { href: d.tds, target: '_blank', rel: 'noopener' }));
+      else tds.textContent = 'Chưa có';
+      const xoa = tao('td');
+      const nutXoa = Object.assign(tao('button', '×', 'ss-bo'), { type: 'button', ariaLabel: `Bỏ ${d.ten}` });
+      nutXoa.dataset.ssBo = d.ten;
+      xoa.append(nutXoa);
+      tr.append(ma, oGia(d.phuy), oGia(d.xo), tao('td', d.vg), tao('td', d.nguon), ...d.so.map((s, i) => tao('td', s || '–', i === d.so.length - 1 ? 'ss-chuan' : undefined)), tds, xoa);
+      return tr;
+    }));
+  };
+
+  oTich.forEach((o) => o.addEventListener('change', () => {
+    if (o.checked) chon.add(o.dataset.soSanh!); else chon.delete(o.dataset.soSanh!);
+    capNhat();
+  }));
+  document.addEventListener('click', (e) => {
+    const el = e.target as HTMLElement;
+    if (el.closest('[data-ss-mo]')) {
+      dung();
+      hop.showModal();
+      hop.querySelector('.ss-cuon')!.scrollLeft = 0;
+      const gtag = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
+      if (typeof gtag === 'function') gtag('event', 'compare_products', { products: [...chon].join(' | ').slice(0, 100), so_ma: chon.size });
+    } else if (el.closest('[data-ss-xoa]')) {
+      chon.clear(); capNhat(); if (hop.open) hop.close();
+    } else if (el.closest('[data-ss-bo]')) {
+      chon.delete(el.closest<HTMLElement>('[data-ss-bo]')!.dataset.ssBo!);
+      capNhat();
+      if (chon.size < 2) hop.close(); else dung();
+    } else if (el.closest('[data-ss-gui]')) {
+      hop.close();
+      chon.forEach((ten) => window.dispatchEvent(new CustomEvent('dien-bao-gia', { detail: ten })));
+      const f = document.getElementById('gui-yeu-cau');
+      if (f instanceof HTMLDetailsElement) f.open = true;
+      f?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else if (el.closest('[data-ss-dong]') || el === hop) hop.close();
+  });
+  capNhat();
+</script>
+
+<style>
+  .ss-hop { position: fixed; inset: 0; margin: auto; height: fit-content; width: min(1240px, 96vw); max-width: 96vw; max-height: 90vh; padding: 0; border: 0; border-radius: 10px; box-shadow: 0 20px 50px rgba(15, 23, 42, .35); overflow: hidden; }
+  .ss-hop[open] { display: flex; flex-direction: column; }
+  .ss-hop::backdrop { background: rgba(15, 23, 42, .55); }
+  .ss-dau { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 18px; background: var(--color-primary); color: #fff; }
+  .ss-tieu-de { margin: 0; font-weight: 700; }
+  .ss-dong { min-width: 44px; min-height: 44px; border: 0; background: none; color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; }
+  .ss-than { flex: 1; min-height: 0; overflow: auto; padding: 14px 18px; }
+  .ss-canh-bao { margin: 0 0 12px; padding: 8px 12px; border-left: 4px solid #ea580c; background: #fff7ed; }
+  .ss-meo { display: none; margin: 0 0 8px; font-size: .85rem; color: var(--color-text-light); }
+  .ss-cuon { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 6px; }
+  .ss-bang { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem; }
+  .ss-bang :global(th), .ss-bang :global(td) { padding: 9px 7px; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #eef1f4; text-align: left; vertical-align: middle; background: #fff; }
+  .ss-bang :global(thead th) { background: #f1f5f9; min-width: 62px; font-size: .84rem; }
+  .ss-bang :global(tr > :first-child) { position: sticky; left: 0; z-index: 1; min-width: 124px; box-shadow: 2px 0 4px rgba(15, 23, 42, .08); }
+  .ss-bang :global(th a), .ss-bang :global(td a) { color: var(--color-primary); text-decoration: underline; }
+  .ss-bang :global(.ss-gia) { min-width: 104px; font-variant-numeric: tabular-nums; }
+  .ss-bang :global(.ss-gia small) { display: block; color: #9a3412; }
+  .ss-bang :global(.ss-chuan) { min-width: 136px; font-size: .82rem; }
+  .ss-bang :global(.ss-tds) { padding: 6px 10px; border: 1px solid var(--color-primary); border-radius: 999px; background: #fff; color: var(--color-primary); font: inherit; font-size: .82rem; white-space: nowrap; cursor: pointer; }
+  .ss-bang :global(.ss-bo) { min-width: 40px; min-height: 40px; border: 0; background: none; font-size: 1.3rem; color: #64748b; cursor: pointer; }
+  .ss-ghi { margin: 12px 0 0 18px; font-size: .85rem; color: var(--color-text-light); line-height: 1.5; }
+  .ss-chan { display: flex; justify-content: flex-end; gap: 10px; padding: 12px 18px; border-top: 1px solid #e2e8f0; }
+  .ss-nut { min-height: 44px; padding: 8px 18px; border: 1px solid #c2410c; border-radius: 6px; background: #c2410c; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .ss-nut--phu { margin-right: auto; border-color: var(--color-primary); background: #fff; color: var(--color-primary); }
+  @media (max-width: 700px) {
+    .ss-hop { width: 100vw; max-width: 100vw; max-height: 90vh; inset: auto 0 0 0; margin: auto 0 0; border-radius: 14px 14px 0 0; }
+    .ss-than { padding: 10px 12px; }
+    .ss-meo { display: block; }
+    .ss-bang { font-size: .85rem; }
+    .ss-bang :global(tr > :first-child) { min-width: 112px; max-width: 112px; }
+    .ss-chan { padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+    .ss-nut { flex: 1; padding: 8px; font-size: .92rem; }
+  }
+</style>

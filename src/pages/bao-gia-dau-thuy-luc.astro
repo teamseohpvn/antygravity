@@ -9,6 +9,8 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import QuoteCta from '../components/QuoteCta.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import PriceTable from '../components/PriceTable.astro';
+import SoSanhDau from '../components/SoSanhDau.astro';
+import { dsSoSanh } from '../lib/so-sanh-bang-gia';
 import { getActiveProducts } from '../lib/content';
 import { fmtNgay, fmtVnd } from '../lib/gia-tinh';
 import type { DongGiaCongKhai, CauHinh } from '../lib/gia';
@@ -108,6 +110,8 @@ const tdsNhanh = Object.fromEntries(sanPham
     specs: p.data.specs!,
   }]));
 const xemNhanh = new Set(Object.keys(tdsNhanh));
+// Chức năng so sánh các mã đã tích (cả 4 bảng), mỗi mã một hàng.
+const dsSS = dsSoSanh([...rowsBang, ...rows46, ...rowsXo68, ...rowsXo46], sanPham, { laXo, hetHang, xemNhanh });
 
 // 02/12/2026 (người dùng chốt): ví dụ tính chi phí 1 đơn, số lượng giả định. Giá lấy từ bảng giá công khai (dầu thủy lực, mỡ).
 const VD_SL_DAU = 10;
@@ -612,7 +616,7 @@ const schemaData = [
 
       {coGia ? (
         <>
-          <PriceTable rows={rowsBang} anCap {xemNhanh} {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} {khoCuaDong} {hetHang} boLoc gon />
+          <PriceTable rows={rowsBang} anCap {xemNhanh} {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} {khoCuaDong} {hetHang} boLoc gon soSanh />
         </>
       ) : (
         <div class="empty">
@@ -633,7 +637,7 @@ const schemaData = [
         <>
           <h2 id="bang-gia-46">Bảng giá dầu thủy lực 46 phuy</h2>
           <p>Dầu thủy lực 46 dùng cho máy xúc, máy đào, xe nâng và hệ thống thủy lực tải trung bình. Các mã dưới đây là cấp ISO VG 46 của cùng dòng dầu ở bảng 68, đóng phuy.</p>
-          <PriceTable rows={rows46} anCap {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} gon />
+          <PriceTable rows={rows46} anCap {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} gon soSanh />
           <ul class="notes">
             <li>Cấp 46 có sẵn tại kho, phuy. Gọi xác nhận kho và số lượng trước khi chốt.</li>
             <li>Máy đang dùng dầu 46 thì không thay bằng 68 cho rẻ. Xem <a href="/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau">hướng dẫn chọn độ nhớt 32, 46 hay 68</a>.</li>
@@ -645,7 +649,7 @@ const schemaData = [
         <>
           <h2 id="bang-gia-xo">Bảng giá dầu thủy lực 68 xô 18 L</h2>
           <p>Xô 18 L hợp với xưởng ít máy, cần dầu để thêm hằng tháng hoặc chỗ không có xe nâng để hạ phuy. Tính theo lít, xô đắt hơn phuy cùng mã, so ở cột "Quy đổi".</p>
-          <PriceTable rows={rowsXo68} anCap {xemNhanh} {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} {khoCuaDong} {hetHang} gon />
+          <PriceTable rows={rowsXo68} anCap {xemNhanh} {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} {khoCuaDong} {hetHang} gon soSanh />
         </>
       )}
 
@@ -653,7 +657,7 @@ const schemaData = [
         <>
           <h2 id="bang-gia-xo-46">Bảng giá dầu thủy lực 46 xô 18 L</h2>
           <p>Cấp ISO VG 46 của cùng dòng dầu ở bảng xô 68, khoảng giá như cấp 68.</p>
-          <PriceTable rows={rowsXo46} anCap {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} gon />
+          <PriceTable rows={rowsXo46} anCap {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} gon soSanh />
           <ul class="notes">
             <li>Đơn nhiều xô hoặc cần cả phuy lẫn xô thì gửi chung một yêu cầu để được tính giá theo tổng đơn.</li>
           </ul>
@@ -1129,6 +1133,7 @@ const schemaData = [
       </div>
     </dialog>
     {/* Dữ liệu TDS dạng JSON, chỉ dựng bảng khi người xem bấm "Xem & tải TDS" (không in sẵn bảng vào trang). */}
+    {coGia && <SoSanhDau ds={dsSS} gomVat={cauHinh.gom_vat} />}
     <script type="application/json" id="du-lieu-tds" set:html={JSON.stringify(tdsNhanh).replace(/</g, '\\u003c')} />
   </div>
 </Layout>
