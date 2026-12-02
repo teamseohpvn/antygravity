@@ -91,6 +91,9 @@ const KG_NAM = 2.4;
 const CP_NAM = ['VHP Licas Grease No3|Xô 15 kg', 'VHP MP Grease L3|Xô 17 kg', 'Sinopec Crystal Grease NLGI 3|Xô 17 kg', 'Shell Gadus S2 V220 2|Xô 18 kg']
   .map((k) => rows.find((r) => `${r.ten}|${r.quy_cach}` === k)).filter((r): r is DongGiaCongKhai => !!r);
 const lamNghin = (n: number) => Math.round(n / 1000) * 1000;
+// LỜI KHÁCH MẪU để chấm điểm bản nháp (người dùng yêu cầu 02/12/2026), không phải khách thật.
+// Chỉ in khi build nhánh khác main (__PREVIEW_BUILD__), lên main là tự mất. Thay bằng lời khách thật hoặc xóa trước khi đăng.
+const HIEN_MAU = __PREVIEW_BUILD__;
 const DS_CHON = dsChonMo(rows, sanPham, kgTrongTen);
 const CAP_CHON = [...new Set(DS_CHON.flatMap((m) => m.nlgi.split(', ')))].sort();
 const vdPhuy = rows.find((r) => r.ten === 'VHP Caxilium Grease No2' && /phuy/i.test(r.quy_cach));
@@ -207,7 +210,7 @@ const schemaData = [
           <li><strong>Mỡ sản xuất trong nước (PVOIL, VHP, Calix):</strong> phuy 180 kg <strong>{fmtKhoang(kTrongNuocPhuy.thap, kTrongNuocPhuy.cao)} đ</strong> ({nghinKhoang(kTrongNuocPhuy.kgThap, kTrongNuocPhuy.kgCao)} đ/kg); xô 15–17 kg <strong>{fmtKhoang(kTrongNuocXo.thap, kTrongNuocXo.cao)} đ</strong> ({nghinKhoang(kTrongNuocXo.kgThap, kTrongNuocXo.kgCao)} đ/kg).</li>
           <li><strong>Mỡ nhập khẩu (Sinopec, Shell):</strong> phuy 180 kg <strong>{fmtKhoang(kNhapPhuy.thap, kNhapPhuy.cao)} đ</strong> ({nghinKhoang(kNhapPhuy.kgThap, kNhapPhuy.kgCao)} đ/kg); xô 17–18 kg <strong>{fmtKhoang(kNhapXo.thap, kNhapXo.cao)} đ</strong> ({nghinKhoang(kNhapXo.kgThap, kNhapXo.kgCao)} đ/kg).</li>
           {kOng && <li><strong>Mỡ đóng ống:</strong> thùng 30 ống 400 g (12 kg) <strong>{fmtKhoang(kOng.thap, kOng.cao)} đ</strong> ({nghinKhoang(kOng.kgThap, kOng.kgCao)} đ/kg).</li>}
-          <li><strong><a href="/chinh-sach-giao-hang">Miễn phí vận chuyển 80 km</a></strong> từ 3 kho tại Hải Phòng và Hưng Yên, không yêu cầu đơn tối thiểu.</li>
+          <li><strong><a href="/chinh-sach-giao-hang">Miễn phí vận chuyển 80 km</a></strong> từ 3 kho tại Hải Phòng và Hưng Yên, đơn từ 1 xô khi điểm giao cách kho gần nhất dưới 30 km, từ 2 xô khi xa hơn.</li>
         </ul>
       </div>
       <nav class="muc-luc" aria-label="Mục lục">
@@ -249,6 +252,13 @@ const schemaData = [
           </tbody>
         </table>
       </div>
+      {HIEN_MAU && (
+        <blockquote class="khach-mau" data-nosnippet>
+          <p class="khach-mau__nhan">[MẪU ĐỂ CHẤM ĐIỂM – chưa phải khách thật, thay hoặc xóa trước khi đăng]</p>
+          <p>“Xưởng tôi trước dùng mỡ NLGI 3 cho cả gối đỡ lẫn quạt. Sáng mùa đông, bơm bằng súng tay rất nặng, có vú mỡ bơm không vào. HT VINA xem lại hướng dẫn sử dụng của máy rồi gợi ý đổi sang NLGI 2 cùng loại lithium cho các quạt trục ngang, còn trục đứng vẫn giữ NLGI 3. Từ đó anh em bơm nhẹ tay hơn, tôi theo dõi thêm thì vòng bi không nóng hơn trước.”</p>
+          <footer>Khách mẫu, phụ trách bảo trì một xưởng cơ khí</footer>
+        </blockquote>
+      )}
       <p class="small">Hướng dẫn sử dụng của máy ghi độ đặc nào thì dùng đúng độ đặc đó. Đọc thêm: <a href="/ho-tro-ky-thuat/mo-boi-tron-vong-bi">chọn mỡ bôi trơn vòng bi</a>.</p>
 
       <details class="nguon-tds" id="nguon-tds">
@@ -304,7 +314,7 @@ const schemaData = [
       <p>Để phòng vật tư và ban lãnh đạo nhà máy dễ đối chiếu, HT VINA công khai cách lập bảng giá này:</p>
       <ul>
         <li><strong>Nguồn giá:</strong> giá bán tại kho của HT VINA vào ngày rà soát {ngay}, không lấy từ giá niêm yết của hãng hay giá của nơi bán khác. Bảng trên trang ghi khoảng giá; giá từng mã theo đơn lẻ có trong <a href="#top-bao-gia">ảnh báo giá văn bản ngày 01/12/2026</a> ở đầu trang (chưa VAT). Đơn nhiều phuy hoặc giao xa được báo giá riêng.</li>
-        <li><strong>Đơn vị tính:</strong> mỗi mức giá tính cho <strong>một đơn vị đóng gói</strong> (một phuy, một xô hoặc một thùng ống). <strong>Không có đơn tối thiểu</strong>; quy cách nhỏ nhất là thùng 30 ống 400 g.</li>
+        <li><strong>Đơn vị tính:</strong> mỗi mức giá tính cho <strong>một đơn vị đóng gói</strong> (một phuy, một xô hoặc một thùng ống). Quy cách nhỏ nhất là thùng 30 ống 400 g.</li>
         <li><strong>Giá công bố không phải giá hợp đồng:</strong> mỡ bôi trơn làm từ dầu gốc và xà phòng kim loại (lithium, canxi), giá nguyên liệu đổi theo thị trường. Giá chính thức được chốt trên báo giá bằng văn bản có thời hạn do HT VINA gửi vào lúc chốt đơn.</li>
       </ul>
       <p><strong>Khi nào giá gần mức thấp, khi nào gần mức cao của khoảng:</strong></p>
@@ -345,7 +355,8 @@ const schemaData = [
         <table class="match">
           <tbody>
             <tr><th scope="row">Giao trong ngày</th><td>Các khu công nghiệp dọc <strong>đường 5 cũ</strong> thuộc địa phận Hà Nội, Hưng Yên và Hải Phòng (ví dụ KCN Đài Tư, Phố Nối A, Nomura, Đình Vũ), nếu đơn được đặt <strong>trước 16h ngày làm việc</strong> và mã có sẵn ở kho.</td></tr>
-            <tr><th scope="row">Miễn phí vận chuyển</th><td><strong>80 km</strong> tính từ kho có hàng gần điểm giao nhất, không yêu cầu số lượng tối thiểu. Đơn từ <strong>3 phuy</strong> trở lên: mở rộng tới <strong>150 km</strong>. Đơn lớn ở xa hơn được xem xét miễn phí theo từng trường hợp; phí, nếu có, ghi rõ trên báo giá.</td></tr>
+            <tr><th scope="row">Đơn tối thiểu</th><td><strong>1 xô</strong> khi điểm giao cách kho gần nhất dưới 30 km, <strong>2 xô</strong> khi xa hơn 30 km.</td></tr>
+            <tr><th scope="row">Miễn phí vận chuyển</th><td><strong>80 km</strong> tính từ kho có hàng gần điểm giao nhất, với đơn đạt mức tối thiểu ở trên. Đơn từ <strong>3 phuy</strong> trở lên: mở rộng tới <strong>150 km</strong>. Đơn lớn ở xa hơn được xem xét miễn phí theo từng trường hợp; phí, nếu có, ghi rõ trên báo giá.</td></tr>
             <tr><th scope="row">Kho xuất hàng</th><td>Kho chính {ADDRESS_TEXT} (Hải Dương cũ). {KHO_GIAO_HANG.map((k) => `${k.name}: ${k.addressText}.`).join(' ')} Mỗi mã có thể chỉ có ở một vài kho, hãy hỏi kho gần bạn trước khi chốt đơn.</td></tr>
             <tr><th scope="row">Khi nhận hàng</th><td>Kiểm tra tên mỡ, độ đặc NLGI trên nhãn, khối lượng tịnh, số lượng, nắp và niêm phong; sai lệch ghi ngay trên phiếu giao hàng.</td></tr>
           </tbody>
@@ -537,7 +548,7 @@ const schemaData = [
     <section class="price-body" id="hoi-dap">
       <h2>Câu hỏi thường gặp về giá mỡ bôi trơn</h2>
       <h3>Giá trên bảng đã gồm VAT và cước vận chuyển chưa?</h3>
-      <p>Giá trên bảng <strong>chưa gồm VAT</strong>. Cước vận chuyển được miễn trong bán kính 80 km tính từ kho có hàng gần nhất, không yêu cầu số lượng tối thiểu; đơn từ 3 phuy được miễn phí tới 150 km.</p>
+      <p>Giá trên bảng <strong>chưa gồm VAT</strong>. Cước vận chuyển được miễn trong bán kính 80 km tính từ kho có hàng gần nhất, đơn từ 1 xô khi điểm giao cách kho gần nhất dưới 30 km, từ 2 xô khi xa hơn; đơn từ 3 phuy được miễn phí tới 150 km.</p>
       <h3>Nhà máy ở các KCN Hải Phòng đặt hàng bao lâu thì nhận được?</h3>
       <p>Với các KCN dọc đường 5 cũ, nếu mã có sẵn ở kho và đơn chốt trước 16h ngày làm việc, hàng được giao trong ngày. Các nơi khác chúng tôi hẹn ngày giao khi gửi báo giá.</p>
       <h3>Vì sao mỗi mã có một khoảng giá chứ không phải một con số?</h3>
@@ -807,6 +818,8 @@ const schemaData = [
   .bd-gia__cg { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: #0f766e; margin-left: 6px; }
   .bd-gia figcaption { font-size: .85rem; color: var(--color-text-light); margin-top: 8px; }
   @media (max-width: 640px) { .price-body .bd-gia li { grid-template-columns: 1fr 60px; gap: 2px 8px; } .bd-gia__ma { grid-column: 1 / -1; } }
+  .khach-mau { margin: 14px 0; padding: 12px 16px; border-left: 4px solid #d97706; background: #fffbeb; }
+  .khach-mau__nhan { color: #b91c1c; font-weight: 700; font-size: .85rem; }
   @media (max-width: 700px) {
     .nut-pdf { position: static; display: flex; justify-content: center; min-height: 44px; padding: 10px 18px; font-size: 1rem; border-radius: 0; box-shadow: none; }
     .nut-pdf svg { width: 20px; height: 20px; }
