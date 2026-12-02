@@ -16,7 +16,7 @@ import { bangGiaTuJson, giaSanPham } from '../lib/gia-json';
 import { timNhanSu, bylineLabel, personUrl, personRef, personSchema, displayName, credentialLine } from '../lib/nhan-su';
 import { traTieuChuan } from '../lib/tieu-chuan';
 import { tinhLuongDau, moTaMua, LIT_PHUY, LIT_XO } from '../lib/tinh-luong-dau';
-import { PROMO, PROMO_ACTIVE } from '../lib/promo';
+import { PROMO, promoConHan } from '../lib/promo';
 import { HIEU_LUC, CHUYEN_GIAO } from '../data/bao-gia-dau-thuy-luc';
 import DanhGiaGoogle from '../components/DanhGiaGoogle.astro';
 import { TAX_ID, DKKD, absUrl, LEGAL_SHORT, breadcrumbSchema, ORG_ID, BUSINESS, AREA_TEXT, KCN_NEAR, ADDRESS_TEXT, KHO_GIAO_HANG, LEGAL_NAME } from '../lib/site';
@@ -169,7 +169,7 @@ const [noiDia, ngoai] = nhomSoSanh;
 const iso11158 = traTieuChuan('ISO 11158');
 
 // Nguồn tin cho mục nhận định, đã đọc ngày 01/11/2026. Tin thay đổi nhanh: cập nhật cùng NGAY_NHAN_DINH.
-const NGAY_NHAN_DINH = '2026-11-15';
+const NGAY_NHAN_DINH = '2026-12-02';
 const TIN = {
   reuters: 'https://finance.yahoo.com/news/oil-rises-supply-concerns-houthis-022725347.html',
   vietnamPlus: 'https://www.vietnamplus.vn/gia-dau-the-gioi-len-muc-cao-nhat-6-thang-do-lo-ngai-tinh-hinh-my-iran-post1145330.vnp',
@@ -1061,7 +1061,7 @@ const schemaData = [
           <figcaption class="brent-chart__ghi-chu">Chấm đặc là giá chốt phiên, chấm rỗng là giá tham khảo trong ngày. Từ 30/11 là giá hợp đồng tháng 2/2027 nên lệch nhẹ so với các phiên trước. HT VINA vẽ từ các mức giá có nguồn, trục giá không bắt đầu từ 0. <a href={TIN.tradingEconomics} rel="noopener" data-track="click_brent_chart">Xem biểu đồ đầy đủ trên Trading Economics</a>.</figcaption>
         </figure>
         <blockquote class="market-note">
-          <p>Tuy giá xăng dầu nhiên liệu đã giảm trong những ngày gần đây nhưng hiện tại các sản phẩm liên quan tới dầu gốc vẫn giữ giá chưa giảm ngay do độ delay của sản xuất.</p>
+          <p>Giá dầu thủy lực tháng 12 có xu hướng đi ngang. Mặc dù giá dầu gốc nhóm II đã giảm, giá thành phẩm do các doanh nghiệp đầu mối tại Việt Nam phân phối vẫn chưa giảm đáng kể.</p>
           <footer>Nhận định chủ quan của {displayName(nguoiGia)}, {nguoiGia.role.toLowerCase()}, ngày {fmtNgay(NGAY_NHAN_DINH)}. Đây không phải dự báo chắc chắn.</footer>
         </blockquote>
         </details>
@@ -1090,7 +1090,7 @@ const schemaData = [
         <li><strong>Người viết:</strong> <a href={personUrl(nguoiGia)}>{displayName(nguoiGia)}</a>, {nguoiGia.role.toLowerCase()}. <strong>Người duyệt:</strong> <a href={personUrl(nguoiDuyet)}>{displayName(nguoiDuyet)}</a>, {nguoiDuyet.role.toLowerCase()} HT VINA. Giá và thông số đều qua người duyệt trước khi lên trang.</li>
         <li><strong>Giá:</strong> rà soát toàn bộ mỗi tuần một lần và cập nhật ngay trong ngày khi một mã bất kỳ đổi giá.{cauHinh.ngay_ra_soat && <> Lần rà soát gần nhất: <time datetime={cauHinh.ngay_ra_soat}>{fmtNgay(cauHinh.ngay_ra_soat)}</time>.</>} Thông số lấy theo TDS mới nhất của hãng.</li>
         <li><strong>Hiệu lực:</strong> giá trên trang để tham khảo tại thời điểm cập nhật. Giá chính thức và tồn kho thực tế được xác nhận khi bạn gửi <a href={FORM} data-sp="Dầu thủy lực 68">yêu cầu báo giá</a>; đơn hàng chỉ có hiệu lực khi nhân viên kinh doanh của {LEGAL_SHORT} xác nhận bằng văn bản.</li>
-        <li><strong>Giao hàng, thanh toán:</strong> xem <a href="/chinh-sach-giao-hang">chính sách giao hàng</a> và <a href="/chinh-sach-thanh-toan">chính sách thanh toán</a>.{PROMO_ACTIVE && <> Ưu đãi theo số lượng {PROMO.label} xem ở trang <a href={PROMO.path}>khuyến mại dầu thủy lực AW 68</a>.</>}</li>
+        <li><strong>Giao hàng, thanh toán:</strong> xem <a href="/chinh-sach-giao-hang">chính sách giao hàng</a> và <a href="/chinh-sach-thanh-toan">chính sách thanh toán</a>.{promoConHan() && <> Ưu đãi theo số lượng {PROMO.label} xem ở trang <a href={PROMO.path}>khuyến mại dầu thủy lực AW 68</a>.</>}</li>
         <li><strong>Báo sai sót:</strong> gọi hoặc nhắn Zalo <a href={`tel:${BUSINESS.phone}`} data-track="click_tel">{BUSINESS.phoneDisplay}</a>, email <a href={`mailto:${BUSINESS.email}`} data-track="click_email">{BUSINESS.email}</a>. Quy trình đầy đủ ở trang <a href="/quy-trinh-bien-tap">quy trình biên soạn nội dung</a>.</li>
       </ul>
     </section>

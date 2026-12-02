@@ -23,7 +23,7 @@ bang_gia:
     - { ten: "Castrol Vecton 15W-40 CK-4/E9", hang: "Castrol", cap: "SAE 15W-40", quy_cach: "Xô 18 L", nguon: "nhap-khau", trang: "castrol-vecton" }
     - { ten: "Castrol CRB Turbomax 15W-40 CK-4/E11", hang: "Castrol", cap: "SAE 15W-40", quy_cach: "Xô 18 L", nguon: "nhap-khau", trang: "castrol-crb-turbomax" }
 date: "2026-10-06"
-updated: "2026-11-20"
+updated: "2026-12-02"
 ---
 
 **Nhớt xe tải** (dầu động cơ diesel, nhớt máy dầu) dùng cho xe tải, xe đầu kéo, máy công trình và máy phát điện ở miền Bắc chủ yếu thuộc hai cấp độ nhớt **15W-40** và **20W-50**. Bảng dưới đây ghi khoảng giá của từng mã đang bán tại kho HT VINA theo phuy 200–209 L và can, xô 18 L, kèm giá quy đổi mỗi lít để bạn so các hãng với nhau cho dễ. Chọn mã nào thì dựa vào cấp API và cấp độ nhớt ghi trong tài liệu hướng dẫn sử dụng kèm theo xe hoặc máy; cách đọc hai thông số này nằm ngay sau bảng giá.
@@ -86,7 +86,7 @@ HT VINA giao **miễn phí trong bán kính 80 km** tính từ kho có hàng g�
 
 ### Giá nhớt xe tải 15W-40 một phuy khoảng bao nhiêu?
 
-Khoảng giá từng mã nằm ở [bảng giá đầu trang](#bang-gia), tính theo phuy 200–209 L và can, xô 18 L, chưa gồm VAT. Ở kỳ giá tháng 11/2026, phuy 15W-40 có khoảng giá từ 7.000.000 đ (TotalEnergies Rubia TIR 7400, phuy 200 L) đến 17.030.000 đ (Castrol Vecton, phuy 209 L). Giá chốt còn tùy số lượng và nơi giao, nên bạn gửi mã và số phuy để nhận báo giá chính xác.
+Khoảng giá từng mã nằm ở [bảng giá đầu trang](#bang-gia), tính theo phuy 200–209 L và can, xô 18 L, chưa gồm VAT. Ở kỳ giá tháng 12/2026, phuy 15W-40 có khoảng giá từ 7.000.000 đ (TotalEnergies Rubia TIR 7400, phuy 200 L) đến 17.030.000 đ (Castrol Vecton, phuy 209 L). Giá chốt còn tùy số lượng và nơi giao, nên bạn gửi mã và số phuy để nhận báo giá chính xác.
 
 ### Bao lâu thay nhớt xe tải một lần?
 
