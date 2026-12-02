@@ -30,9 +30,15 @@ interface Props {
   anCap?: boolean;
   /** Slug các trang sản phẩm có nút "Xem & tải TDS" (mở hộp thoại trên trang thay cho link tải; trang gọi tự dựng hộp thoại). */
   xemNhanh?: Set<string>;
+  /** Khóa hộp TDS theo từng dòng (khi một trang sản phẩm có nhiều độ đặc). Có truyền thì thay cho xemNhanh. */
+  khoaTds?: (r: DongGiaCongKhai) => string | undefined;
+  /** Có truyền thì mỗi dòng có ô tích và cuối bảng có nút so sánh. Trang gọi phải đặt <SoSanhDau />. */
+  soSanh?: boolean;
+  /** Chữ trên nút so sánh, trang mỡ truyền "So sánh các mã mỡ đã chọn". */
+  nutSoSanh?: string;
 }
 
-const { rows, activePages, category, gomVat, tds, khoCuaDong, hetHang, boLoc, gon, nhanPhuy = 'Phuy 200–209 L', nhanXo = 'Xô 18–20 L', hrefSp, anCap, xemNhanh } = Astro.props;
+const { rows, activePages, category, gomVat, tds, khoCuaDong, hetHang, boLoc, gon, nhanPhuy = 'Phuy 200–209 L', nhanXo = 'Xô 18–20 L', hrefSp, anCap, xemNhanh, khoaTds, soSanh, nutSoSanh = 'So sánh các mã dầu đã chọn' } = Astro.props;
 const linkSp = (r: DongGiaCongKhai) => hrefSp ? hrefSp(r) : (r.trang && activePages.has(r.trang) ? `/${category}/${r.trang}` : undefined);
 // Link PDF ghi là tải về; link trang web của hãng ghi là xem, không hứa có file.
 const laPdf = (u: string) => /\.pdf($|\?)|docFormat=PDF/i.test(u);
@@ -58,6 +64,8 @@ const nutLoc = [
 ---
 
 <div class="bang-gia-box">
+{/* Không có JS thì không so sánh được nên ô tích và nút không hiện. */}
+{soSanh && <script is:inline>document.currentScript.parentElement.classList.add('co-ss');</script>}
 {boLoc && (
   <>
     <div class="bo-loc" role="group" aria-label="Lọc bảng giá" hidden>
@@ -94,11 +102,16 @@ const nutLoc = [
                   ? <a href={linkSp(r)}>{r.ten}</a>
                   : <span>{r.ten}</span>}
                 <small>{r.hang} · {NGUON[r.nguon]}</small>
-                {tds && r.trang && (tds[r.trang]
+                {khoaTds?.(r)
+                  ? <button type="button" class="tds-link tds-nhanh" data-tds-sp={khoaTds(r)} aria-haspopup="dialog">{tds?.[r.trang ?? '']?.startsWith('/') ? 'Xem & tải TDS' : 'Xem TDS'}</button>
+                  : tds && r.trang && (tds[r.trang]
                   ? (xemNhanh?.has(r.trang)
                     ? <button type="button" class="tds-link tds-nhanh" data-tds-sp={r.trang} aria-haspopup="dialog">Xem &amp; tải TDS</button>
                     : <a href={tds[r.trang]} class="tds-link" target="_blank" rel="noopener" data-track="download_tds">{laPdf(tds[r.trang]!) ? 'Tải TDS' : 'Xem TDS'}</a>)
                   : <small class="muted">{gon ? 'Chưa có TDS' : 'Chưa có TDS của hãng'}</small>)}
+                {soSanh && (
+                  <label class="ss-tich"><input type="checkbox" data-so-sanh={r.ten} autocomplete="off" aria-label={`Chọn ${r.ten} để so sánh`} />So sánh</label>
+                )}
               </td>
               <td data-label="Quy cách" class="nowrap">{r.quy_cach}</td>
               <td data-label="Khoảng giá" class="num">
@@ -124,6 +137,14 @@ const nutLoc = [
     </div>
   </section>
 ))}
+
+{soSanh && (
+  <div class="ss-thanh">
+    <span data-ss-dem role="status">Tích từ 2 mã trở lên để so sánh</span>
+    <button type="button" class="ss-thanh__xoa" data-ss-xoa hidden>Bỏ chọn</button>
+    <button type="button" class="ss-thanh__mo" data-ss-mo disabled>{nutSoSanh}</button>
+  </div>
+)}
 </div>
 
 <script>
@@ -188,6 +209,29 @@ const nutLoc = [
     .price-table td[data-label]:not([data-label="Sản phẩm"])::before { content: attr(data-label) ": "; color: var(--color-text-light); font-size: 0.85rem; }
     .price-table .act { width: auto; padding-top: 8px; }
     .btn-row { display: block; text-align: center; }
+  }
+
+  /* Ô tích và nút so sánh */
+  .ss-tich, .ss-thanh { display: none; }
+  .co-ss .ss-tich { display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 0 6px; padding: 1px 9px; border: 1px solid #94a3b8; border-radius: 999px; font-size: 0.8rem; white-space: nowrap; cursor: pointer; vertical-align: middle; }
+  .ss-tich input { width: 16px; height: 16px; margin: 0; accent-color: #c2410c; cursor: pointer; }
+  .ss-tich:has(:checked) { border-color: #c2410c; background: #fff7ed; font-weight: 600; }
+  .price-table tr:has(.ss-tich :checked) { background: #fffaf5; }
+  .co-ss .ss-thanh { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; margin: -16px 0 24px; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; font-size: 0.92rem; }
+  .ss-thanh [data-ss-dem] { margin-right: auto; }
+  .ss-thanh--co { position: sticky; bottom: 8px; z-index: 5; box-shadow: 0 4px 16px rgba(15, 23, 42, .18); }
+  .ss-thanh button { min-height: 44px; padding: 8px 16px; border-radius: 6px; font: inherit; font-weight: 700; cursor: pointer; }
+  .ss-thanh__mo { border: 1px solid #c2410c; background: #c2410c; color: #fff; }
+  .ss-thanh__mo:disabled { border-color: #cbd5e1; background: #e2e8f0; color: #475569; cursor: not-allowed; }
+  .ss-thanh__xoa { border: 0; background: none; color: var(--color-primary); text-decoration: underline; }
+  .ss-thanh__xoa[hidden] { display: none; }
+  @media (max-width: 1000px) { .ss-thanh--co { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); } }
+  @media (max-width: 700px) {
+    .co-ss .ss-tich { position: absolute; top: -6px; right: -6px; min-height: 36px; margin: 0; padding: 0 10px; background: #fff; }
+    .co-ss .price-table td[data-label="Sản phẩm"] { position: relative; }
+    .co-ss .price-table td[data-label="Sản phẩm"] > :first-child { margin-right: 108px; min-height: 32px; }
+    .ss-tich input { width: 20px; height: 20px; }
+    .ss-thanh__mo { flex: 1 0 100%; }
   }
 
   /* Dạng gọn */

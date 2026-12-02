@@ -2,22 +2,21 @@
 // Trang báo giá mỡ bôi trơn, mỡ bò. Phát hành 10/11/2026 (thay bản 09/11), nội dung từ bản nháp bannhap04 của chủ site.
 // Giá đọc từ gia-cong-khai.json; trạng thái duyệt và kỳ hiệu lực ở src/data/bao-gia-mo-boi-tron.ts.
 import Layout from '../layouts/Layout.astro';
-import NoiDungBai from '../components/NoiDungBai.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import QuoteCta from '../components/QuoteCta.astro';
 import QuoteForm from '../components/QuoteForm.astro';
-import CachVietBai from '../components/CachVietBai.astro';
-import ChinhSachGiaKho from '../components/ChinhSachGiaKho.astro';
-import ThongTinDoanhNghiep from '../components/ThongTinDoanhNghiep.astro';
+import HopTds from '../components/HopTds.astro';
+import SoSanhDau from '../components/SoSanhDau.astro';
+import { COT_MO, dsSoSanhMo, tdsNhanhMo, khoaTdsMo, dsChonMo } from '../lib/so-sanh-mo';
 import PriceTable from '../components/PriceTable.astro';
 import DanhGiaGoogle from '../components/DanhGiaGoogle.astro';
 import { getActiveProducts } from '../lib/content';
 import { fmtNgay, fmtVnd, fmtKhoang } from '../lib/gia-tinh';
 import type { DongGiaCongKhai } from '../lib/gia';
 import { bangGiaTuJson } from '../lib/gia-json';
-import { timNhanSu, bylineLabel, personUrl, personRef, personSchema } from '../lib/nhan-su';
+import { timNhanSu, bylineLabel, personUrl, personRef, personSchema, displayName } from '../lib/nhan-su';
 import { AN_DONG, KG_QUY_CACH, GIA_DA_DUYET, HIEU_LUC } from '../data/bao-gia-mo-boi-tron';
-import { absUrl, breadcrumbSchema, ORG_ID, BUSINESS, ADDRESS_TEXT, KHO_GIAO_HANG, LEGAL_NAME, LEGAL_SHORT } from '../lib/site';
+import { absUrl, breadcrumbSchema, ORG_ID, BUSINESS, TAX_ID, DKKD, ADDRESS_TEXT, KHO_GIAO_HANG, LEGAL_NAME, LEGAL_SHORT } from '../lib/site';
 
 const pagePath = '/bao-gia-mo-boi-tron';
 const HUB = '/mo-boi-tron-cong-nghiep';
@@ -66,6 +65,19 @@ const rows: DongGiaCongKhai[] = [...nhiet.rows, ...thuong.rows]
     };
   });
 const hrefSp = (r: DongGiaCongKhai) => (r.trang && activePages.has(r.trang) ? `/${danhMucCua[r.trang]}/${r.trang}` : undefined);
+
+// 02/12/2026 (nháp 8, theo trang báo giá dầu thủy lực): hộp TDS trên trang, so sánh mã đã tích, công cụ chọn mỡ, ví dụ chi phí.
+const tdsNhanh = tdsNhanhMo(rows, sanPham);
+const khoaTds = (r: DongGiaCongKhai) => (tdsNhanh[khoaTdsMo(r)] ? khoaTdsMo(r) : undefined);
+const dsSS = dsSoSanhMo(rows, sanPham);
+const DS_CHON = dsChonMo(rows, sanPham, kgTrongTen);
+const CAP_CHON = [...new Set(DS_CHON.flatMap((m) => m.nlgi.split(', ')))].sort();
+const vdPhuy = rows.find((r) => r.ten === 'VHP Caxilium Grease No2' && /phuy/i.test(r.quy_cach));
+const vdXo = rows.find((r) => r.ten === 'VHP MP Grease L3' && r.quy_cach === 'Xô 17 kg');
+const VD = vdPhuy && vdXo ? [{ r: vdPhuy, n: 2, dv: 'phuy' }, { r: vdXo, n: 5, dv: 'xô' }] : null;
+const tien = (a: number, b: number) => `${fmtKhoang(a, b)} đ`;
+const soNamHoatDong = Math.floor((Date.now() - Date.parse(DKKD.lanDau)) / 31557600000);
+const DAUTHAU_URL = 'https://dauthau.net/vi/dn/DAUCONGNGHIEPHP/';
 
 type Khoang = { thap: number; cao: number; kgThap: number; kgCao: number };
 const khoang = (xs: DongGiaCongKhai[]): Khoang | null => xs.length ? {
@@ -156,7 +168,7 @@ const schemaData = [
   <div class="container price-page">
     <Breadcrumbs items={crumbs} />
 
-    <NoiDungBai articleId={ARTICLE_ID}>
+    {/* Nháp 8: bỏ NoiDungBai, trang chỉ còn 1 khối Article. */}
     <header class="price-hero">
       <h1>{title}</h1>
       <p class="dong-duyet">
@@ -164,8 +176,14 @@ const schemaData = [
       </p>
       <figure class="anh-bao-gia" id="top-bao-gia">
         <p class="anh-bao-gia__goi-y" aria-hidden="true">Vuốt ngang để xem hết bảng, chạm vào ảnh để phóng to.</p>
+        <div class="anh-bao-gia__vung">
         <div class="anh-bao-gia__khung"><a href={IMAGE} target="_blank" rel="noopener"><img src={IMAGE} srcset={`${IMAGE.replace('.webp', '-800.webp')} 800w, ${IMAGE} ${IMAGE_W}w`} sizes="(max-width: 700px) 680px, 820px" alt={IMAGE_ALT} width={IMAGE_W} height={IMAGE_H} loading="eager" fetchpriority="high" decoding="async" /></a></div>
-        <figcaption>Báo giá mỡ bôi trơn bằng văn bản do HT VINA lập ngày <time datetime={IMAGE_NGAY}>01/12/2026</time>, giá chưa VAT, có dấu công ty và chữ ký giám đốc. Bấm vào ảnh để xem cỡ lớn hoặc <a href={PDF_BAO_GIA} download>tải bản PDF</a>.</figcaption>
+        <a class="nut-pdf" href={PDF_BAO_GIA} download="bao-gia-mo-boi-tron-HT-VINA-thang-12-2026.pdf" data-track="download_quote_pdf">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>
+          <span>Tải báo giá PDF <span class="nut-pdf__ghi">tháng 12/2026 · 1,7 MB</span></span>
+        </a>
+        </div>
+        <figcaption>Báo giá mỡ bôi trơn bằng văn bản do HT VINA lập ngày <time datetime={IMAGE_NGAY}>01/12/2026</time>, giá chưa VAT, có dấu công ty và chữ ký giám đốc. Bấm vào ảnh để xem cỡ lớn.</figcaption>
       </figure>
 
       <div class="summary">
@@ -179,21 +197,66 @@ const schemaData = [
         </ul>
       </div>
       <nav class="muc-luc" aria-label="Mục lục">
-        <a href="#cach-lap-gia">1. Cách lập giá</a>
-        <a href="#bang-gia">2. Bảng giá</a>
-        <a href="#chua-gom">3. Chưa gồm</a>
-        <a href="#giao-hang">4. Giao hàng</a>
-        <a href="#vi-sao-chenh">5. Vì sao chênh</a>
-        <a href="#phuy-hay-xo">6. Phuy hay xô</a>
-        <a href="#doc-thong-so">7. Đọc thông số</a>
-        <a href="#dat-hang">8. Đặt hàng</a>
-        <a href="#hoi-dap">9. Hỏi đáp</a>
-        <a href="#thong-tin-doanh-nghiep">10. Liên hệ</a>
+        <a href="#bang-gia">Bảng giá</a>
+        <a href="#cach-lap-gia">Cách lập giá</a>
+        <a href="#chua-gom">Chưa gồm</a>
+        <a href="#giao-hang">Giao hàng</a>
+        <a href="#vi-sao-chenh">Vì sao chênh</a>
+        <a href="#phuy-hay-xo">Phuy hay xô</a>
+        <a href="#chon-mo">Công cụ chọn mỡ</a>
+        <a href="#doc-thong-so">Đọc thông số</a>
+        <a href="#dat-hang">Đặt hàng</a>
+        <a href="#hoi-dap">Hỏi đáp</a>
+        <a href="#thong-tin-doanh-nghiep">Liên hệ</a>
       </nav>
     </header>
 
+    <section class="price-body" id="bang-gia">
+      <h2>Bảng giá mỡ bôi trơn theo độ đặc NLGI</h2>
+      <p>Độ đặc NLGI (còn gọi là độ sệt) cho biết mỡ mềm hay cứng, từ 000 (gần như lỏng) tới 6 (rất cứng), xếp theo độ xuyên kim đo bằng phương pháp <a href="https://www.astm.org/Standards/D217.htm" target="_blank" rel="noopener">ASTM D217</a>. Vòng bi và gối đỡ trong nhà xưởng dùng nhiều nhất là mỡ có độ đặc <strong>NLGI 2</strong> và <strong>NLGI 3</strong>. Bảng dưới xếp từ mềm đến cứng; bấm nút lọc để chỉ xem phuy, xô, hàng nhập khẩu hoặc trong nước. Bấm "Xem TDS" để xem thông số ngay trên trang. Tích ô "So sánh" ở từ 2 mã trở lên để đặt giá mỗi kg và thông số cạnh nhau.</p>
+      <p class="chu-thich-kho"><strong>Cột Tình trạng:</strong> <span class="ck ck--co">Có sẵn</span> = hàng có trong hệ thống kho HT VINA, không phải số tồn trực tiếp, gọi để xác nhận kho và số lượng. <span class="ck ck--dat">Nhận đặt</span> = mã không có trong bảng, đặt theo đơn.</p>
+      <PriceTable rows={rows} {activePages} category="mo-boi-tron-cong-nghiep" gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} {hrefSp} {khoaTds} khoCuaDong={() => []} nhanPhuy="Phuy 180 kg" nhanXo="Xô 15–18 kg" boLoc gon soSanh nutSoSanh="So sánh các mã mỡ đã chọn" />
+      <ul class="notes">
+        <li>Cột "Quy đổi" là giá cả gói chia cho khối lượng tịnh ghi trên bao bì, làm tròn tới trăm đồng. Thùng 30 ống 400 g được tính là 12 kg.</li>
+        <li>NLGI 2 thường dùng cho vòng bi, moay-ơ, gối đỡ; NLGI 3 cho vòng bi trục đứng, chỗ rung lắc; T3 (loại riêng của Sinopec, giữa NLGI 3 và 4) và NLGI 4 cho vòng bi quay chậm, chỗ cần mỡ ít chảy.</li>
+        <li>Mã ghi "NLGI 2, 3" có cùng khoảng giá cho hai độ đặc. Khi hỏi giá, hãy ghi rõ độ đặc cần mua.</li>
+        <li>Mã không có trong bảng vẫn có thể nhận đặt: gửi tên mỡ đang dùng, chúng tôi báo giá mã đó hoặc mã có thông số tương đương.</li>
+      </ul>
+      <details class="gui-yeu-cau" id="gui-yeu-cau">
+        <summary>
+          <span class="gui-yeu-cau__tieu-de">Gửi yêu cầu báo giá mỡ bôi trơn</span>
+          <span class="gui-yeu-cau__goi-y">Điền mã, quy cách và số lượng. Doanh nghiệp cần chiết khấu thì ghi thêm sản lượng mỗi tháng, số điểm giao và thời hạn thanh toán.</span>
+          <span class="gui-yeu-cau__nut" aria-hidden="true"><span class="mo">Mở mẫu gửi yêu cầu ▾</span><span class="dong">Thu gọn ▴</span></span>
+        </summary>
+        <p>Bấm "Báo giá" ở dòng nào trong bảng, mã đó được điền sẵn vào form dưới đây; bấm thêm dòng khác để hỏi nhiều mã một lần. Ghi rõ độ đặc NLGI và số xô, phuy cần mua. Nhân viên kinh doanh gọi lại hoặc nhắn Zalo trong giờ làm việc.</p>
+        <p>Cần chiết khấu hoặc chính sách giá riêng, gửi kèm các ý sau:</p>
+        <ul class="gui-yeu-cau__kem">
+          <li>Mã mỡ và sản lượng dự kiến mỗi tháng hoặc mỗi quý.</li>
+          <li>Số điểm giao và lịch giao mong muốn.</li>
+          <li>Thời hạn thanh toán đề nghị, tên công ty và mã số thuế.</li>
+        </ul>
+        <QuoteForm />
+        <div class="discount__actions">
+          <a href={`tel:${BUSINESS.phone}`} class="btn-secondary" data-track="click_tel">Gọi {BUSINESS.phoneDisplay}</a>
+          <a href={BUSINESS.zaloUrl} class="btn-secondary" target="_blank" rel="noopener" data-track="click_zalo">Zalo</a>
+        </div>
+      </details>
+      <div class="ghi-chu-nhiet">
+        <p><strong>Về mỡ chịu nhiệt:</strong> chúng tôi chỉ gọi một mã là mỡ chịu nhiệt khi TDS ghi chất làm đặc loại phức hợp (complex), polyurea hoặc bentonite <strong>và</strong> nhiệt độ nhỏ giọt từ 230 °C trở lên. Trong bảng hiện chỉ có <a href="/mo-chiu-nhiet/shell-gadus-s3-v220c-2">Shell Gadus S3 V220C 2</a> đạt (lithium complex, nhỏ giọt 240 °C). Cách chọn theo nhiệt độ vỏ ổ xem ở trang <a href={HUB_NHIET}>mỡ chịu nhiệt</a>.</p>
+      </div>
+      <h3 id="anh-kho-t12">Mỡ bôi trơn trong kho tháng 12/2026</h3>
+      <figure class="anh-kho-t12">
+        <div class="anh-kho-t12__luoi">
+          {ANH_MO_T12.map((a) => (
+            <a href={a.src} target="_blank" rel="noopener"><img src={a.src} srcset={`${a.src.replace('.webp', '-600.webp')} 600w, ${a.src} ${a.width}w`} sizes="(max-width: 700px) 100vw, 280px" alt={a.alt} width={a.width} height={a.height} loading="lazy" decoding="async" /></a>
+          ))}
+        </div>
+        <figcaption>Ảnh chụp tại kho HT VINA tháng 12/2026: xô mỡ VHP Licas Grease No2 17 kg, góc kho có xô mỡ Licas và VHP, phuy mỡ VHP được xếp lên xe giao hàng ngày 01/12/2026. Bấm vào ảnh để xem cỡ lớn.</figcaption>
+      </figure>
+    </section>
+
     <section class="price-body" id="cach-lap-gia">
-      <h2>1. Cách lập giá và điều kiện áp dụng</h2>
+      <h2>Cách lập giá và điều kiện áp dụng</h2>
       <div class="minh-bach" data-nosnippet>
         <p><strong>Minh bạch thương mại.</strong> Bảng giá và bài viết này do HT VINA lập với mục đích thương mại: cung cấp thông tin kỹ thuật tham khảo và chào giá trực tiếp từ kho của chính chúng tôi. Nội dung phản ánh mức giá tại kho HT VINA, <strong>không phải bảng khảo sát giá trung lập của một tổ chức độc lập</strong>. Chúng tôi công khai nguồn hàng, chứng từ CO/CQ và cách tính giá để bạn tự đối chiếu trước khi quyết định.</p>
       </div>
@@ -217,41 +280,8 @@ const schemaData = [
       </div>
     </section>
 
-    <section class="price-body" id="bang-gia">
-      <h2>2. Bảng giá mỡ bôi trơn theo độ đặc NLGI</h2>
-      <p>Độ đặc NLGI (còn gọi là độ sệt) cho biết mỡ mềm hay cứng, từ 000 (gần như lỏng) tới 6 (rất cứng), xếp theo độ xuyên kim đo bằng phương pháp <a href="https://www.astm.org/Standards/D217.htm" target="_blank" rel="noopener">ASTM D217</a>. Vòng bi và gối đỡ trong nhà xưởng dùng nhiều nhất là mỡ có độ đặc <strong>NLGI 2</strong> và <strong>NLGI 3</strong>. Bảng dưới xếp từ mềm đến cứng; bấm nút lọc để chỉ xem phuy, xô, hàng nhập khẩu hoặc trong nước. Bấm tên mã để xem thông số, bấm "Tải TDS" hoặc "Xem TDS" để mở bảng thông số kỹ thuật của hãng.</p>
-      <PriceTable rows={rows} {activePages} category="mo-boi-tron-cong-nghiep" gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} {hrefSp} nhanPhuy="Phuy 180 kg" nhanXo="Xô 15–18 kg" boLoc gon />
-      <ul class="notes">
-        <li>Cột "Quy đổi" là giá cả gói chia cho khối lượng tịnh ghi trên bao bì, làm tròn tới trăm đồng. Thùng 30 ống 400 g được tính là 12 kg.</li>
-        <li>NLGI 2 thường dùng cho vòng bi, moay-ơ, gối đỡ; NLGI 3 cho vòng bi trục đứng, chỗ rung lắc; T3 (loại riêng của Sinopec, giữa NLGI 3 và 4) và NLGI 4 cho vòng bi quay chậm, chỗ cần mỡ ít chảy.</li>
-        <li>Mã ghi "NLGI 2, 3" có cùng khoảng giá cho hai độ đặc. Khi hỏi giá, hãy ghi rõ độ đặc cần mua.</li>
-        <li>Mã không có trong bảng vẫn có thể nhận đặt: gửi tên mỡ đang dùng, chúng tôi báo giá mã đó hoặc mã có thông số tương đương.</li>
-      </ul>
-      <details class="gui-yeu-cau" id="gui-yeu-cau">
-        <summary>
-          <span class="gui-yeu-cau__tieu-de">Gửi yêu cầu báo giá mỡ bôi trơn</span>
-          <span class="gui-yeu-cau__goi-y">Điền mã, quy cách và số lượng, nhân viên kinh doanh gọi lại trong giờ làm việc.</span>
-          <span class="gui-yeu-cau__nut" aria-hidden="true"><span class="mo">Mở mẫu gửi yêu cầu ▾</span><span class="dong">Thu gọn ▴</span></span>
-        </summary>
-        <p>Bấm "Báo giá" ở dòng nào trong bảng, mã đó được điền sẵn vào form dưới đây; bấm thêm dòng khác để hỏi nhiều mã một lần. Ghi rõ độ đặc NLGI và số xô, phuy cần mua.</p>
-        <QuoteForm />
-      </details>
-      <div class="ghi-chu-nhiet">
-        <p><strong>Về mỡ chịu nhiệt:</strong> chúng tôi chỉ gọi một mã là mỡ chịu nhiệt khi TDS ghi chất làm đặc loại phức hợp (complex), polyurea hoặc bentonite <strong>và</strong> nhiệt độ nhỏ giọt từ 230 °C trở lên. Trong bảng hiện chỉ có <a href="/mo-chiu-nhiet/shell-gadus-s3-v220c-2">Shell Gadus S3 V220C 2</a> đạt (lithium complex, nhỏ giọt 240 °C). Cách chọn theo nhiệt độ vỏ ổ xem ở trang <a href={HUB_NHIET}>mỡ chịu nhiệt</a>.</p>
-      </div>
-      <h3 id="anh-kho-t12">Mỡ bôi trơn trong kho tháng 12/2026</h3>
-      <figure class="anh-kho-t12">
-        <div class="anh-kho-t12__luoi">
-          {ANH_MO_T12.map((a) => (
-            <a href={a.src} target="_blank" rel="noopener"><img src={a.src} srcset={`${a.src.replace('.webp', '-600.webp')} 600w, ${a.src} ${a.width}w`} sizes="(max-width: 700px) 100vw, 280px" alt={a.alt} width={a.width} height={a.height} loading="lazy" decoding="async" /></a>
-          ))}
-        </div>
-        <figcaption>Ảnh chụp tại kho HT VINA tháng 12/2026: xô mỡ VHP Licas Grease No2 17 kg, góc kho có xô mỡ Licas và VHP, phuy mỡ VHP được xếp lên xe giao hàng ngày 01/12/2026. Bấm vào ảnh để xem cỡ lớn.</figcaption>
-      </figure>
-    </section>
-
     <section class="price-body" id="chua-gom">
-      <h2>3. Những khoản chưa gồm trong bảng giá</h2>
+      <h2>Những khoản chưa gồm trong bảng giá</h2>
       <p>Để bộ phận mua hàng lập dự toán sát hơn, xin lưu ý các khoản dưới đây. Khoản nào phát sinh sẽ được ghi rõ trên báo giá chính thức trước khi bạn xác nhận đơn.</p>
       <div class="table-wrap">
         <table class="match">
@@ -269,7 +299,7 @@ const schemaData = [
     </section>
 
     <section class="price-body" id="giao-hang">
-      <h2>4. Giao nhận và vận chuyển</h2>
+      <h2>Giao nhận và vận chuyển</h2>
       <div class="table-wrap">
         <table class="match">
           <tbody>
@@ -284,8 +314,28 @@ const schemaData = [
       <DanhGiaGoogle level={3} heading="Khách hàng nói gì về giao hàng và chất lượng (đánh giá trên Google)" chuDe={['mo', 'giao-hang', 'phuc-vu', 'chat-luong']} moTaNhom="nói về mỡ bôi trơn, tốc độ phục vụ và chất lượng hàng" />
     </section>
 
+    {VD && (
+      <section class="price-body">
+        <div class="vd-don" id="vi-du-chi-phi">
+          <h2>Ví dụ tính chi phí một đơn mỡ bôi trơn</h2>
+          <p>Ví dụ minh họa với số lượng giả định, tính theo bảng giá tháng 12/2026, giao trong 80 km kể từ kho có hàng.</p>
+          <div class="table-wrap">
+            <table class="match">
+              <thead><tr><th scope="col">Hạng mục</th><th scope="col">Số lượng</th><th scope="col">Đơn giá ({vat})</th><th scope="col">Thành tiền</th></tr></thead>
+              <tbody>
+                {VD.map(({ r, n, dv }) => <tr><td>{r.ten}, {r.quy_cach.toLowerCase()}</td><td>{n} {dv}</td><td>{tien(r.thap!, r.cao!)}</td><td>{tien(r.thap! * n, r.cao! * n)}</td></tr>)}
+                <tr><td>Vận chuyển</td><td>1 chuyến</td><td>Miễn phí</td><td>0 đ</td></tr>
+                <tr class="vd-don__tong"><th scope="row" colspan="3">Tổng tiền hàng ({vat})</th><td>{tien(VD.reduce((t, x) => t + x.r.thap! * x.n, 0), VD.reduce((t, x) => t + x.r.cao! * x.n, 0))}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">Thuế VAT ghi riêng trên hóa đơn điện tử. Con số chốt nằm trong báo giá bằng văn bản gửi cho đơn hàng.</p>
+        </div>
+      </section>
+    )}
+
     <section class="price-body" id="vi-sao-chenh">
-      <h2>5. Vì sao giá mỡ bôi trơn chênh nhau gần sáu lần?</h2>
+      <h2>Vì sao giá mỡ bôi trơn chênh nhau gần sáu lần?</h2>
       <p>Nhìn vào cột quy đổi, giá đi từ <strong>{nghin(tatCa.kgThap)} đ/kg</strong> (PVOIL phuy) tới <strong>{nghin(tatCa.kgCao)} đ/kg</strong> (Shell Gadus S2 xô), chênh khoảng 5,8 lần. Chênh lệch này đến từ ba yếu tố.</p>
 
       <h3>Thương hiệu quốc tế và chi phí nhập khẩu</h3>
@@ -307,7 +357,7 @@ const schemaData = [
     </section>
 
     <section class="price-body" id="phuy-hay-xo">
-      <h2>6. Mua phuy 180 kg hay xô 17 kg: tính dòng tiền và kỹ thuật</h2>
+      <h2>Mua phuy 180 kg hay xô 17 kg: tính dòng tiền và kỹ thuật</h2>
       <p>Nhiều quản đốc xưởng chọn mua xô vì số tiền bỏ ra mỗi lần ít hơn. Nhưng tính trên tổng chi phí cả năm, quy cách đóng gói có thể tạo ra khoản chênh đáng kể, tùy hãng:</p>
       <div class="table-wrap">
         <table class="match">
@@ -356,8 +406,27 @@ const schemaData = [
       <p class="small">Lượng mỡ cho mỗi vị trí và chu kỳ tra xem ở mục <a href={`${HUB}#tra-mo`}>tra mỡ bao nhiêu và bao lâu một lần</a>.</p>
     </section>
 
+    <section class="price-body" id="chon-mo">
+      <h2>Chọn mỡ nào và nên mua bao nhiêu?</h2>
+      <p>Nhập nhiệt độ vỏ ổ, độ đặc hướng dẫn sử dụng của máy yêu cầu và lượng mỡ dùng mỗi tháng. Công cụ chỉ gợi ý mã có nhiệt độ làm việc trên TDS cao hơn nhiệt độ vỏ ổ ít nhất 20 °C, xếp từ đơn hàng ít tiền nhất.</p>
+      <form class="calc" id="chon-mo-form" autocomplete="off" onsubmit="return false">
+        <div class="calc__grid">
+          <label>Nhiệt độ đo trên vỏ ổ (°C)<input type="number" name="nhiet" min="0" max="200" inputmode="numeric" value="80" /></label>
+          <label>Độ đặc NLGI máy yêu cầu<select name="nlgi">{CAP_CHON.map((c) => <option value={c} selected={c === '3'}>{c === 'T3' ? 'T3 (giữa 3 và 4)' : `NLGI ${c}`}</option>)}</select></label>
+          <label>Lượng mỡ cả xưởng dùng mỗi tháng (kg)<input type="number" name="kgThang" min="1" inputmode="decimal" value="20" /></label>
+          <label>Cần đủ dùng trong (tháng)<input type="number" name="thang" min="1" max="24" step="1" inputmode="numeric" value="3" /></label>
+        </div>
+        <div class="calc__result" aria-live="polite">
+          <p>Tổng cần: <strong id="cm-tong">60 kg</strong></p>
+          <div class="goi-y"><p class="goi-y__tieu-de">Mã gợi ý</p><p class="small" id="cm-ly-do"></p><ol id="cm-ds"></ol></div>
+        </div>
+        <p class="small">Công cụ chưa xét tải va đập, nước và loại mỡ cũ trong ổ. Máy tải nặng cần mỡ chịu cực áp (EP), hoặc sắp đổi loại mỡ, hãy đọc mục dưới và hỏi chúng tôi trước khi mua. PVOIL PV Grease và Lithium L00, L0 không có trong gợi ý vì hãng không công bố nhiệt độ làm việc.</p>
+      </form>
+      <script type="application/json" id="du-lieu-chon-mo" set:html={JSON.stringify(DS_CHON).replace(/</g, '\\u003c')} />
+    </section>
+
     <section class="price-body" id="doc-thong-so">
-      <h2>7. Đọc thông số kỹ thuật khi xem báo giá</h2>
+      <h2>Đọc thông số kỹ thuật khi xem báo giá</h2>
       <p>Để bảng giá thành công cụ chọn mỡ đúng, bộ phận mua hàng nên đối chiếu ba thông số sau trước khi chốt mã:</p>
       <ol class="steps">
         <li>
@@ -377,7 +446,7 @@ const schemaData = [
     </section>
 
     <section class="price-body" id="dat-hang">
-      <h2>8. Quy trình đặt hàng tại HT VINA</h2>
+      <h2>Quy trình đặt hàng tại HT VINA</h2>
       <p>Mọi bước đều liên hệ qua số <a href={`tel:${BUSINESS.phone}`} data-track="click_tel">{BUSINESS.phoneDisplay}</a> (gọi hoặc Zalo) và email <a href={`mailto:${BUSINESS.email}`} data-track="click_email">{BUSINESS.email}</a>.</p>
       <ol class="steps">
         {quyTrinh.map((b) => (
@@ -392,13 +461,13 @@ const schemaData = [
     </section>
 
     <section class="price-body" id="hoi-dap">
-      <h2>9. Câu hỏi thường gặp về giá mỡ bôi trơn</h2>
+      <h2>Câu hỏi thường gặp về giá mỡ bôi trơn</h2>
       <h3>Giá trên bảng đã gồm VAT và cước vận chuyển chưa?</h3>
       <p>Giá trên bảng <strong>chưa gồm VAT</strong>. Cước vận chuyển được miễn trong bán kính 80 km tính từ kho có hàng gần nhất, không yêu cầu số lượng tối thiểu; đơn từ 3 phuy được miễn phí tới 150 km.</p>
       <h3>Nhà máy ở các KCN Hải Phòng đặt hàng bao lâu thì nhận được?</h3>
       <p>Với các KCN dọc đường 5 cũ, nếu mã có sẵn ở kho và đơn chốt trước 16h ngày làm việc, hàng được giao trong ngày. Các nơi khác chúng tôi hẹn ngày giao khi gửi báo giá.</p>
       <h3>Vì sao mỗi mã có một khoảng giá chứ không phải một con số?</h3>
-      <p>Giá chốt cho từng đơn phụ thuộc số lượng, nơi giao, thời hạn thanh toán và lô hàng (xem bảng ở mục 1). Mỡ nhập khẩu còn chịu ảnh hưởng của tỷ giá và cước vận chuyển quốc tế. Khoảng giá của Sinopec hẹp hơn các mã khác (khoảng 3–8%) vì do giám đốc chốt riêng. Giá chính xác được xác nhận trên báo giá văn bản vào ngày đặt hàng.</p>
+      <p>Giá chốt cho từng đơn phụ thuộc số lượng, nơi giao, thời hạn thanh toán và lô hàng (xem <a href="#cach-lap-gia">khi nào giá gần mức thấp, mức cao</a>). Mỡ nhập khẩu còn chịu ảnh hưởng của tỷ giá và cước vận chuyển quốc tế. Khoảng giá của Sinopec hẹp hơn các mã khác (khoảng 3–8%) vì do giám đốc chốt riêng. Giá chính xác được xác nhận trên báo giá văn bản vào ngày đặt hàng.</p>
       <h3>Mỡ đắt hơn có bền hơn không?</h3>
       <p>Không chắc, nếu xét ở đúng vị trí của bạn. Mỡ đắt thường có điểm nhỏ giọt cao hơn, chịu tải tốt hơn hoặc đến từ hãng lớn, nhưng nếu vòng bi chỉ chạy ở nhiệt độ thường thì mỡ lithium-canxi giá rẻ vẫn làm tốt việc. Hãy chọn theo nhiệt độ làm việc, tải và môi trường nước của điểm bôi trơn, rồi mới so giá trong nhóm mỡ đạt yêu cầu. Trang <a href={HUB}>mỡ bôi trơn (mỡ bò)</a> có bảng so sánh thông số TDS của các mã đang bán.</p>
 
@@ -426,19 +495,78 @@ const schemaData = [
             </svg>
             <figcaption>Tỷ lệ sản lượng mỡ toàn cầu năm 2024 theo chất làm đặc. Nguồn: khảo sát NLGI 2024, Lubes'N'Greases tổng hợp (cập nhật 10/02/2026). "Loại khác" gồm mỡ canxi, canxi sulfonate, nhôm phức và các loại còn lại.</figcaption>
           </figure>
-          <p>Con số này giải thích vì sao mỡ lithium dễ mua và có nhiều hãng để so giá: trong bảng giá ở mục 2, phần lớn các mã là mỡ lithium hoặc lithium-canxi. Cũng theo khảo sát đó, sản lượng mỡ canxi sulfonate tăng 7,7% trong năm 2024.</p>
+          <p>Con số này giải thích vì sao mỡ lithium dễ mua và có nhiều hãng để so giá: trong <a href="#bang-gia">bảng giá</a>, phần lớn các mã là mỡ lithium hoặc lithium-canxi. Cũng theo khảo sát đó, sản lượng mỡ canxi sulfonate tăng 7,7% trong năm 2024.</p>
           <p>Về giá nguyên liệu, tạp chí TLT của Hiệp hội các nhà ma sát học và kỹ sư bôi trơn Hoa Kỳ (STLE) số tháng 12/2024 cho biết giá lithium hydroxide đã giảm mạnh từ cuối năm 2023 và gần về mức trước đại dịch, khiến một số nhà sản xuất chuyển lại sang mỡ lithium (<a href="https://www.stle.org/files/TLTArchives/2024/12_December/Cover_Story.aspx" target="_blank" rel="noopener">STLE, TLT 12/2024</a>). Theo nhận định của chúng tôi, mỡ lithium và lithium-canxi sẽ vẫn là nhóm có nhiều lựa chọn và giá dễ so sánh nhất ở thị trường Việt Nam trong thời gian tới.</p>
         </div>
       </details>
     </section>
 
-    <ThongTinDoanhNghiep tieuDe="10. Đơn vị phát hành và liên hệ báo giá" />
-    <CachVietBai tacGia={nguoiGia} nguoiDuyet={nguoiDuyet} ngayGia={cauHinh.ngay_ra_soat || undefined} ngayCapNhat={ngayCapNhat} />
-    <ChinhSachGiaKho />
-    <p class="small">Thấy giá hoặc thông số chưa đúng, bạn gọi, nhắn Zalo hoặc gửi email cho chúng tôi; chúng tôi kiểm tra lại với bảng giá kho và TDS, sửa bài và ghi ngày cập nhật. Đăng ngày <time datetime={NGAY_DANG}>{fmtNgay(NGAY_DANG)}</time>, cập nhật ngày <time datetime={ngayCapNhat}>{fmtNgay(ngayCapNhat)}</time>.</p>
-    </NoiDungBai>
+    <section class="cvb-gon" id="cach-viet-bai" aria-labelledby="tieu-de-cvb">
+      <h2 id="tieu-de-cvb">Cách chúng tôi lập giá, cập nhật và kiểm chứng</h2>
+      <ul>
+        <li><strong>Khoảng giá:</strong> lập từ giá bán tại kho HT VINA vào ngày rà soát. Biên độ của khoảng phản ánh số lượng, quy cách và điểm giao.</li>
+        <li><strong>Người viết:</strong> <a href={personUrl(nguoiGia)}>{displayName(nguoiGia)}</a>, {nguoiGia.role.toLowerCase()}. <strong>Người duyệt:</strong> <a href={personUrl(nguoiDuyet)}>{displayName(nguoiDuyet)}</a>, {nguoiDuyet.role.toLowerCase()} HT VINA. Giá và thông số đều qua người duyệt trước khi lên trang.</li>
+        <li><strong>Giá:</strong> rà soát toàn bộ mỗi tuần một lần và cập nhật ngay trong ngày khi một mã bất kỳ đổi giá.{cauHinh.ngay_ra_soat && <> Lần rà soát gần nhất: <time datetime={cauHinh.ngay_ra_soat}>{ngay}</time>.</>} Thông số lấy theo TDS mới nhất của hãng.</li>
+        <li><strong>Hiệu lực:</strong> giá trên trang để tham khảo tại thời điểm cập nhật. Giá chính thức và tồn kho thực tế được xác nhận khi bạn gửi <a href="#gui-yeu-cau">yêu cầu báo giá</a>; đơn hàng chỉ có hiệu lực khi nhân viên kinh doanh của {LEGAL_SHORT} xác nhận bằng văn bản.</li>
+        <li><strong>Giao hàng, thanh toán:</strong> xem <a href="/chinh-sach-giao-hang">chính sách giao hàng</a> và <a href="/chinh-sach-thanh-toan">chính sách thanh toán</a>.</li>
+        <li><strong>Báo sai sót:</strong> gọi hoặc nhắn Zalo <a href={`tel:${BUSINESS.phone}`} data-track="click_tel">{BUSINESS.phoneDisplay}</a>, email <a href={`mailto:${BUSINESS.email}`} data-track="click_email">{BUSINESS.email}</a>. Quy trình đầy đủ ở trang <a href="/quy-trinh-bien-tap">quy trình biên soạn nội dung</a>.</li>
+      </ul>
+      <p class="small">Đăng ngày <time datetime={NGAY_DANG}>{fmtNgay(NGAY_DANG)}</time>, cập nhật ngày <time datetime={ngayCapNhat}>{fmtNgay(ngayCapNhat)}</time>.</p>
+    </section>
+    <section class="ttdn-gon" id="thong-tin-doanh-nghiep" aria-labelledby="tieu-de-ttdn">
+      <h2 id="tieu-de-ttdn">Thông tin doanh nghiệp</h2>
+      <p><strong>{LEGAL_SHORT}</strong> ({LEGAL_NAME}) thành lập ngày <time datetime={DKKD.lanDau}>{fmtNgay(DKKD.lanDau)}</time>, có <strong>hơn {soNamHoatDong} năm</strong> phân phối dầu thủy lực, dầu nhớt và mỡ bôi trơn công nghiệp cho nhà máy, xưởng và đội xe tại Hải Phòng, Hải Dương cũ và Hưng Yên.</p>
+      <dl>
+        <div><dt>Mã số thuế</dt><dd>{TAX_ID} · <a href={DAUTHAU_URL} rel="noopener" target="_blank">tra cứu trên DauThau.net</a></dd></div>
+        <div><dt>Người đại diện</dt><dd><a href={personUrl(nguoiDuyet)}>{displayName(nguoiDuyet)}</a>, Giám đốc</dd></div>
+        <div><dt>Trụ sở, kho chính</dt><dd>{ADDRESS_TEXT} (Hải Dương cũ). Kho phụ: {KHO_GIAO_HANG.map((k) => k.name.replace('Kho ', '')).join(', ')}</dd></div>
+        <div><dt>Liên hệ</dt><dd><a href={`tel:${BUSINESS.phone}`} data-track="click_tel">{BUSINESS.phoneDisplay}</a> (gọi, Zalo) · <a href={`mailto:${BUSINESS.email}`} data-track="click_email">{BUSINESS.email}</a></dd></div>
+      </dl>
+      <p class="small"><a href="/chinh-sach">Chính sách mua hàng</a></p>
+    </section>
+
+    <SoSanhDau ds={dsSS} cot={COT_MO} gomVat={cauHinh.gom_vat} ten="mỡ bôi trơn" donVi="kg" tenCap="Độ đặc NLGI" canhBao="Bạn đang chọn các mã khác độ đặc NLGI. Hãy chọn độ đặc theo hướng dẫn sử dụng của máy." />
+    <HopTds ds={tdsNhanh} />
   </div>
 </Layout>
+
+<script>
+  import { cachMua, type MaMo } from '../lib/so-sanh-mo';
+
+  const form = document.getElementById('chon-mo-form') as HTMLFormElement | null;
+  if (form) {
+    const ds: MaMo[] = JSON.parse(document.getElementById('du-lieu-chon-mo')!.textContent!);
+    const el = (id: string) => document.getElementById(id)!;
+    const gt = (ten: string) => (form.elements.namedItem(ten) as HTMLInputElement).value;
+    const vnd = (n: number) => n.toLocaleString('vi-VN');
+    const tinh = () => {
+      const nhiet = Number(gt('nhiet')), can = Math.max(0, Number(gt('kgThang')) * Number(gt('thang')));
+      el('cm-tong').textContent = `${vnd(can)} kg`;
+      const hop = can > 0 ? ds.filter((m) => m.nlgi.split(', ').includes(gt('nlgi')) && m.tMax >= nhiet + 20)
+        .map((m) => ({ m, mua: cachMua(m.goi, can) })).sort((a, b) => a.mua.thap - b.mua.thap).slice(0, 4) : [];
+      el('cm-ly-do').textContent = hop.length
+        ? `Mã có nhiệt độ làm việc từ ${nhiet + 20} °C trở lên theo TDS. Tiền chưa gồm VAT.`
+        : 'Không có mã nào trong bảng khớp. Gửi yêu cầu để chúng tôi tư vấn, có thể cần mỡ chịu nhiệt hoặc độ đặc khác.';
+      el('cm-ds').replaceChildren(...hop.map(({ m, mua }) => {
+        const li = document.createElement('li');
+        const a = Object.assign(document.createElement('a'), { href: m.url!, textContent: m.ten });
+        const goi = mua.ds.map((x) => `${x.n} ${x.g.qc.toLowerCase()}`).join(' + ');
+        const gia = mua.thap === mua.cao ? vnd(mua.thap) : `${vnd(mua.thap)} – ${vnd(mua.cao)}`;
+        const du = mua.kg - can;
+        li.append(a, `: ${goi}, khoảng `, Object.assign(document.createElement('strong'), { textContent: `${gia} đ` }),
+          Object.assign(document.createElement('span'), { className: 'goi-y__ghi', textContent: ` (làm việc tới ${m.tMax} °C${du > 0 ? `, dư ${vnd(Math.round(du))} kg` : ''})` }));
+        if (m.khoa) {
+          const b = Object.assign(document.createElement('button'), { type: 'button', className: 'goi-y__tds', textContent: 'Xem TDS' });
+          b.dataset.tdsSp = m.khoa;
+          li.append(' ', b);
+        }
+        return li;
+      }));
+    };
+    form.addEventListener('input', tinh);
+    tinh();
+  }
+</script>
 
 <style>
   .price-page { margin-bottom: 60px; }
@@ -537,5 +665,63 @@ const schemaData = [
     .match:not(:has(thead)) th, .match:not(:has(thead)) td { display: block; border: 0; }
     .match:not(:has(thead)) th { border-bottom: 1px solid var(--border-color, #e2e8f0); }
     .price-body ul, .price-body ol { margin-left: 16px; }
+  }
+  /* Nháp 8, kiểu chép từ trang báo giá dầu thủy lực */
+  .calc { border: 2px solid var(--color-primary); border-radius: 8px; padding: 16px; margin: 16px 0; background: #f8fafc; }
+  .price-body .calc h3 { margin-top: 0; }
+  .goi-y { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; }
+  .goi-y ol { margin: 6px 0 0 20px; }
+  .goi-y li { margin-bottom: 6px; line-height: 1.6; }
+  .goi-y :global(.goi-y__ghi) { color: var(--color-text-light); font-size: .9rem; }
+  .goi-y :global(.goi-y__tds) { margin-left: 4px; padding: 2px 10px; border: 1px solid var(--color-primary); border-radius: 999px; background: var(--color-primary); color: #fff; font: inherit; font-size: .8rem; cursor: pointer; }
+  .price-body .calc a.btn-primary { display: inline-block; text-decoration: none; }
+  .calc a[hidden] { display: none !important; }
+  .anh-bao-gia__vung { position: relative; }
+  .nut-pdf { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 14px; font-size: .9rem; background: #c2410c; color: #fff !important; border-radius: 999px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 18px rgba(194, 65, 12, .45); }
+  .nut-pdf:hover { filter: brightness(1.08); }
+  .nut-pdf svg { width: 16px; height: 16px; }
+  .vd-don { margin-top: 20px; padding: 16px 18px; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid var(--color-primary); border-radius: 8px; }
+  .price-body .vd-don h2 { margin-top: 0; }
+  .ttdn-gon { margin: 24px 0; padding: 18px clamp(14px, 3vw, 24px); background: #fff; border: 1px solid var(--border-color, #e2e8f0); border-radius: 8px; }
+  .ttdn-gon h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.3; color: var(--color-primary); }
+  .ttdn-gon p { line-height: 1.7; }
+  .ttdn-gon dl { margin: 10px 0; }
+  .ttdn-gon dl > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px; padding: 6px 0; border-top: 1px solid #eef1f4; line-height: 1.55; }
+  .ttdn-gon dt { color: #555; font-weight: 600; }
+  .ttdn-gon dd { margin: 0; }
+  .ttdn-gon a, .cvb-gon a { color: var(--color-accent); text-decoration: underline; }
+  @media (max-width: 640px) { .ttdn-gon dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+  .cvb-gon { margin: 24px 0; padding: 18px clamp(14px, 3vw, 24px); background: #f7f9fb; border: 1px solid var(--border-color, #e2e8f0); border-left: 4px solid var(--color-primary); border-radius: 8px; }
+  .cvb-gon h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.3; color: var(--color-primary); }
+  .cvb-gon ul { margin: 0 0 0 20px; line-height: 1.7; }
+  .cvb-gon li { margin-bottom: 6px; }
+  .chu-thich-kho { margin: 0 0 10px; font-size: 0.85rem; line-height: 1.5; color: var(--color-text-light); }
+  .ck { font-weight: 600; white-space: nowrap; }
+  .ck::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; vertical-align: 1px; }
+  .ck--co { color: #166534; } .ck--co::before { background: #16a34a; }
+  .ck--het { color: #9a3412; } .ck--het::before { background: #ea580c; }
+  .ck--dat { color: #1e40af; } .ck--dat::before { background: #3b82f6; }
+  .gui-yeu-cau__kem { color: var(--color-text-light); font-size: 0.95rem; margin: 0 0 14px 1.2em; }
+  .discount__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .price-body .discount__actions a { text-decoration: none; }
+  .calc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .calc__grid label { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; font-size: 0.92rem; font-weight: 600; }
+  .calc__grid input[type="number"] { width: 100%; min-height: 44px; padding: 8px 10px; font-size: 16px; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; }
+  .calc__grid .calc__check { flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; grid-column: 1 / -1; font-weight: 500; }
+  .calc__check input { width: 20px; height: 20px; flex: none; }
+  .calc__buoc { margin: 6px 0 8px; font-weight: 700; color: var(--color-primary); }
+  .calc__grid select { width: 100%; min-height: 44px; padding: 8px 10px; font-size: 16px; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; }
+  .calc__muc-tieu { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; border: 0; font-size: 0.92rem; }
+  .calc__muc-tieu legend { font-weight: 600; margin-bottom: 4px; }
+  .calc__muc-tieu .calc__check { font-weight: 500; display: flex; align-items: center; gap: 8px; }
+  .goi-y__tieu-de { font-weight: 700; margin-bottom: 2px !important; }
+  .calc__result { background: #fff; border-left: 4px solid var(--color-primary); border-radius: 4px; padding: 10px 14px; margin-bottom: 12px; }
+  .price-body .calc__result p { margin-bottom: 4px; }
+  .nut-pdf__ghi { font-weight: 400; font-size: .78rem; opacity: .92; }
+  .vd-don__tong th, .vd-don__tong td { font-weight: 700; background: #eef2f7; }
+  .goi-y :global(a) { color: var(--color-primary); text-decoration: underline; }
+  @media (max-width: 700px) {
+    .nut-pdf { position: static; display: flex; justify-content: center; min-height: 44px; padding: 10px 18px; font-size: 1rem; border-radius: 0; box-shadow: none; }
+    .nut-pdf svg { width: 20px; height: 20px; }
   }
 </style>
