@@ -1,9 +1,9 @@
 ---
 import { BUSINESS } from '../lib/site';
-import { PROMO, PROMO_ACTIVE } from '../lib/promo';
+import { PROMO, promoConHan } from '../lib/promo';
 ---
 
-{PROMO_ACTIVE && (
+{promoConHan() && (
   <aside class="promo-banner" aria-label="Khuyến mại">
     <p>
       <strong>Khuyến mại dầu thủy lực AW 68 {PROMO.label}:</strong> giảm giá theo số lượng, miễn phí vận chuyển, giao trong ngày

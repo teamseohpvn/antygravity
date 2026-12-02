@@ -16,7 +16,7 @@ import { bangGiaTuJson, giaSanPham } from '../lib/gia-json';
 import { timNhanSu, bylineLabel, personUrl, personRef, personSchema, displayName, credentialLine } from '../lib/nhan-su';
 import { traTieuChuan } from '../lib/tieu-chuan';
 import { tinhLuongDau, moTaMua, LIT_PHUY, LIT_XO } from '../lib/tinh-luong-dau';
-import { PROMO, PROMO_ACTIVE } from '../lib/promo';
+import { PROMO, promoConHan } from '../lib/promo';
 import { HIEU_LUC, CHUYEN_GIAO } from '../data/bao-gia-dau-thuy-luc';
 import DanhGiaGoogle from '../components/DanhGiaGoogle.astro';
 import { TAX_ID, DKKD, absUrl, LEGAL_SHORT, breadcrumbSchema, ORG_ID, BUSINESS, AREA_TEXT, KCN_NEAR, ADDRESS_TEXT, KHO_GIAO_HANG, LEGAL_NAME } from '../lib/site';
@@ -1090,7 +1090,7 @@ const schemaData = [
         <li><strong>Người viết:</strong> <a href={personUrl(nguoiGia)}>{displayName(nguoiGia)}</a>, {nguoiGia.role.toLowerCase()}. <strong>Người duyệt:</strong> <a href={personUrl(nguoiDuyet)}>{displayName(nguoiDuyet)}</a>, {nguoiDuyet.role.toLowerCase()} HT VINA. Giá và thông số đều qua người duyệt trước khi lên trang.</li>
         <li><strong>Giá:</strong> rà soát toàn bộ mỗi tuần một lần và cập nhật ngay trong ngày khi một mã bất kỳ đổi giá.{cauHinh.ngay_ra_soat && <> Lần rà soát gần nhất: <time datetime={cauHinh.ngay_ra_soat}>{fmtNgay(cauHinh.ngay_ra_soat)}</time>.</>} Thông số lấy theo TDS mới nhất của hãng.</li>
         <li><strong>Hiệu lực:</strong> giá trên trang để tham khảo tại thời điểm cập nhật. Giá chính thức và tồn kho thực tế được xác nhận khi bạn gửi <a href={FORM} data-sp="Dầu thủy lực 68">yêu cầu báo giá</a>; đơn hàng chỉ có hiệu lực khi nhân viên kinh doanh của {LEGAL_SHORT} xác nhận bằng văn bản.</li>
-        <li><strong>Giao hàng, thanh toán:</strong> xem <a href="/chinh-sach-giao-hang">chính sách giao hàng</a> và <a href="/chinh-sach-thanh-toan">chính sách thanh toán</a>.{PROMO_ACTIVE && <> Ưu đãi theo số lượng {PROMO.label} xem ở trang <a href={PROMO.path}>khuyến mại dầu thủy lực AW 68</a>.</>}</li>
+        <li><strong>Giao hàng, thanh toán:</strong> xem <a href="/chinh-sach-giao-hang">chính sách giao hàng</a> và <a href="/chinh-sach-thanh-toan">chính sách thanh toán</a>.{promoConHan() && <> Ưu đãi theo số lượng {PROMO.label} xem ở trang <a href={PROMO.path}>khuyến mại dầu thủy lực AW 68</a>.</>}</li>
         <li><strong>Báo sai sót:</strong> gọi hoặc nhắn Zalo <a href={`tel:${BUSINESS.phone}`} data-track="click_tel">{BUSINESS.phoneDisplay}</a>, email <a href={`mailto:${BUSINESS.email}`} data-track="click_email">{BUSINESS.email}</a>. Quy trình đầy đủ ở trang <a href="/quy-trinh-bien-tap">quy trình biên soạn nội dung</a>.</li>
       </ul>
     </section>
