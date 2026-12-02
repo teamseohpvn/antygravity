@@ -607,6 +607,8 @@ const schemaData = [
 
     <section class="price-body" id="bang-gia">
       <h2>Bảng giá dầu thủy lực 68 phuy tại kho HT VINA</h2>
+      {/* 02/12/2026 (người dùng yêu cầu): chú thích chữ nhỏ cột Tình trạng, đặt một lần trên cùng, dùng chung cho cả 4 bảng. */}
+      <p class="chu-thich-kho"><strong>Cột Tình trạng:</strong> <span class="ck ck--co">Có sẵn</span> = hàng đang có trong kho HT VINA (ghi tên kho), giao được ngay. <span class="ck ck--het">Tạm hết hàng</span> = kho đang hết, vẫn nhận đặt trước, gọi để hỏi ngày về hàng. <span class="ck ck--dat">Nhận đặt</span> = mã không có trong bảng, đặt theo đơn, báo giá và thời gian giao khi bạn gửi yêu cầu.</p>
 
       {coGia ? (
         <>
@@ -1534,6 +1536,12 @@ const schemaData = [
   .doc-info dd { margin: 0; font-weight: 600; }
   .doc-info a { color: var(--color-primary); text-decoration: underline; }
   .price-page section[id] { scroll-margin-top: 90px; }
+  .chu-thich-kho { margin: 0 0 10px; font-size: 0.85rem; line-height: 1.5; color: var(--color-text-light); }
+  .ck { font-weight: 600; white-space: nowrap; }
+  .ck::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; vertical-align: 1px; }
+  .ck--co { color: #166534; } .ck--co::before { background: #16a34a; }
+  .ck--het { color: #9a3412; } .ck--het::before { background: #ea580c; }
+  .ck--dat { color: #1e40af; } .ck--dat::before { background: #3b82f6; }
   .gui-yeu-cau__kem { color: var(--color-text-light); font-size: 0.95rem; margin: 0 0 14px 1.2em; }
   .discount__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
   .price-body .discount__actions a { text-decoration: none; }
