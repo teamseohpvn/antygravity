@@ -26,9 +26,13 @@ interface Props {
   nhanXo?: string;
   /** Link trang sản phẩm theo từng dòng, khi các dòng thuộc nhiều danh mục (ví dụ mỡ chịu nhiệt nằm ở /mo-chiu-nhiet). */
   hrefSp?: (r: DongGiaCongKhai) => string | undefined;
+  /** Có truyền thì không in tiêu đề H3 cấp độ nhớt (khi H2 phía trên đã ghi cấp, tránh lặp tiêu đề). */
+  anCap?: boolean;
+  /** Slug các trang sản phẩm có nút "Xem & tải TDS" (mở hộp thoại trên trang thay cho link tải; trang gọi tự dựng hộp thoại). */
+  xemNhanh?: Set<string>;
 }
 
-const { rows, activePages, category, gomVat, tds, khoCuaDong, hetHang, boLoc, gon, nhanPhuy = 'Phuy 200–209 L', nhanXo = 'Xô 18–20 L', hrefSp } = Astro.props;
+const { rows, activePages, category, gomVat, tds, khoCuaDong, hetHang, boLoc, gon, nhanPhuy = 'Phuy 200–209 L', nhanXo = 'Xô 18–20 L', hrefSp, anCap, xemNhanh } = Astro.props;
 const linkSp = (r: DongGiaCongKhai) => hrefSp ? hrefSp(r) : (r.trang && activePages.has(r.trang) ? `/${category}/${r.trang}` : undefined);
 // Link PDF ghi là tải về; link trang web của hãng ghi là xem, không hứa có file.
 const laPdf = (u: string) => /\.pdf($|\?)|docFormat=PDF/i.test(u);
@@ -69,7 +73,7 @@ const nutLoc = [
 
 {sortedGroups.map(([cap, list]) => (
   <section class="price-group">
-    <h3>{cap}</h3>
+    {!anCap && <h3>{cap}</h3>}
     <div class="table-wrap">
       <table class:list={['price-table', { 'price-table--gon': gon }]}>
         <thead>
@@ -91,7 +95,9 @@ const nutLoc = [
                   : <span>{r.ten}</span>}
                 <small>{r.hang} · {NGUON[r.nguon]}</small>
                 {tds && r.trang && (tds[r.trang]
-                  ? <a href={tds[r.trang]} class="tds-link" target="_blank" rel="noopener" data-track="download_tds">{laPdf(tds[r.trang]!) ? 'Tải TDS' : 'Xem TDS'}</a>
+                  ? (xemNhanh?.has(r.trang)
+                    ? <button type="button" class="tds-link tds-nhanh" data-tds-sp={r.trang} aria-haspopup="dialog">Xem &amp; tải TDS</button>
+                    : <a href={tds[r.trang]} class="tds-link" target="_blank" rel="noopener" data-track="download_tds">{laPdf(tds[r.trang]!) ? 'Tải TDS' : 'Xem TDS'}</a>)
                   : <small class="muted">{gon ? 'Chưa có TDS' : 'Chưa có TDS của hãng'}</small>)}
               </td>
               <td data-label="Quy cách" class="nowrap">{r.quy_cach}</td>
@@ -162,6 +168,7 @@ const nutLoc = [
   .price-table .act { width: 1%; white-space: nowrap; }
   .price-table td a.tds-link { display: inline-block; margin-top: 6px; padding: 3px 9px; border: 1px solid var(--color-primary); border-radius: 999px; font-size: 0.8rem; text-decoration: none; }
   .price-table td a.tds-link:hover { background: var(--color-primary); color: white; }
+  .price-table td button.tds-nhanh { display: inline-block; margin: 6px 6px 0 0; padding: 3px 9px; border: 1px solid var(--color-primary); border-radius: 999px; font: inherit; font-size: 0.8rem; background: var(--color-primary); color: #fff; cursor: pointer; }
   .price-table .nowrap { white-space: nowrap; }
   .stock__on { color: #166534; font-weight: 600; white-space: nowrap; }
   .stock__on::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #16a34a; vertical-align: 1px; }
@@ -177,7 +184,7 @@ const nutLoc = [
     .price-table tr { border: 1px solid var(--border-color, #e2e8f0); border-radius: 8px; margin-bottom: 12px; padding: 8px 12px; }
     .price-table td { border: 0; padding: 4px 0; }
     .price-table td.stock small { display: inline; margin-left: 6px; }
-    .price-table td a.tds-link { padding: 8px 12px; }
+    .price-table td a.tds-link, .price-table td button.tds-nhanh { padding: 8px 12px; }
     .price-table td[data-label]:not([data-label="Sản phẩm"])::before { content: attr(data-label) ": "; color: var(--color-text-light); font-size: 0.85rem; }
     .price-table .act { width: auto; padding-top: 8px; }
     .btn-row { display: block; text-align: center; }
@@ -187,6 +194,7 @@ const nutLoc = [
   .price-table--gon td[data-label="Sản phẩm"] small { display: inline; }
   .price-table--gon td[data-label="Sản phẩm"] > :first-child { display: block; }
   .price-table--gon td a.tds-link { margin: 2px 0 0 6px; padding: 1px 8px; }
+  .price-table--gon td button.tds-nhanh { margin: 2px 0 0 6px; padding: 1px 8px; }
   .price-table--gon td small.muted::before { content: ' · '; }
   @media (max-width: 700px) {
     .price-table.price-table--gon tr { display: grid; grid-template-columns: auto 1fr auto; column-gap: 10px; align-items: center; margin-bottom: 8px; padding: 10px 12px; }
@@ -199,7 +207,7 @@ const nutLoc = [
     .price-table--gon td[data-label="Quy đổi"] { grid-column: 1 / 3; grid-row: 4; font-size: 0.82rem; color: var(--color-text-light); white-space: normal; }
     .price-table--gon .act { grid-column: 3; grid-row: 4; padding: 0; }
     .price-table.price-table--gon td[data-label]:not([data-label="Sản phẩm"])::before { content: none; }
-    .price-table--gon td a.tds-link { padding: 3px 10px; }
+    .price-table--gon td a.tds-link, .price-table--gon td button.tds-nhanh { padding: 3px 10px; }
     .price-table--gon .btn-row { padding: 8px 14px; }
     .price-table--gon .btn-row__them { display: none; }
   }
