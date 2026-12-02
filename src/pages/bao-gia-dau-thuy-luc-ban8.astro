@@ -604,8 +604,7 @@ const schemaData = [
           <li>Có hóa đơn VAT, CO/CQ theo lô với hãng có cấp</li>
         </ul>
       )}
-      <QuoteCta item="Dầu thủy lực 68" danhMuc={CATEGORY} compact />
-
+      {/* 02/12/2026 (người dùng chốt): bỏ 3 nút Nhận giá sỉ, Gọi, Zalo ở đầu trang (điện thoại vẫn có thanh nút cố định). */}
     </header>
 
     <section class="price-body" id="bang-gia">
@@ -1413,12 +1412,14 @@ const schemaData = [
   .tin-tieu-de { margin: 0 0 4px; }
   .tin-lien-quan { padding: 8px 12px; background: #fff; border-left: 3px solid var(--color-primary); border-radius: 4px; }
   .anh-bao-gia__vung { position: relative; }
-  .nut-pdf { position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; background: #c2410c; color: #fff !important; border-radius: 999px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 18px rgba(194, 65, 12, .45); }
+  .nut-pdf { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 14px; font-size: .9rem; background: #c2410c; color: #fff !important; border-radius: 999px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 18px rgba(194, 65, 12, .45); }
   .nut-pdf:hover { filter: brightness(1.08); }
-  .nut-pdf__ghi { font-weight: 400; font-size: .82rem; opacity: .92; }
+  .nut-pdf__ghi { font-weight: 400; font-size: .78rem; opacity: .92; }
+  .nut-pdf svg { width: 16px; height: 16px; }
   /* Điện thoại: nút nằm sát cạnh dưới ảnh, rộng hết khung. */
   @media (max-width: 700px) {
-    .nut-pdf { position: static; display: flex; justify-content: center; border-radius: 0; box-shadow: none; }
+    .nut-pdf { position: static; display: flex; justify-content: center; min-height: 44px; padding: 10px 18px; font-size: 1rem; border-radius: 0; box-shadow: none; }
+    .nut-pdf svg { width: 20px; height: 20px; }
   }
   .ghi-chu-kt { margin-top: 18px; padding: 16px 18px; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid var(--color-primary); border-radius: 8px; }
   .price-body .ghi-chu-kt h3 { margin-top: 0; font-size: 1.1rem; }
