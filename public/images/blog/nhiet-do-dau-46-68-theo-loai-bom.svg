@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" width="760" height="490" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">
+<title id="t">Khoảng nhiệt độ dầu để ENEOS Super Hyrando 46 và 68 nằm trong dải độ nhớt của từng loại bơm</title>
+<desc id="d">Tính theo ASTM D341 từ độ nhớt 40 °C và 100 °C trong TDS ENEOS Super Hyrando bản tiếng Việt. Bơm piston A10VSO: dầu 46 từ 46 đến 68 °C, dầu 68 từ 55 đến 78 °C. Bơm cánh gạt V10/V20: 46 từ 37 đến 75 °C, 68 từ 45 đến 86 °C. Bơm cánh gạt PV7: 46 từ 17 đến 68 °C, 68 từ 25 đến 78 °C. Bơm bánh răng AZPF: 46 từ 25 đến 61 °C, 68 từ 33 đến 71 °C.</desc>
+<rect width="760" height="490" fill="#ffffff"/>
+<text x="20" y="30" font-size="17" font-weight="700" fill="#111827">Dầu 46 hay 68 hợp với nhiệt độ dầu nào, theo từng loại bơm</text>
+<text x="20" y="52" font-size="13" fill="#4b5563">Khoảng nhiệt độ dầu (°C) để độ nhớt nằm trong dải hãng bơm ghi. Dầu: ENEOS Super Hyrando 46 và 68.</text>
+<rect x="250" y="68" width="14" height="14" rx="3" fill="#1d4ed8"/><text x="270" y="80" font-size="13" fill="#111827">ISO VG 46</text>
+<rect x="360" y="68" width="14" height="14" rx="3" fill="#c2410c"/><text x="380" y="80" font-size="13" fill="#111827">ISO VG 68</text>
+<line x1="250.0" y1="100" x2="250.0" y2="412" stroke="#e5e7eb"/>
+<text x="250.0" y="430" font-size="12" fill="#4b5563" text-anchor="middle">10</text>
+<line x1="303.3" y1="100" x2="303.3" y2="412" stroke="#e5e7eb"/>
+<text x="303.3" y="430" font-size="12" fill="#4b5563" text-anchor="middle">20</text>
+<line x1="356.7" y1="100" x2="356.7" y2="412" stroke="#e5e7eb"/>
+<text x="356.7" y="430" font-size="12" fill="#4b5563" text-anchor="middle">30</text>
+<line x1="410.0" y1="100" x2="410.0" y2="412" stroke="#e5e7eb"/>
+<text x="410.0" y="430" font-size="12" fill="#4b5563" text-anchor="middle">40</text>
+<line x1="463.3" y1="100" x2="463.3" y2="412" stroke="#e5e7eb"/>
+<text x="463.3" y="430" font-size="12" fill="#4b5563" text-anchor="middle">50</text>
+<line x1="516.7" y1="100" x2="516.7" y2="412" stroke="#e5e7eb"/>
+<text x="516.7" y="430" font-size="12" fill="#4b5563" text-anchor="middle">60</text>
+<line x1="570.0" y1="100" x2="570.0" y2="412" stroke="#e5e7eb"/>
+<text x="570.0" y="430" font-size="12" fill="#4b5563" text-anchor="middle">70</text>
+<line x1="623.3" y1="100" x2="623.3" y2="412" stroke="#e5e7eb"/>
+<text x="623.3" y="430" font-size="12" fill="#4b5563" text-anchor="middle">80</text>
+<line x1="676.7" y1="100" x2="676.7" y2="412" stroke="#e5e7eb"/>
+<text x="676.7" y="430" font-size="12" fill="#4b5563" text-anchor="middle">90</text>
+<line x1="730.0" y1="100" x2="730.0" y2="412" stroke="#e5e7eb"/>
+<text x="730.0" y="430" font-size="12" fill="#4b5563" text-anchor="middle">100</text>
+<text x="490.0" y="450" font-size="12" fill="#4b5563" text-anchor="middle">Nhiệt độ dầu, °C</text>
+<text x="20" y="130" font-size="13.5" font-weight="600" fill="#111827">Bơm piston Rexroth A10VSO</text>
+<text x="20" y="148" font-size="12" fill="#4b5563">tối ưu 16–36 mm²/s</text>
+<rect x="442.0" y="114" width="117.3" height="18" rx="4" fill="#1d4ed8"/>
+<text x="436.0" y="127.5" font-size="12" fill="#111827" text-anchor="end">46</text>
+<text x="565.3" y="127.5" font-size="12" fill="#111827">68</text>
+<rect x="490.0" y="140" width="122.7" height="18" rx="4" fill="#c2410c"/>
+<text x="484.0" y="153.5" font-size="12" fill="#111827" text-anchor="end">55</text>
+<text x="618.7" y="153.5" font-size="12" fill="#111827">78</text>
+<text x="20" y="208" font-size="13.5" font-weight="600" fill="#111827">Bơm cánh gạt Vickers V10/V20</text>
+<text x="20" y="226" font-size="12" fill="#4b5563">khi chạy 13–54 mm²/s</text>
+<rect x="394.0" y="192" width="202.7" height="18" rx="4" fill="#1d4ed8"/>
+<text x="388.0" y="205.5" font-size="12" fill="#111827" text-anchor="end">37</text>
+<text x="602.7" y="205.5" font-size="12" fill="#111827">75</text>
+<rect x="436.7" y="218" width="218.7" height="18" rx="4" fill="#c2410c"/>
+<text x="430.7" y="231.5" font-size="12" fill="#111827" text-anchor="end">45</text>
+<text x="661.3" y="231.5" font-size="12" fill="#111827">86</text>
+<text x="20" y="286" font-size="13.5" font-weight="600" fill="#111827">Bơm cánh gạt Rexroth PV7</text>
+<text x="20" y="304" font-size="12" fill="#4b5563">khi chạy 16–160 mm²/s</text>
+<rect x="287.3" y="270" width="272.0" height="18" rx="4" fill="#1d4ed8"/>
+<text x="281.3" y="283.5" font-size="12" fill="#111827" text-anchor="end">17</text>
+<text x="565.3" y="283.5" font-size="12" fill="#111827">68</text>
+<rect x="330.0" y="296" width="282.7" height="18" rx="4" fill="#c2410c"/>
+<text x="324.0" y="309.5" font-size="12" fill="#111827" text-anchor="end">25</text>
+<text x="618.7" y="309.5" font-size="12" fill="#111827">78</text>
+<text x="20" y="364" font-size="13.5" font-weight="600" fill="#111827">Bơm bánh răng Rexroth AZPF</text>
+<text x="20" y="382" font-size="12" fill="#4b5563">khuyên dùng 20–100 mm²/s</text>
+<rect x="330.0" y="348" width="192.0" height="18" rx="4" fill="#1d4ed8"/>
+<text x="324.0" y="361.5" font-size="12" fill="#111827" text-anchor="end">25</text>
+<text x="528.0" y="361.5" font-size="12" fill="#111827">61</text>
+<rect x="372.7" y="374" width="202.7" height="18" rx="4" fill="#c2410c"/>
+<text x="366.7" y="387.5" font-size="12" fill="#111827" text-anchor="end">33</text>
+<text x="581.3" y="387.5" font-size="12" fill="#111827">71</text>
+<text x="20" y="476" font-size="11" fill="#6b7280">Nguồn: HT VINA tính theo ASTM D341 từ TDS ENEOS Super Hyrando; dải độ nhớt theo tài liệu Rexroth, Vickers.</text>
+</svg>
