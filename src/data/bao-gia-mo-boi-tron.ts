@@ -17,3 +17,6 @@ export const AN_DONG = ['ENEOS Epnoc Grease AP(N)'];
 
 /** Khối lượng tịnh của quy cách không ghi kg trong tên, để quy ra giá mỗi kg. Thùng 30 ống × 400 g = 12 kg. */
 export const KG_QUY_CACH: Record<string, number> = { 'Thùng 30 ống 400 g': 12 };
+
+/** Dòng mỡ tạm hết hàng, khóa `${trang}|${ten}|${quy_cach}` (tên đúng như gia-cong-khai.json). Chỉ điền khi người dùng báo hết; hàng về thì bỏ. */
+export const HET_HANG_MO = new Set<string>([]);
