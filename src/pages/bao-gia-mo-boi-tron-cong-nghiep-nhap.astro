@@ -1,14 +1,26 @@
 ---
 // NHÁP 03/12/2026 (/blog write): bài báo giá mỡ bôi trơn công nghiệp, URL riêng để đọc. noindex, không vào sitemap, không có link nội bộ trỏ tới.
-// Giá gõ tay theo bảng rà soát 01/12/2026. Không merge khi chưa được duyệt.
+// Bảng giá, so sánh, TDS đọc từ gia-cong-khai.json và trang sản phẩm. Giá trong lời văn và các bảng tính ở file .md vẫn gõ tay theo bản rà soát 01/12/2026.
+// Không merge khi chưa được duyệt.
 import Layout from '../layouts/Layout.astro';
 import ContentBody from '../components/ContentBody.astro';
 import MucLuc from '../components/MucLuc.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import QuoteCta from '../components/QuoteCta.astro';
 import { mucLuc } from '../lib/muc-luc';
 import { timNhanSu, bylineLabel, personUrl, personRef, personSchema } from '../lib/nhan-su';
 import { absUrl, breadcrumbSchema, ORG_ID } from '../lib/site';
+import MucLucBen from '../components/MucLucBen.astro';
+import PriceTable from '../components/PriceTable.astro';
+import HopTds from '../components/HopTds.astro';
+import SoSanhDau from '../components/SoSanhDau.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { COT_MO, dsSoSanhMo, tdsNhanhMo, khoaTdsMo } from '../lib/so-sanh-mo';
+import { bangGiaTuJson } from '../lib/gia-json';
+import type { DongGiaCongKhai } from '../lib/gia';
+import { fmtNgay } from '../lib/gia-tinh';
+import { getActiveProducts } from '../lib/content';
+import { AN_DONG, KG_QUY_CACH, HET_HANG_MO } from '../data/bao-gia-mo-boi-tron';
+import { Content as Dau } from '../content-nhap/bao-gia-mo-cong-nghiep-dau.md';
 import { Content, getHeadings } from '../content-nhap/bao-gia-mo-cong-nghiep.md';
 
 const path = '/bao-gia-mo-boi-tron-cong-nghiep-nhap';
@@ -18,7 +30,67 @@ const title = 'Báo giá mỡ bôi trơn công nghiệp tháng 12/2026: giá m�
 const seoTitle = 'Báo Giá Mỡ Bôi Trơn Công Nghiệp (Mỡ Bò) Tháng 12/2026';
 const description = 'Giá mỡ bôi trơn công nghiệp tháng 12/2026: 36.900–215.600 đ/kg chưa VAT. Chọn theo nhiệt độ, tải, nước; cách so báo giá và khi nào nên mua phuy.';
 const IMAGE = '/images/bao-gia/bao-gia-mo-boi-tron-ht-vina-01-12-2026.webp';
-const items = mucLuc(getHeadings());
+
+// Bảng giá: cùng cách dựng dòng với trang /bao-gia-mo-boi-tron.
+const thuong = bangGiaTuJson('mo-boi-tron-cong-nghiep');
+const nhiet = bangGiaTuJson('mo-chiu-nhiet');
+const cauHinh = thuong.cauHinh;
+const sanPham = await getActiveProducts();
+const danhMucCua = Object.fromEntries(sanPham.map((p) => [p.id, p.data.category as string]));
+const activePages = new Set(sanPham.map((p) => p.id));
+const tdsTheoTrang = Object.fromEntries(sanPham.map((p) => [p.id, p.data.tds_url as string | undefined]));
+const maNhiet = new Set(nhiet.rows.map((r) => r.trang));
+const lam100 = (n: number) => Math.round(n / 100) * 100;
+const kgTrongTen = (qc: string) => Number(qc.match(/(\d+)\s*kg/i)?.[1]) || KG_QUY_CACH[qc] || null;
+const rows: DongGiaCongKhai[] = [...nhiet.rows, ...thuong.rows]
+  .filter((r) => !AN_DONG.includes(r.ten) && r.thap && r.cao)
+  .map((r) => {
+    const kg = kgTrongTen(r.quy_cach);
+    const coKg = r.don_vi_do === 'kg' && r.thap_don_vi;
+    return {
+      ...r,
+      ten: maNhiet.has(r.trang) ? `${r.ten} (chịu nhiệt)` : r.ten,
+      ...(!coKg && kg ? { don_vi_do: 'kg', thap_don_vi: lam100(r.thap! / kg), cao_don_vi: lam100(r.cao! / kg) } : {}),
+    };
+  });
+const khoaDong = (r: DongGiaCongKhai) => `${r.ten}|${r.quy_cach}`;
+// Các dòng chọn theo nhu cầu (thứ tự hiện trên trang). Dòng còn lại nằm trong khối "Xem thêm".
+const NHU_CAU: [string, string[]][] = [
+  ['Gối đỡ, chốt tải thường', ['PVOIL PV Grease No2|Phuy 180 kg', 'Calix Ceno Grease No3|Phuy 180 kg']],
+  ['Chỗ hở, có nhiều nước', ['VHP Caxilium Grease No2|Phuy 180 kg']],
+  ['Bảo dưỡng chung, lượng ít', ['VHP Licas Grease No3|Xô 15 kg', 'VHP Licas Grease No3|Thùng 30 ống 400 g']],
+  ['Vòng bi tốc độ trung bình đến cao', ['VHP MP Grease L2|Xô 17 kg', 'VHP MP Grease L3|Phuy 180 kg']],
+  ['Vòng bi quay chậm, tải nặng không va đập', ['VHP Lithium Grease L3|Xô 17 kg']],
+  ['Cần mỡ Sinopec nhập khẩu', ['Sinopec Golden Grease NLGI 2, NLGI 3|Xô 17 kg', 'Sinopec Crystal Grease NLGI 2|Xô 17 kg']],
+  ['Tải va đập, cần phụ gia cực áp', ['Shell Gadus S2 V220 2|Xô 18 kg']],
+  ['Vỏ ổ nóng trên 110 °C', ['Shell Gadus S3 V220C 2 (chịu nhiệt)|Xô 18 kg']],
+];
+const nhomTheoKhoa = new Map(NHU_CAU.flatMap(([n, ks]) => ks.map((k) => [k, n] as const)));
+const rowsNhuCau = NHU_CAU.flatMap(([, ks]) => ks).map((k) => {
+  const r = rows.find((x) => khoaDong(x) === k);
+  if (!r) throw new Error(`Không thấy dòng giá "${k}" trong gia-cong-khai.json`);
+  return r;
+});
+const rowsConLai = rows.filter((r) => !nhomTheoKhoa.has(khoaDong(r)));
+const hrefSp = (r: DongGiaCongKhai) => (r.trang && activePages.has(r.trang) ? `/${danhMucCua[r.trang]}/${r.trang}` : undefined);
+const hetHang = (r: DongGiaCongKhai) => HET_HANG_MO.has(`${r.trang}|${r.ten.replace(' (chịu nhiệt)', '')}|${r.quy_cach}`);
+const tdsNhanh = tdsNhanhMo(rows, sanPham);
+// Danh sách TDS của các mã trong bảng (khối thu gọn, mục lục trỏ tới).
+const dsTds = sanPham.filter((p) => rows.some((r) => r.trang === p.id))
+  .map((p) => ({ ten: p.data.title, url: p.data.tds_url as string | undefined, khoa: tdsNhanh[p.id] ? p.id : undefined }));
+const khoaTds = (r: DongGiaCongKhai) => (tdsNhanh[khoaTdsMo(r)] ? khoaTdsMo(r) : undefined);
+const dsSS = dsSoSanhMo(rows, sanPham);
+const ngay = fmtNgay(cauHinh.ngay_ra_soat);
+const vat = cauHinh.gom_vat ? 'đã gồm VAT' : 'chưa VAT';
+const bang = {
+  activePages, category: 'mo-boi-tron-cong-nghiep', gomVat: cauHinh.gom_vat, tds: tdsTheoTrang, hrefSp, khoaTds, khoCuaDong: () => [],
+  hetHang, gon: true, soSanh: true, nutSoSanh: 'So sánh các mã mỡ đã chọn',
+};
+
+const H2_BANG = 'Bảng giá mỡ bôi trơn công nghiệp theo nhu cầu';
+const items = mucLuc([{ depth: 2, slug: 'bang-gia', text: H2_BANG }, ...getHeadings()]);
+items.splice(1, 0, { depth: 3, slug: 'tai-tds', text: 'Tải TDS theo mã' });
+items.push({ depth: 2, slug: 'gui-yeu-cau', text: 'Gửi yêu cầu báo giá' });
 const crumbs = [{ name: 'Trang chủ', href: '/' }, { name: 'Mỡ bôi trơn (mỡ bò)', href: '/mo-boi-tron-cong-nghiep' }, { name: 'Báo giá mỡ công nghiệp (nháp)', href: path }];
 const schemaData = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: seoTitle, description, url: absUrl(path), image: absUrl(IMAGE), inLanguage: 'vi-VN', author: personRef(nguoiGia), reviewedBy: personRef(nguoiDuyet), publisher: { '@id': ORG_ID } },
@@ -29,19 +101,62 @@ const schemaData = [
 <Layout {title} {seoTitle} {description} image={IMAGE} type="article" noindex {schemaData}>
   <div class="container blog-container">
     <Breadcrumbs items={crumbs} />
+    <div class="bai-luoi co-muc-luc-ben">
     <article class="blog-post">
       <header class="post-header">
         <h1>{title}</h1>
-        <div class="meta">Lập giá: <a href={personUrl(nguoiGia)}>{bylineLabel(nguoiGia)}</a> · Duyệt giá: <a href={personUrl(nguoiDuyet)}>{bylineLabel(nguoiDuyet)}</a> · Giá rà soát <time datetime="2026-12-01">01/12/2026</time> · <a href="#cach-lap-gia">Cách chúng tôi lập giá</a></div>
+        <div class="meta">Lập giá: <a href={personUrl(nguoiGia)}>{bylineLabel(nguoiGia)}</a> · Duyệt giá: <a href={personUrl(nguoiDuyet)}>{bylineLabel(nguoiDuyet)}</a> · Giá rà soát <time datetime={cauHinh.ngay_ra_soat}>{ngay}</time> · <a href="#cach-lap-gia">Cách chúng tôi lập giá</a></div>
       </header>
       <div class="markdown-body">
-        <ContentBody><Content /><MucLuc slot="sau-doan-dau" {items} /></ContentBody>
+        <ContentBody><Dau /><MucLuc slot="sau-doan-dau" {items} /></ContentBody>
+
+        <section class="khung-gia">
+          <h2 id="bang-gia">{H2_BANG}</h2>
+          <p>Bấm "Xem TDS" để xem thông số và tải tài liệu của hãng ngay trên trang. Tích ô "So sánh" ở từ 2 mã trở lên để đặt giá mỗi kg và thông số cạnh nhau.</p>
+          <PriceTable rows={rowsNhuCau} nhomCua={(r) => nhomTheoKhoa.get(khoaDong(r))!} {...bang} />
+          <details class="mo-rong">
+            <summary>Xem thêm {rowsConLai.length} dòng giá khác, xếp theo độ đặc NLGI</summary>
+            <PriceTable rows={rowsConLai} boLoc nhanPhuy="Phuy 180 kg" nhanXo="Xô 15–18 kg" {...bang} />
+          </details>
+          <details class="mo-rong" id="tai-tds">
+            <summary>Tải TDS theo mã ({dsTds.length} loại mỡ)</summary>
+            <ul class="ds-tds">
+              {dsTds.map((t) => (
+                <li>
+                  <span>{t.ten}</span>
+                  <span class="ds-tds__nut">
+                    {t.khoa && <button type="button" data-tds-sp={t.khoa} aria-haspopup="dialog">Xem thông số</button>}
+                    {t.url ? <a href={t.url} target="_blank" rel="noopener" data-track="download_tds" download={t.url.startsWith('/') ? true : undefined}>{/\.pdf($|\?)/i.test(t.url) ? 'Tải PDF' : 'Trang của hãng'}</a> : <small>Chưa có link, hãy hỏi chúng tôi</small>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </details>
+          <p class="ghi-bang"><em>Nguồn: giá kho HT VINA, {vat}, rà soát ngày {ngay}. Giá mỗi kg bằng giá cả gói chia cho khối lượng mỡ ghi trên bao bì. Thùng 30 ống 400 g tính là 12 kg. Nhóm công dụng là cách xếp của chúng tôi theo TDS, không thay cho hướng dẫn sử dụng của máy.</em></p>
+          <p>Mã ghi một con số là giá trên báo giá văn bản. Mã ghi khoảng giá thì mức cuối phụ thuộc số lượng, nơi giao và thời hạn thanh toán.</p>
+        </section>
+
+        <ContentBody><Content /></ContentBody>
         <figure class="bao-gia-anh"><a href={IMAGE} target="_blank" rel="noopener"><img src={IMAGE} width="1456" height="1088" loading="lazy" decoding="async" alt="Báo giá mỡ bôi trơn bằng văn bản của HT VINA ngày 01/12/2026, có dấu công ty và chữ ký giám đốc" style="max-width:100%" /></a><figcaption>Báo giá văn bản ngày 01/12/2026, giá chưa VAT. Bấm vào ảnh để xem cỡ lớn.</figcaption></figure>
+
+        <details class="mo-rong gui-yeu-cau" id="gui-yeu-cau">
+          <summary>Gửi yêu cầu báo giá mỡ</summary>
+          <p>Bấm "Báo giá" ở dòng nào thì mã đó được điền sẵn vào đây. Ghi thêm số xô hoặc phuy cần mua và nơi giao.</p>
+          <QuoteForm />
+        </details>
       </div>
-      <QuoteCta heading="Gửi yêu cầu báo giá mỡ" item="Mỡ bôi trơn công nghiệp" danhMuc="mo-boi-tron-cong-nghiep" />
     </article>
+    <aside class="cot-muc-luc"><MucLucBen {items} /></aside>
+    </div>
   </div>
+  <SoSanhDau ds={dsSS} cot={COT_MO} gomVat={cauHinh.gom_vat} ten="mỡ bôi trơn" donVi="kg" tenCap="Độ đặc NLGI" canhBao="Bạn đang chọn các mã khác độ đặc NLGI. Hãy chọn độ đặc theo hướng dẫn sử dụng của máy." />
+  <HopTds ds={tdsNhanh} />
 </Layout>
+
+<script>
+  // Trang nháp có form riêng: nút "Báo giá" cuộn tới form tại chỗ, không sang /bao-gia-mo-boi-tron.
+  document.querySelectorAll<HTMLElement>('.blog-post .nut-bao-gia').forEach((b) => { b.dataset.den = '#gui-yeu-cau'; });
+</script>
 
 <style>
   .blog-container { max-width: 900px; margin: 40px auto; }
@@ -108,4 +223,33 @@ const schemaData = [
   .markdown-body :global(figure img) { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; border-radius: 8px; }
   .markdown-body :global(figcaption) { margin-top: 8px; text-align: center; font-size: 0.9rem; color: var(--color-text-light); }
   .bao-gia-anh img { width: 100%; height: auto; border-radius: 6px; border: 1px solid #e2e8f0; }
+  /* Bảng giá có kiểu riêng, bỏ lề chữ của thân bài trong bảng. */
+  .khung-gia { font-size: 1rem; line-height: 1.55; }
+  .khung-gia > p { font-size: 1.1rem; line-height: 1.8; }
+  .khung-gia > p.ghi-bang { font-size: .95rem; line-height: 1.6; }
+  .mo-rong { margin: 0 0 20px; padding: 4px 16px; border: 1px solid #e2e8f0; border-radius: 8px; }
+  .mo-rong > summary { min-height: 44px; line-height: 1.5; padding: 10px 0; cursor: pointer; font-weight: 700; color: var(--color-primary); }
+  .gui-yeu-cau { margin-top: 24px; border: 2px solid var(--color-accent); scroll-margin-top: 90px; }
+  #tai-tds { scroll-margin-top: 90px; }
+  .markdown-body .ds-tds { list-style: none; margin: 0 0 8px; padding: 0; }
+  .markdown-body .ds-tds li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 14px; margin: 0; padding: 8px 0; border-top: 1px solid #eef1f4; }
+  .ds-tds__nut { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ds-tds__nut button, .ds-tds__nut a { padding: 6px 12px; border: 1px solid var(--color-primary); border-radius: 999px; background: #fff; color: var(--color-primary); font: inherit; font-size: .88rem; line-height: 1.4; text-decoration: none; cursor: pointer; }
+  .ds-tds__nut button { background: var(--color-primary); color: #fff; }
+  /* Máy tính: cột cố định cho mọi nhóm thẳng hàng, chỉ nhóm đầu hiện tên cột, đủ chỗ cho nút Báo giá. */
+  @media (min-width: 701px) {
+    .blog-post { padding-inline: 30px; }
+    .khung-gia :global(.price-table) { table-layout: fixed; min-width: 600px; }
+    .khung-gia :global(.price-table th:nth-child(2)) { width: 14%; }
+    .khung-gia :global(.price-table th:nth-child(3)) { width: 18%; }
+    .khung-gia :global(.price-table th:nth-child(4)) { width: 17%; }
+    .khung-gia :global(.price-table th:nth-child(5)) { width: 14%; }
+    .khung-gia :global(.price-table th:nth-child(6)) { width: 94px; }
+    .khung-gia :global(.price-table td.num), .khung-gia :global(.price-table td.nowrap) { white-space: normal; }
+    .khung-gia :global(.price-table td.stock small), .khung-gia :global(.btn-row__them) { display: none !important; }
+    .khung-gia :global(.price-table .act) { padding-inline: 8px; }
+    .khung-gia > :global(.bang-gia-box) > :global(.price-group ~ .price-group) :global(th) { padding-block: 0 !important; border-block-color: transparent !important; font-size: 0; line-height: 0; }
+    .khung-gia > :global(.bang-gia-box) :global(.price-group) { margin-bottom: 18px; position: relative; }
+  }
+  @media (max-width: 640px) { .ds-tds__nut button, .ds-tds__nut a { padding-block: 10px; } }
 </style>

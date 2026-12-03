@@ -1,34 +1,3 @@
-**Giá mỡ bôi trơn công nghiệp tại kho HT VINA tháng 12/2026 từ 36.900 đến 215.600 đ/kg, chưa VAT.** Mỡ trong nước đóng phuy 180 kg có giá 6.650.000–14.800.000 đ, đóng xô 15–17 kg có giá 810.000–1.400.000 đ. Mỡ nhập khẩu Sinopec, Shell đóng xô 17–18 kg có giá 1.500.000–3.880.000 đ. Giá chính thức được xác nhận trên báo giá văn bản khi đặt hàng.
-
-Khi cầm hai báo giá lệch nhau vài trăm nghìn một xô, bạn khó biết ngay bên nào rẻ hơn. Xô có thể là 15, 17 hoặc 18 kg, và hai loại mỡ có thể không dùng được cho cùng một máy. Vì vậy, bảng dưới ghi giá mỗi kg, còn phần sau giúp bạn xem loại nào hợp với máy.
-
-> **Tóm tắt**
-> - Chọn mỡ theo nhiệt độ, tải, tốc độ và nước trước, rồi mới so giá.
-> - So giá mỗi kg, không so giá mỗi xô.
-> - Phuy rẻ hơn xô từ 0 đến 22% mỗi kg, tùy mã. Có mã mua xô lại rẻ hơn.
-> - Trước khi đổi mỡ, kiểm tra chất làm đặc của mỡ cũ và mỡ mới.
-
-## Bảng giá mỡ bôi trơn công nghiệp theo nhu cầu {#bang-gia}
-
-| Bạn cần mỡ cho | Mã đang có tại kho | Quy cách | Giá chưa VAT | Giá mỗi kg |
-| :--- | :--- | :--- | :--- | :--- |
-| Gối đỡ, chốt tải thường | [PVOIL PV Grease No2](/mo-boi-tron-cong-nghiep/pvoil-pv-grease) | Phuy 180 kg | 6.650.000–7.650.000 đ | 36.900–42.500 đ |
-| Gối đỡ, chốt tải thường | [Calix Ceno No3](/mo-boi-tron-cong-nghiep/calix-ceno-grease) | Phuy 180 kg | 7.100.000–8.170.000 đ | 39.400–45.400 đ |
-| Chỗ hở, có nhiều nước | [VHP Caxilium No2](/mo-boi-tron-cong-nghiep/vhp-caxilium-grease) | Phuy 180 kg | 7.000.000–8.050.000 đ | 38.800–44.800 đ |
-| Bảo dưỡng chung, lượng ít | [VHP Licas No3](/mo-boi-tron-cong-nghiep/licas-grease) | Xô 15 kg | 900.000 đ | 60.000 đ |
-| Bảo dưỡng chung, lượng ít | VHP Licas No3 | Thùng 30 ống 400 g | 780.000 đ | 65.000 đ |
-| Vòng bi tốc độ trung bình đến cao | [VHP MP Grease L2](/mo-boi-tron-cong-nghiep/vhp-mp-grease) | Xô 17 kg | 1.200.000 đ | 70.600 đ |
-| Vòng bi tốc độ trung bình đến cao | VHP MP Grease L3 | Phuy 180 kg | 13.000.000 đ | 72.200 đ |
-| Vòng bi quay chậm, tải nặng không va đập | [VHP Lithium Grease L3](/mo-boi-tron-cong-nghiep/vhp-lithium-grease) | Xô 17 kg | 1.350.000 đ | 79.400 đ |
-| Cần mỡ Sinopec nhập khẩu | [Sinopec Golden Grease NLGI 2, 3](/mo-boi-tron-cong-nghiep/sinopec-golden-grease) | Xô 17 kg | 1.500.000–1.600.000 đ | 88.200–94.200 đ |
-| Cần mỡ lithium Sinopec | Sinopec Crystal NLGI 2 | Xô 17 kg | 2.000.000–2.100.000 đ | 117.600–123.600 đ |
-| Tải va đập, cần phụ gia cực áp | [Shell Gadus S2 V220 2](/mo-boi-tron-cong-nghiep/shell-gadus-s2-v220-2) | Xô 18 kg | 3.360.000–3.880.000 đ | 186.600–215.600 đ |
-| Vỏ ổ nóng trên 110 °C | [Shell Gadus S3 V220C 2](/mo-chiu-nhiet/shell-gadus-s3-v220c-2) | Xô 18 kg | 2.900.000–3.340.000 đ | 161.100–185.600 đ |
-
-*Nguồn: giá kho HT VINA, rà soát ngày 01/12/2026. Giá mỗi kg bằng giá cả gói chia cho khối lượng mỡ ghi trên bao bì. Bảng đã rút gọn, xem đủ 36 dòng ở [báo giá mỡ bôi trơn](/bao-gia-mo-boi-tron). Nhóm công dụng là cách xếp của chúng tôi theo TDS, không thay cho hướng dẫn sử dụng của máy.*
-
-Mã ghi một con số là giá trên báo giá văn bản. Mã ghi khoảng giá thì mức cuối phụ thuộc số lượng, nơi giao và thời hạn thanh toán.
-
 ## Máy của bạn cần loại mỡ nào? {#chon-mo}
 
 Bạn chỉ cần trả lời bốn câu dưới đây. Nếu hướng dẫn sử dụng của máy đã ghi rõ loại mỡ, hãy theo tài liệu đó.
@@ -152,7 +121,7 @@ Dùng được nếu TDS đạt nhiệt độ, tải và tốc độ của máy.
 Không nên. Màu có thể do thuốc nhuộm. Hãy xem tên mã, nhãn và TDS.
 
 ### Cần gửi gì để nhận báo giá nhanh?
-Gửi ảnh nhãn mỡ đang dùng, tên máy, nhiệt độ vỏ ổ, số kg dùng mỗi tháng và nơi giao qua [biểu mẫu báo giá](/bao-gia-mo-boi-tron#gui-yeu-cau) hoặc Zalo 0901 511 313.
+Gửi ảnh nhãn mỡ đang dùng, tên máy, nhiệt độ vỏ ổ, số kg dùng mỗi tháng và nơi giao qua [biểu mẫu báo giá](#gui-yeu-cau) hoặc Zalo 0901 511 313.
 
 ## Cách chúng tôi lập giá và cập nhật {#cach-lap-gia}
 
