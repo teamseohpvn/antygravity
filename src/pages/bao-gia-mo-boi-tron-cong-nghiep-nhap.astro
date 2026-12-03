@@ -178,9 +178,9 @@ const schemaData = [
           <h2 id="bang-gia">{H2_BANG}</h2>
           <p>Bấm "Xem TDS" để xem thông số và tải tài liệu của hãng ngay trên trang. Tích ô "So sánh" ở từ 2 mã trở lên để đặt giá mỗi kg và thông số cạnh nhau.</p>
           <ul class="chu-thich-mau" aria-label="Chú thích màu tình trạng hàng">
-            <li><span class="cm cm--co">Có sẵn</span> Còn hàng trong kho. Gọi để xác nhận kho và số lượng.</li>
-            <li><span class="cm cm--het">Tạm hết hàng</span> Kho đang hết. Gọi để hỏi ngày hàng về.</li>
-            <li><span class="cm cm--dat">Nhận đặt trước</span> Mã không có trong bảng, nhập theo yêu cầu. Chúng tôi báo giá và ngày giao trước khi bạn đặt.</li>
+            <li><span class="cm cm--co">Có sẵn</span> Còn hàng, gọi để xác nhận số lượng.</li>
+            <li><span class="cm cm--het">Tạm hết hàng</span> Gọi để hỏi ngày hàng về.</li>
+            <li><span class="cm cm--dat">Nhận đặt trước</span> Mã ngoài bảng, báo giá và ngày giao trước.</li>
           </ul>
           <PriceTable rows={rowsNhuCau} nhomCua={(r) => nhomTheoKhoa.get(khoaDong(r))!} {...bang} />
           <details class="mo-rong">
@@ -331,10 +331,10 @@ const schemaData = [
     .khung-gia > :global(.bang-gia-box) :global(.price-group) { margin-bottom: 18px; position: relative; }
   }
   @media (max-width: 640px) { .ds-tds__nut button, .ds-tds__nut a { padding-block: 10px; } }
-  .markdown-body .chu-thich-mau { list-style: none; display: grid; gap: 8px; margin: 0 0 18px; padding: 12px 16px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; }
+  .markdown-body .chu-thich-mau { list-style: none; display: grid; gap: 3px; margin: 0 0 12px; padding: 6px 10px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; font-size: .8rem; line-height: 1.45; }
   .markdown-body .chu-thich-mau li { margin: 0; }
-  .cm { display: inline-block; margin-right: 6px; padding: 2px 10px; border-radius: 999px; font-size: .88rem; font-weight: 700; white-space: nowrap; }
-  .cm::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
+  .cm { display: inline-block; margin-right: 4px; padding: 0 7px; border-radius: 999px; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+  .cm::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
   .cm--co { background: #dcfce7; color: #166534; }
   .cm--het { background: #fee2e2; color: #b91c1c; }
   .cm--dat { background: #ede9fe; color: #6d28d9; }
