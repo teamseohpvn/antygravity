@@ -8,7 +8,7 @@ import MucLuc from '../components/MucLuc.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { mucLuc } from '../lib/muc-luc';
 import { timNhanSu, bylineLabel, personUrl, personRef, personSchema } from '../lib/nhan-su';
-import { absUrl, breadcrumbSchema, ORG_ID } from '../lib/site';
+import { absUrl, breadcrumbSchema, ORG_ID, LEGAL_NAME, LEGAL_SHORT } from '../lib/site';
 import MucLucBen from '../components/MucLucBen.astro';
 import PriceTable from '../components/PriceTable.astro';
 import HopTds from '../components/HopTds.astro';
@@ -19,9 +19,9 @@ import { bangGiaTuJson } from '../lib/gia-json';
 import type { DongGiaCongKhai } from '../lib/gia';
 import { fmtNgay } from '../lib/gia-tinh';
 import { getActiveProducts } from '../lib/content';
-import { AN_DONG, KG_QUY_CACH, HET_HANG_MO } from '../data/bao-gia-mo-boi-tron';
+import { AN_DONG, KG_QUY_CACH, HET_HANG_MO, HIEU_LUC } from '../data/bao-gia-mo-boi-tron';
 import { Content as Dau } from '../content-nhap/bao-gia-mo-cong-nghiep-dau.md';
-import { Content, getHeadings } from '../content-nhap/bao-gia-mo-cong-nghiep.md';
+import { Content, getHeadings, compiledContent } from '../content-nhap/bao-gia-mo-cong-nghiep.md';
 
 const path = '/bao-gia-mo-boi-tron-cong-nghiep-nhap';
 const nguoiGia = timNhanSu('nguyen-thi-hong')!;
@@ -92,20 +92,73 @@ const items = mucLuc([{ depth: 2, slug: 'bang-gia', text: H2_BANG }, ...getHeadi
 items.splice(1, 0, { depth: 3, slug: 'tai-tds', text: 'Tải TDS theo mã' });
 items.push({ depth: 2, slug: 'gui-yeu-cau', text: 'Gửi yêu cầu báo giá' });
 const crumbs = [{ name: 'Trang chủ', href: '/' }, { name: 'Mỡ bôi trơn (mỡ bò)', href: '/mo-boi-tron-cong-nghiep' }, { name: 'Báo giá mỡ công nghiệp (nháp)', href: path }];
+
+// ===== Schema. Mọi giá trị lấy từ dữ liệu đang hiện trên trang. =====
+const NGAY_DANG = '2026-12-03';
+const ngayCapNhat = [NGAY_DANG, cauHinh.ngay_ra_soat].filter(Boolean).sort().at(-1)!;
+const url = absUrl(path);
+const IDS = { trang: `${url}#webpage`, bai: `${url}#article`, anh: `${url}#primaryimage`, faq: `${url}#faq`, gia: `${url}#bang-gia`, duongDan: `${url}#breadcrumb` };
+const boThe = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/ ([.,;:])/g, '$1').trim();
+// Hỏi đáp: đọc từ chính mục #hoi-dap của bài để chữ trong schema luôn khớp chữ trên trang.
+const html = await compiledContent();
+const phanFaq = /<h2[^>]*id="hoi-dap"[^>]*>[\s\S]*?<\/h2>([\s\S]*?)(?=<h2|$)/.exec(html)?.[1] ?? '';
+const faq = [...phanFaq.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3|$)/g)].map((m) => ({ hoi: boThe(m[1]), dap: boThe(m[2]) }));
+if (!faq.length) throw new Error('Không đọc được mục #hoi-dap để làm schema FAQPage');
+// Nguồn trích dẫn: TDS của các mã trong bảng và link ngoài trong bài.
+const citation = [...new Set([
+  ...dsTds.map((t) => t.url).filter((u): u is string => !!u).map((u) => absUrl(u)),
+  ...[...html.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&')),
+])];
+const anhBaoGia = {
+  '@type': 'ImageObject', '@id': IDS.anh, url: absUrl(IMAGE), contentUrl: absUrl(IMAGE), width: 1456, height: 1088, datePublished: '2026-12-01',
+  caption: 'Báo giá mỡ bôi trơn bằng văn bản của HT VINA ngày 01/12/2026, có dấu công ty và chữ ký giám đốc',
+  creator: { '@type': 'Organization', '@id': ORG_ID, name: LEGAL_NAME }, copyrightHolder: { '@id': ORG_ID },
+  creditText: LEGAL_SHORT, copyrightNotice: `© 2026 ${LEGAL_NAME}`, license: absUrl('/terms-of-service#noi-dung'), acquireLicensePage: absUrl('/contact'),
+};
+// Bảng giá: danh mục Offer theo từng dòng. Không dùng @type Product vì trang gồm nhiều mã (Google chỉ nhận Product ở trang một sản phẩm).
+const offer = (r: DongGiaCongKhai) => ({
+  '@type': 'Offer', name: `${r.ten} – ${r.quy_cach}`, ...(hrefSp(r) ? { url: absUrl(hrefSp(r)!) } : {}), seller: { '@id': ORG_ID },
+  itemCondition: 'https://schema.org/NewCondition', availability: `https://schema.org/${hetHang(r) ? 'OutOfStock' : 'InStock'}`,
+  ...(HIEU_LUC ? { validFrom: HIEU_LUC.tu, priceValidUntil: HIEU_LUC.den } : {}),
+  priceSpecification: {
+    '@type': 'UnitPriceSpecification', priceCurrency: 'VND', valueAddedTaxIncluded: !!cauHinh.gom_vat, unitText: r.quy_cach,
+    ...(r.thap === r.cao ? { price: r.thap } : { minPrice: r.thap, maxPrice: r.cao }),
+  },
+});
 const schemaData = [
-  { '@context': 'https://schema.org', '@type': 'Article', headline: seoTitle, description, url: absUrl(path), image: absUrl(IMAGE), inLanguage: 'vi-VN', author: personRef(nguoiGia), reviewedBy: personRef(nguoiDuyet), publisher: { '@id': ORG_ID } },
-  personSchema(nguoiGia), personSchema(nguoiDuyet), breadcrumbSchema(crumbs),
+  {
+    '@context': 'https://schema.org', '@type': 'WebPage', '@id': IDS.trang, name: seoTitle, description, url, inLanguage: 'vi-VN',
+    datePublished: NGAY_DANG, dateModified: ngayCapNhat, ...(cauHinh.ngay_ra_soat ? { lastReviewed: cauHinh.ngay_ra_soat } : {}),
+    author: personRef(nguoiGia), reviewedBy: personRef(nguoiDuyet), primaryImageOfPage: { '@id': IDS.anh },
+    isPartOf: { '@id': absUrl('/') + '#website' }, publisher: { '@id': ORG_ID }, breadcrumb: { '@id': IDS.duongDan },
+    mainEntity: { '@id': IDS.bai }, hasPart: [{ '@id': IDS.gia }, { '@id': IDS.faq }],
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'Article', '@id': IDS.bai, headline: title, alternativeHeadline: seoTitle, description, url,
+    mainEntityOfPage: { '@id': IDS.trang }, image: anhBaoGia, inLanguage: 'vi-VN', articleSection: 'Báo giá mỡ bôi trơn',
+    author: personRef(nguoiGia), reviewedBy: personRef(nguoiDuyet), publisher: { '@id': ORG_ID },
+    datePublished: NGAY_DANG, dateModified: ngayCapNhat, citation,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'OfferCatalog', '@id': IDS.gia, name: H2_BANG, url: `${url}#bang-gia`, numberOfItems: rows.length,
+    itemListElement: [...rowsNhuCau, ...rowsConLai].map((r, i) => ({ '@type': 'ListItem', position: i + 1, item: offer(r) })),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage', '@id': IDS.faq, url: `${url}#hoi-dap`, inLanguage: 'vi-VN', isPartOf: { '@id': IDS.trang },
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.hoi, acceptedAnswer: { '@type': 'Answer', text: f.dap } })),
+  },
+  personSchema(nguoiGia), personSchema(nguoiDuyet), { ...breadcrumbSchema(crumbs), '@id': IDS.duongDan },
 ];
 ---
 
-<Layout {title} {seoTitle} {description} image={IMAGE} type="article" noindex {schemaData}>
+<Layout {title} {seoTitle} {description} image={IMAGE} type="article" noindex published={NGAY_DANG} modified={ngayCapNhat} author={nguoiGia.name} {schemaData}>
   <div class="container blog-container">
     <Breadcrumbs items={crumbs} />
     <div class="bai-luoi co-muc-luc-ben">
     <article class="blog-post">
       <header class="post-header">
         <h1>{title}</h1>
-        <div class="meta">Lập giá: <a href={personUrl(nguoiGia)}>{bylineLabel(nguoiGia)}</a> · Duyệt giá: <a href={personUrl(nguoiDuyet)}>{bylineLabel(nguoiDuyet)}</a> · Giá rà soát <time datetime={cauHinh.ngay_ra_soat}>{ngay}</time> · <a href="#cach-lap-gia">Cách chúng tôi lập giá</a></div>
+        <div class="meta">Đăng ngày <time datetime={NGAY_DANG}>{fmtNgay(NGAY_DANG)}</time> · Lập giá: <a href={personUrl(nguoiGia)}>{bylineLabel(nguoiGia)}</a> · Duyệt giá: <a href={personUrl(nguoiDuyet)}>{bylineLabel(nguoiDuyet)}</a> · Giá rà soát <time datetime={cauHinh.ngay_ra_soat}>{ngay}</time> · <a href="#cach-lap-gia">Cách chúng tôi lập giá</a></div>
       </header>
       <div class="markdown-body">
         <ContentBody><Dau /><MucLuc slot="sau-doan-dau" {items} /></ContentBody>
