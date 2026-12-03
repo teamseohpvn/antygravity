@@ -21,7 +21,7 @@ import type { DongGiaCongKhai } from '../lib/gia';
 import { fmtNgay } from '../lib/gia-tinh';
 import { getActiveProducts } from '../lib/content';
 import { AN_DONG, KG_QUY_CACH, HET_HANG_MO, HIEU_LUC } from '../data/bao-gia-mo-boi-tron';
-import { Content as Dau } from '../content-nhap/bao-gia-mo-cong-nghiep-dau.md';
+import { Content as Dau, compiledContent as htmlDau } from '../content-nhap/bao-gia-mo-cong-nghiep-dau.md';
 import { Content, getHeadings, compiledContent } from '../content-nhap/bao-gia-mo-cong-nghiep.md';
 
 const path = '/bao-gia-mo-boi-tron-cong-nghiep-nhap';
@@ -109,6 +109,9 @@ const IDS = { trang: `${url}#webpage`, bai: `${url}#article`, anh: `${url}#prima
 const boThe = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/ ([.,;:])/g, '$1').trim();
 // Hỏi đáp: đọc từ chính mục #hoi-dap của bài để chữ trong schema luôn khớp chữ trên trang.
 const html = await compiledContent();
+// Phần chữ của bài cho Article (không gồm bảng giá, vì bảng giá đã có OfferCatalog). Đọc từ chính bài nên luôn khớp trang.
+const thanBai = boThe((await htmlDau()) + ' ' + html.replace(/<!--[\s\S]*?-->/g, ' '));
+const soTu = thanBai.split(' ').length;
 const phanFaq = /<h2[^>]*id="hoi-dap"[^>]*>[\s\S]*?<\/h2>([\s\S]*?)(?=<h2|$)/.exec(html)?.[1] ?? '';
 const faq = [...phanFaq.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3|$)/g)].map((m) => ({ hoi: boThe(m[1]), dap: boThe(m[2]) }));
 if (!faq.length) throw new Error('Không đọc được mục #hoi-dap để làm schema FAQPage');
@@ -145,7 +148,7 @@ const schemaData = [
     '@context': 'https://schema.org', '@type': 'Article', '@id': IDS.bai, headline: title, alternativeHeadline: seoTitle, description, url,
     mainEntityOfPage: { '@id': IDS.trang }, image: anhBaoGia, inLanguage: 'vi-VN', articleSection: 'Báo giá mỡ bôi trơn',
     author: personRef(nguoiGia), reviewedBy: personRef(nguoiDuyet), publisher: { '@id': ORG_ID },
-    datePublished: NGAY_DANG, dateModified: ngayCapNhat, citation,
+    datePublished: NGAY_DANG, dateModified: ngayCapNhat, citation, articleBody: thanBai, wordCount: soTu,
   },
   {
     '@context': 'https://schema.org', '@type': 'OfferCatalog', '@id': IDS.gia, name: H2_BANG, url: `${url}#bang-gia`, numberOfItems: rows.length,
