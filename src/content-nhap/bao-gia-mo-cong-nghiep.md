@@ -6,17 +6,17 @@ Bạn chỉ cần trả lời bốn câu dưới đây. Nếu hướng dẫn s�
 
 Hãy đo vỏ ổ khi máy đã chạy ổn định. Chúng tôi khuyên chọn mỡ có nhiệt độ làm việc trên TDS cao hơn số đo ít nhất 20 °C.
 
-| Mã | Nhiệt độ nhỏ giọt | Làm việc tới | Vỏ ổ nên dưới | Nguồn |
-| :--- | :--- | :--- | :--- | :--- |
-| Calix Ceno No3 | từ 120 °C | 100 °C | 80 °C | [TDS hãng](http://calixlube.com/mo-chiu-nhiet-calix-no3) |
-| VHP Licas | từ 130 °C | 110 °C | 90 °C | [TDS hãng](https://hoadauvhp.com/licasgreaseno-nid23.html) |
-| VHP Caxilium No2 | 141 °C | 110 °C | 90 °C | [TDS hãng](https://hoadauvhp.com/caxiliumgreasenovhp-nid4.html) |
-| Sinopec Golden | 152–155 °C | 110 °C | 90 °C | [TDS hãng](/tai-lieu/tds/sinopec-golden-grease.pdf) |
-| VHP MP Grease | từ 180 °C | 120 °C | 100 °C | [TDS hãng](/tai-lieu/tds/vhp-mp-grease.pdf) |
-| Shell Gadus S2 V220 2 | 180 °C | 130 °C | 110 °C | [TDS hãng](/tai-lieu/tds/shell-gadus-s2-v220-2.pdf) |
-| Shell Gadus S3 V220C 2 | 240 °C | 140 °C | 120 °C | Thông số hãng, chưa có link công khai |
+| Mã | Nhiệt độ nhỏ giọt | Phép thử | Làm việc tới | Vỏ ổ nên dưới | Nguồn |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Calix Ceno No3 | từ 120 °C | GOST 6793-74 | 100 °C | 80 °C | [TDS hãng](http://calixlube.com/mo-chiu-nhiet-calix-no3) |
+| VHP Licas | từ 130 °C | ASTM D566 | 110 °C | 90 °C | [TDS hãng](https://hoadauvhp.com/licasgreaseno-nid23.html) |
+| VHP Caxilium No2 | 141 °C | GOST 6793-74 | 110 °C | 90 °C | [TDS hãng](https://hoadauvhp.com/caxiliumgreasenovhp-nid4.html) |
+| Sinopec Golden | 152–155 °C | ASTM D2265 | 110 °C | 90 °C | [TDS hãng](/tai-lieu/tds/sinopec-golden-grease.pdf) |
+| VHP MP Grease | từ 180 °C | ASTM D566 | 120 °C | 100 °C | [TDS hãng](/tai-lieu/tds/vhp-mp-grease.pdf) |
+| Shell Gadus S2 V220 2 | 180 °C | IP 396 | 130 °C | 110 °C | [TDS hãng](/tai-lieu/tds/shell-gadus-s2-v220-2.pdf) |
+| Shell Gadus S3 V220C 2 | 240 °C | IP 396 | 140 °C | 120 °C | [TDS Shell, LubeFinder đăng lại](https://www.lubefinder.com/document/Shell_Gadus_S3_V220C_2_TDS.pdf) |
 
-*Cột "Vỏ ổ nên dưới" là tính toán của chúng tôi: nhiệt độ làm việc trừ 20 °C.*
+*Cột "Vỏ ổ nên dưới" là tính toán của chúng tôi: nhiệt độ làm việc trừ 20 °C. Xem chất làm đặc, dầu gốc, EP và ngày TDS của mọi mã ở [bảng thông số](#thong-so).*
 
 Nhiệt độ nhỏ giọt là lúc mỡ bắt đầu chảy trong phép thử. Đừng hiểu đó là nhiệt độ máy được phép chạy. Chúng tôi chỉ gọi là mỡ chịu nhiệt khi TDS ghi chất làm đặc loại phức hợp, polyurea hoặc bentonite và nhiệt độ nhỏ giọt từ 230 °C. Trong bảng hiện chỉ có Shell S3. Nếu ổ nóng trên 100 °C, xem thêm [mỡ chịu nhiệt](/mo-chiu-nhiet). Shell S3 nhỏ giọt ở 240 °C, nhưng chỉ làm việc lâu dài tới 140 °C.
 
@@ -26,7 +26,22 @@ Máy nghiền, sàng rung và chốt gầu cần mỡ có phụ gia cực áp (E
 
 ### Ổ quay nhanh hay chậm?
 
-Dầu gốc là phần dầu nằm trong mỡ. Ổ quay nhanh thường hợp dầu gốc loãng hơn, ổ quay chậm và tải nặng cần dầu gốc đặc hơn. Ở 40 °C, VHP MP Grease có dầu gốc 150 cSt, còn VHP Lithium L3 và Shell S2 là 220 cSt.
+Dầu gốc là phần dầu nằm trong mỡ. Nó tạo lớp màng ngăn hai mặt kim loại chạm nhau. Ổ quay càng chậm thì màng càng khó hình thành, nên thường cần dầu gốc đặc hơn. Ổ quay nhanh dùng dầu quá đặc thì dễ nóng.
+
+Có thể kiểm tra bằng ba bước:
+
+1. **Đường kính trung bình** dm = (d + D) ÷ 2. Trong đó d là đường kính lỗ, D là đường kính ngoài của vòng bi, tính bằng mm.
+2. **Độ nhớt cần có** ν₁ = 4.500 ÷ √(n × dm), khi ổ quay từ 1.000 vòng/phút. Dưới mức đó, ν₁ = 45.000 ÷ (n^0,83 × √dm). Chữ n là số vòng mỗi phút. Công thức theo [Klüber](https://www.klueber.com/ecoma/files/B010000502_Rolling_Bearings_EN_1220.pdf?download=1) và [LubeSuite](https://www.lubesuite.com/calc/min-viscosity).
+3. **Tỷ số** κ = độ nhớt dầu gốc ở nhiệt độ vỏ ổ ÷ ν₁. Nếu κ dưới 1, [SKF](https://www.skf.com/us/products/rolling-bearings/principles-of-rolling-bearing-selection/bearing-selection-process/bearing-size/size-selection-based-on-rating-life/lubrication-condition-the-viscosity-ratio-k) khuyên dùng phụ gia cực áp hoặc chống mài mòn.
+
+| Ví dụ, vỏ ổ 70 °C | Cần ν₁ | VHP MP (150 cSt) | VHP Lithium (220 cSt) | Shell S2 (220 cSt, có EP) |
+| :--- | :--- | :--- | :--- | :--- |
+| Vòng bi 6310, 1.480 vòng/phút | 13 cSt | 31 cSt, κ ≈ 2,4 | 46 cSt, κ ≈ 3,5 | 52 cSt, κ ≈ 4,0 |
+| Vòng bi 22216, 50 vòng/phút | 167 cSt | 31 cSt, κ ≈ 0,2 | 46 cSt, κ ≈ 0,3 | 52 cSt, κ ≈ 0,3 |
+
+*Tính toán của chúng tôi. Số cSt ở 70 °C nội suy từ hai số 40 °C và 100 °C trên TDS theo cách của ASTM D341.*
+
+Ở động cơ quay nhanh, cả ba mã đều đủ màng dầu, nên MP Grease là đủ nếu ổ không va đập. Ở ổ chậm 50 vòng/phút, cả ba đều thiếu màng dầu. Lúc này mỡ có EP như Shell S2 hợp hơn, hoặc cần loại có dầu gốc đặc hơn. Với tải nặng, hãy hỏi thêm hãng vòng bi.
 
 ### Chỗ tra mỡ có nước không?
 
@@ -110,26 +125,52 @@ Tra thiếu thì hỏng ổ, tra thừa thì vừa tốn mỡ vừa làm ổ nó
 
 ### Mỗi lần tra bao nhiêu gam?
 
-Với vòng bi, lấy **đường kính ngoài × bề rộng × 0,005**, hai số đo tính bằng mm. [Mobil](https://www.mobil.com/en/lubricants/for-businesses/industrial/lubricant-expertise/resources/determining-relubrication-intervals) dẫn lại công thức này. Ví dụ, vòng bi 6310 rộng 27 mm, đường kính ngoài 110 mm, nên mỗi lần cần khoảng 15 g. Nếu dùng VHP MP Grease L3 xô 17 kg, lần tra đó tốn khoảng 1.100 đ tiền mỡ.
+**G = 0,005 × D × B**
+
+- **G**: số gam mỡ cho một lần tra.
+- **D**: đường kính ngoài của vòng bi, mm.
+- **B**: bề rộng của vòng bi, mm.
+
+[Mobil](https://www.mobil.com/en/lubricants/for-businesses/industrial/lubricant-expertise/resources/determining-relubrication-intervals) dẫn lại công thức này. Ví dụ, vòng bi 6310 rộng 27 mm, đường kính ngoài 110 mm, nên G = 0,005 × 110 × 27 ≈ 15 g. Nếu dùng VHP MP Grease L3 xô 17 kg, lần tra đó tốn khoảng 1.100 đ tiền mỡ.
 
 Để đổi gam ra số lần bóp, hãy bóp súng 10 lần lên cân rồi chia cho 10. Ghi kết quả lên thân súng. [Noria](https://www.machinerylubrication.com/Articles/Print/31099?id=31099) lưu ý ngay cả súng cùng mẫu cũng cho lượng mỡ khác nhau.
 
+### Bao lâu tra một lần: công thức
+
+**t = K × [14.000.000 ÷ (n × √d) − 4 × d]**
+
+- **t**: số giờ chạy máy giữa hai lần tra.
+- **n**: số vòng quay mỗi phút.
+- **d**: đường kính lỗ vòng bi, mm.
+- **K**: sáu hệ số nhân với nhau: loại vòng bi × nhiệt độ × bụi × ẩm × rung × tư thế trục.
+
+Công thức theo bài của Mike Johnson trên tạp chí TLT của STLE (04/2009). Nó chỉ dùng khi n × dm không quá 300.000 với vòng bi cầu, hoặc 140.000 với vòng bi tang trống. Xem [bảng hệ số đầy đủ](/ho-tro-ky-thuat/mo-boi-tron-vong-bi#bao-lau).
+
+**Ví dụ từ đầu đến cuối:** động cơ 1.480 vòng/phút, vòng bi 6310 (d = 50, D = 110, B = 27 mm), chạy nơi ẩm 80–90%, vỏ ổ dưới 65 °C, trục ngang, ít bụi, ít rung.
+
+1. Kiểm tra giới hạn: dm = (50 + 110) ÷ 2 = 80. Lấy 1.480 × 80 = 118.400, dưới 300.000 nên dùng được.
+2. Tính K: 10 (vòng bi cầu) × 1 (nhiệt độ) × 1 (bụi) × 0,7 (ẩm) × 1 (rung) × 1 (trục ngang) = 7.
+3. Tính trong ngoặc: 14.000.000 ÷ (1.480 × √50) − 4 × 50 ≈ 1.338 − 200 = 1.138.
+4. Chu kỳ: 7 × 1.138 ≈ **8.000 giờ**, gần một năm chạy liên tục.
+5. Lượng mỡ: 0,005 × 110 × 27 ≈ **15 g** mỗi lần.
+6. Tiền mỡ: 15 g VHP MP Grease L3 (73.500 đ/kg) ≈ **1.100 đ** mỗi lần cho một vòng bi.
+
 ### Chu kỳ tra mỡ theo máy và vị trí
 
-| Máy, vị trí | Mỗi lần | Chu kỳ để bắt đầu | Khi nào tra dày hơn | Nguồn |
-| :--- | :--- | :--- | :--- | :--- |
-| Động cơ 4 cực, vòng bi 6310, nơi ẩm 80–90% | 15 g | Khoảng 8.000 giờ | Nơi bụi và nóng: khoảng 1.600 giờ | [Tính theo công thức STLE](/ho-tro-ky-thuat/mo-boi-tron-vong-bi#vi-du) |
-| Động cơ 2 cực, vòng bi 6310, nơi sạch | 15 g | Khoảng 4.700 giờ | Ổ nóng, bụi, ẩm | [Tính theo công thức Mobil](/ho-tro-ky-thuat/mo-vong-bi-dong-co-dien#so-cuc) |
-| Băng tải ngoài trời, vòng bi 22216, 980 vòng/phút | 23 g | Khoảng 200 giờ | Mưa hắt nhiều, bụi đá; nên xem bộ bơm tự động | [Tính theo công thức STLE](/ho-tro-ky-thuat/mo-boi-tron-vong-bi#vi-du) |
-| Con lăn băng tải loại có vú mỡ | Theo hãng | 8.000 giờ hoặc 2 năm, nơi ít bụi | Chỗ rót liệu, nhiều bụi: có khi 2–3 tháng | [Orthman](https://orthmanconveying.com/wp-content/uploads/2023/08/Belt-Conveyor-Manual.pdf) |
-| Chốt, khớp máy xúc nhỏ Bobcat E32–E55 | Theo hãng | 10 giờ | Làm trong bùn, nước | [Bobcat](https://assets.bobcat.com/service-and-support/service-maintance-schedule-excavators/SS%20MEX%20E50%20S3A-B3NS-EN.pdf) |
-| Mâm quay máy xúc Bobcat E32–E55 | Theo hãng | 50 giờ | Làm trong nước: 10 giờ | [Bobcat](https://assets.bobcat.com/service-and-support/service-maintance-schedule-excavators/SS%20MEX%20E50%20S3A-B3NS-EN.pdf) |
-| Phớt trục cối trộn bê tông | Bơm tự động | Theo bộ điều khiển của máy | Thấy vữa rò ở phớt thì dừng máy kiểm tra | [Simem](https://simem.com/machine/) mô tả bơm mỡ liên tục; dấu hiệu rò là lời khuyên của chúng tôi |
-| Cơ cấu kẹp máy ép nhựa | Bơm tự động | Theo hãng máy | Mỡ quá đặc có thể không tới điểm xa | [Daya](https://www.dayamachinery.com/injection-molding-machine-lubrication-guide/) |
+| Máy, vị trí | Mỗi lần | Chu kỳ để bắt đầu | Hệ số đã dùng | Khi nào tra dày hơn | Nguồn |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Động cơ 4 cực, vòng bi 6310, nơi ẩm 80–90% | 15 g | Khoảng 8.000 giờ | K = 10 (cầu) × 0,7 (ẩm) = 7. Nơi bụi, nóng: 10 × 0,4 (bụi) × 0,7 (ẩm) × 0,5 (nhiệt) = 1,4 | Nơi bụi và nóng: khoảng 1.600 giờ | [Tính theo công thức STLE](/ho-tro-ky-thuat/mo-boi-tron-vong-bi#vi-du) |
+| Động cơ 2 cực, vòng bi 6310, nơi sạch | 15 g | Khoảng 4.700 giờ | 2.960 vòng/phút; K = 10 (cầu) × 1 (nhiệt) × 1 (bẩn) = 10 | Ổ nóng, bụi, ẩm | [Tính theo công thức Mobil](/ho-tro-ky-thuat/mo-vong-bi-dong-co-dien#so-cuc) |
+| Băng tải ngoài trời, vòng bi 22216, 980 vòng/phút | 23 g | Khoảng 200 giờ | K = 1 (tang trống) × 0,4 (bụi) × 0,4 (ẩm) = 0,16 | Mưa hắt nhiều, bụi đá; nên xem bộ bơm tự động | [Tính theo công thức STLE](/ho-tro-ky-thuat/mo-boi-tron-vong-bi#vi-du) |
+| Con lăn băng tải loại có vú mỡ | Theo hãng | 8.000 giờ hoặc 2 năm, nơi ít bụi | Không, số của hãng | Chỗ rót liệu, nhiều bụi: có khi 2–3 tháng | [Orthman](https://orthmanconveying.com/wp-content/uploads/2023/08/Belt-Conveyor-Manual.pdf) |
+| Chốt, khớp máy xúc nhỏ Bobcat E32–E55 | Theo hãng | 10 giờ | Không, số của hãng | Làm trong bùn, nước | [Bobcat](https://assets.bobcat.com/service-and-support/service-maintance-schedule-excavators/SS%20MEX%20E50%20S3A-B3NS-EN.pdf) |
+| Mâm quay máy xúc Bobcat E32–E55 | Theo hãng | 50 giờ | Không, số của hãng | Làm trong nước: 10 giờ | [Bobcat](https://assets.bobcat.com/service-and-support/service-maintance-schedule-excavators/SS%20MEX%20E50%20S3A-B3NS-EN.pdf) |
+| Phớt trục cối trộn bê tông | Bơm tự động | Theo bộ điều khiển của máy | Không | Thấy vữa rò ở phớt thì dừng máy kiểm tra | [Simem](https://simem.com/machine/) mô tả bơm mỡ liên tục; dấu hiệu rò là lời khuyên của chúng tôi |
+| Cơ cấu kẹp máy ép nhựa | Bơm tự động | Theo hãng máy | Không | Mỡ quá đặc có thể không tới điểm xa | [Daya](https://www.dayamachinery.com/injection-molding-machine-lubrication-guide/) |
 
 *Chu kỳ tính bằng giờ chạy máy. Các số tính theo công thức chỉ để bắt đầu. Máy của bạn có hướng dẫn riêng thì làm theo hướng dẫn đó.*
 
-Nhiệt độ làm chu kỳ thay đổi nhanh nhất. Khi ổ nóng trên 70 °C, cứ thêm 15 °C thì chu kỳ rút còn một nửa, theo [NSK](https://www.nsk.com/am-en/tools-resources/knowledge-center/bearing-abcs/grease-lubrication/). Nếu 70 °C tra mỗi 8.000 giờ, 85 °C nên tra sau khoảng 4.000 giờ.
+Nhiệt độ làm chu kỳ thay đổi nhanh nhất. Khi ổ nóng trên 70 °C, cứ thêm 15 °C thì chu kỳ rút còn một nửa, theo [NSK](https://www.nsk.com/am-en/tools-resources/knowledge-center/bearing-abcs/grease-lubrication/). Nếu 70 °C tra mỗi 8.000 giờ, 85 °C nên tra sau khoảng 4.000 giờ. Đây là cách kiểm tra riêng. Nếu K đã có hệ số nhiệt độ thì không giảm thêm lần nữa.
 
 ### Sáu cách dùng ít mỡ hơn mà máy vẫn đủ
 
@@ -150,7 +191,7 @@ Theo bảng tương thích công khai, mỡ lithium không hợp với canxi ph�
 
 Nếu chưa biết mỡ cũ, hãy tháo và làm sạch ổ, hoặc hỏi trước khi bơm. Xem thêm [bảng tương thích khi trộn mỡ](/ho-tro-ky-thuat/tron-mo-boi-tron).
 
-## Giao hàng, giấy tờ và đổi trả {#mua-hang}
+## Đặt hàng, giao hàng và đổi trả {#mua-hang}
 
 <figure><img src="/images/blog/giao-hang-01-12-2026-phuy-mo-vhp.webp" width="960" height="1100" alt="Nhân viên HT VINA đẩy phuy mỡ VHP lên thùng xe tải, ngày 01/12/2026" loading="lazy" decoding="async" /><figcaption>Phuy mỡ VHP được xếp lên xe giao hàng ngày 01/12/2026.</figcaption></figure>
 
@@ -166,14 +207,14 @@ Nếu chưa biết mỡ cũ, hãy tháo và làm sạch ổ, hoặc hỏi trư�
 | Khi nhận cần kiểm tra gì? | Tên mỡ, độ đặc NLGI, khối lượng, số lượng, nắp và niêm phong. Có sai lệch thì ghi ngay trên phiếu giao hàng |
 | Giao sai, hàng lỗi thì sao? | Báo trong 7 ngày từ khi nhận, hàng còn niêm phong. Xem [chính sách đổi trả](/chinh-sach-doi-tra) |
 
-### Bốn bước đặt hàng
+### Từ lúc đặt hàng đến lúc nhận hàng
 
-1. **Gửi yêu cầu.** Chụp nhãn mỡ đang dùng, hoặc gửi loại máy, vị trí tra và nhiệt độ. [Nguyễn Thị Hồng](/author/nguyen-thi-hong) phụ trách.
-2. **Nhận báo giá văn bản.** Có thời hạn, quy cách, nơi giao, giá trước thuế, tiền thuế và các khoản phí. Nguyễn Thị Hồng phụ trách.
-3. **Giao hàng.** [Phạm Văn Hữu](/author/pham-van-huu) phụ trách kho.
-4. **Nhận giấy tờ.** Phiếu giao hàng, hóa đơn VAT điện tử, CO/CQ theo lô với hãng có cấp.
-
-Chúng tôi là bên bán hàng. Giá trên trang là giá kho của HT VINA, không phải giá trung bình của thị trường.
+1. **Gửi yêu cầu.** Gửi mã mỡ, ảnh nhãn xô hoặc phuy, hay loại máy, vị trí tra và nhiệt độ. Chúng tôi đối chiếu TDS để gợi ý mã. Phụ trách: [Nguyễn Thị Hồng](/author/nguyen-thi-hong).
+2. **Nhận báo giá văn bản.** Báo giá ghi thời hạn, quy cách, nơi giao, giá trước thuế, tiền thuế và các khoản phí. Phụ trách: Nguyễn Thị Hồng.
+3. **Xác nhận đơn.** Bạn đồng ý qua tin nhắn, email hoặc đơn đặt hàng (PO). Kho gần nhất có mã đó chuẩn bị hàng.
+4. **Giao hàng.** Đặt trước 16h ngày làm việc, mã có sẵn thì giao trong ngày tới các KCN dọc đường 5 cũ. Nơi khác giao theo lịch hẹn. Phụ trách: [Phạm Văn Hữu](/author/pham-van-huu).
+5. **Kiểm hàng.** Hai bên cùng kiểm tên mỡ, NLGI, khối lượng, số lượng, nắp và niêm phong. Có sai lệch thì ghi ngay trên phiếu giao hàng.
+6. **Nhận giấy tờ.** Phiếu giao hàng, hóa đơn VAT điện tử, CO/CQ theo lô với hãng có cấp. Phụ trách: Nguyễn Thị Hồng.
 
 ## Câu hỏi thường gặp {#hoi-dap}
 

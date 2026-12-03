@@ -19,12 +19,12 @@ import PriceTable from '../components/PriceTable.astro';
 import HopTds from '../components/HopTds.astro';
 import SoSanhDau from '../components/SoSanhDau.astro';
 import QuoteForm from '../components/QuoteForm.astro';
-import { COT_MO, dsSoSanhMo, tdsNhanhMo, khoaTdsMo } from '../lib/so-sanh-mo';
+import { COT_MO, dsThongSo, TDS_NGAY_XEM, TDS_LINK_BO_SUNG, dsSoSanhMo, tdsNhanhMo, khoaTdsMo } from '../lib/so-sanh-mo';
 import { bangGiaTuJson } from '../lib/gia-json';
 import type { DongGiaCongKhai } from '../lib/gia';
 import { fmtNgay } from '../lib/gia-tinh';
 import { getActiveProducts } from '../lib/content';
-import { AN_DONG, KG_QUY_CACH, HET_HANG_MO, HIEU_LUC } from '../data/bao-gia-mo-boi-tron';
+import { AN_DONG, KG_QUY_CACH, HET_HANG_MO, HIEU_LUC, NGAY_KHO } from '../data/bao-gia-mo-boi-tron';
 import { Content as Dau, compiledContent as htmlDau } from '../content-nhap/bao-gia-mo-cong-nghiep-dau.md';
 import { Content, getHeadings, compiledContent } from '../content-nhap/bao-gia-mo-cong-nghiep.md';
 
@@ -82,7 +82,8 @@ const hetHang = (r: DongGiaCongKhai) => HET_HANG_MO.has(`${r.trang}|${r.ten.repl
 const tdsNhanh = tdsNhanhMo(rows, sanPham);
 // Danh sách TDS của các mã trong bảng (khối thu gọn, mục lục trỏ tới).
 const dsTds = sanPham.filter((p) => rows.some((r) => r.trang === p.id))
-  .map((p) => ({ ten: p.data.title, url: p.data.tds_url as string | undefined, khoa: tdsNhanh[p.id] ? p.id : undefined }));
+  .map((p) => ({ ten: p.data.title, url: (TDS_LINK_BO_SUNG[p.id] ?? p.data.tds_url) as string | undefined, khoa: tdsNhanh[p.id] ? p.id : undefined }));
+const thongSo = dsThongSo(rows, sanPham);
 const khoaTds = (r: DongGiaCongKhai) => (tdsNhanh[khoaTdsMo(r)] ? khoaTdsMo(r) : undefined);
 const dsSS = dsSoSanhMo(rows, sanPham);
 const ngay = fmtNgay(cauHinh.ngay_ra_soat);
@@ -101,7 +102,7 @@ const ANH_KHO = [
 ];
 const items = mucLuc([{ depth: 2, slug: 'bang-gia', text: H2_BANG }, ...getHeadings()]);
 items.splice(items.findIndex((i) => i.slug === 'vi-sao-chenh'), 0, { depth: 2, slug: 'cong-cu', text: H2_CC });
-items.splice(1, 0, { depth: 3, slug: 'tai-tds', text: 'Tải TDS theo mã' });
+items.splice(1, 0, { depth: 3, slug: 'tai-tds', text: 'Tải TDS theo mã' }, { depth: 3, slug: 'thong-so', text: 'Thông số và ngày TDS của từng mã' });
 items.push(
   { depth: 2, slug: 'gui-yeu-cau', text: 'Gửi yêu cầu báo giá' },
   { depth: 2, slug: 'danh-gia', text: 'Khách hàng đánh giá' },
@@ -192,6 +193,7 @@ const schemaData = [
             <li><span class="cm cm--het">Tạm hết hàng</span> Gọi để hỏi ngày hàng về.</li>
             <li><span class="cm cm--dat">Nhận đặt trước</span> Mã ngoài bảng, hỏi giá.</li>
           </ul>
+          <p class="cap-nhat-kho">Kho được cập nhật mỗi ngày một lần. Lần xác nhận gần nhất: <time datetime={NGAY_KHO}>{fmtNgay(NGAY_KHO)}</time>.</p>
           <PriceTable rows={rowsNhuCau} nhomCua={(r) => nhomTheoKhoa.get(khoaDong(r))!} {...bang} />
           <details class="mo-rong">
             <summary>Xem thêm {rowsConLai.length} dòng giá khác, xếp theo độ đặc NLGI</summary>
@@ -210,6 +212,27 @@ const schemaData = [
                 </li>
               ))}
             </ul>
+          </details>
+          <details class="mo-rong" id="thong-so">
+            <summary>Thông số và ngày TDS của từng mã ({thongSo.length} mã)</summary>
+            <p>Trong ngoặc là phép thử ghi trên TDS. Hai phép thử khác nhau thì không so số trực tiếp. "Chưa có số riêng" nghĩa là tài liệu chúng tôi có chưa ghi số cho mã đó.</p>
+            <ul class="ds-ts">
+              {thongSo.map((t) => (
+                <li>
+                  <strong>{t.url ? <a href={t.url}>{t.ten}</a> : t.ten}</strong>
+                  <dl>
+                    <div><dt>Chất làm đặc</dt><dd>{t.lamDac}</dd></div>
+                    <div><dt>Dầu gốc</dt><dd>{t.dauGoc}</dd></div>
+                    <div><dt>Phụ gia EP</dt><dd>{t.ep}</dd></div>
+                    <div><dt>Nhỏ giọt</dt><dd>{t.nhoGiot}</dd></div>
+                    <div><dt>Độ xuyên kim</dt><dd>{t.xuyenKim}</dd></div>
+                    <div><dt>Làm việc</dt><dd>{t.lamViec}</dd></div>
+                    <div><dt>Bản TDS</dt><dd>{t.tds ? <a href={t.tds} target="_blank" rel="noopener">{t.ban}</a> : t.ban}. Mở link {fmtNgay(TDS_NGAY_XEM)}</dd></div>
+                  </dl>
+                </li>
+              ))}
+            </ul>
+            <p><em>Với Calix, PVOIL: ngày 03/12/2026 trang hãng vẫn mở được, nhưng chúng tôi không thấy bảng số dạng chữ trên đó. Số ở trên chép từ lần tra tháng 10/2026. Shell S3 dùng bản TDS Shell do LubeFinder đăng lại. Licas: phần mô tả của hãng ghi canxi, bảng chỉ tiêu ghi lithium và canxi.</em></p>
           </details>
           <p class="ghi-bang"><em>Nguồn: giá kho HT VINA, {vat}, rà soát ngày {ngay}. Giá mỗi kg bằng giá cả gói chia cho khối lượng mỡ ghi trên bao bì. Thùng 30 ống 400 g tính là 12 kg. Nhóm công dụng là cách xếp của chúng tôi theo TDS, không thay cho hướng dẫn sử dụng của máy.</em></p>
           <p><strong>Độ đặc NLGI</strong> (còn gọi là độ sệt) cho biết mỡ mềm hay cứng, từ 000 gần như lỏng đến 6 rất cứng, đo theo <a href="https://www.astm.org/Standards/D217.htm" target="_blank" rel="noopener">ASTM D217</a>. Vòng bi và gối đỡ trong xưởng thường dùng NLGI 2 và 3. Nếu dòng giá ghi "NLGI 2, NLGI 3", hãy nói rõ độ đặc cần mua.</p>
@@ -235,6 +258,7 @@ const schemaData = [
           <p>Bấm "Báo giá" ở dòng nào thì mã đó được điền sẵn vào đây. Ghi thêm số xô hoặc phuy cần mua và nơi giao.</p>
           <QuoteForm />
         </details>
+        <div class="minh-bach" data-nosnippet><p><strong>Minh bạch thương mại.</strong> Bảng giá và bài viết này do HT VINA lập với mục đích thương mại: cung cấp thông tin kỹ thuật tham khảo và chào giá trực tiếp từ kho của chính chúng tôi. Nội dung phản ánh mức giá tại kho HT VINA, <strong>không phải bảng khảo sát giá trung lập của một tổ chức độc lập</strong>. Chúng tôi công khai nguồn hàng, chứng từ CO/CQ và cách tính giá để bạn tự đối chiếu trước khi quyết định.</p></div>
         <div class="cuoi-bai">
           <div id="danh-gia"><DanhGiaGoogle heading="Khách hàng nói gì trên Google" chuDe={['mo', 'giao-hang', 'phuc-vu', 'chat-luong']} moTaNhom="nói về mỡ bôi trơn, tốc độ phục vụ và chất lượng hàng" /></div>
           <CachVietBai tacGia={nguoiGia} nguoiDuyet={nguoiDuyet} ngayGia={cauHinh.ngay_ra_soat || undefined} {ngayCapNhat} />
@@ -321,6 +345,8 @@ const schemaData = [
   .markdown-body .bao-gia-anh img { width: 100%; max-width: none; height: auto; border-radius: 6px; border: 1px solid #e2e8f0; }
   .bao-gia-anh__khung { overflow-x: auto; }
   .bao-gia-anh .vuot { display: none; }
+  .minh-bach { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 6px; padding: 12px 16px; margin: 24px 0; font-size: .95rem; line-height: 1.6; }
+  .minh-bach p { margin: 0; }
   .cuoi-bai { font-size: 1rem; line-height: 1.65; margin-top: 32px; }
   #danh-gia, #phap-ly { scroll-margin-top: 90px; }
   @media (max-width: 700px) {
@@ -358,6 +384,14 @@ const schemaData = [
   @media (max-width: 640px) { .ds-tds__nut button, .ds-tds__nut a { padding-block: 10px; } }
   .markdown-body .chu-thich-mau { list-style: none; display: grid; gap: 3px; margin: 0 0 12px; padding: 6px 10px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; font-size: .8rem; line-height: 1.45; }
   .markdown-body .chu-thich-mau li { margin: 0; }
+  .cap-nhat-kho { font-size: .85rem !important; line-height: 1.5 !important; margin-bottom: 12px; }
+  #thong-so { scroll-margin-top: 90px; }
+  .markdown-body .ds-ts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .markdown-body .ds-ts li { margin: 0; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: .9rem; line-height: 1.5; }
+  .ds-ts dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2px 16px; margin: 4px 0 0; }
+  .ds-ts dt { display: inline; color: var(--color-text-light); }
+  .ds-ts dt::after { content: ': '; }
+  .ds-ts dd { display: inline; margin: 0; }
   .cm { display: inline-block; margin-right: 4px; padding: 0 7px; border-radius: 999px; font-size: .75rem; font-weight: 700; white-space: nowrap; }
   .cm::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
   .cm--co { background: #dcfce7; color: #166534; }
