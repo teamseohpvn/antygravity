@@ -178,9 +178,9 @@ const schemaData = [
           <h2 id="bang-gia">{H2_BANG}</h2>
           <p>Bấm "Xem TDS" để xem thông số và tải tài liệu của hãng ngay trên trang. Tích ô "So sánh" ở từ 2 mã trở lên để đặt giá mỗi kg và thông số cạnh nhau.</p>
           <ul class="chu-thich-mau" aria-label="Chú thích màu tình trạng hàng">
-            <li><span class="cm cm--co">Có sẵn</span> Còn hàng, gọi để xác nhận số lượng.</li>
+            <li><span class="cm cm--co">Có sẵn</span> Gọi để xác nhận số lượng.</li>
             <li><span class="cm cm--het">Tạm hết hàng</span> Gọi để hỏi ngày hàng về.</li>
-            <li><span class="cm cm--dat">Nhận đặt trước</span> Mã ngoài bảng, báo giá và ngày giao trước.</li>
+            <li><span class="cm cm--dat">Nhận đặt trước</span> Mã ngoài bảng, hỏi giá.</li>
           </ul>
           <PriceTable rows={rowsNhuCau} nhomCua={(r) => nhomTheoKhoa.get(khoaDong(r))!} {...bang} />
           <details class="mo-rong">
