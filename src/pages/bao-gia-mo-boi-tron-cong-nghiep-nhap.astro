@@ -101,6 +101,9 @@ const ANH_KHO = [
   { src: '/images/blog/kho-ht-vina-t12-2026-xo-mo-licas-vhp.webp', w: 720, h: 721, alt: 'Xô mỡ VHP Licas Grease No2 cạnh xô VHP màu đỏ trong kho HT VINA', ghi: 'Xô Licas No2 và xô VHP trong kho, tháng 12/2026' },
   { src: '/images/san-pham/vhp-lithium-grease-l4-xo-kho.webp', w: 1200, h: 900, alt: 'Nhãn xô mỡ VHP Lithium Grease L4 17 kg cạnh bảng thông tin Dầu Công Nghiệp HP', ghi: 'Nhãn xô VHP Lithium Grease L4 17 kg, ảnh chụp trước tháng 12' },
   { src: '/images/blog/kho-ht-vina-15-11-thung-mo-vhp.webp', w: 440, h: 800, alt: 'Các thùng mỡ VHP ghi NLGI 3 xếp trong kho HT VINA', ghi: 'Thùng mỡ VHP NLGI 3 trong kho, 15/11/2026' },
+  { src: '/images/san-pham/vhp-lithium-grease-l3-phuy-180kg.webp', w: 1200, h: 900, alt: 'Phuy 180 kg mỡ VHP Lithium Grease L3 màu xanh vàng', ghi: 'Phuy VHP Lithium Grease L3, 180 kg' },
+  { src: '/images/san-pham/sinopec-golden-grease-nlgi-3-xo-pallet.webp', w: 960, h: 1280, alt: 'Pallet xô mỡ Sinopec Golden Grease NLGI 3', ghi: 'Pallet xô mỡ Sinopec Golden NLGI 3' },
+  { src: '/images/blog/kho-ht-vina-thanh-binh-1.webp', w: 1200, h: 900, alt: 'Xe nâng tay giữa các dãy phuy và xô dầu mỡ trong kho HT VINA Thanh Bình', ghi: 'Lối đi và xe nâng trong kho Thanh Bình' },
 ];
 const items = mucLuc([{ depth: 2, slug: 'bang-gia', text: H2_BANG }, ...getHeadings()]);
 items.splice(items.findIndex((i) => i.slug === 'vi-sao-chenh'), 0, { depth: 2, slug: 'cong-cu', text: H2_CC });
@@ -384,6 +387,11 @@ const schemaData = [
   .cap-nhat-kho { font-size: .85rem !important; line-height: 1.5 !important; margin-bottom: 12px; }
   .markdown-body .ve-ht p, .markdown-body .ve-ht ul { margin-bottom: 12px; }
   .markdown-body .ve-ht li { margin-bottom: 4px; }
+  .markdown-body :global(.luoi-anh) { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0 24px; }
+  .markdown-body :global(.luoi-anh figure) { margin: 0; }
+  .markdown-body :global(.luoi-anh img) { width: 100%; max-width: none; aspect-ratio: 1; object-fit: cover; }
+  .markdown-body :global(.luoi-anh img[src*='shell-']) { object-fit: contain; background: #fff; border: 1px solid #e2e8f0; }
+  @media (max-width: 640px) { .markdown-body :global(.luoi-anh) { grid-template-columns: 1fr 1fr; } }
   #thong-so { scroll-margin-top: 90px; }
   .markdown-body .ds-ts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .markdown-body .ds-ts li { margin: 0; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: .9rem; line-height: 1.5; }

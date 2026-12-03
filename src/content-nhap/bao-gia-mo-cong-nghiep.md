@@ -81,6 +81,8 @@ Mỡ cứng hơn khó đi qua ống dài và khó bơm khi lạnh. Nếu máy y�
 
 *Cột ba và bốn là nhận định của chúng tôi khi đọc TDS, không phải kết quả thử trên máy của bạn.*
 
+<div class="luoi-anh"><figure><img src="/images/san-pham/sinopec-crystal-grease-nlgi-3-xo-17kg.webp" srcset="/images/san-pham/sinopec-crystal-grease-nlgi-3-xo-17kg-600.webp 600w, /images/san-pham/sinopec-crystal-grease-nlgi-3-xo-17kg.webp 960w" sizes="(max-width: 640px) 50vw, 280px" width="960" height="1280" alt="Xô 17 kg mỡ Sinopec Crystal Grease NLGI 3" loading="lazy" decoding="async" /><figcaption>Sinopec Crystal Grease NLGI 3, xô 17 kg</figcaption></figure><figure><img src="/images/san-pham/shell-gadus-s2-v220-2-xo-18kg.webp" srcset="/images/san-pham/shell-gadus-s2-v220-2-xo-18kg-600.webp 600w, /images/san-pham/shell-gadus-s2-v220-2-xo-18kg.webp 1200w" sizes="(max-width: 640px) 50vw, 280px" width="1200" height="1200" alt="Xô 18 kg mỡ Shell Gadus S2 V220 2" loading="lazy" decoding="async" /><figcaption>Shell Gadus S2 V220 2, xô 18 kg</figcaption></figure><figure><img src="/images/san-pham/shell-gadus-s3-v220c-2-xo.webp" srcset="/images/san-pham/shell-gadus-s3-v220c-2-xo-600.webp 600w, /images/san-pham/shell-gadus-s3-v220c-2-xo.webp 682w" sizes="(max-width: 640px) 50vw, 280px" width="682" height="1024" alt="Xô mỡ chịu nhiệt Shell Gadus S3 V220C 2" loading="lazy" decoding="async" /><figcaption>Shell Gadus S3 V220C 2, mỡ chịu nhiệt</figcaption></figure></div>
+
 <!-- phan-sau -->
 
 ## Vì sao Shell S2 đắt gấp 2,5 lần VHP MP? {#vi-sao-chenh}
@@ -158,7 +160,7 @@ Khi nhận báo giá, hãy hỏi đủ sáu điểm:
 5. **Giấy tờ theo lô**: CO/CQ nếu hãng có cấp, hóa đơn VAT.
 6. **Ngày hết hiệu lực** của báo giá và điều kiện đổi trả.
 
-<figure><img src="/images/san-pham/licas-grease-no2-xo-kho-t12-2026.webp" width="960" height="1280" alt="Xô mỡ VHP Licas Grease No2 trong kho HT VINA, tháng 12/2026" loading="lazy" decoding="async" /><figcaption>Xô mỡ VHP Licas Grease No2 trong kho HT VINA, tháng 12/2026. Khi so giá, hãy xem khối lượng ghi trên nhãn.</figcaption></figure>
+<div class="luoi-anh"><figure><img src="/images/san-pham/licas-grease-no2-xo-kho-t12-2026.webp" srcset="/images/san-pham/licas-grease-no2-xo-kho-t12-2026-600.webp 600w, /images/san-pham/licas-grease-no2-xo-kho-t12-2026.webp 960w" sizes="(max-width: 640px) 50vw, 280px" width="960" height="1280" alt="Xô mỡ VHP Licas Grease No2 trong kho HT VINA, tháng 12/2026" loading="lazy" decoding="async" /><figcaption>Xô VHP Licas Grease No2 trong kho HT VINA, tháng 12/2026</figcaption></figure><figure><img src="/images/san-pham/vhp-lithium-grease-l3-nhan-phuy.webp" srcset="/images/san-pham/vhp-lithium-grease-l3-nhan-phuy-600.webp 600w, /images/san-pham/vhp-lithium-grease-l3-nhan-phuy.webp 960w" sizes="(max-width: 640px) 50vw, 280px" width="960" height="1280" alt="Nắp phuy VHP Lithium Grease L3 in khối lượng tịnh 180 kg, cả vỏ 197 kg" loading="lazy" decoding="async" /><figcaption>Nắp phuy VHP Lithium L3 in 180 kg mỡ, cả vỏ là 197 kg. Khi so giá, hãy chia cho 180 kg</figcaption></figure><figure><img src="/images/san-pham/licas-grease-no2-phuy-180kg.webp" srcset="/images/san-pham/licas-grease-no2-phuy-180kg-600.webp 600w, /images/san-pham/licas-grease-no2-phuy-180kg.webp 1200w" sizes="(max-width: 640px) 50vw, 280px" width="1200" height="676" alt="Nắp phuy 180 kg mỡ VHP Licas Grease No2" loading="lazy" decoding="async" /><figcaption>Phuy VHP Licas Grease No2, 180 kg</figcaption></figure></div>
 
 ## Mua xô hay phuy: tính theo lượng mỡ dùng mỗi tháng {#xo-hay-phuy}
 
@@ -173,6 +175,8 @@ Trên diễn đàn [TractorByNet](https://www.tractorbynet.com/forums/threads/bu
 | 30 kg | khoảng nửa tháng | 6 tháng | Nên hỏi giá phuy |
 
 *Tính toán của chúng tôi: khối lượng gói chia lượng dùng mỗi tháng. [Chevron](https://www.chevronlubricants.com/content/dam/external/industrial/common/sales-material/sales-sheet/AppendixJGeneralShelfLifeBulletin81517.pdf) ước tính mỡ giữ được tối đa 3 năm trong điều kiện lưu kho tốt, có ngoại lệ theo mã. Hãy xem ngày và hạn trên nhãn.*
+
+<div class="luoi-anh"><figure><img src="/images/san-pham/sinopec-golden-grease-nlgi-3-xo-15kg.webp" srcset="/images/san-pham/sinopec-golden-grease-nlgi-3-xo-15kg-600.webp 600w, /images/san-pham/sinopec-golden-grease-nlgi-3-xo-15kg.webp 960w" sizes="(max-width: 640px) 50vw, 280px" width="960" height="1280" alt="Xô mỡ Sinopec Golden Grease NLGI 3" loading="lazy" decoding="async" /><figcaption>Xô Sinopec Golden Grease NLGI 3</figcaption></figure><figure><img src="/images/san-pham/sinopec-golden-grease-nlgi-3-phuy-180kg.webp" srcset="/images/san-pham/sinopec-golden-grease-nlgi-3-phuy-180kg-600.webp 600w, /images/san-pham/sinopec-golden-grease-nlgi-3-phuy-180kg.webp 960w" sizes="(max-width: 640px) 50vw, 280px" width="960" height="1280" alt="Phuy 180 kg mỡ Sinopec Golden Grease NLGI 3" loading="lazy" decoding="async" /><figcaption>Cùng mã mỡ này, đóng phuy 180 kg</figcaption></figure><figure><img src="/images/san-pham/sinopec-crystal-grease-t3-nhan-phuy.webp" srcset="/images/san-pham/sinopec-crystal-grease-t3-nhan-phuy-600.webp 600w, /images/san-pham/sinopec-crystal-grease-t3-nhan-phuy.webp 576w" sizes="(max-width: 640px) 50vw, 280px" width="576" height="720" alt="Nhãn nắp phuy Sinopec Crystal Grease No.T3, khối lượng tịnh 180 kg" loading="lazy" decoding="async" /><figcaption>Nhãn phuy Sinopec Crystal T3, ghi 180 kg mỡ</figcaption></figure></div>
 
 Mua đủ 180 kg thì phuy rẻ hơn xô được bao nhiêu?
 
@@ -287,7 +291,7 @@ Nếu chưa biết mỡ cũ, hãy tháo và làm sạch ổ, hoặc hỏi trư�
 
 ## Đặt hàng, giao hàng và đổi trả {#mua-hang}
 
-<figure><img src="/images/blog/giao-hang-01-12-2026-phuy-mo-vhp.webp" width="960" height="1100" alt="Nhân viên HT VINA đẩy phuy mỡ VHP lên thùng xe tải, ngày 01/12/2026" loading="lazy" decoding="async" /><figcaption>Phuy mỡ VHP được xếp lên xe giao hàng ngày 01/12/2026.</figcaption></figure>
+<div class="luoi-anh"><figure><img src="/images/blog/kho-ht-vina-t12-2026-chuyen-phuy-mo-vhp.webp" srcset="/images/blog/kho-ht-vina-t12-2026-chuyen-phuy-mo-vhp-600.webp 600w, /images/blog/kho-ht-vina-t12-2026-chuyen-phuy-mo-vhp.webp 960w" sizes="(max-width: 640px) 50vw, 280px" width="960" height="960" alt="Phuy mỡ VHP trên xe nâng tay trong kho HT VINA, tháng 12/2026" loading="lazy" decoding="async" /><figcaption>Chuyển phuy mỡ VHP trong kho, tháng 12/2026</figcaption></figure><figure><img src="/images/blog/giao-hang-01-12-2026-phuy-mo-vhp.webp" srcset="/images/blog/giao-hang-01-12-2026-phuy-mo-vhp-600.webp 600w, /images/blog/giao-hang-01-12-2026-phuy-mo-vhp.webp 960w" sizes="(max-width: 640px) 50vw, 280px" width="960" height="1100" alt="Nhân viên HT VINA đẩy phuy mỡ VHP lên thùng xe tải, ngày 01/12/2026" loading="lazy" decoding="async" /><figcaption>Xếp phuy mỡ VHP lên xe giao hàng, 01/12/2026</figcaption></figure></div>
 
 | Bạn muốn biết | HT VINA trả lời |
 | :--- | :--- |
