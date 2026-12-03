@@ -10,6 +10,8 @@ const products = await getActiveProducts();
 const categories = (await getActiveCategories()).sort(
   (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99),
 );
+// Số sản phẩm đang bật của từng danh mục, hiện trên thẻ để phân biệt thẻ danh mục với thẻ sản phẩm.
+const soSanPham = (id: string) => products.filter((p) => p.data.category === id).length;
 const posts = (await getActivePosts())
   .sort((a, b) => new Date(b.data.date ?? 0).valueOf() - new Date(a.data.date ?? 0).valueOf());
 const SO_BAI_TRANG_CHU = 10;
@@ -69,12 +71,18 @@ const grade = (p: (typeof products)[number]) =>
             ) : (
               <span class="cat-media-empty" aria-hidden="true">{(c.data.nav_label ?? c.data.title).charAt(0)}</span>
             )}
+            {soSanPham(c.id) > 0 && (
+              <span class="cat-count">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z" /></svg>
+                {soSanPham(c.id)} sản phẩm
+              </span>
+            )}
           </div>
           <div class="cat-body">
             {c.data.summary && <p class="cat-use">{c.data.summary}</p>}
             <h3><a href={`/${c.id}`}>{c.data.nav_label ?? c.data.title}</a></h3>
             {c.data.mo_ta_the && <p class="cat-desc">{c.data.mo_ta_the}</p>}
-            <span class="cat-more" aria-hidden="true">Xem thêm <span class="cat-arrow">→</span></span>
+            <span class="cat-more" aria-hidden="true">Xem danh mục <span class="cat-arrow">→</span></span>
           </div>
         </article>
       ))}
@@ -151,7 +159,7 @@ const grade = (p: (typeof products)[number]) =>
   
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 30px; margin-bottom: 40px; }
   
-  .cat-grid { gap: 24px; }
+  .cat-grid { gap: 34px 24px; }
   .category-card {
     position: relative;
     display: flex;
@@ -159,12 +167,13 @@ const grade = (p: (typeof products)[number]) =>
     background: white;
     border: 1px solid var(--border-color);
     border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    /* Hai lớp viền phía dưới: thẻ trông như một chồng thẻ, tức là một nhóm hàng. */
+    box-shadow: 0 5px 0 -1px #fff, 0 5px 0 0 #c9d6e5, 0 10px 0 -2px #fff, 0 10px 0 -1px #dbe4ee;
+    transition: transform 0.2s, border-color 0.2s;
   }
-  .category-card:hover, .category-card:focus-within { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0, 51, 102, 0.12); border-color: #bcd0e6; }
-  .cat-media { aspect-ratio: 3 / 2; background: #e8eef5; overflow: hidden; }
+  .category-card:hover, .category-card:focus-within { transform: translateY(-4px); border-color: #bcd0e6; }
+  .cat-media { position: relative; aspect-ratio: 3 / 2; background: #e8eef5; overflow: hidden; border-radius: 9px 9px 0 0; }
+  .cat-count { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; background: var(--color-primary); color: white; font-size: 0.95rem; font-weight: 700; line-height: 1.2; box-shadow: 0 1px 4px rgba(0,0,0,0.3); }
   .cat-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s; }
   .category-card:hover .cat-media img { transform: scale(1.04); }
   .cat-media-empty { display: flex; align-items: center; justify-content: center; height: 100%; font-size: 3rem; font-weight: 700; color: var(--color-primary); opacity: 0.35; }
