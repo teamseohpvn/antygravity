@@ -5,6 +5,6 @@ Khi cầm hai báo giá lệch nhau vài trăm nghìn một xô, bạn khó bi�
 > **Tóm tắt**
 > - Chọn mỡ theo nhiệt độ, tải, tốc độ và nước trước, rồi mới so giá.
 > - So giá mỗi kg, không so giá mỗi xô.
-> - Phuy rẻ hơn xô từ 0 đến 22% mỗi kg, tùy mã. Có mã mua xô lại rẻ hơn.
+> - Phuy rẻ hơn xô từ 0 đến 22% mỗi kg, tùy mã. Có mã mua xô lại rẻ hơn. Mức này không cố định, còn phụ thuộc số lượng và thời điểm đặt hàng.
 > - Cân mỡ và tra đúng chu kỳ, vì bơm thừa vừa tốn vừa làm ổ nóng.
 > - Trước khi đổi mỡ, kiểm tra chất làm đặc của mỡ cũ và mỡ mới.

@@ -22,7 +22,7 @@ Nhiệt độ nhỏ giọt là lúc mỡ bắt đầu chảy trong phép thử. 
 
 ### Máy có bị va đập không?
 
-Máy nghiền, sàng rung và chốt gầu cần mỡ có phụ gia cực áp (EP), tức chất giúp bảo vệ kim loại khi tải quá nặng. Shell Gadus S2 V220 2 có phụ gia này. TDS của VHP MP Grease không ghi, nên hai mã không thay nhau được ở các vị trí trên.
+Máy nghiền, sàng rung và chốt gầu cần mỡ có phụ gia cực áp (EP), tức chất giúp bảo vệ kim loại khi tải quá nặng. Shell Gadus S2 V220 2 và S3 V220C 2 đều có phụ gia này. TDS của VHP MP Grease không ghi, nên không dùng MP Grease thay cho hai mã trên ở những vị trí này.
 
 ### Ổ quay nhanh hay chậm?
 
@@ -47,23 +47,92 @@ Có thể kiểm tra bằng ba bước:
 
 Với chỗ hở hay gặp nước, VHP Caxilium là mã hãng định hướng cho môi trường này. Sau khi rửa máy bằng nước áp lực, bạn vẫn cần bơm bù mỡ.
 
+### Cùng ghi số 2 hay số 3, vì sao mỡ cứng mềm khác nhau?
+
+Độ đặc NLGI dựa trên độ xuyên kim: kim lún càng sâu, mỡ càng mềm. Theo [ASTM D217](https://www.astm.org/Standards/D217.htm), NLGI 2 ứng với 265–295, NLGI 3 với 220–250 và NLGI 4 với 175–205, đơn vị 0,1 mm. Tên thương mại như L2 hay No2 là cách hãng đặt, có khi không trùng hẳn với các khoảng này.
+
+| Mã | Độ xuyên kim trên TDS | So với khoảng NLGI | Khi dùng nên biết |
+| :--- | :--- | :--- | :--- |
+| Shell S2, Shell S3 | 265–295 | Đúng NLGI 2 | Phù hợp khi máy ghi NLGI 2 |
+| Sinopec Crystal NLGI 2 | 265–290 | Nằm trong NLGI 2 | Phù hợp khi máy ghi NLGI 2 |
+| VHP MP L2 | 240–270 | Phần lớn nằm giữa NLGI 2 và 3 | Cứng hơn NLGI 2 thông thường |
+| VHP Licas No2 | 250–270 | Phần lớn nằm giữa NLGI 2 và 3 | Cứng hơn NLGI 2 thông thường |
+| VHP MP L3, VHP Lithium L3 | 210–240 | NLGI 3, có thể hơi cứng hơn | Cân nhắc khi trời lạnh, súng bơm yếu |
+| VHP MP L4, VHP Lithium L4 | 190–210 | NLGI 4, có thể hơi mềm hơn | Hỏi trước khi dùng cho bơm tự động |
+| Sinopec Crystal T3 | 200–230 | Giữa NLGI 3 và 4 | T3 là tên hãng, không phải bậc NLGI |
+
+*Phần so sánh là nhận định của chúng tôi, dùng số D217 trên TDS. Không xếp Calix, Caxilium và Opal vào bảng vì hãng đo theo GOST 5346-78.*
+
+Mỡ cứng hơn khó đi qua ống dài và khó bơm khi lạnh. Nếu máy yêu cầu đúng NLGI 2 hoặc dùng bơm mỡ tự động, hãy so độ xuyên kim, đừng chỉ nhìn số trên tên mã.
+
+### Đọc nhanh từng dòng mỡ trước khi chọn
+
+| Dòng mỡ | Điểm đáng chú ý trên TDS | Chúng tôi sẽ xem xét cho | Hỏi lại trước khi dùng cho |
+| :--- | :--- | :--- | :--- |
+| PVOIL PV Grease | Nhỏ giọt từ 140 °C, giá thấp nhất bảng | Gối đỡ, chốt tải thường, tra thường xuyên | Ổ nóng, quay nhanh, vì chưa có số dầu gốc |
+| Calix Ceno No3 | Canxi, làm việc tới 100 °C | Chốt, gối đỡ ít nóng | Vòng bi động cơ, ổ trên 80 °C |
+| VHP Caxilium | Lithium-canxi, tới 110 °C | Chỗ hở, nhiều nước | Ổ nóng trên 90 °C |
+| VHP Licas | Lithium-canxi, dầu gốc 150 cSt, tới 110 °C | Bảo dưỡng chung, lượng ít | Tải va đập |
+| VHP MP Grease | Lithium, dầu gốc 150 cSt, tới 120 °C | Vòng bi động cơ, quạt, bơm | Máy nghiền, sàng rung |
+| VHP Lithium | Dầu gốc 220 cSt, tới 120 °C (L3, L4) | Ổ quay chậm, tải nặng không va đập | Vị trí bắt buộc có EP |
+| Sinopec Crystal | Dầu gốc 9–13 cSt ở 100 °C, tới 120 °C | Vòng bi tải nhẹ đến vừa | Tải cao, hãng không khuyên dùng |
+| Shell Gadus S2 | Có EP, dầu gốc 220 cSt, tới 130 °C | Tải nặng, va đập, ẩm | Ổ chạy lâu gần 130 °C |
+| Shell Gadus S3 | Có EP, lithium phức, tới 140 °C | Ổ nóng, rung mạnh | Hệ bơm đường ống dài |
+
+*Cột ba và bốn là nhận định của chúng tôi khi đọc TDS, không phải kết quả thử trên máy của bạn.*
+
 <!-- phan-sau -->
 
-## Vì sao Shell đắt gấp 2,5 lần VHP? {#vi-sao-chenh}
+## Vì sao Shell S2 đắt gấp 2,5 lần VHP MP? {#vi-sao-chenh}
 
-Ở mức thấp, Shell S2 đóng xô có giá 186.600 đ/kg, còn VHP MP Grease L3 là 73.500 đ/kg. Một phần tiền nằm ở thương hiệu và chi phí nhập khẩu, một phần nằm ở thông số.
+Ở mức thấp, Shell S2 đóng xô có giá 186.600 đ/kg, còn VHP MP Grease L3 là 73.500 đ/kg. Một phần tiền nằm ở thương hiệu và chi phí nhập khẩu, một phần nằm ở thông số. Giá đắt hơn không có nghĩa là mã đó hợp hơn với mọi máy.
 
-| So sánh | VHP MP Grease L3 | Shell Gadus S2 V220 2 | Nguồn |
+| So sánh | VHP MP Grease L3 | Shell Gadus S2 V220 2 | Shell Gadus S3 V220C 2 |
 | :--- | :--- | :--- | :--- |
-| Độ đặc NLGI | 3 | 2 | TDS hãng |
-| Phụ gia cực áp | TDS không ghi | Có | TDS hãng |
-| Dầu gốc ở 40 °C | 150 cSt | 220 cSt | TDS hãng |
-| Nhiệt độ làm việc | -10 đến 120 °C | -20 đến 130 °C | TDS hãng |
-| Giá xô mỗi kg | 73.500 đ | 186.600–215.600 đ | Giá kho HT VINA 01/12/2026 |
+| Độ đặc NLGI | 3 | 2 | 2 |
+| Chất làm đặc | Lithium | Lithium | Lithium phức |
+| Phụ gia cực áp | TDS không ghi | Có | Có |
+| Dầu gốc ở 40 °C | 150 cSt | 220 cSt | 220 cSt |
+| Nhiệt độ nhỏ giọt | từ 180 °C | 180 °C | 240 °C |
+| Nhiệt độ làm việc | -10 đến 120 °C | -20 đến 130 °C | -20 đến 140 °C |
+| Giá xô mỗi kg | 73.500 đ | 186.600–215.600 đ | 161.100–185.600 đ |
 
-Nếu ổ không va đập, vỏ dưới 100 °C và máy cho phép NLGI 3, bạn có thể hỏi MP Grease L3 trước. Nếu ổ chịu va đập, trả thêm tiền cho Shell S2 là có lý do kỹ thuật.
+*Thông số theo TDS hãng, giá kho HT VINA 01/12/2026, chưa VAT. TDS Shell S3 là bản LubeFinder đăng lại.*
 
-Giá nguyên liệu cũng làm giá mỡ thay đổi. Theo khảo sát năm 2024 của Viện Mỡ bôi trơn Quốc gia Hoa Kỳ (NLGI), mỡ lithium và lithium phức chiếm gần 57% sản lượng toàn cầu, [Lubes'N'Greases](https://www.lubesngreases.com/factbook/fb-article/grease-market-trends/) tổng hợp. Vì vậy, khi giá lithium lên xuống, giá nhiều loại mỡ cũng chịu ảnh hưởng. [Tạp chí TLT của STLE](https://www.stle.org/files/TLTArchives/2024/12_December/Cover_Story.aspx) cho biết cuối năm 2024, giá lithium hydroxide đã giảm mạnh, gần về mức trước đại dịch. Giá dầu gốc và tỷ giá thì vẫn thay đổi, nên hãy xem ngày rà soát trên bảng giá.
+Nếu ổ không va đập, vỏ dưới 100 °C và máy cho phép NLGI 3, bạn có thể hỏi MP Grease L3 trước. Nếu ổ chịu va đập, trả thêm tiền cho mỡ có EP là có lý do kỹ thuật.
+
+### Vì sao Shell S3 chịu nóng hơn mà lại rẻ hơn S2?
+
+Số 2 và số 3 trong tên Shell không phải thứ tự giá. Mỗi mã nhập theo lô riêng, nên giá tại kho còn tùy lô, tỷ giá và số lượng. Trong bảng ngày 01/12/2026, S3 đang có mức giá thấp hơn S2, và điều này có thể đổi ở lô sau.
+
+S2 và S3 có cùng độ đặc, cùng độ nhớt dầu gốc và đều có EP. Khác nhau chính là chất làm đặc. S3 dùng lithium phức nên nhỏ giọt ở 240 °C, S2 dùng lithium thường nên nhỏ giọt ở 180 °C. Vì vậy, khi máy cho phép dùng cả hai, bạn nên hỏi giá cả hai. Nếu hệ bơm mỡ có đường ống dài, hãy hỏi trước khi chọn S3, vì Shell chỉ đánh giá khả năng bơm xa của mã này ở mức trung bình.
+
+### Mỡ làm từ gì, vì sao giá mỡ đi theo giá dầu gốc?
+
+Mỡ bôi trơn gồm ba phần. Theo [Reliability Solutions](https://reliabilitysolutions.net/resources/blog/grease-composition-explained/), tỷ lệ khối lượng thường gặp như sau:
+
+| Thành phần | Tỷ lệ | Nhiệm vụ | Giá phụ thuộc vào đâu |
+| :--- | :--- | :--- | :--- |
+| Dầu gốc | 70–95% | Tạo màng bôi trơn | Dầu thô, nguồn cung nhà máy lọc dầu, tỷ giá |
+| Chất làm đặc | 3–30% | Giữ dầu ở chỗ cần bôi trơn | Axit béo và chất kiềm |
+| Phụ gia | 1–10% | Chống gỉ, chống oxy hóa, chịu cực áp | Loại và lượng phụ gia |
+
+Với mỡ gốc xà phòng, nhà máy nấu axit béo với một chất kiềm ngay trong dầu gốc. Phản ứng này gọi là xà phòng hóa. Xà phòng tạo thành giữ dầu lại như miếng bọt giữ nước. Chất kiềm quyết định loại mỡ, theo [bảng thuật ngữ của NLGI](https://www.nlgi.org/wp-content/uploads/2022/02/NLGI-Grease-Glossary.pdf) và [tạp chí TLT của STLE](https://www.stle.org/files/TLTArchives/2025/06_June/Feature.aspx):
+
+| Chất kiềm | Loại mỡ tạo thành | Mã trong bảng giá |
+| :--- | :--- | :--- |
+| Xút, NaOH | Mỡ natri | Không có |
+| Vôi tôi, Ca(OH)₂ | Mỡ canxi | Calix Ceno, Sinopec Golden NLGI 2 |
+| Lithium hydroxide, LiOH | Mỡ lithium | VHP MP, VHP Lithium, Sinopec Crystal, Shell S2 |
+| LiOH và Ca(OH)₂ | Mỡ lithium-canxi | VHP Caxilium, Licas, Opal |
+
+*Cột cuối xếp theo chất làm đặc ghi trên TDS. Hãng không công bố công thức nấu từng mã. Shell S3 là lithium phức, có thêm một axit nữa.*
+
+Axit béo, xút và vôi là nguyên liệu công nghiệp cơ bản, giá thường ổn định hơn dầu gốc. Chúng cũng chỉ chiếm phần nhỏ trong mỡ. Một phuy mỡ 180 kg có khoảng 126–171 kg dầu gốc, tính theo tỷ lệ 70–95%. Vì vậy, chúng tôi cho rằng **giá mỡ phụ thuộc chủ yếu vào giá dầu gốc**.
+
+Riêng lithium hydroxide có lúc biến động mạnh do nhu cầu làm pin. Cuối năm 2024, giá nguyên liệu này đã giảm nhiều, gần về mức trước đại dịch, theo [TLT](https://www.stle.org/files/TLTArchives/2024/12_December/Cover_Story.aspx). Đây là lý do mỡ lithium có thể đổi giá khác với mỡ canxi. Mỡ nhập khẩu còn chịu thêm tỷ giá và cước vận chuyển.
+
+Giá mỡ ở kho thường thay đổi sau giá dầu gốc, vì kho còn bán hàng của lô đã nhập. Khi dầu gốc tăng, bạn nên hỏi giá còn giữ đến ngày nào.
 
 Giá mỡ không phải lúc nào cũng là khoản lớn. Ví dụ, 20 động cơ, mỗi máy hai vòng bi 6310, tra 15 g một lần và 4 lần một năm chỉ dùng 2,4 kg mỡ. Dùng Licas No3 xô 15 kg hết khoảng 144.000 đ, dùng Shell S2 hết 448.000–517.000 đ. Cả năm chênh khoảng **304.000–373.000 đ**, chưa tính mỡ còn dư trong xô. Hai mã này khác nhau nên phép tính chỉ để thấy mức tiền.
 
@@ -115,7 +184,9 @@ Mua đủ 180 kg thì phuy rẻ hơn xô được bao nhiêu?
 | VHP MP Grease L3 | 13.000.000 đ | khoảng 13.235.000 đ | khoảng 235.000 đ |
 | Sinopec Crystal T3 | 22.000.000 đ | khoảng 21.706.000 đ | Không, đắt hơn khoảng 294.000 đ |
 
-*Tính ở mức thấp của khoảng giá. Không tính lẻ xô, dụng cụ bơm và mỡ hao.*
+*Tính ở mức thấp của khoảng giá ngày 01/12/2026. Không tính lẻ xô, dụng cụ bơm và mỡ hao.*
+
+Mức chênh này không cố định. Nó phụ thuộc mã sản phẩm, số lượng và thời điểm đặt hàng. Ví dụ, trong bảng trên phuy MP L2 rẻ hơn nhiều, còn phuy Crystal T3 lại đắt hơn xô một chút. Trước khi đặt, hãy hỏi giá cả hai quy cách trong cùng một ngày.
 
 Mua phuy thì nên có bơm đặt trên phuy để lấy mỡ sạch. Phuy mở nắp lâu dễ nhiễm bụi và nước, nhất là mùa nồm ẩm, còn mỡ để lâu có thể tách dầu. Xưởng nhỏ dùng súng nạp ống thì thùng ống 400 g gọn nhất.
 
@@ -187,9 +258,32 @@ Ví dụ, 20 động cơ 4 cực, mỗi máy hai vòng bi 6310, chạy 8.000 gi�
 
 Hai loại mỡ khác chất làm đặc có thể không hợp nhau. Khi trộn, mỡ có thể mềm ra và chảy khỏi vòng bi. Chất làm đặc giống như miếng bọt giữ dầu, nên cùng màu hay cùng NLGI chưa đủ để kết luận là trộn được.
 
-Theo bảng tương thích công khai, mỡ lithium không hợp với canxi phức, nhôm phức, polyurea và đất sét bentonite. Nhóm lithium-canxi như VHP Caxilium, Licas, Opal không có trong các bảng này. Khi đổi sang hoặc đổi từ nhóm đó, nên làm sạch ổ trước.
+### Bảng tương thích chất làm đặc {#tuong-thich}
 
-Nếu chưa biết mỡ cũ, hãy tháo và làm sạch ổ, hoặc hỏi trước khi bơm. Xem thêm [bảng tương thích khi trộn mỡ](/ho-tro-ky-thuat/tron-mo-boi-tron).
+Tìm mỡ đang có trong máy ở cột đầu, rồi dò sang cột của mỡ định thay.
+
+| Mỡ cũ | Lithium | Lithium phức | Canxi | Canxi phức | Canxi sulfonate | Polyurea | Nhôm phức | Bentonite (đất sét) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Lithium | – | ✓ Hợp | △ Ranh giới | ✕ Không | △ Ranh giới | ✓ Hợp | ✕ Không | ✕ Không |
+| Lithium phức | ✓ Hợp | – | ✓ Hợp | ✓ Hợp | ✓ Hợp | ✓ Hợp | ✕ Không | ✕ Không |
+| Canxi | △ Ranh giới | ✓ Hợp | – | ✕ Không | ✓ Hợp | ✓ Hợp | ✕ Không | △ Ranh giới |
+| Canxi phức | ✕ Không | ✓ Hợp | ✕ Không | – | ✕ Không | ✓ Hợp | ✕ Không | ✕ Không |
+| Canxi sulfonate | △ Ranh giới | ✓ Hợp | ✓ Hợp | ✕ Không | – | ✕ Không | △ Ranh giới | ✕ Không |
+| Polyurea | ✓ Hợp | ✓ Hợp | ✓ Hợp | ✓ Hợp | ✕ Không | – | △ Ranh giới | △ Ranh giới |
+| Nhôm phức | ✕ Không | ✕ Không | ✕ Không | ✕ Không | △ Ranh giới | △ Ranh giới | – | ✕ Không |
+| Bentonite (đất sét) | ✕ Không | ✕ Không | △ Ranh giới | ✕ Không | ✕ Không | △ Ranh giới | ✕ Không | – |
+
+*Nguồn: [Mobil, 2024](https://www.mobil.com/lubricants/-/media/project/wep/mobil/mobil-row-us-1/new-pdf/82414-technical-topic-grease-its-components-consistency-and-compatibility-en.pdf). Cột polyurea là loại bền cắt. "Ranh giới" là có thể hợp hoặc không, nên coi như không hợp khi chưa thử. Bảng chỉ là hướng dẫn chung.*
+
+Ba điều cần nhớ khi dùng bảng:
+
+1. **Polyurea có nhiều công thức.** Loại kém bền cắt có thể không hợp với lithium. Nếu không rõ loại, hãy làm sạch ổ.
+2. **Nhóm lithium-canxi không có trong bảng.** VHP Caxilium, Licas và Opal thuộc nhóm này. Khi đổi sang hoặc đổi từ nhóm đó, nên làm sạch ổ trước.
+3. **Cùng chất làm đặc vẫn có thể lệch phụ gia.** Máy quan trọng nên thử theo ASTM D6185 trước khi trộn.
+
+Với mỡ trong bảng giá: đổi từ VHP MP, VHP Lithium hoặc Shell S2 sang Shell S3 thuộc cặp "Hợp". Đổi từ Calix Ceno (canxi) sang VHP MP (lithium) thuộc cặp "Ranh giới".
+
+Nếu chưa biết mỡ cũ, hãy tháo và làm sạch ổ, hoặc hỏi trước khi bơm. Xem thêm [cách đổi mỡ và vì sao các bảng tương thích có chỗ khác nhau](/ho-tro-ky-thuat/tron-mo-boi-tron).
 
 ## Đặt hàng, giao hàng và đổi trả {#mua-hang}
 
@@ -200,7 +294,8 @@ Nếu chưa biết mỡ cũ, hãy tháo và làm sạch ổ, hoặc hỏi trư�
 | Mua ít có được không? | Từ 1 xô nếu cách kho gần nhất dưới 30 km, từ 2 xô nếu xa hơn |
 | Có miễn phí giao không? | Có, trong 80 km; đơn từ 3 phuy tới 150 km |
 | Bao lâu nhận hàng? | Trong ngày với các KCN dọc đường 5 cũ, nếu đặt trước 16h ngày làm việc và mã có sẵn |
-| Có giấy tờ gì? | Hóa đơn VAT; CO/CQ theo lô với hãng có cấp; TDS, SDS khi yêu cầu |
+| Có giấy tờ gì? | Hóa đơn VAT; CO/CQ theo lô đi kèm mỡ nhập khẩu Shell, Sinopec; hãng khác theo chứng từ hãng cấp; TDS, SDS khi yêu cầu |
+| Ai bán và xuất hóa đơn? | Công ty Cổ phần Thương mại Dịch vụ HT VINA, mã số thuế 0801139564 |
 | Giá chưa gồm gì? | VAT, chiết khấu đơn lớn, bảo hiểm hàng hóa, phí giao gấp hoặc ngoài giờ. Khoản nào phát sinh đều ghi trên báo giá trước khi bạn đặt |
 | Nơi nhận không có xe nâng? | Báo trước, vì phuy nặng trên 180 kg cả vỏ. Chi phí bốc xếp, nếu có, ghi trên báo giá |
 | Hàng xuất từ đâu? | Kho chính 108 Thanh Bình (Hải Dương cũ), kho Kiến An, kho Như Quỳnh. Hãy hỏi kho gần bạn có mã cần mua không. Xem [chính sách giao hàng](/chinh-sach-giao-hang) |
@@ -212,9 +307,26 @@ Nếu chưa biết mỡ cũ, hãy tháo và làm sạch ổ, hoặc hỏi trư�
 1. **Gửi yêu cầu.** Gửi mã mỡ, ảnh nhãn xô hoặc phuy, hay loại máy, vị trí tra và nhiệt độ. Chúng tôi đối chiếu TDS để gợi ý mã. Phụ trách: [Nguyễn Thị Hồng](/author/nguyen-thi-hong).
 2. **Nhận báo giá văn bản.** Báo giá ghi thời hạn, quy cách, nơi giao, giá trước thuế, tiền thuế và các khoản phí. Phụ trách: Nguyễn Thị Hồng.
 3. **Xác nhận đơn.** Bạn đồng ý qua tin nhắn, email hoặc đơn đặt hàng (PO). Kho gần nhất có mã đó chuẩn bị hàng.
-4. **Giao hàng.** Đặt trước 16h ngày làm việc, mã có sẵn thì giao trong ngày tới các KCN dọc đường 5 cũ. Nơi khác giao theo lịch hẹn. Phụ trách: [Phạm Văn Hữu](/author/pham-van-huu).
+4. **Giao hàng.** Đặt trước 16h ngày làm việc, mã có sẵn thì giao trong ngày tới các KCN dọc đường 5 cũ. Nơi khác giao theo lịch hẹn. Phụ trách: [Phạm Văn Hữu](/about#pham-van-huu).
 5. **Kiểm hàng.** Hai bên cùng kiểm tên mỡ, NLGI, khối lượng, số lượng, nắp và niêm phong. Có sai lệch thì ghi ngay trên phiếu giao hàng.
 6. **Nhận giấy tờ.** Phiếu giao hàng, hóa đơn VAT điện tử, CO/CQ theo lô với hãng có cấp. Phụ trách: Nguyễn Thị Hồng.
+
+### Cam kết hàng chính hãng bằng hợp đồng {#cam-ket}
+
+- **Ghi vào hợp đồng.** Khi bạn đặt hàng, cam kết hàng chính hãng là một điều khoản trong hợp đồng đặt hàng.
+- **Có chứng từ.** Mỡ nhập khẩu Shell, Sinopec giao kèm CO/CQ theo lô. CO là chứng nhận xuất xứ, CQ là chứng nhận chất lượng. Mọi đơn có hóa đơn VAT.
+- **Có bồi thường.** Nếu bán hàng không chính hãng, HT VINA chịu mọi trách nhiệm, chi phí phát sinh và bồi thường theo quy định của pháp luật.
+
+Căn cứ pháp luật:
+
+| Quy định | Nội dung chính | Áp dụng cho |
+| :--- | :--- | :--- |
+| Điều 360 Bộ luật Dân sự 2015 | Bên vi phạm nghĩa vụ gây thiệt hại phải bồi thường toàn bộ, trừ khi có thỏa thuận hoặc luật quy định khác | Mọi người mua có hợp đồng |
+| Điều 361 Bộ luật Dân sự 2015 | Thiệt hại gồm vật chất (tổn thất, chi phí khắc phục, thu nhập bị mất hoặc giảm sút) và tinh thần | Mọi người mua có hợp đồng |
+| Điều 608 Bộ luật Dân sự 2015 | Bên kinh doanh không bảo đảm chất lượng hàng hóa, gây thiệt hại cho người tiêu dùng thì phải bồi thường | Người tiêu dùng |
+| Khoản 5 Điều 4 Luật Bảo vệ quyền lợi người tiêu dùng 2023 | Người tiêu dùng có quyền yêu cầu bồi thường khi hàng không đúng chất lượng hoặc không đúng cam kết | Người tiêu dùng |
+
+*Nguồn: [Thư viện Pháp luật](https://thuvienphapluat.vn/phap-luat/phat-hien-hang-gia-nguoi-tieu-dung-co-duoc-boi-thuong-thiet-hai-khi-da-su-dung-trach-nhiem-boi-thuo-678347-269416.html). Luật bảo vệ người tiêu dùng áp dụng cho người mua không vì mục đích thương mại. Nhà máy mua để sản xuất thì căn cứ chính là hợp đồng và Điều 360, 361.*
 
 ## Câu hỏi thường gặp {#hoi-dap}
 
@@ -226,6 +338,9 @@ Giá chưa gồm VAT. HT VINA miễn phí giao trong 80 km tính từ kho có h�
 
 ### Vì sao có mã ghi khoảng giá?
 Giá chốt tùy số lượng, nơi giao, thời hạn thanh toán và lô hàng. Mỡ nhập khẩu còn chịu ảnh hưởng của tỷ giá. Giá chính xác được ghi trên báo giá văn bản.
+
+### Giá mỡ phụ thuộc vào nguyên liệu nào?
+Chủ yếu là dầu gốc, thường chiếm 70–95% khối lượng mỡ. Axit béo, xút và vôi thường có giá ổn định hơn. Riêng mỡ lithium còn chịu ảnh hưởng của giá lithium hydroxide.
 
 ### Mỡ rẻ có dùng được không?
 Dùng được nếu TDS đạt nhiệt độ, tải và tốc độ của máy. Trên [Heavy Equipment Forums](https://www.heavyequipmentforums.com/threads/grease.18695/), một người chạy máy cho rằng không cần mua mỡ thật đắt nếu tra đều, còn một thành viên khác nhắc rằng chất lượng mỡ vẫn quan trọng tùy vị trí. Đó là ý kiến cá nhân.
