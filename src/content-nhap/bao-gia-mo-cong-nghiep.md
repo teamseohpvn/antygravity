@@ -32,6 +32,8 @@ Dầu gốc là phần dầu nằm trong mỡ. Ổ quay nhanh thường hợp d�
 
 Với chỗ hở hay gặp nước, VHP Caxilium là mã hãng định hướng cho môi trường này. Sau khi rửa máy bằng nước áp lực, bạn vẫn cần bơm bù mỡ.
 
+<!-- phan-sau -->
+
 ## Vì sao Shell đắt gấp 2,5 lần VHP? {#vi-sao-chenh}
 
 Ở mức thấp, Shell S2 đóng xô có giá 186.600 đ/kg, còn VHP MP Grease L3 là 73.500 đ/kg. Một phần tiền nằm ở thương hiệu và chi phí nhập khẩu, một phần nằm ở thông số.
@@ -89,6 +91,44 @@ Mua đủ 180 kg thì phuy rẻ hơn xô được bao nhiêu?
 
 *Tính ở mức thấp của khoảng giá. Không tính lẻ xô, dụng cụ bơm và mỡ hao.*
 
+## Tra mỡ bao nhiêu, bao lâu một lần để đỡ tốn? {#tra-mo}
+
+Tra thiếu thì hỏng ổ, tra thừa thì vừa tốn mỡ vừa làm ổ nóng. Muốn tiết kiệm, bạn cần biết hai con số: mỗi lần bao nhiêu gam và bao lâu tra một lần.
+
+### Mỗi lần tra bao nhiêu gam?
+
+Với vòng bi, lấy **đường kính ngoài × bề rộng × 0,005**, hai số đo tính bằng mm. [Mobil](https://www.mobil.com/en/lubricants/for-businesses/industrial/lubricant-expertise/resources/determining-relubrication-intervals) dẫn lại công thức này. Ví dụ, vòng bi 6310 rộng 27 mm, đường kính ngoài 110 mm, nên mỗi lần cần khoảng 15 g. Nếu dùng VHP MP Grease L3 xô 17 kg, lần tra đó tốn khoảng 1.100 đ tiền mỡ.
+
+Để đổi gam ra số lần bóp, hãy bóp súng 10 lần lên cân rồi chia cho 10. Ghi kết quả lên thân súng. [Noria](https://www.machinerylubrication.com/Articles/Print/31099?id=31099) lưu ý ngay cả súng cùng mẫu cũng cho lượng mỡ khác nhau.
+
+### Chu kỳ tra mỡ theo máy và vị trí
+
+| Máy, vị trí | Mỗi lần | Chu kỳ để bắt đầu | Khi nào tra dày hơn | Nguồn |
+| :--- | :--- | :--- | :--- | :--- |
+| Động cơ 4 cực, vòng bi 6310, nơi ẩm 80–90% | 15 g | Khoảng 8.000 giờ | Nơi bụi và nóng: khoảng 1.600 giờ | [Tính theo công thức STLE](/ho-tro-ky-thuat/mo-boi-tron-vong-bi#vi-du) |
+| Động cơ 2 cực, vòng bi 6310, nơi sạch | 15 g | Khoảng 4.700 giờ | Ổ nóng, bụi, ẩm | [Tính theo công thức Mobil](/ho-tro-ky-thuat/mo-vong-bi-dong-co-dien#so-cuc) |
+| Băng tải ngoài trời, vòng bi 22216, 980 vòng/phút | 23 g | Khoảng 200 giờ | Mưa hắt nhiều, bụi đá; nên xem bộ bơm tự động | [Tính theo công thức STLE](/ho-tro-ky-thuat/mo-boi-tron-vong-bi#vi-du) |
+| Con lăn băng tải loại có vú mỡ | Theo hãng | 8.000 giờ hoặc 2 năm, nơi ít bụi | Chỗ rót liệu, nhiều bụi: có khi 2–3 tháng | [Orthman](https://orthmanconveying.com/wp-content/uploads/2023/08/Belt-Conveyor-Manual.pdf) |
+| Chốt, khớp máy xúc nhỏ Bobcat E32–E55 | Theo hãng | 10 giờ | Làm trong bùn, nước | [Bobcat](https://assets.bobcat.com/service-and-support/service-maintance-schedule-excavators/SS%20MEX%20E50%20S3A-B3NS-EN.pdf) |
+| Mâm quay máy xúc Bobcat E32–E55 | Theo hãng | 50 giờ | Làm trong nước: 10 giờ | [Bobcat](https://assets.bobcat.com/service-and-support/service-maintance-schedule-excavators/SS%20MEX%20E50%20S3A-B3NS-EN.pdf) |
+| Phớt trục cối trộn bê tông | Bơm tự động | Theo bộ điều khiển của máy | Thấy vữa rò ở phớt thì dừng máy kiểm tra | [Simem](https://simem.com/machine/) mô tả bơm mỡ liên tục; dấu hiệu rò là lời khuyên của chúng tôi |
+| Cơ cấu kẹp máy ép nhựa | Bơm tự động | Theo hãng máy | Mỡ quá đặc có thể không tới điểm xa | [Daya](https://www.dayamachinery.com/injection-molding-machine-lubrication-guide/) |
+
+*Chu kỳ tính bằng giờ chạy máy. Các số tính theo công thức chỉ để bắt đầu. Máy của bạn có hướng dẫn riêng thì làm theo hướng dẫn đó.*
+
+Nhiệt độ làm chu kỳ thay đổi nhanh nhất. Khi ổ nóng trên 70 °C, cứ thêm 15 °C thì chu kỳ rút còn một nửa, theo [NSK](https://www.nsk.com/am-en/tools-resources/knowledge-center/bearing-abcs/grease-lubrication/). Nếu 70 °C tra mỗi 8.000 giờ, 85 °C nên tra sau khoảng 4.000 giờ.
+
+### Sáu cách dùng ít mỡ hơn mà máy vẫn đủ
+
+1. **Cân thay vì ước lượng.** Một điểm cần 15 g mà bơm 30 g là tốn gấp đôi.
+2. **Dừng khi súng nặng tay.** Đừng cố bơm thêm, vì áp suất có thể đẩy bung phớt.
+3. **Lau sạch vú mỡ trước khi bơm.** Bụi đi theo mỡ vào ổ sẽ làm mòn bi.
+4. **Chia điểm tra theo nhóm.** Chỗ nước, bụi tra dày; động cơ trong nhà sạch tra thưa hơn.
+5. **Che chắn trước khi tăng mỡ.** Chặn nước hắt và sửa phớt rách giúp mỡ ở lại lâu hơn.
+6. **Đậy kín xô và ghi sổ.** Ghi ngày, số gam, nhiệt độ ổ. Ổ luôn nóng lên sau khi bơm có thể đang thừa mỡ.
+
+Ví dụ, 20 động cơ 4 cực, mỗi máy hai vòng bi 6310, chạy 8.000 giờ một năm ở nơi sạch. Tra 4 lần một năm tốn 2,4 kg mỡ. Nếu hướng dẫn của máy cho phép tra một lần mỗi 8.000 giờ, chỉ cần 0,6 kg. Tính theo VHP MP Grease L3 xô 17 kg, tiền mỡ giảm khoảng 132.000 đ một năm. Khoản này nhỏ, nhưng số lần tra giảm từ 160 xuống 40, nên bớt được nhiều công.
+
 ## Trước khi đổi sang mỡ rẻ hơn, hãy xem mỡ cũ {#doi-mo}
 
 Hai loại mỡ khác chất làm đặc có thể không hợp nhau. Khi trộn, mỡ có thể mềm ra và chảy khỏi vòng bi. Chất làm đặc giống như miếng bọt giữ dầu, nên cùng màu hay cùng NLGI chưa đủ để kết luận là trộn được.
@@ -119,6 +159,12 @@ Dùng được nếu TDS đạt nhiệt độ, tải và tốc độ của máy.
 
 ### Có thể xem màu mỡ để biết tốt hay xấu không?
 Không nên. Màu có thể do thuốc nhuộm. Hãy xem tên mã, nhãn và TDS.
+
+### Bơm đến khi mỡ trào ra phớt có được không?
+Không nên làm vậy với vòng bi động cơ và ổ kín, vì mỡ thừa làm ổ nóng và có thể bung phớt. Chốt hở của máy xúc thì khác: hãy làm theo hướng dẫn sử dụng của máy.
+
+### Dùng mỡ tốt hơn thì tra thưa hơn được không?
+Chưa chắc. Nước và bụi có thể đẩy mỡ ra trước khi mỡ già. Chỉ nên giãn chu kỳ từng bước khi nhiệt độ ổ ổn định và mỡ cũ chưa khô.
 
 ### Cần gửi gì để nhận báo giá nhanh?
 Gửi ảnh nhãn mỡ đang dùng, tên máy, nhiệt độ vỏ ổ, số kg dùng mỗi tháng và nơi giao qua [biểu mẫu báo giá](#gui-yeu-cau) hoặc Zalo 0901 511 313.

@@ -1,0 +1,156 @@
+---
+// Công cụ chọn mỡ theo nhà máy, vị trí tra; tính lượng mua và chênh lệch với mỡ đang dùng.
+// Mã cho từng vị trí xếp theo mục applications / not_for của trang sản phẩm (theo TDS). Giá lấy từ gia-cong-khai.json.
+import type { DongGiaCongKhai } from '../lib/gia';
+import { dsChonMo, khoaTdsMo, type MaMo } from '../lib/so-sanh-mo';
+
+interface Props { rows: DongGiaCongKhai[]; sanPham: Parameters<typeof dsChonMo>[1]; kg: (qc: string) => number | null }
+const { rows, sanPham, kg } = Astro.props;
+const ds: (MaMo & { ep: boolean })[] = dsChonMo(rows, sanPham, kg).map((m) => ({ ...m, ep: /Shell Gadus/.test(m.ten) }));
+// L00, L0: hãng chưa công bố nhiệt độ làm việc riêng (tMax = 0), chỉ dùng cho hệ bơm tự động.
+for (const ten of ['VHP Lithium Grease L00', 'VHP Lithium Grease L0']) {
+  const cung = rows.filter((r) => r.ten === ten);
+  if (cung.length) ds.push({ ten, nlgi: (cung[0].cap ?? '').replace('NLGI ', ''), tMax: 0, ep: false, khoa: khoaTdsMo(cung[0]), url: `/mo-boi-tron-cong-nghiep/${cung[0].trang}`, goi: cung.map((r) => ({ qc: r.quy_cach, kg: kg(r.quy_cach)!, thap: r.thap!, cao: r.cao! })) });
+}
+const VI_TRI: Record<string, { ten: string; ma: string[]; ghi: string; nhiet?: number; heBom?: boolean }> = {
+  nhanh: { ten: 'Vòng bi động cơ, quạt, bơm nước', nhiet: 70, ma: ['VHP MP Grease L2', 'VHP MP Grease L3', 'VHP Lithium Grease L3', 'Shell Gadus S3 V220C 2 (chịu nhiệt)'], ghi: 'Động cơ quay nhanh thường không cần phụ gia cực áp. Shell S3 có phụ gia này, chỉ nên xem khi ổ quá nóng.' },
+  cham: { ten: 'Gối đỡ quay chậm, nơi khô, không va đập', nhiet: 60, ma: ['VHP Licas Grease No2', 'VHP Licas Grease No3', 'VHP Lithium Grease L3', 'VHP Lithium Grease L4', 'VHP Opal Grease NLGI 3', 'VHP Opal Grease NLGI 4', 'Sinopec Golden Grease NLGI 2, NLGI 3', 'Sinopec Crystal Grease NLGI 3', 'Sinopec Crystal Grease T3', 'Calix Ceno Grease No3'], ghi: 'Kiểm tra lại độ đặc NLGI mà hãng máy yêu cầu. NLGI 4 và T3 chỉ hợp ổ lớn quay chậm.' },
+  nuoc: { ten: 'Gối đỡ, băng tải gặp nước hoặc ngoài trời', nhiet: 60, ma: ['VHP Caxilium Grease No2', 'VHP Caxilium Grease No3', 'VHP Licas Grease No2', 'VHP Licas Grease No3', 'Shell Gadus S2 V220 2'], ghi: 'Nước cuốn mỡ đi, nên cần tra dày hơn và bơm bù sau khi rửa máy.' },
+  vadap: { ten: 'Ổ chịu va đập: máy nghiền, sàng rung, chốt gầu', nhiet: 70, ma: ['Shell Gadus S2 V220 2', 'Shell Gadus S3 V220C 2 (chịu nhiệt)'], ghi: 'Chỗ này cần phụ gia cực áp (EP). Máy xúc có thể cần mỡ riêng theo hướng dẫn của hãng.' },
+  gam: { ten: 'Chốt, bản lề, gầm xe tải thường', nhiet: 50, ma: ['VHP Licas Grease No2', 'VHP Licas Grease No3', 'VHP Caxilium Grease No2', 'VHP Caxilium Grease No3', 'Calix Ceno Grease No3', 'Sinopec Golden Grease NLGI 2, NLGI 3'], ghi: 'Chốt máy xúc chịu va đập thì chọn mục "Ổ chịu va đập".' },
+  hebom: { ten: 'Hệ bơm mỡ tự động cần NLGI 00 hoặc 0', heBom: true, ma: ['VHP Lithium Grease L00', 'VHP Lithium Grease L0'], ghi: 'Chỉ dùng khi hướng dẫn sử dụng của máy ghi NLGI 00 hoặc 0. Hãng chưa công bố nhiệt độ làm việc riêng cho L00, L0, nên công cụ không lọc theo nhiệt độ. Hãy hỏi trước khi mua.' },
+};
+const NHA_MAY: [string, string, string[]][] = [
+  ['khac', 'Nhà máy khác', Object.keys(VI_TRI)],
+  ['be-tong', 'Trạm trộn bê tông', ['nuoc', 'vadap', 'nhanh', 'hebom', 'gam']],
+  ['da', 'Xi măng, khai thác đá', ['vadap', 'nuoc', 'nhanh']],
+  ['nhua', 'Ép nhựa', ['hebom', 'nhanh', 'cham']],
+  ['co-khi', 'Cơ khí, gia công', ['nhanh', 'cham', 'gam']],
+  ['det', 'Dệt, may', ['nhanh', 'cham']],
+  ['cong-trinh', 'Máy công trình, xe tải', ['vadap', 'gam']],
+];
+const duLieu = { ds, viTri: VI_TRI, nhaMay: Object.fromEntries(NHA_MAY.map(([k, , v]) => [k, v])) };
+---
+
+<div class="cc" id="cc-mo">
+  <noscript><p>Công cụ cần JavaScript. Bạn có thể gọi 0901 511 313 để được tính giúp.</p></noscript>
+  <form class="cc__form" id="cc-form" hidden onsubmit="return false">
+    <fieldset>
+      <legend>1. Máy của bạn</legend>
+      <label>Nhà máy<select name="nhaMay">{NHA_MAY.map(([k, t]) => <option value={k} selected={k === 'be-tong'}>{t}</option>)}</select></label>
+      <label>Vị trí tra mỡ<select name="viTri"></select></label>
+      <label>Nhiệt độ vỏ ổ (°C)<input name="nhiet" type="number" min="0" max="200" value="60" inputmode="numeric" /></label>
+      <label class="cc__tich"><input name="ep" type="checkbox" /> Mỡ đang dùng có ghi "EP" hoặc "cực áp"</label>
+    </fieldset>
+    <fieldset>
+      <legend>2. Lượng mỡ</legend>
+      <label>Cách nhập<select name="cach"><option value="kg">Tôi biết số kg mỗi tháng</option><option value="diem">Tính từ số điểm tra</option></select></label>
+      <label data-cach="kg">Số kg mỗi tháng<input name="kgThang" type="number" min="0" step="any" value="30" inputmode="decimal" /></label>
+      <label data-cach="diem">Số điểm tra<input name="diem" type="number" min="0" value="40" inputmode="numeric" /></label>
+      <label data-cach="diem">Số gam mỗi lần<input name="gam" type="number" min="0" step="any" value="15" inputmode="decimal" /></label>
+      <label data-cach="diem">Số lần mỗi tháng<input name="lan" type="number" min="0" step="any" value="4" inputmode="decimal" /></label>
+      <label>Mua đủ cho mấy tháng<input name="thang" type="number" min="1" max="36" value="6" inputmode="numeric" /></label>
+    </fieldset>
+    <fieldset>
+      <legend>3. Giá đang mua</legend>
+      <label>Giá mỡ hiện tại (đ/kg, chưa VAT)<input name="gia" type="text" inputmode="numeric" placeholder="Ví dụ 180.000" autocomplete="off" /></label>
+      <p class="cc__nho">Để trống nếu bạn chỉ muốn xem mã và giá.</p>
+    </fieldset>
+  </form>
+  <div class="cc__kq" id="cc-kq" aria-live="polite" hidden>
+    <p class="cc__tong" id="cc-tong"></p>
+    <p id="cc-ghi"></p>
+    <ul id="cc-ds"></ul>
+    <p class="cc__nho">Đây là ước tính. Tiền tiết kiệm = số kg cần × giá đang mua − tiền mua đủ gói mới. Chưa tính công làm sạch ổ khi đổi mỡ. Công cụ không biết tốc độ, tải và loại mỡ cũ, nên hãy đối chiếu TDS và hướng dẫn sử dụng của máy trước khi đổi.</p>
+  </div>
+  <script type="application/json" id="cc-du-lieu" set:html={JSON.stringify(duLieu).replace(/</g, '\\u003c')} />
+</div>
+
+<script>
+  import { cachMua, type MaMo } from '../lib/so-sanh-mo';
+  type Ma = MaMo & { ep: boolean };
+  const form = document.getElementById('cc-form') as HTMLFormElement;
+  const { ds, viTri, nhaMay }: { ds: Ma[]; viTri: Record<string, { ten: string; ma: string[]; ghi: string; nhiet?: number; heBom?: boolean }>; nhaMay: Record<string, string[]> } =
+    JSON.parse(document.getElementById('cc-du-lieu')!.textContent!);
+  const el = (id: string) => document.getElementById(id)!;
+  const o = (ten: string) => form.elements.namedItem(ten) as HTMLInputElement;
+  const so = (ten: string) => Math.max(0, Number(o(ten).value) || 0);
+  const vnd = (n: number) => Math.round(n).toLocaleString('vi-VN');
+  const nghin = (n: number) => vnd(Math.round(n / 1000) * 1000);
+  const khoang = (a: number, b: number, f = nghin) => (f(a) === f(b) ? f(a) : `${f(a)}–${f(b)}`);
+  const the = (t: string, chu = '', lop = '') => { const e = document.createElement(t); e.textContent = chu; if (lop) e.className = lop; return e; };
+  const doiNhaMay = () => {
+    const s = o('viTri') as unknown as HTMLSelectElement;
+    s.replaceChildren(...nhaMay[o('nhaMay').value].map((k) => new Option(viTri[k].ten, k)));
+    doiViTri();
+  };
+  const doiViTri = () => { const v = viTri[o('viTri').value]; if (v.nhiet) o('nhiet').value = String(v.nhiet); o('nhiet').disabled = !!v.heBom; };
+  const tinh = () => {
+    const v = viTri[o('viTri').value], theoDiem = o('cach').value === 'diem';
+    form.querySelectorAll<HTMLElement>('[data-cach]').forEach((x) => { x.hidden = x.dataset.cach !== o('cach').value; });
+    const thang = so('thang'), kgThang = theoDiem ? (so('diem') * so('gam') * so('lan')) / 1000 : so('kgThang');
+    const can = Math.round(kgThang * thang * 10) / 10, gia = Number(o('gia').value.replace(/\D/g, '')) || 0, nhiet = so('nhiet');
+    el('cc-tong').textContent = `Cần khoảng ${can.toLocaleString('vi-VN')} kg cho ${thang} tháng (${(Math.round(kgThang * 100) / 100).toLocaleString('vi-VN')} kg mỗi tháng)`;
+    const hop = can > 0 ? ds.filter((m) => v.ma.includes(m.ten) && (v.heBom || m.tMax >= nhiet + 20) && (!o('ep').checked || m.ep))
+      .map((m) => ({ m, mua: cachMua(m.goi, can) })).sort((a, b) => a.mua.thap - b.mua.thap).slice(0, 4) : [];
+    el('cc-ghi').textContent = can <= 0 ? 'Hãy nhập lượng mỡ lớn hơn 0.'
+      : hop.length ? `${v.heBom ? '' : `Các mã dưới đây làm việc được tới ít nhất ${nhiet + 20} °C theo TDS (nhiệt độ vỏ ổ cộng 20 °C). `}${v.ghi}`
+      : 'Không có mã nào trong bảng khớp. Hãy gửi ảnh nhãn mỡ đang dùng để chúng tôi xem giúp.';
+    el('cc-ds').replaceChildren(...hop.map(({ m, mua }) => {
+      const li = the('li'), dau = the('div', '', 'cc__dau');
+      dau.append(Object.assign(the('a', m.ten), { href: m.url! }), the('span', `NLGI ${m.nlgi}${m.tMax ? `, tới ${m.tMax} °C` : ''}${m.ep ? ', có EP' : ''}`, 'cc__nho'));
+      const du = mua.kg - can;
+      const p = the('p');
+      p.append(`Mua ${mua.ds.map((x) => `${x.n} ${x.g.qc.toLowerCase()}`).join(' + ')}: `, the('strong', `${khoang(mua.thap, mua.cao, vnd)} đ`), du >= 1 ? `, dư ${vnd(du)} kg` : '');
+      li.append(dau, p);
+      if (gia) {
+        const it = can * gia - mua.cao, nhieu = can * gia - mua.thap;
+        const pt = Math.round((nhieu / (can * gia)) * 100), pt2 = Math.round((it / (can * gia)) * 100);
+        const chu = it > 0 ? `Tiết kiệm khoảng ${khoang(it, nhieu)} đ (${pt2 === pt ? pt : `${pt2}–${pt}`}%)`
+          : nhieu < 0 ? `Tốn thêm khoảng ${khoang(-nhieu, -it)} đ${du > can / 2 ? ', vì gói lớn hơn lượng bạn cần' : ''}` : 'Số tiền gần bằng mỡ đang dùng';
+        li.append(the('p', chu, it > 0 ? 'cc__loi' : 'cc__lo'));
+      }
+      const nut = the('div', '', 'cc__nut');
+      if (m.khoa) { const b = Object.assign(the('button', 'Xem TDS'), { type: 'button' }); b.dataset.tdsSp = m.khoa; nut.append(b); }
+      const bg = Object.assign(the('button', 'Báo giá'), { type: 'button' }); bg.dataset.sp = m.ten; bg.dataset.den = '#gui-yeu-cau'; bg.dataset.track = 'add_to_quote';
+      nut.append(bg); li.append(nut);
+      return li;
+    }));
+  };
+  form.addEventListener('change', (e) => {
+    const n = (e.target as HTMLInputElement).name;
+    if (n === 'nhaMay') doiNhaMay(); else if (n === 'viTri') doiViTri();
+    tinh();
+  });
+  form.addEventListener('input', tinh);
+  o('gia').addEventListener('blur', () => { const g = Number(o('gia').value.replace(/\D/g, '')); o('gia').value = g ? vnd(g) : ''; });
+  doiNhaMay(); tinh();
+  form.hidden = false; el('cc-kq').hidden = false;
+</script>
+
+<style>
+  .cc { margin: 0 0 24px; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; font-size: 1rem; line-height: 1.5; }
+  .cc__form { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 16px; background: #f8fafc; }
+  .cc__form[hidden], .cc__kq[hidden], .cc label[hidden] { display: none; }
+  .cc fieldset { min-width: 0; margin: 0; padding: 0; border: 0; display: grid; gap: 10px; align-content: start; }
+  .cc legend { margin-bottom: 8px; padding: 0; font-weight: 700; color: var(--color-primary); }
+  .cc label { display: grid; gap: 4px; font-size: .92rem; font-weight: 600; }
+  .cc select, .cc input:not([type="checkbox"]) { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; font: inherit; font-weight: 400; }
+  .cc input:disabled { background: #e2e8f0; }
+  .cc label.cc__tich { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+  .cc__tich input { width: 20px; height: 20px; flex: none; }
+  .cc__kq { padding: 16px; border-top: 1px solid #cbd5e1; }
+  .cc :global(p) { margin: 0 0 8px; }
+  .cc__tong { font-weight: 700; font-size: 1.1rem; color: var(--color-primary); }
+  .cc #cc-ds { list-style: none; margin: 12px 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cc :global(#cc-ds li) { margin: 0; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 8px; }
+  .cc :global(.cc__dau) { display: grid; margin-bottom: 6px; }
+  .cc :global(.cc__dau a) { color: var(--color-primary); font-weight: 700; text-decoration: underline; }
+  .cc :global(.cc__nho) { font-size: .88rem; color: var(--color-text-light); }
+  .cc :global(.cc__loi) { color: #166534; font-weight: 700; }
+  .cc :global(.cc__lo) { color: #9a3412; font-weight: 600; }
+  .cc :global(.cc__nut) { display: flex; gap: 8px; }
+  .cc :global(.cc__nut button) { min-height: 40px; padding: 6px 14px; border: 1px solid var(--color-primary); border-radius: 6px; background: #fff; color: var(--color-primary); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
+  .cc :global(.cc__nut button:last-child) { border-color: var(--color-accent); background: var(--color-accent); color: #fff; }
+  @media (max-width: 760px) { .cc__form { grid-template-columns: 1fr; } .cc #cc-ds { grid-template-columns: 1fr; } }
+</style>

@@ -9,6 +9,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { mucLuc } from '../lib/muc-luc';
 import { timNhanSu, bylineLabel, personUrl, personRef, personSchema } from '../lib/nhan-su';
 import { absUrl, breadcrumbSchema, ORG_ID, LEGAL_NAME, LEGAL_SHORT } from '../lib/site';
+import CongCuMo from '../components/CongCuMo.astro';
 import MucLucBen from '../components/MucLucBen.astro';
 import PriceTable from '../components/PriceTable.astro';
 import HopTds from '../components/HopTds.astro';
@@ -88,7 +89,14 @@ const bang = {
 };
 
 const H2_BANG = 'Bảng giá mỡ bôi trơn công nghiệp theo nhu cầu';
+const H2_CC = 'Công cụ chọn mỡ và tính tiền tiết kiệm';
+const ANH_KHO = [
+  { src: '/images/blog/kho-ht-vina-t12-2026-xo-mo-licas-vhp.webp', w: 720, h: 721, alt: 'Xô mỡ VHP Licas Grease No2 cạnh xô VHP màu đỏ trong kho HT VINA', ghi: 'Xô Licas No2 và xô VHP trong kho, tháng 12/2026' },
+  { src: '/images/san-pham/vhp-lithium-grease-l4-xo-kho.webp', w: 1200, h: 900, alt: 'Nhãn xô mỡ VHP Lithium Grease L4 17 kg cạnh bảng thông tin Dầu Công Nghiệp HP', ghi: 'Nhãn xô VHP Lithium Grease L4 17 kg, ảnh chụp trước tháng 12' },
+  { src: '/images/blog/kho-ht-vina-15-11-thung-mo-vhp.webp', w: 440, h: 800, alt: 'Các thùng mỡ VHP ghi NLGI 3 xếp trong kho HT VINA', ghi: 'Thùng mỡ VHP NLGI 3 trong kho, 15/11/2026' },
+];
 const items = mucLuc([{ depth: 2, slug: 'bang-gia', text: H2_BANG }, ...getHeadings()]);
+items.splice(items.findIndex((i) => i.slug === 'vi-sao-chenh'), 0, { depth: 2, slug: 'cong-cu', text: H2_CC });
 items.splice(1, 0, { depth: 3, slug: 'tai-tds', text: 'Tải TDS theo mã' });
 items.push({ depth: 2, slug: 'gui-yeu-cau', text: 'Gửi yêu cầu báo giá' });
 const crumbs = [{ name: 'Trang chủ', href: '/' }, { name: 'Mỡ bôi trơn (mỡ bò)', href: '/mo-boi-tron-cong-nghiep' }, { name: 'Báo giá mỡ công nghiệp (nháp)', href: path }];
@@ -194,7 +202,17 @@ const schemaData = [
           <p>Mã ghi một con số là giá trên báo giá văn bản. Mã ghi khoảng giá thì mức cuối phụ thuộc số lượng, nơi giao và thời hạn thanh toán.</p>
         </section>
 
-        <ContentBody><Content /></ContentBody>
+        <div class="anh-kho">
+          {ANH_KHO.map((a) => <figure><a href={a.src} target="_blank" rel="noopener"><img src={a.src} width={a.w} height={a.h} alt={a.alt} loading="lazy" decoding="async" /></a><figcaption>{a.ghi}</figcaption></figure>)}
+        </div>
+
+        <ContentBody phan="truoc"><Content /></ContentBody>
+        <section>
+          <h2 id="cong-cu">{H2_CC}</h2>
+          <p>Chọn nhà máy và vị trí tra mỡ, nhập lượng dùng và giá đang mua. Công cụ gợi ý mã, số xô hoặc phuy cần mua và số tiền chênh lệch. Giá lấy từ bảng ở trên, {vat}.</p>
+          <CongCuMo {rows} {sanPham} kg={kgTrongTen} />
+        </section>
+        <ContentBody phan="sau"><Content /></ContentBody>
         <figure class="bao-gia-anh"><a href={IMAGE} target="_blank" rel="noopener"><img src={IMAGE} width="1456" height="1088" loading="lazy" decoding="async" alt="Báo giá mỡ bôi trơn bằng văn bản của HT VINA ngày 01/12/2026, có dấu công ty và chữ ký giám đốc" style="max-width:100%" /></a><figcaption>Báo giá văn bản ngày 01/12/2026, giá chưa VAT. Bấm vào ảnh để xem cỡ lớn.</figcaption></figure>
 
         <details class="mo-rong gui-yeu-cau" id="gui-yeu-cau">
@@ -319,4 +337,8 @@ const schemaData = [
   .cm--dat { background: #ede9fe; color: #6d28d9; }
   .khung-gia :global(.stock__off) { color: #b91c1c !important; }
   .khung-gia :global(.stock__off::before) { background: #dc2626 !important; }
+  .anh-kho { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 8px 0 24px; }
+  .markdown-body .anh-kho figure { margin: 0; }
+  .markdown-body .anh-kho img { width: 100%; max-width: none; aspect-ratio: 1; object-fit: cover; }
+  @media (max-width: 640px) { .anh-kho { grid-template-columns: 1fr 1fr; } }
 </style>
