@@ -8,13 +8,10 @@ import MucLuc from '../components/MucLuc.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { mucLuc } from '../lib/muc-luc';
 import { timNhanSu, bylineLabel, personUrl, personRef, personSchema } from '../lib/nhan-su';
-import { absUrl, breadcrumbSchema, ORG_ID, LEGAL_NAME, LEGAL_SHORT } from '../lib/site';
+import { absUrl, breadcrumbSchema, ORG_ID, LEGAL_NAME, LEGAL_SHORT, TAX_ID, DKKD, BUSINESS, ADDRESS_TEXT, KHO_GIAO_HANG } from '../lib/site';
 import CongCuMo from '../components/CongCuMo.astro';
 import MucLucBen from '../components/MucLucBen.astro';
 import DanhGiaGoogle from '../components/DanhGiaGoogle.astro';
-import ThongTinDoanhNghiep from '../components/ThongTinDoanhNghiep.astro';
-import CachVietBai from '../components/CachVietBai.astro';
-import ChinhSachGiaKho from '../components/ChinhSachGiaKho.astro';
 import PriceTable from '../components/PriceTable.astro';
 import HopTds from '../components/HopTds.astro';
 import SoSanhDau from '../components/SoSanhDau.astro';
@@ -94,6 +91,12 @@ const bang = {
 };
 
 const H2_BANG = 'Bảng giá mỡ bôi trơn công nghiệp theo nhu cầu';
+const H2_HT = 'Về HT VINA và cách chúng tôi viết bài';
+// Hồ sơ DauThau.Net: thành lập 22/05/2015, MST 0801139564, đại diện Vũ Minh Toàn (trạng thái đã xác thực, xem 02/12/2026).
+const DAUTHAU_URL = 'https://dauthau.net/vi/dn/DAUCONGNGHIEPHP/';
+const [namTL, ...ngayTL] = DKKD.lanDau.split('-');
+const homNay = new Date().toISOString().slice(0, 10);
+const soNam = Number(homNay.slice(0, 4)) - Number(namTL) - (homNay.slice(5) < ngayTL.join('-') ? 1 : 0);
 const H2_CC = 'Công cụ chọn mỡ và tính tiền tiết kiệm';
 const ANH_KHO = [
   { src: '/images/blog/kho-ht-vina-t12-2026-xo-mo-licas-vhp.webp', w: 720, h: 721, alt: 'Xô mỡ VHP Licas Grease No2 cạnh xô VHP màu đỏ trong kho HT VINA', ghi: 'Xô Licas No2 và xô VHP trong kho, tháng 12/2026' },
@@ -106,8 +109,7 @@ items.splice(1, 0, { depth: 3, slug: 'tai-tds', text: 'Tải TDS theo mã' }, { 
 items.push(
   { depth: 2, slug: 'gui-yeu-cau', text: 'Gửi yêu cầu báo giá' },
   { depth: 2, slug: 'danh-gia', text: 'Khách hàng đánh giá' },
-  { depth: 2, slug: 'cach-viet-bai', text: 'Cách viết và cập nhật bài' },
-  { depth: 2, slug: 'phap-ly', text: 'Thông tin doanh nghiệp' },
+  { depth: 2, slug: 'cach-viet-bai', text: H2_HT },
 );
 const hetHieuLuc = HIEU_LUC ? new Date().toISOString().slice(0, 10) > HIEU_LUC.den : false;
 const crumbs = [{ name: 'Trang chủ', href: '/' }, { name: 'Mỡ bôi trơn (mỡ bò)', href: '/mo-boi-tron-cong-nghiep' }, { name: 'Báo giá mỡ công nghiệp (nháp)', href: path }];
@@ -261,8 +263,17 @@ const schemaData = [
         <div class="minh-bach" data-nosnippet><p><strong>Minh bạch thương mại.</strong> Bảng giá và bài viết này do HT VINA lập với mục đích thương mại: cung cấp thông tin kỹ thuật tham khảo và chào giá trực tiếp từ kho của chính chúng tôi. Nội dung phản ánh mức giá tại kho HT VINA, <strong>không phải bảng khảo sát giá trung lập của một tổ chức độc lập</strong>. Chúng tôi công khai nguồn hàng, chứng từ CO/CQ và cách tính giá để bạn tự đối chiếu trước khi quyết định.</p></div>
         <div class="cuoi-bai">
           <div id="danh-gia"><DanhGiaGoogle heading="Khách hàng nói gì trên Google" chuDe={['mo', 'giao-hang', 'phuc-vu', 'chat-luong']} moTaNhom="nói về mỡ bôi trơn, tốc độ phục vụ và chất lượng hàng" /></div>
-          <CachVietBai tacGia={nguoiGia} nguoiDuyet={nguoiDuyet} ngayGia={cauHinh.ngay_ra_soat || undefined} {ngayCapNhat} />
-          <details class="mo-rong" id="phap-ly"><summary>Thông tin doanh nghiệp và chính sách kiểm chứng giá</summary><ThongTinDoanhNghiep /><ChinhSachGiaKho /></details>
+          <section id="cach-viet-bai" class="ve-ht">
+            <h2>{H2_HT}</h2>
+            <p><strong>{LEGAL_NAME}</strong> ({LEGAL_SHORT}), mã số thuế {TAX_ID}. Công ty thành lập ngày <time datetime={DKKD.lanDau}>{fmtNgay(DKKD.lanDau)}</time>, đến nay đã hoạt động <strong>hơn {soNam} năm</strong>. Bạn có thể đối chiếu tên, mã số thuế, ngày thành lập và người đại diện trên <a href={DAUTHAU_URL} target="_blank" rel="noopener">hồ sơ DauThau.Net</a>.</p>
+            <ul>
+              <li><strong>Kho chính:</strong> {ADDRESS_TEXT} (Hải Dương cũ)</li>
+              {KHO_GIAO_HANG.map((k) => <li><strong>{k.name}:</strong> {k.addressText}</li>)}
+              <li><strong>Liên hệ:</strong> <a href={`tel:${BUSINESS.phone}`} data-track="click_tel">{BUSINESS.phoneDisplay}</a> (gọi, Zalo) · <a href={`mailto:${BUSINESS.email}`} data-track="click_email">{BUSINESS.email}</a></li>
+            </ul>
+            <p><strong><a href={personUrl(nguoiDuyet)}>{nguoiDuyet.name}</a></strong>, giám đốc và người phụ trách chuyên môn của HT VINA, chịu trách nhiệm bài viết này. Anh Toàn là kỹ sư Công nghệ ô tô, Trường Đại học Công nghiệp Hà Nội. Từ năm 2009, anh phụ trách dầu làm mát và dầu mỡ bôi trơn cho một nhà máy ở Đài Loan, rồi thành lập HT VINA năm 2015. <a href={personUrl(nguoiDuyet)}>Xem hồ sơ anh Toàn</a>.</p>
+            <p><a href={personUrl(nguoiGia)}>{nguoiGia.name}</a> lập giá từ giá bán tại kho, anh Toàn duyệt trước khi đăng. Giá được rà soát mỗi tuần và sửa trong ngày khi có mã đổi giá. Thông số lấy từ TDS của hãng. Nội dung sửa gần nhất ngày <time datetime={ngayCapNhat}>{fmtNgay(ngayCapNhat)}</time>. Xem <a href="/quy-trinh-bien-tap">quy trình biên tập</a>. Thấy chỗ sai, bạn báo theo số điện thoại hoặc email trên.</p>
+          </section>
         </div>
       </div>
     </article>
@@ -348,7 +359,7 @@ const schemaData = [
   .minh-bach { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 6px; padding: 12px 16px; margin: 24px 0; font-size: .95rem; line-height: 1.6; }
   .minh-bach p { margin: 0; }
   .cuoi-bai { font-size: 1rem; line-height: 1.65; margin-top: 32px; }
-  #danh-gia, #phap-ly { scroll-margin-top: 90px; }
+  #danh-gia, #cach-viet-bai { scroll-margin-top: 90px; }
   @media (max-width: 700px) {
     .markdown-body .bao-gia-anh img { width: 680px; }
     .bao-gia-anh .vuot { display: block; margin: 0 0 4px; font-size: .8rem; color: var(--color-text-light); }
@@ -385,6 +396,8 @@ const schemaData = [
   .markdown-body .chu-thich-mau { list-style: none; display: grid; gap: 3px; margin: 0 0 12px; padding: 6px 10px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; font-size: .8rem; line-height: 1.45; }
   .markdown-body .chu-thich-mau li { margin: 0; }
   .cap-nhat-kho { font-size: .85rem !important; line-height: 1.5 !important; margin-bottom: 12px; }
+  .markdown-body .ve-ht p, .markdown-body .ve-ht ul { margin-bottom: 12px; }
+  .markdown-body .ve-ht li { margin-bottom: 4px; }
   #thong-so { scroll-margin-top: 90px; }
   .markdown-body .ds-ts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .markdown-body .ds-ts li { margin: 0; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: .9rem; line-height: 1.5; }
