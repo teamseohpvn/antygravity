@@ -11,6 +11,10 @@ import { timNhanSu, bylineLabel, personUrl, personRef, personSchema } from '../l
 import { absUrl, breadcrumbSchema, ORG_ID, LEGAL_NAME, LEGAL_SHORT } from '../lib/site';
 import CongCuMo from '../components/CongCuMo.astro';
 import MucLucBen from '../components/MucLucBen.astro';
+import DanhGiaGoogle from '../components/DanhGiaGoogle.astro';
+import ThongTinDoanhNghiep from '../components/ThongTinDoanhNghiep.astro';
+import CachVietBai from '../components/CachVietBai.astro';
+import ChinhSachGiaKho from '../components/ChinhSachGiaKho.astro';
 import PriceTable from '../components/PriceTable.astro';
 import HopTds from '../components/HopTds.astro';
 import SoSanhDau from '../components/SoSanhDau.astro';
@@ -98,7 +102,13 @@ const ANH_KHO = [
 const items = mucLuc([{ depth: 2, slug: 'bang-gia', text: H2_BANG }, ...getHeadings()]);
 items.splice(items.findIndex((i) => i.slug === 'vi-sao-chenh'), 0, { depth: 2, slug: 'cong-cu', text: H2_CC });
 items.splice(1, 0, { depth: 3, slug: 'tai-tds', text: 'Tải TDS theo mã' });
-items.push({ depth: 2, slug: 'gui-yeu-cau', text: 'Gửi yêu cầu báo giá' });
+items.push(
+  { depth: 2, slug: 'gui-yeu-cau', text: 'Gửi yêu cầu báo giá' },
+  { depth: 2, slug: 'danh-gia', text: 'Khách hàng đánh giá' },
+  { depth: 2, slug: 'cach-viet-bai', text: 'Cách viết và cập nhật bài' },
+  { depth: 2, slug: 'phap-ly', text: 'Thông tin doanh nghiệp' },
+);
+const hetHieuLuc = HIEU_LUC ? new Date().toISOString().slice(0, 10) > HIEU_LUC.den : false;
 const crumbs = [{ name: 'Trang chủ', href: '/' }, { name: 'Mỡ bôi trơn (mỡ bò)', href: '/mo-boi-tron-cong-nghiep' }, { name: 'Báo giá mỡ công nghiệp (nháp)', href: path }];
 
 // ===== Schema. Mọi giá trị lấy từ dữ liệu đang hiện trên trang. =====
@@ -169,7 +179,7 @@ const schemaData = [
     <article class="blog-post">
       <header class="post-header">
         <h1>{title}</h1>
-        <div class="meta">Đăng ngày <time datetime={NGAY_DANG}>{fmtNgay(NGAY_DANG)}</time> · Lập giá: <a href={personUrl(nguoiGia)}>{bylineLabel(nguoiGia)}</a> · Duyệt giá: <a href={personUrl(nguoiDuyet)}>{bylineLabel(nguoiDuyet)}</a> · Giá rà soát <time datetime={cauHinh.ngay_ra_soat}>{ngay}</time> · <a href="#cach-lap-gia">Cách chúng tôi lập giá</a></div>
+        <div class="meta">Đăng ngày <time datetime={NGAY_DANG}>{fmtNgay(NGAY_DANG)}</time> · Lập giá: <a href={personUrl(nguoiGia)}>{bylineLabel(nguoiGia)}</a> · Duyệt giá: <a href={personUrl(nguoiDuyet)}>{bylineLabel(nguoiDuyet)}</a> · Giá rà soát <time datetime={cauHinh.ngay_ra_soat}>{ngay}</time> · {HIEU_LUC && (hetHieuLuc ? <>Kỳ giá đã kết thúc, đang rà lại</> : <>Hiệu lực <time datetime={HIEU_LUC.tu}>{fmtNgay(HIEU_LUC.tu)}</time>–<time datetime={HIEU_LUC.den}>{fmtNgay(HIEU_LUC.den)}</time></>)} · <a href="#cach-viet-bai">Cách chúng tôi lập giá</a></div>
       </header>
       <div class="markdown-body">
         <ContentBody><Dau /><MucLuc slot="sau-doan-dau" {items} /></ContentBody>
@@ -202,8 +212,11 @@ const schemaData = [
             </ul>
           </details>
           <p class="ghi-bang"><em>Nguồn: giá kho HT VINA, {vat}, rà soát ngày {ngay}. Giá mỗi kg bằng giá cả gói chia cho khối lượng mỡ ghi trên bao bì. Thùng 30 ống 400 g tính là 12 kg. Nhóm công dụng là cách xếp của chúng tôi theo TDS, không thay cho hướng dẫn sử dụng của máy.</em></p>
+          <p><strong>Độ đặc NLGI</strong> (còn gọi là độ sệt) cho biết mỡ mềm hay cứng, từ 000 gần như lỏng đến 6 rất cứng, đo theo <a href="https://www.astm.org/Standards/D217.htm" target="_blank" rel="noopener">ASTM D217</a>. Vòng bi và gối đỡ trong xưởng thường dùng NLGI 2 và 3. Nếu dòng giá ghi "NLGI 2, NLGI 3", hãy nói rõ độ đặc cần mua.</p>
           <p>Mã ghi một con số là giá trên báo giá văn bản. Mã ghi khoảng giá thì mức cuối phụ thuộc số lượng, nơi giao và thời hạn thanh toán.</p>
         </section>
+
+        <figure class="bao-gia-anh" id="anh-bao-gia"><p class="vuot">Vuốt ngang để xem hết, bấm vào ảnh để phóng to.</p><div class="bao-gia-anh__khung"><a href={IMAGE} target="_blank" rel="noopener"><img src={IMAGE} srcset={`${IMAGE.replace('.webp', '-800.webp')} 800w, ${IMAGE} 1456w`} sizes="(max-width: 700px) 680px, 820px" width="1456" height="1088" loading="lazy" decoding="async" alt="Báo giá mỡ bôi trơn bằng văn bản của HT VINA ngày 01/12/2026, có dấu công ty và chữ ký giám đốc" /></a></div><figcaption>Báo giá văn bản ngày 01/12/2026, giá chưa VAT. <a href="/tai-lieu/bao-gia/bao-gia-mo-boi-tron.pdf" download>Tải bản PDF</a></figcaption></figure>
 
         <div class="anh-kho">
           {ANH_KHO.map((a) => <figure><a href={a.src} target="_blank" rel="noopener"><img src={a.src} width={a.w} height={a.h} alt={a.alt} loading="lazy" decoding="async" /></a><figcaption>{a.ghi}</figcaption></figure>)}
@@ -216,13 +229,17 @@ const schemaData = [
           <CongCuMo {rows} {sanPham} kg={kgTrongTen} />
         </section>
         <ContentBody phan="sau"><Content /></ContentBody>
-        <figure class="bao-gia-anh"><a href={IMAGE} target="_blank" rel="noopener"><img src={IMAGE} width="1456" height="1088" loading="lazy" decoding="async" alt="Báo giá mỡ bôi trơn bằng văn bản của HT VINA ngày 01/12/2026, có dấu công ty và chữ ký giám đốc" style="max-width:100%" /></a><figcaption>Báo giá văn bản ngày 01/12/2026, giá chưa VAT. Bấm vào ảnh để xem cỡ lớn.</figcaption></figure>
 
         <details class="mo-rong gui-yeu-cau" id="gui-yeu-cau">
           <summary>Gửi yêu cầu báo giá mỡ</summary>
           <p>Bấm "Báo giá" ở dòng nào thì mã đó được điền sẵn vào đây. Ghi thêm số xô hoặc phuy cần mua và nơi giao.</p>
           <QuoteForm />
         </details>
+        <div class="cuoi-bai">
+          <div id="danh-gia"><DanhGiaGoogle heading="Khách hàng nói gì trên Google" chuDe={['mo', 'giao-hang', 'phuc-vu', 'chat-luong']} moTaNhom="nói về mỡ bôi trơn, tốc độ phục vụ và chất lượng hàng" /></div>
+          <CachVietBai tacGia={nguoiGia} nguoiDuyet={nguoiDuyet} ngayGia={cauHinh.ngay_ra_soat || undefined} {ngayCapNhat} />
+          <details class="mo-rong" id="phap-ly"><summary>Thông tin doanh nghiệp và chính sách kiểm chứng giá</summary><ThongTinDoanhNghiep /><ChinhSachGiaKho /></details>
+        </div>
       </div>
     </article>
     <aside class="cot-muc-luc"><MucLucBen {items} /></aside>
@@ -301,7 +318,15 @@ const schemaData = [
   .markdown-body :global(figure) { margin: 24px 0; }
   .markdown-body :global(figure img) { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; border-radius: 8px; }
   .markdown-body :global(figcaption) { margin-top: 8px; text-align: center; font-size: 0.9rem; color: var(--color-text-light); }
-  .bao-gia-anh img { width: 100%; height: auto; border-radius: 6px; border: 1px solid #e2e8f0; }
+  .markdown-body .bao-gia-anh img { width: 100%; max-width: none; height: auto; border-radius: 6px; border: 1px solid #e2e8f0; }
+  .bao-gia-anh__khung { overflow-x: auto; }
+  .bao-gia-anh .vuot { display: none; }
+  .cuoi-bai { font-size: 1rem; line-height: 1.65; margin-top: 32px; }
+  #danh-gia, #phap-ly { scroll-margin-top: 90px; }
+  @media (max-width: 700px) {
+    .markdown-body .bao-gia-anh img { width: 680px; }
+    .bao-gia-anh .vuot { display: block; margin: 0 0 4px; font-size: .8rem; color: var(--color-text-light); }
+  }
   /* Bảng giá có kiểu riêng, bỏ lề chữ của thân bài trong bảng. */
   .khung-gia { font-size: 1rem; line-height: 1.55; }
   .khung-gia > p { font-size: 1.1rem; line-height: 1.8; }

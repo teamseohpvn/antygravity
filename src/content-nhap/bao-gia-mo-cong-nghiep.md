@@ -18,7 +18,7 @@ Hãy đo vỏ ổ khi máy đã chạy ổn định. Chúng tôi khuyên chọn 
 
 *Cột "Vỏ ổ nên dưới" là tính toán của chúng tôi: nhiệt độ làm việc trừ 20 °C.*
 
-Nhiệt độ nhỏ giọt là lúc mỡ bắt đầu chảy trong phép thử. Đừng hiểu đó là nhiệt độ máy được phép chạy. Nếu ổ nóng trên 100 °C, xem thêm [mỡ chịu nhiệt](/mo-chiu-nhiet). Shell S3 nhỏ giọt ở 240 °C, nhưng chỉ làm việc lâu dài tới 140 °C.
+Nhiệt độ nhỏ giọt là lúc mỡ bắt đầu chảy trong phép thử. Đừng hiểu đó là nhiệt độ máy được phép chạy. Chúng tôi chỉ gọi là mỡ chịu nhiệt khi TDS ghi chất làm đặc loại phức hợp, polyurea hoặc bentonite và nhiệt độ nhỏ giọt từ 230 °C. Trong bảng hiện chỉ có Shell S3. Nếu ổ nóng trên 100 °C, xem thêm [mỡ chịu nhiệt](/mo-chiu-nhiet). Shell S3 nhỏ giọt ở 240 °C, nhưng chỉ làm việc lâu dài tới 140 °C.
 
 ### Máy có bị va đập không?
 
@@ -48,11 +48,22 @@ Với chỗ hở hay gặp nước, VHP Caxilium là mã hãng định hướng 
 
 Nếu ổ không va đập, vỏ dưới 100 °C và máy cho phép NLGI 3, bạn có thể hỏi MP Grease L3 trước. Nếu ổ chịu va đập, trả thêm tiền cho Shell S2 là có lý do kỹ thuật.
 
-Giá mỡ cũng không phải lúc nào cũng là khoản lớn. Ví dụ, 20 động cơ, mỗi máy hai vòng bi 6310, tra 15 g một lần và 4 lần một năm chỉ dùng 2,4 kg mỡ. Dùng Licas No3 xô 15 kg hết khoảng 144.000 đ, dùng Shell S2 hết 448.000–517.000 đ. Cả năm chênh khoảng **304.000–373.000 đ**, chưa tính mỡ còn dư trong xô. Hai mã này khác nhau nên phép tính chỉ để thấy mức tiền.
+Giá nguyên liệu cũng làm giá mỡ thay đổi. Theo khảo sát năm 2024 của Viện Mỡ bôi trơn Quốc gia Hoa Kỳ (NLGI), mỡ lithium và lithium phức chiếm gần 57% sản lượng toàn cầu, [Lubes'N'Greases](https://www.lubesngreases.com/factbook/fb-article/grease-market-trends/) tổng hợp. Vì vậy, khi giá lithium lên xuống, giá nhiều loại mỡ cũng chịu ảnh hưởng. [Tạp chí TLT của STLE](https://www.stle.org/files/TLTArchives/2024/12_December/Cover_Story.aspx) cho biết cuối năm 2024, giá lithium hydroxide đã giảm mạnh, gần về mức trước đại dịch. Giá dầu gốc và tỷ giá thì vẫn thay đổi, nên hãy xem ngày rà soát trên bảng giá.
+
+Giá mỡ không phải lúc nào cũng là khoản lớn. Ví dụ, 20 động cơ, mỗi máy hai vòng bi 6310, tra 15 g một lần và 4 lần một năm chỉ dùng 2,4 kg mỡ. Dùng Licas No3 xô 15 kg hết khoảng 144.000 đ, dùng Shell S2 hết 448.000–517.000 đ. Cả năm chênh khoảng **304.000–373.000 đ**, chưa tính mỡ còn dư trong xô. Hai mã này khác nhau nên phép tính chỉ để thấy mức tiền.
 
 ## Cách so hai báo giá mỡ để không nhầm {#so-bao-gia}
 
 Một xô 15 kg giá 920.000 đ và một xô 17 kg giá 1.080.000 đ, đều là VHP Licas No2. Chia ra, xô 15 kg là 61.300 đ/kg, xô 17 kg là 63.500 đ/kg. Ở đây, xô nhỏ lại rẻ hơn mỗi kg.
+
+Cùng một mã, giá chốt còn tùy cách mua:
+
+| Giá gần mức thấp khi | Giá gần mức cao khi |
+| :--- | :--- |
+| Mua nhiều phuy hoặc lấy hàng định kỳ | Mua lẻ một xô hoặc một thùng |
+| Nhận tại kho hoặc giao gần kho | Giao xa, giao gấp, giao theo giờ riêng |
+| Thanh toán khi nhận hàng | Thanh toán sau với thời hạn dài |
+| Lô đang có trong kho | Lô mới nhập sau khi dầu gốc hoặc tỷ giá tăng |
 
 Khi nhận báo giá, hãy hỏi đủ sáu điểm:
 
@@ -90,6 +101,8 @@ Mua đủ 180 kg thì phuy rẻ hơn xô được bao nhiêu?
 | Sinopec Crystal T3 | 22.000.000 đ | khoảng 21.706.000 đ | Không, đắt hơn khoảng 294.000 đ |
 
 *Tính ở mức thấp của khoảng giá. Không tính lẻ xô, dụng cụ bơm và mỡ hao.*
+
+Mua phuy thì nên có bơm đặt trên phuy để lấy mỡ sạch. Phuy mở nắp lâu dễ nhiễm bụi và nước, nhất là mùa nồm ẩm, còn mỡ để lâu có thể tách dầu. Xưởng nhỏ dùng súng nạp ống thì thùng ống 400 g gọn nhất.
 
 ## Tra mỡ bao nhiêu, bao lâu một lần để đỡ tốn? {#tra-mo}
 
@@ -133,6 +146,8 @@ Ví dụ, 20 động cơ 4 cực, mỗi máy hai vòng bi 6310, chạy 8.000 gi�
 
 Hai loại mỡ khác chất làm đặc có thể không hợp nhau. Khi trộn, mỡ có thể mềm ra và chảy khỏi vòng bi. Chất làm đặc giống như miếng bọt giữ dầu, nên cùng màu hay cùng NLGI chưa đủ để kết luận là trộn được.
 
+Theo bảng tương thích công khai, mỡ lithium không hợp với canxi phức, nhôm phức, polyurea và đất sét bentonite. Nhóm lithium-canxi như VHP Caxilium, Licas, Opal không có trong các bảng này. Khi đổi sang hoặc đổi từ nhóm đó, nên làm sạch ổ trước.
+
 Nếu chưa biết mỡ cũ, hãy tháo và làm sạch ổ, hoặc hỏi trước khi bơm. Xem thêm [bảng tương thích khi trộn mỡ](/ho-tro-ky-thuat/tron-mo-boi-tron).
 
 ## Giao hàng, giấy tờ và đổi trả {#mua-hang}
@@ -145,7 +160,18 @@ Nếu chưa biết mỡ cũ, hãy tháo và làm sạch ổ, hoặc hỏi trư�
 | Có miễn phí giao không? | Có, trong 80 km; đơn từ 3 phuy tới 150 km |
 | Bao lâu nhận hàng? | Trong ngày với các KCN dọc đường 5 cũ, nếu đặt trước 16h ngày làm việc và mã có sẵn |
 | Có giấy tờ gì? | Hóa đơn VAT; CO/CQ theo lô với hãng có cấp; TDS, SDS khi yêu cầu |
+| Giá chưa gồm gì? | VAT, chiết khấu đơn lớn, bảo hiểm hàng hóa, phí giao gấp hoặc ngoài giờ. Khoản nào phát sinh đều ghi trên báo giá trước khi bạn đặt |
+| Nơi nhận không có xe nâng? | Báo trước, vì phuy nặng trên 180 kg cả vỏ. Chi phí bốc xếp, nếu có, ghi trên báo giá |
+| Hàng xuất từ đâu? | Kho chính 108 Thanh Bình (Hải Dương cũ), kho Kiến An, kho Như Quỳnh. Hãy hỏi kho gần bạn có mã cần mua không. Xem [chính sách giao hàng](/chinh-sach-giao-hang) |
+| Khi nhận cần kiểm tra gì? | Tên mỡ, độ đặc NLGI, khối lượng, số lượng, nắp và niêm phong. Có sai lệch thì ghi ngay trên phiếu giao hàng |
 | Giao sai, hàng lỗi thì sao? | Báo trong 7 ngày từ khi nhận, hàng còn niêm phong. Xem [chính sách đổi trả](/chinh-sach-doi-tra) |
+
+### Bốn bước đặt hàng
+
+1. **Gửi yêu cầu.** Chụp nhãn mỡ đang dùng, hoặc gửi loại máy, vị trí tra và nhiệt độ. [Nguyễn Thị Hồng](/author/nguyen-thi-hong) phụ trách.
+2. **Nhận báo giá văn bản.** Có thời hạn, quy cách, nơi giao, giá trước thuế, tiền thuế và các khoản phí. Nguyễn Thị Hồng phụ trách.
+3. **Giao hàng.** [Phạm Văn Hữu](/author/pham-van-huu) phụ trách kho.
+4. **Nhận giấy tờ.** Phiếu giao hàng, hóa đơn VAT điện tử, CO/CQ theo lô với hãng có cấp.
 
 Chúng tôi là bên bán hàng. Giá trên trang là giá kho của HT VINA, không phải giá trung bình của thị trường.
 
@@ -153,6 +179,12 @@ Chúng tôi là bên bán hàng. Giá trên trang là giá kho của HT VINA, kh
 
 ### Giá mỡ bôi trơn công nghiệp bao nhiêu một kg?
 Tại kho HT VINA tháng 12/2026, giá từ 36.900 đến 215.600 đ/kg, chưa VAT. Mức thấp là PVOIL đóng phuy, mức cao là Shell Gadus S2 đóng xô.
+
+### Giá đã gồm VAT và phí giao hàng chưa?
+Giá chưa gồm VAT. HT VINA miễn phí giao trong 80 km tính từ kho có hàng gần nhất, đơn từ 3 phuy được miễn phí tới 150 km. Đơn tối thiểu là 1 xô nếu cách kho gần nhất dưới 30 km, 2 xô nếu xa hơn.
+
+### Vì sao có mã ghi khoảng giá?
+Giá chốt tùy số lượng, nơi giao, thời hạn thanh toán và lô hàng. Mỡ nhập khẩu còn chịu ảnh hưởng của tỷ giá. Giá chính xác được ghi trên báo giá văn bản.
 
 ### Mỡ rẻ có dùng được không?
 Dùng được nếu TDS đạt nhiệt độ, tải và tốc độ của máy. Trên [Heavy Equipment Forums](https://www.heavyequipmentforums.com/threads/grease.18695/), một người chạy máy cho rằng không cần mua mỡ thật đắt nếu tra đều, còn một thành viên khác nhắc rằng chất lượng mỡ vẫn quan trọng tùy vị trí. Đó là ý kiến cá nhân.
@@ -168,7 +200,3 @@ Chưa chắc. Nước và bụi có thể đẩy mỡ ra trước khi mỡ già.
 
 ### Cần gửi gì để nhận báo giá nhanh?
 Gửi ảnh nhãn mỡ đang dùng, tên máy, nhiệt độ vỏ ổ, số kg dùng mỗi tháng và nơi giao qua [biểu mẫu báo giá](#gui-yeu-cau) hoặc Zalo 0901 511 313.
-
-## Cách chúng tôi lập giá và cập nhật {#cach-lap-gia}
-
-Nguyễn Thị Hồng lập giá từ giá bán tại kho, Vũ Minh Toàn duyệt trước khi đăng. Bảng được rà soát mỗi tuần và sửa trong ngày khi có mã đổi giá. Thông số lấy từ TDS của hãng. Nếu thấy sai, bạn báo qua 0901 511 313 hoặc lienhe@daucongnghiephp.com.vn. Giá chính thức được xác nhận khi đặt hàng.
