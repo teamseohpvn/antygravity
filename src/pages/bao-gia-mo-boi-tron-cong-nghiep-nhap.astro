@@ -21,7 +21,7 @@ import { bangGiaTuJson } from '../lib/gia-json';
 import type { DongGiaCongKhai } from '../lib/gia';
 import { fmtNgay } from '../lib/gia-tinh';
 import { getActiveProducts } from '../lib/content';
-import { AN_DONG, KG_QUY_CACH, HET_HANG_MO, HIEU_LUC, NGAY_KHO } from '../data/bao-gia-mo-boi-tron';
+import { AN_DONG, KG_QUY_CACH, HET_HANG_MO, NHAN_DAT_MO, HIEU_LUC, NGAY_KHO } from '../data/bao-gia-mo-boi-tron';
 import { Content as Dau, compiledContent as htmlDau } from '../content-nhap/bao-gia-mo-cong-nghiep-dau.md';
 import { Content, getHeadings, compiledContent } from '../content-nhap/bao-gia-mo-cong-nghiep.md';
 
@@ -79,7 +79,9 @@ const mucDichCua = (r: DongGiaCongKhai) => {
 };
 const tenMucDich = MUC_DICH.map(([t]) => t).filter((t) => rows.some((r) => mucDichCua(r) === t));
 const hrefSp = (r: DongGiaCongKhai) => (r.trang && activePages.has(r.trang) ? `/${danhMucCua[r.trang]}/${r.trang}` : undefined);
-const hetHang = (r: DongGiaCongKhai) => HET_HANG_MO.has(`${r.trang}|${r.ten.replace(' (chịu nhiệt)', '')}|${r.quy_cach}`);
+const khoaKho = (r: DongGiaCongKhai) => `${r.trang}|${r.ten.replace(' (chịu nhiệt)', '')}|${r.quy_cach}`;
+const hetHang = (r: DongGiaCongKhai) => HET_HANG_MO.has(khoaKho(r));
+const nhanDat = (r: DongGiaCongKhai) => !hetHang(r) && NHAN_DAT_MO.has(khoaKho(r));
 const tdsNhanh = tdsNhanhMo(rows, sanPham);
 // Danh sách TDS của các mã trong bảng (khối thu gọn, mục lục trỏ tới).
 const dsTds = sanPham.filter((p) => rows.some((r) => r.trang === p.id))
@@ -144,7 +146,7 @@ const anhBaoGia = {
 // Bảng giá: danh mục Offer theo từng dòng. Không dùng @type Product vì trang gồm nhiều mã (Google chỉ nhận Product ở trang một sản phẩm).
 const offer = (r: DongGiaCongKhai) => ({
   '@type': 'Offer', name: `${r.ten} – ${r.quy_cach}`, ...(hrefSp(r) ? { url: absUrl(hrefSp(r)!) } : {}), seller: { '@id': ORG_ID },
-  itemCondition: 'https://schema.org/NewCondition', availability: `https://schema.org/${hetHang(r) ? 'OutOfStock' : 'InStock'}`,
+  itemCondition: 'https://schema.org/NewCondition', availability: `https://schema.org/${hetHang(r) ? 'OutOfStock' : nhanDat(r) ? 'BackOrder' : 'InStock'}`,
   ...(HIEU_LUC ? { validFrom: HIEU_LUC.tu, priceValidUntil: HIEU_LUC.den } : {}),
   priceSpecification: {
     '@type': 'UnitPriceSpecification', priceCurrency: 'VND', valueAddedTaxIncluded: !!cauHinh.gom_vat, unitText: r.quy_cach,
@@ -193,13 +195,13 @@ const schemaData = [
           <h2 id="bang-gia">{H2_BANG}</h2>
           <p>Bấm "Xem TDS" để xem thông số và tải tài liệu của hãng ngay trên trang. Tích ô "So sánh" ở từ 2 mã trở lên để đặt giá mỗi kg và thông số cạnh nhau.</p>
           <ul class="chu-thich-mau" aria-label="Chú thích màu tình trạng hàng">
-            <li><span class="cm cm--co">Có sẵn</span> Gọi để xác nhận số lượng.</li>
-            <li><span class="cm cm--het">Tạm hết hàng</span> Gọi để hỏi ngày hàng về.</li>
-            <li><span class="cm cm--dat">Nhận đặt trước</span> Mã ngoài bảng, hỏi giá.</li>
+            <li><span class="cm cm--bg">Báo giá</span> Còn hàng. Bấm để gửi yêu cầu báo giá.</li>
+            <li><span class="cm cm--het">Hết hàng</span> Tạm hết. Gọi để hỏi ngày hàng về.</li>
+            <li><span class="cm cm--dat">Gửi yêu cầu</span> Nhận đặt theo yêu cầu. Bấm để gửi qua biểu mẫu báo giá.</li>
             <li><strong>Cách sắp xếp:</strong> bảng đang xếp theo mục đích sử dụng. Bấm "Giá mỗi kg" để xem từ rẻ đến đắt, hoặc "Độ đặc NLGI" để xem từ mềm đến cứng. Trong mỗi nhóm, mã rẻ hơn đứng trước. Dùng "Chỉ xem" để lọc phuy, xô, hàng nhập khẩu hoặc trong nước.</li>
           </ul>
           <p class="cap-nhat-kho">Kho xác nhận gần nhất ngày <time datetime={NGAY_KHO}>{fmtNgay(NGAY_KHO)}</time>. Hãy gọi để biết số lượng hôm nay.</p>
-          <BangGiaMo {rows} mucDich={tenMucDich} {mucDichCua} {hrefSp} {khoaTds} {hetHang} gomVat={!!cauHinh.gom_vat} category="mo-boi-tron-cong-nghiep" />
+          <BangGiaMo {rows} mucDich={tenMucDich} {mucDichCua} {hrefSp} {khoaTds} {hetHang} {nhanDat} gomVat={!!cauHinh.gom_vat} category="mo-boi-tron-cong-nghiep" />
           <details class="mo-rong" id="tai-tds">
             <summary>Tải TDS theo mã ({dsTds.length} loại mỡ)</summary>
             <ul class="ds-tds">
@@ -256,7 +258,7 @@ const schemaData = [
 
         <details class="mo-rong gui-yeu-cau" id="gui-yeu-cau">
           <summary>Gửi yêu cầu báo giá mỡ</summary>
-          <p>Bấm "Báo giá" ở dòng nào thì mã đó được điền sẵn vào đây. Ghi thêm số xô hoặc phuy cần mua và nơi giao.</p>
+          <p>Bấm "Báo giá" hoặc "Gửi yêu cầu" ở dòng nào thì mã đó được điền sẵn vào đây. Ghi thêm số xô hoặc phuy cần mua và nơi giao.</p>
           <QuoteForm mo />
         </details>
         <div class="minh-bach" data-nosnippet><p><strong>Minh bạch thương mại.</strong> Bảng giá và bài viết này do HT VINA lập với mục đích thương mại: cung cấp thông tin kỹ thuật tham khảo và chào giá trực tiếp từ kho của chính chúng tôi. Nội dung phản ánh mức giá tại kho HT VINA, <strong>không phải bảng khảo sát giá trung lập của một tổ chức độc lập</strong>. Chúng tôi công khai nguồn hàng, chứng từ CO/CQ và cách tính giá để bạn tự đối chiếu trước khi quyết định.</p></div>
@@ -401,7 +403,7 @@ const schemaData = [
   .ds-ts dd { display: inline; margin: 0; }
   .cm { display: inline-block; margin-right: 4px; padding: 0 7px; border-radius: 999px; font-size: .75rem; font-weight: 700; white-space: nowrap; }
   .cm::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
-  .cm--co { background: #dcfce7; color: #166534; }
+  .cm--bg { background: var(--color-accent); color: #fff; }
   .cm--het { background: #fee2e2; color: #b91c1c; }
   .cm--dat { background: #ede9fe; color: #6d28d9; }
   .anh-kho { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 8px 0 24px; }

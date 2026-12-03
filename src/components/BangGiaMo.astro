@@ -13,10 +13,12 @@ interface Props {
   hrefSp: (r: DongGiaCongKhai) => string | undefined;
   khoaTds: (r: DongGiaCongKhai) => string | undefined;
   hetHang: (r: DongGiaCongKhai) => boolean;
+  /** Mã nhận đặt theo yêu cầu: nút ghi "Gửi yêu cầu", cùng đưa tới form báo giá. */
+  nhanDat: (r: DongGiaCongKhai) => boolean;
   gomVat: boolean;
   category: string;
 }
-const { rows, mucDich, mucDichCua, hrefSp, khoaTds, hetHang, gomVat, category } = Astro.props;
+const { rows, mucDich, mucDichCua, hrefSp, khoaTds, hetHang, nhanDat, gomVat, category } = Astro.props;
 const NGUON = { 'nhap-khau': 'Nhập khẩu', 'trong-nuoc': 'Trong nước' } as const;
 const MUC_GIA: [number, string][] = [[50000, 'Dưới 50.000 đ/kg'], [70000, '50.000 đến dưới 70.000 đ/kg'], [100000, '70.000 đến dưới 100.000 đ/kg'], [Infinity, 'Từ 100.000 đ/kg']];
 const giaKg = (r: DongGiaCongKhai) => r.thap_don_vi ?? Infinity;
@@ -54,13 +56,12 @@ const loc = [['tat-ca', 'Tất cả', rows.length], ['phuy', 'Phuy 180 kg', dem(
         <th scope="col">Quy cách</th>
         <th scope="col">Khoảng giá ({gomVat ? 'đã gồm VAT' : 'chưa VAT'})</th>
         <th scope="col">Mỗi kg</th>
-        <th scope="col">Tình trạng</th>
-        <th scope="col"><span class="sr-only">Báo giá</span></th>
+        <th scope="col">Báo giá</th>
       </tr>
     </thead>
     {theoMucDich.map((g) => (
       <tbody>
-        <tr class="bgm__ten"><th colspan="7" scope="rowgroup">{g.ten}</th></tr>
+        <tr class="bgm__ten"><th colspan="6" scope="rowgroup">{g.ten}</th></tr>
         {g.ds.map((r) => (
           <tr class="bgm__dong" data-nhan={nhan(r)} data-muc-dich={g.i} data-gia={iGia(r)} data-nlgi={nlgi.indexOf(tenNlgi(r))} data-kg={giaKg(r)}>
             <td class="o-sp">
@@ -75,8 +76,11 @@ const loc = [['tat-ca', 'Tất cả', rows.length], ['phuy', 'Phuy 180 kg', dem(
             <td class="o-qc">{r.quy_cach}</td>
             <td class="o-gia">{fmtKhoang(r.thap, r.cao)} đ</td>
             <td class="o-kg">{r.thap_don_vi ? <>{fmtKhoang(r.thap_don_vi, r.cao_don_vi)} đ/kg</> : '–'}</td>
-            <td class="o-tt"><span class={hetHang(r) ? 'het' : 'co'}>{hetHang(r) ? 'Tạm hết hàng' : 'Có sẵn'}</span></td>
-            <td class="o-bg"><NutBaoGia sp={`${r.ten} – ${r.quy_cach}`} danhMuc={category} class="bgm__bg">Báo giá</NutBaoGia></td>
+            <td class="o-bg">
+              {hetHang(r)
+                ? <span class="het">Hết hàng</span>
+                : <NutBaoGia sp={`${r.ten} – ${r.quy_cach}`} danhMuc={category} class:list={['bgm__bg', { 'bgm__bg--dat': nhanDat(r) }]}>{nhanDat(r) ? 'Gửi yêu cầu' : 'Báo giá'}</NutBaoGia>}
+            </td>
           </tr>
         ))}
       </tbody>
@@ -134,12 +138,13 @@ const loc = [['tat-ca', 'Tất cả', rows.length], ['phuy', 'Phuy 180 kg', dem(
   table { width: 100%; border-collapse: collapse; background: #fff; font-size: .9rem; line-height: 1.45; table-layout: fixed; }
   th, td { border: 1px solid #e2e8f0; padding: 8px; text-align: left; vertical-align: middle; overflow-wrap: break-word; }
   thead th { background: #f1f5f9; font-weight: 600; }
-  thead th:nth-child(1) { width: 25%; }
-  thead th:nth-child(2) { width: 17%; }
+  thead th:nth-child(1) { width: 27%; }
+  thead th:nth-child(2) { width: 18%; }
   thead th:nth-child(3) { width: 11%; }
-  thead th:nth-child(4) { width: 15%; }
-  thead th:nth-child(5) { width: 12%; }
-  thead th:nth-child(7) { width: 82px; }
+  thead th:nth-child(4) { width: 17%; }
+  thead th:nth-child(5) { width: 13%; }
+  thead th:nth-child(6) { width: 14%; text-align: center; }
+  .o-bg { text-align: center; padding-inline: 4px; }
   .bgm__ten th { background: #e8eff8; color: var(--color-primary); font-size: 1rem; font-weight: 700; }
   .o-sp a { display: block; color: var(--color-primary); font-weight: 600; text-decoration: underline; }
   .o-sp small { display: block; color: var(--color-text-light); font-size: .8rem; }
@@ -151,11 +156,9 @@ const loc = [['tat-ca', 'Tất cả', rows.length], ['phuy', 'Phuy 180 kg', dem(
   .bgm__tich:has(:checked) { border-color: #c2410c; background: #fff7ed; font-weight: 600; }
   .o-gia { font-weight: 600; }
   .o-gia, .o-kg { font-variant-numeric: tabular-nums; }
-  .o-tt span { font-weight: 600; }
-  .o-tt .co { color: #166534; }
-  .o-tt .het { color: #b91c1c; }
-  .o-tt span::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; background: currentColor; }
+  .o-bg .het { color: #b91c1c; font-weight: 700; white-space: nowrap; }
   .bgm__bg { padding: 7px 8px; border: 0; border-radius: 6px; background: var(--color-accent); color: #fff; font: inherit; font-size: .84rem; font-weight: 600; white-space: nowrap; cursor: pointer; text-decoration: none; }
+  .bgm__bg--dat { border: 1px solid #6d28d9; background: #fff; color: #6d28d9; }
   .ss-thanh { display: none; }
   .co-js .ss-thanh { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; margin: 10px 0 0; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; font-size: .92rem; }
   .ss-thanh [data-ss-dem] { margin-right: auto; }
@@ -176,8 +179,7 @@ const loc = [['tat-ca', 'Tất cả', rows.length], ['phuy', 'Phuy 180 kg', dem(
     .o-sp, .o-md { grid-column: 1 / -1; }
     .o-md { font-size: .85rem; }
     .o-md::before { content: 'Mục đích: '; color: var(--color-text-light); }
-    .o-qc { font-weight: 600; }
-    .o-tt { grid-column: 2; grid-row: 3; font-size: .85rem; }
+    .o-qc { grid-column: 1 / -1; font-weight: 600; }
     .o-gia { grid-column: 1 / -1; font-size: 1rem; font-weight: 700; }
     .o-kg { grid-column: 1; font-size: .85rem; color: var(--color-text-light); }
     .o-bg { grid-column: 2; }

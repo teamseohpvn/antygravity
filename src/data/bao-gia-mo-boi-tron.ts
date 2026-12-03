@@ -23,3 +23,6 @@ export const NGAY_KHO = '2026-12-02';
 
 /** Dòng mỡ tạm hết hàng, khóa `${trang}|${ten}|${quy_cach}` (tên đúng như gia-cong-khai.json). Chỉ điền khi người dùng báo hết; hàng về thì bỏ. */
 export const HET_HANG_MO = new Set<string>([]);
+
+/** Dòng mỡ nhận đặt theo yêu cầu, cùng kiểu khóa với HET_HANG_MO. Nút ghi "Gửi yêu cầu". Chỉ điền khi người dùng báo. */
+export const NHAN_DAT_MO = new Set<string>([]);
