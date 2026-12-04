@@ -32,6 +32,14 @@ export const BUSINESS = {
   gbpUrl: 'https://www.google.com/maps?cid=7563996296023599602',
 };
 
+// Biểu tượng mạng xã hội ở footer (04/12/2026). about.me dùng link hồ sơ công khai, không dùng link /edit.
+export const MANG_XA_HOI = [
+  { ten: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61597352784013', track: 'click_facebook', icon: 'facebook' },
+  { ten: 'YouTube', href: 'https://www.youtube.com/@dauthuyluc68', track: 'click_youtube', icon: 'youtube' },
+  { ten: 'about.me', href: 'https://about.me/daucongnghiephp', track: 'click_aboutme', icon: 'aboutme' },
+  { ten: 'Email', href: `mailto:${BUSINESS.email}`, track: 'click_email', icon: 'email' },
+] as const;
+
 // Các kho có sẵn hàng để giao, ngoài kho 108 Thanh Bình (chủ doanh nghiệp cung cấp 01/11/2026, chốt danh sách 02/11/2026). Tên xã, phường theo địa giới từ 01/07/2025.
 // Kho Như Quỳnh ở trong thôn, không có số nhà và tên đường nên không điền streetAddress.
 export const KHO_GIAO_HANG: { id: string; name: string; addressText: string; streetAddress?: string; locality: string; region: string }[] = [
