@@ -3,6 +3,7 @@
 // một khối gửi yêu cầu báo giá (gộp mục chiết khấu). Lịch sử phiên bản: backup-bao-gia-dau-thuy-luc/ (ngoài repo).
 // Báo giá dầu thủy lực 68. Giá đọc từ src/data/gia-cong-khai.json (sinh bởi scripts/build-gia-json.py), xem src/lib/gia-json.ts.
 // URL cũ /bang-gia-dau-thuy-luc và /bao-gia-dau-thuy-luc-68 chuyển 301 về đây (public/_redirects, 10/10/2026).
+import { CONG_DUNG } from '../data/cong-dung-dau-thuy-luc';
 import { KHO_NGAN, TON_KHO, TON_KHO_CAP_NHAT, HET_HANG } from '../data/ton-kho-dau-thuy-luc';
 import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -62,6 +63,9 @@ const activePages = new Set(sanPham.map((p) => p.id));
 const coSan = new Set(sanPham.filter((p) => p.data.stock_status === 'co-san').map((p) => p.id));
 const tdsTheoTrang = Object.fromEntries(sanPham.map((p) => [p.id, p.data.tds_url]));
 const khoCuaDong = (r: DongGiaCongKhai) => (TON_KHO[`${r.trang}|${r.quy_cach}`] ?? []).map((k) => KHO_NGAN[k]);
+const congDung = (r: DongGiaCongKhai) => CONG_DUNG[r.ten];
+// Bảng 46: chưa có dữ liệu kho theo từng dòng, hiện "Có sẵn" (ghi chú dưới bảng).
+const kho46 = (): string[] => [];
 const hetHang = (r: DongGiaCongKhai) => HET_HANG.has(`${r.trang}|${r.quy_cach}`);
 
 // Trang chỉ nói về cấp ISO VG 68; mã 32 nhận đặt theo yêu cầu (xem FAQ). Cấp 46 ghi kèm ở các dòng phuy dưới đây.
@@ -608,11 +612,11 @@ const schemaData = [
     <section class="price-body" id="bang-gia">
       <h2>Bảng giá dầu thủy lực 68 phuy tại kho HT VINA</h2>
       {/* 02/12/2026 (người dùng yêu cầu): chú thích chữ nhỏ cột Tình trạng, đặt một lần trên cùng, dùng chung cho cả 4 bảng. */}
-      <p class="chu-thich-kho"><strong>Cột Tình trạng:</strong> <span class="ck ck--co">Có sẵn</span> = hàng đang có trong kho HT VINA (ghi tên kho), giao được ngay. <span class="ck ck--het">Tạm hết hàng</span> = kho đang hết, vẫn nhận đặt trước, gọi để hỏi ngày về hàng. <span class="ck ck--dat">Nhận đặt</span> = mã không có trong bảng, đặt theo đơn, báo giá và thời gian giao khi bạn gửi yêu cầu.</p>
+      <p class="chu-thich-kho"><strong>Cột Tình trạng:</strong> <span class="ck ck--co">Có sẵn</span> = hàng đang có trong kho HT VINA, giao được ngay. <span class="ck ck--het">Tạm hết hàng</span> = kho đang hết, vẫn nhận đặt trước, gọi để hỏi ngày về hàng. <span class="ck ck--dat">Nhận đặt</span> = mã không có trong bảng, đặt theo đơn, báo giá và thời gian giao khi bạn gửi yêu cầu. <strong>Cột Máy nên dùng</strong> là gợi ý; cấp dầu ghi trong hướng dẫn sử dụng của máy* luôn được ưu tiên.</p>
 
       {coGia ? (
         <>
-          <PriceTable rows={rowsBang} anCap {xemNhanh} {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} {khoCuaDong} {hetHang} boLoc gon />
+          <PriceTable rows={rowsBang} anCap {xemNhanh} {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} {khoCuaDong} {hetHang} {congDung} boLoc gon />
         </>
       ) : (
         <div class="empty">
@@ -633,7 +637,7 @@ const schemaData = [
         <>
           <h2 id="bang-gia-46">Bảng giá dầu thủy lực 46 phuy</h2>
           <p>Dầu thủy lực 46 dùng cho máy xúc, máy đào, xe nâng và hệ thống thủy lực tải trung bình. Các mã dưới đây là cấp ISO VG 46 của cùng dòng dầu ở bảng 68, đóng phuy.</p>
-          <PriceTable rows={rows46} anCap {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} gon />
+          <PriceTable rows={rows46} anCap {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} khoCuaDong={kho46} {congDung} gon />
           <ul class="notes">
             <li>Cấp 46 có sẵn tại kho, phuy. Gọi xác nhận kho và số lượng trước khi chốt.</li>
             <li>Máy đang dùng dầu 46 thì không thay bằng 68 cho rẻ. Xem <a href="/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau">hướng dẫn chọn độ nhớt 32, 46 hay 68</a>.</li>
@@ -645,7 +649,7 @@ const schemaData = [
         <>
           <h2 id="bang-gia-xo">Bảng giá dầu thủy lực 68 xô 18 L</h2>
           <p>Xô 18 L hợp với xưởng ít máy, cần dầu để thêm hằng tháng hoặc chỗ không có xe nâng để hạ phuy. Tính theo lít, xô đắt hơn phuy cùng mã, so ở cột "Quy đổi".</p>
-          <PriceTable rows={rowsXo68} anCap {xemNhanh} {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} {khoCuaDong} {hetHang} gon />
+          <PriceTable rows={rowsXo68} anCap {xemNhanh} {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} {khoCuaDong} {hetHang} {congDung} gon />
         </>
       )}
 
@@ -653,7 +657,7 @@ const schemaData = [
         <>
           <h2 id="bang-gia-xo-46">Bảng giá dầu thủy lực 46 xô 18 L</h2>
           <p>Cấp ISO VG 46 của cùng dòng dầu ở bảng xô 68, khoảng giá như cấp 68.</p>
-          <PriceTable rows={rowsXo46} anCap {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} gon />
+          <PriceTable rows={rowsXo46} anCap {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} khoCuaDong={kho46} {congDung} gon />
           <ul class="notes">
             <li>Đơn nhiều xô hoặc cần cả phuy lẫn xô thì gửi chung một yêu cầu để được tính giá theo tổng đơn.</li>
           </ul>
