@@ -4,6 +4,7 @@
 import type { DongGiaCongKhai } from '../lib/gia';
 import { fmtKhoang } from '../lib/gia-tinh';
 import NutBaoGia from './NutBaoGia.astro';
+import { lichSuGia, veBieuDo, MINH_HOA } from '../data/lich-su-gia-mo';
 
 interface Props {
   rows: DongGiaCongKhai[];
@@ -31,6 +32,7 @@ const nhom = { 'muc-dich': mucDich, gia: MUC_GIA.map(([, t]) => t), nlgi };
 const theoMucDich = mucDich.map((ten, i) => ({ ten, i, ds: rows.filter((r) => mucDichCua(r) === ten).sort((a, b) => giaKg(a) - giaKg(b)) }));
 const nhan = (r: DongGiaCongKhai) => [/phuy/i.test(r.quy_cach) ? 'phuy' : /xô/i.test(r.quy_cach) ? 'xo' : '', r.nguon].join(' ');
 const dem = (n: string) => rows.filter((r) => nhan(r).split(' ').includes(n)).length;
+const bieuDo = (r: DongGiaCongKhai) => { const ds = lichSuGia(r.ten); return ds && veBieuDo(ds); };
 const loc = [['tat-ca', 'Tất cả', rows.length], ['phuy', 'Phuy 180 kg', dem('phuy')], ['xo', 'Xô 15–18 kg', dem('xo')], ['nhap-khau', 'Hàng nhập khẩu', dem('nhap-khau')], ['trong-nuoc', 'Hàng trong nước', dem('trong-nuoc')]] as const;
 ---
 
@@ -47,6 +49,7 @@ const loc = [['tat-ca', 'Tất cả', rows.length], ['phuy', 'Phuy 180 kg', dem(
     {loc.map(([id, ten, so], i) => <button type="button" data-loc={id} aria-pressed={i === 0 ? 'true' : 'false'} data-track="filter_price_table">{ten} ({so})</button>)}
   </div>
   <p class="sr-only" role="status" data-kq></p>
+  <p class="bgm__chu-bd"><svg viewBox="0 0 120 40" width="36" height="12" aria-hidden="true"><path d="M0 34 L30 30 L60 24 L90 18 L120 8" /></svg> Đường mờ trong cột "Khoảng giá" là giá của mã đó trong 12 tháng qua.{MINH_HOA && <strong> Số liệu hiện là minh họa, chưa phải giá thật.</strong>}</p>
   <table>
     <caption class="sr-only">Giá mỡ bôi trơn công nghiệp, chia nhóm theo mục đích sử dụng, giá mỗi kg hoặc độ đặc NLGI</caption>
     <thead>
@@ -74,7 +77,15 @@ const loc = [['tat-ca', 'Tất cả', rows.length], ['phuy', 'Phuy 180 kg', dem(
             </td>
             <td class="o-md">{g.ten}</td>
             <td class="o-qc">{r.quy_cach}</td>
-            <td class="o-gia">{fmtKhoang(r.thap, r.cao)} đ</td>
+            <td class="o-gia">
+              {(() => { const b = bieuDo(r); return b && (
+                <svg class="o-gia__bd" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><path class="o-gia__vung" d={b.vung} /><path class="o-gia__duong" d={b.duong} /></svg>
+              ); })()}
+              <span class="o-gia__so">{fmtKhoang(r.thap, r.cao)} đ</span>
+              {(() => { const b = bieuDo(r); return b && (
+                <small class="o-gia__xu">{b.doi > 0 ? '▲' : b.doi < 0 ? '▼' : '■'} {Math.abs(b.doi)}% / 12 tháng</small>
+              ); })()}
+            </td>
             <td class="o-kg">{r.thap_don_vi ? <>{fmtKhoang(r.thap_don_vi, r.cao_don_vi)} đ/kg</> : '–'}</td>
             <td class="o-bg">
               {hetHang(r)
@@ -155,6 +166,16 @@ const loc = [['tat-ca', 'Tất cả', rows.length], ['phuy', 'Phuy 180 kg', dem(
   .bgm__tich input { width: 15px; height: 15px; margin: 0; accent-color: #c2410c; }
   .bgm__tich:has(:checked) { border-color: #c2410c; background: #fff7ed; font-weight: 600; }
   .o-gia { font-weight: 600; }
+  /* Biểu đồ giá 12 tháng nằm mờ phía sau khoảng giá. Chỉ hiện trên máy tính (từ 701px). */
+  .o-gia { position: relative; isolation: isolate; min-width: 190px; }
+  .o-gia__bd { position: absolute; inset: 6px 4px; width: calc(100% - 8px); height: calc(100% - 12px); z-index: -1; pointer-events: none; }
+  .o-gia__vung { fill: #f97316; opacity: .10; }
+  .o-gia__duong { fill: none; stroke: #ea580c; stroke-width: 1.5; opacity: .45; vector-effect: non-scaling-stroke; }
+  .o-gia__so { display: block; }
+  .bgm__chu-bd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 10px; font-size: .85rem; color: var(--color-text-light); }
+  .bgm__chu-bd svg path { fill: none; stroke: #ea580c; stroke-width: 2.5; }
+  .bgm__chu-bd strong { color: #b91c1c; }
+  .o-gia__xu { display: block; margin-top: 2px; font-size: .75rem; font-weight: 500; color: #9a3412; }
   .o-gia, .o-kg { font-variant-numeric: tabular-nums; }
   .o-bg .het { color: #b91c1c; font-weight: 700; white-space: nowrap; }
   .bgm__bg { padding: 7px 8px; border: 0; border-radius: 6px; background: var(--color-accent); color: #fff; font: inherit; font-size: .84rem; font-weight: 600; white-space: nowrap; cursor: pointer; text-decoration: none; }
@@ -181,6 +202,8 @@ const loc = [['tat-ca', 'Tất cả', rows.length], ['phuy', 'Phuy 180 kg', dem(
     .o-md::before { content: 'Mục đích: '; color: var(--color-text-light); }
     .o-qc { grid-column: 1 / -1; font-weight: 600; }
     .o-gia { grid-column: 1 / -1; font-size: 1rem; font-weight: 700; }
+    .o-gia { min-width: 0; }
+    .o-gia__bd, .o-gia__xu, .bgm__chu-bd { display: none; }
     .o-kg { grid-column: 1; font-size: .85rem; color: var(--color-text-light); }
     .o-bg { grid-column: 2; }
     .o-nut button, .bgm__tich { min-height: 34px; padding: 3px 12px; }
