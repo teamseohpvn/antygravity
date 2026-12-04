@@ -10,6 +10,24 @@ const products = await getActiveProducts();
 const categories = (await getActiveCategories()).sort(
   (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99),
 );
+// 04/12/2026 (người dùng yêu cầu): thẻ danh mục ghi thương hiệu và số mã có sẵn, tự đếm khi build,
+// để thẻ trông như một nhóm hàng chứ không như một sản phẩm.
+// Hãng quen thuộc đứng trước, sau đó tới hãng có nhiều mã hơn. "OEM" không phải thương hiệu nên bỏ qua.
+const HANG_UU_TIEN = ['Shell', 'Castrol', 'ENEOS', 'Mobil', 'TotalEnergies', 'Caltex', 'Idemitsu', 'Sinopec', 'Cosmo Oil'];
+const SO_HANG_HIEN = 3;
+const thongTinDanhMuc = (id: string) => {
+  const sp = products.filter((p) => p.data.category === id);
+  const dem = new Map<string, number>();
+  for (const p of sp) if (p.data.brand && p.data.brand !== 'OEM') dem.set(p.data.brand, (dem.get(p.data.brand) ?? 0) + 1);
+  const thuTu = (h: string) => (HANG_UU_TIEN.includes(h) ? HANG_UU_TIEN.indexOf(h) : 99);
+  const hang = [...dem.keys()].sort((a, b) => thuTu(a) - thuTu(b) || dem.get(b)! - dem.get(a)! || a.localeCompare(b, 'vi'));
+  return {
+    tong: sp.length,
+    coSan: sp.filter((p) => p.data.stock_status === 'co-san').length,
+    hang: hang.slice(0, SO_HANG_HIEN),
+    hangThem: Math.max(hang.length - SO_HANG_HIEN, 0),
+  };
+};
 const posts = (await getActivePosts())
   .sort((a, b) => new Date(b.data.date ?? 0).valueOf() - new Date(a.data.date ?? 0).valueOf());
 const SO_BAI_TRANG_CHU = 10;
@@ -52,7 +70,7 @@ const grade = (p: (typeof products)[number]) =>
   <section class="categories container" aria-labelledby="cat-title">
     <h2 class="section-title" id="cat-title">Danh mục sản phẩm</h2>
     <div class="grid cat-grid">
-      {categories.map((c) => (
+      {categories.map((c) => { const tt = thongTinDanhMuc(c.id); return (
         <article class="category-card">
           <div class="cat-media">
             {publicImageExists(c.data.image) ? (
@@ -73,11 +91,21 @@ const grade = (p: (typeof products)[number]) =>
           <div class="cat-body">
             {c.data.summary && <p class="cat-use">{c.data.summary}</p>}
             <h3><a href={`/${c.id}`}>{c.data.nav_label ?? c.data.title}</a></h3>
+            <ul class="cat-facts">
+              {tt.hang.length > 0 && <li><span>Thương hiệu:</span> <strong>{tt.hang.join(', ')}{tt.hangThem > 0 && ` +${tt.hangThem}`}</strong></li>}
+              {tt.coSan > 0 ? (
+                <li class="cat-stock"><span class="cat-dot" aria-hidden="true"></span>Có sẵn <strong>{tt.coSan} sản phẩm</strong></li>
+              ) : tt.tong > 0 ? (
+                <li class="cat-stock cat-stock--dat">{tt.tong} sản phẩm, nhận đặt hàng</li>
+              ) : (
+                <li class="cat-stock cat-stock--dat">Nhận đặt theo yêu cầu</li>
+              )}
+            </ul>
             {c.data.mo_ta_the && <p class="cat-desc">{c.data.mo_ta_the}</p>}
-            <span class="cat-more" aria-hidden="true">Xem thêm <span class="cat-arrow">→</span></span>
+            <span class="cat-more" aria-hidden="true">Xem danh mục <span class="cat-arrow">→</span></span>
           </div>
         </article>
-      ))}
+      ); })}
     </div>
   </section>
 
@@ -151,7 +179,7 @@ const grade = (p: (typeof products)[number]) =>
   
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 30px; margin-bottom: 40px; }
   
-  .cat-grid { gap: 24px; }
+  .cat-grid { gap: 34px 24px; }
   .category-card {
     position: relative;
     display: flex;
@@ -159,23 +187,29 @@ const grade = (p: (typeof products)[number]) =>
     background: white;
     border: 1px solid var(--border-color);
     border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    /* Hai lớp viền phía dưới: thẻ trông như một chồng thẻ, tức là một nhóm hàng. */
+    box-shadow: 0 5px 0 -1px #fff, 0 5px 0 0 #c9d6e5, 0 10px 0 -2px #fff, 0 10px 0 -1px #dbe4ee;
+    transition: transform 0.2s, border-color 0.2s;
   }
-  .category-card:hover, .category-card:focus-within { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0, 51, 102, 0.12); border-color: #bcd0e6; }
-  .cat-media { aspect-ratio: 3 / 2; background: #e8eef5; overflow: hidden; }
+  .category-card:hover, .category-card:focus-within { transform: translateY(-4px); border-color: #bcd0e6; }
+  .cat-media { position: relative; aspect-ratio: 3 / 2; background: #e8eef5; overflow: hidden; border-radius: 9px 9px 0 0; }
   .cat-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s; }
   .category-card:hover .cat-media img { transform: scale(1.04); }
   .cat-media-empty { display: flex; align-items: center; justify-content: center; height: 100%; font-size: 3rem; font-weight: 700; color: var(--color-primary); opacity: 0.35; }
   .cat-body { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; flex: 1; }
   .cat-use { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; color: #c2410c; text-transform: uppercase; }
-  .category-card h3 { font-size: 1.25rem; line-height: 1.3; margin: 0; }
+  .category-card h3 { font-size: 1.2rem; line-height: 1.3; margin: 0; text-transform: uppercase; letter-spacing: 0.02em; }
+  .cat-facts { list-style: none; margin: 0; padding: 10px 0 0; border-top: 1px solid var(--border-color); display: grid; gap: 4px; font-size: 0.95rem; color: var(--color-text); }
+  .cat-facts span { color: var(--color-text-light); }
+  .cat-stock { display: flex; align-items: center; gap: 8px; color: #15803d; }
+  .cat-stock strong { color: #15803d; }
+  .cat-stock--dat { color: var(--color-text-light); }
+  .cat-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; flex: none; }
   .category-card h3 a { color: var(--color-primary); text-decoration: none; }
   .category-card h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
   .category-card h3 a:focus-visible { outline: none; }
   .category-card:focus-within { outline: 3px solid var(--color-accent, #f59e0b); outline-offset: 2px; }
-  .cat-desc { color: var(--color-text-light); font-size: 0.95rem; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .cat-desc { color: var(--color-text-light); font-size: 0.95rem; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .cat-more { margin-top: auto; padding-top: 6px; font-weight: 600; font-size: 0.95rem; color: #1d4ed8; }
   .cat-arrow { display: inline-block; transition: transform 0.2s; }
   .category-card:hover .cat-arrow { transform: translateX(4px); }
