@@ -1,6 +1,6 @@
 import type { APIContext, APIRoute } from 'astro';
 import { db, docCauHinh, type GiaRow } from '../../../lib/gia';
-import { TRANG_GIA, ghiTrang, thongTinXuatBan } from '../../../lib/trang-tinh';
+import { TRANG_GIA, ghiTrang, laXemTruoc, thongTinXuatBan } from '../../../lib/trang-tinh';
 import { damBaoCsdl } from '../../../lib/khoi-tao';
 
 export const prerender = false;
@@ -18,6 +18,7 @@ async function xuatBan(ctx: APIContext, nguoi: string) {
   const ketQua: Array<{ path: string; ok: boolean; luc?: string; loi?: string }> = [];
   for (const path of TRANG_GIA) {
     try {
+      if (laXemTruoc(ctx.url)) throw new Error('Đang mở bằng link xem trước: hãy lưu giá trên tên miền chính.');
       ctx.locals.taoLaiTrangTinh = true;
       const res = await ctx.rewrite(new Request(new URL(path, ctx.url), { method: 'GET' }));
       const html = await res.text();

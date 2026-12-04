@@ -30,9 +30,11 @@ interface Props {
   anCap?: boolean;
   /** Slug các trang sản phẩm có nút "Xem & tải TDS" (mở hộp thoại trên trang thay cho link tải; trang gọi tự dựng hộp thoại). */
   xemNhanh?: Set<string>;
+  /** Có truyền thì thêm cột "Máy nên dùng" và bỏ cột nút Báo giá: nút nhỏ nhạt Báo giá / Đặt trước nằm gọn trong cột Tình trạng (cần khoCuaDong). */
+  congDung?: (r: DongGiaCongKhai) => string | undefined;
 }
 
-const { rows, activePages, category, gomVat, tds, khoCuaDong, hetHang, boLoc, gon, nhanPhuy = 'Phuy 200–209 L', nhanXo = 'Xô 18–20 L', hrefSp, anCap, xemNhanh } = Astro.props;
+const { rows, activePages, category, gomVat, tds, khoCuaDong, hetHang, boLoc, gon, nhanPhuy = 'Phuy 200–209 L', nhanXo = 'Xô 18–20 L', hrefSp, anCap, xemNhanh, congDung } = Astro.props;
 const linkSp = (r: DongGiaCongKhai) => hrefSp ? hrefSp(r) : (r.trang && activePages.has(r.trang) ? `/${category}/${r.trang}` : undefined);
 // Link PDF ghi là tải về; link trang web của hãng ghi là xem, không hứa có file.
 const laPdf = (u: string) => /\.pdf($|\?)|docFormat=PDF/i.test(u);
@@ -75,15 +77,16 @@ const nutLoc = [
   <section class="price-group">
     {!anCap && <h3>{cap}</h3>}
     <div class="table-wrap">
-      <table class:list={['price-table', { 'price-table--gon': gon }]}>
+      <table class:list={['price-table', { 'price-table--gon': gon, 'price-table--cd': congDung }]}>
         <thead>
           <tr>
             <th scope="col">Sản phẩm</th>
+            {congDung && <th scope="col">Máy nên dùng</th>}
             <th scope="col">Quy cách</th>
             <th scope="col">Khoảng giá ({gomVat ? 'đã gồm VAT' : 'chưa VAT'})</th>
             <th scope="col">Quy đổi</th>
             {khoCuaDong && <th scope="col">Tình trạng</th>}
-            <th scope="col"><span class="sr-only">Báo giá</span></th>
+            {!congDung && <th scope="col"><span class="sr-only">Báo giá</span></th>}
           </tr>
         </thead>
         <tbody>
@@ -100,6 +103,7 @@ const nutLoc = [
                     : <a href={tds[r.trang]} class="tds-link" target="_blank" rel="noopener" data-track="download_tds">{laPdf(tds[r.trang]!) ? 'Tải TDS' : 'Xem TDS'}</a>)
                   : <small class="muted">{gon ? 'Chưa có TDS' : 'Chưa có TDS của hãng'}</small>)}
               </td>
+              {congDung && <td data-label="Máy nên dùng" class="cong-dung">{congDung(r) ?? <span class="muted">Hỏi kỹ thuật</span>}</td>}
               <td data-label="Quy cách" class="nowrap">{r.quy_cach}</td>
               <td data-label="Khoảng giá" class="num">
                 {r.thap ? <>{fmtKhoang(r.thap, r.cao)} đ</> : <span class="muted">Liên hệ</span>}
@@ -110,13 +114,16 @@ const nutLoc = [
               {khoCuaDong && (
                 <td data-label="Tình trạng" class="stock">
                   {hetHang?.(r)
-                    ? <><span class="stock__off">Tạm hết hàng</span><small>Hỏi ngày về hàng</small></>
-                    : <><span class="stock__on">Có sẵn</span><small>{khoCuaDong(r).length ? `Kho ${khoCuaDong(r).join(', ')}` : 'Hỏi kho gần bạn'}</small></>}
+                    ? <><span class="stock__off">Tạm hết hàng</span>{!congDung && <small>Hỏi ngày về hàng</small>}</>
+                    : <><span class="stock__on">Có sẵn</span>{(!congDung || khoCuaDong(r).length > 0) && <small>{khoCuaDong(r).length ? `Kho ${khoCuaDong(r).join(', ')}` : 'Hỏi kho gần bạn'}</small>}</>}
+                  {congDung && <NutBaoGia sp={tenBaoGia(r)} danhMuc={category} class="hoi-gia">{hetHang?.(r) ? 'Đặt trước' : 'Báo giá'}<span class="sr-only"> {tenBaoGia(r)}</span></NutBaoGia>}
                 </td>
               )}
-              <td class="act">
-                <NutBaoGia sp={tenBaoGia(r)} danhMuc={category} class="btn-row">Báo giá<span class="btn-row__them"> trong ngày</span></NutBaoGia>
-              </td>
+              {!congDung && (
+                <td class="act">
+                  <NutBaoGia sp={tenBaoGia(r)} danhMuc={category} class="btn-row">Báo giá<span class="btn-row__them"> trong ngày</span></NutBaoGia>
+                </td>
+              )}
             </tr>
           ))}
         </tbody>
@@ -210,5 +217,22 @@ const nutLoc = [
     .price-table--gon td a.tds-link, .price-table--gon td button.tds-nhanh { padding: 3px 10px; }
     .price-table--gon .btn-row { padding: 8px 14px; }
     .price-table--gon .btn-row__them { display: none; }
+  }
+
+  /* Bảng có cột Máy nên dùng: Báo giá là nút nhỏ nhạt màu trong cột Tình trạng, không còn nút cam từng dòng. */
+  .price-table--cd .cong-dung { min-width: 170px; font-size: 0.88rem; line-height: 1.4; }
+  .price-table--cd { font-size: 0.9rem; }
+  @media (min-width: 701px) {
+    .price-table--cd th, .price-table--cd td { padding: 8px 10px; }
+    .price-table--cd td[data-label="Sản phẩm"] .tds-link { display: block; width: max-content; margin: 4px 0 0; }
+  }
+  .price-table--cd .hoi-gia { display: block; width: max-content; margin-top: 5px; padding: 5px 16px; border: 1px solid #3573b1; border-radius: 999px; background: #3573b1; color: #fff; font: inherit; font-size: 0.9rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+  .price-table--cd .hoi-gia:hover { border-color: #285d94; background: #285d94; }
+  @media (max-width: 700px) {
+    .price-table--cd .cong-dung { grid-column: 1 / -1; grid-row: 5; min-width: 0; padding-top: 4px; }
+    .price-table.price-table--gon.price-table--cd td.cong-dung::before { content: 'Máy nên dùng: '; color: var(--color-text-light); }
+    .price-table--gon.price-table--cd td[data-label="Quy đổi"] { grid-column: 1 / -1; }
+    .price-table--cd td.stock { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .price-table--cd .hoi-gia { min-height: 36px; margin: 0; padding: 0 12px; font-size: 0.85rem; }
   }
 </style>

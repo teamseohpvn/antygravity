@@ -19,6 +19,12 @@ export interface TrangMeta {
   nguoi: string;
 }
 
+// Link xem trước (*.workers.dev, hoặc bản build nhánh khác main) dùng chung KV với tên miền chính.
+// Trang render ở đó có meta noindex, nên tuyệt đối không được đọc/ghi KV (sự cố 03/12/2026: trang báo giá thật bị noindex).
+declare const __PREVIEW_BUILD__: boolean;
+export const laXemTruoc = (url: URL) =>
+  (typeof __PREVIEW_BUILD__ !== 'undefined' && __PREVIEW_BUILD__) || url.hostname.endsWith('.workers.dev');
+
 const kv = (): KVNamespace | undefined => (env as unknown as { TRANG_TINH?: KVNamespace }).TRANG_TINH;
 const key = (path: string) => `html:${path}`;
 

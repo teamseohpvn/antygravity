@@ -3,11 +3,13 @@
 // một khối gửi yêu cầu báo giá (gộp mục chiết khấu). Lịch sử phiên bản: backup-bao-gia-dau-thuy-luc/ (ngoài repo).
 // Báo giá dầu thủy lực 68. Giá đọc từ src/data/gia-cong-khai.json (sinh bởi scripts/build-gia-json.py), xem src/lib/gia-json.ts.
 // URL cũ /bang-gia-dau-thuy-luc và /bao-gia-dau-thuy-luc-68 chuyển 301 về đây (public/_redirects, 10/10/2026).
+import { CONG_DUNG } from '../data/cong-dung-dau-thuy-luc';
 import { KHO_NGAN, TON_KHO, TON_KHO_CAP_NHAT, HET_HANG } from '../data/ton-kho-dau-thuy-luc';
 import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import QuoteCta from '../components/QuoteCta.astro';
 import QuoteForm from '../components/QuoteForm.astro';
+import MucLucBen from '../components/MucLucBen.astro';
 import PriceTable from '../components/PriceTable.astro';
 import { getActiveProducts } from '../lib/content';
 import { fmtNgay, fmtVnd } from '../lib/gia-tinh';
@@ -16,7 +18,7 @@ import { bangGiaTuJson, giaSanPham } from '../lib/gia-json';
 import { timNhanSu, bylineLabel, personUrl, personRef, personSchema, displayName, credentialLine } from '../lib/nhan-su';
 import { traTieuChuan } from '../lib/tieu-chuan';
 import { tinhLuongDau, moTaMua, LIT_PHUY, LIT_XO } from '../lib/tinh-luong-dau';
-import { PROMO, promoConHan } from '../lib/promo';
+import { PROMO } from '../lib/promo';
 import { HIEU_LUC, CHUYEN_GIAO } from '../data/bao-gia-dau-thuy-luc';
 import DanhGiaGoogle from '../components/DanhGiaGoogle.astro';
 import { TAX_ID, DKKD, absUrl, LEGAL_SHORT, breadcrumbSchema, ORG_ID, BUSINESS, AREA_TEXT, KCN_NEAR, ADDRESS_TEXT, KHO_GIAO_HANG, LEGAL_NAME } from '../lib/site';
@@ -62,6 +64,9 @@ const activePages = new Set(sanPham.map((p) => p.id));
 const coSan = new Set(sanPham.filter((p) => p.data.stock_status === 'co-san').map((p) => p.id));
 const tdsTheoTrang = Object.fromEntries(sanPham.map((p) => [p.id, p.data.tds_url]));
 const khoCuaDong = (r: DongGiaCongKhai) => (TON_KHO[`${r.trang}|${r.quy_cach}`] ?? []).map((k) => KHO_NGAN[k]);
+const congDung = (r: DongGiaCongKhai) => CONG_DUNG[r.ten];
+// Bảng 46: chưa có dữ liệu kho theo từng dòng, hiện "Có sẵn" (ghi chú dưới bảng).
+const kho46 = (): string[] => [];
 const hetHang = (r: DongGiaCongKhai) => HET_HANG.has(`${r.trang}|${r.quy_cach}`);
 
 // Trang chỉ nói về cấp ISO VG 68; mã 32 nhận đặt theo yêu cầu (xem FAQ). Cấp 46 ghi kèm ở các dòng phuy dưới đây.
@@ -127,7 +132,6 @@ const soNamHoatDong = (() => {
   const nay = new Date();
   return nay.getFullYear() - y - ((nay.getMonth() + 1 < m || (nay.getMonth() + 1 === m && nay.getDate() < d)) ? 1 : 0);
 })();
-const DAUTHAU_URL = 'https://dauthau.net/vi/dn/DAUCONGNGHIEPHP/';
 const minOf = (xs: (number | null)[]) => Math.min(...(xs.filter(Boolean) as number[]));
 const maxOf = (xs: (number | null)[]) => Math.max(...(xs.filter(Boolean) as number[]));
 const phuyThap = phuy.length ? minOf(phuy.map((r) => r.thap)) : null;
@@ -191,6 +195,11 @@ const TIN = {
   // Tin cập nhật 02/12/2026 (đọc sáng 02/12 giờ Việt Nam).
   lubes3011: 'https://www.lubesngreases.com/bor-asia/weekly-asia-base-oil-price-report-131/',
   energyNow0112: 'https://energynow.com/2026/12/oil-prices-rebound-on-middle-east-shipping-threats-after-wti-and-brent-suffer-steep-november-losses/',
+  // Tin cập nhật 04/12/2026 (đọc sáng 04/12 giờ Việt Nam). Lubes'N'Greases chưa có báo cáo sau 30/11.
+  reuters0312: 'https://www.nst.com.my/business/economy/2026/12/1591947/oil-settles-us2-barrel-lower-market-weighs-mounting-supply-and',
+  ogjOpec: 'https://www.ogj.com/general-interest/economics-markets/news/55421942/opec-defers-2027-output-decision-amid-production-capacity-disputes',
+  ieaThang11: 'https://economymiddleeast.com/news/iea-sees-oil-market-swing-to-1-7-million-bpd-q4-surplus-as-gulf-exports-rebound/',
+  tyGia0412: 'https://vov.vn/thi-truong/ty-gia-usd-hom-nay-412-ty-gia-usd-tai-cac-ngan-hang-thuong-bien-dong-post1355379.vov',
   eiaSteo: 'https://www.eia.gov/outlooks/steo/report/global_oil.php',
 };
 
@@ -207,6 +216,13 @@ const DAU_GOC = [
 // Mỗi đợt tin có ngày riêng, mới nhất đứng đầu. capNhatLuc là lúc sửa thật, hiện trên trang và đưa vào schema, sitemap.
 // Khi thêm tin: thêm một dòng ở đây, thêm khối tin trong mục #nhan-dinh, thêm phiên vào BRENT_PHIEN nếu có giá mới.
 const CAP_NHAT_TIN = [
+  {
+    id: 'tin-2026-12-04',
+    capNhatLuc: '2026-12-04T10:10:00+07:00',
+    tieuDe: 'Cập nhật ngày 04/12/2026: Brent giảm 2,5% còn 92,94 USD; nguồn cung tăng nhưng dầu gốc nhóm I vẫn khan hàng',
+    moTa: 'Brent chốt 92,94 USD/thùng phiên 03/12, giảm 2,39 USD vì tồn kho và sản lượng dầu Mỹ tăng (Reuters). IEA dự báo quý IV/2026 thừa khoảng 1,7 triệu thùng/ngày. EIA (10/11) dự báo Brent quanh 100 USD trong tháng 11–12. OPEC+ ngày 29/11 hoãn quyết định sản lượng 2027. Dầu gốc châu Á 30/11: nhóm II giảm, nhóm I tăng (Lubes\'N\'Greases).',
+    nguon: [TIN.reuters0312, TIN.ieaThang11, TIN.eiaSteo, TIN.ogjOpec, TIN.lubes3011, TIN.lubes0911, TIN.tyGia0412, TIN.energyNow0112],
+  },
   {
     id: 'tin-2026-12-02',
     capNhatLuc: '2026-12-02T07:00:00+07:00',
@@ -238,6 +254,9 @@ const BRENT_PHIEN = [
   // 30/11: giá chốt hợp đồng tháng 2/2027 (đã chuyển kỳ hạn, nên lệch nhẹ so với hợp đồng tháng 1 ở các phiên trước).
   { ngay: '2026-11-30', gia: 90.44, loai: 'chot', nguon: 'EnergyNow', url: TIN.energyNow0112 },
   { ngay: '2026-12-01', gia: 91.07, loai: 'tham-khao', nguon: 'EnergyNow', url: TIN.energyNow0112 },
+  // 02/12: Reuters ghi phiên 03/12 chốt 92,94 USD, giảm 2,39 USD, nên phiên 02/12 chốt 95,33 USD.
+  { ngay: '2026-12-02', gia: 95.33, loai: 'chot', nguon: 'Reuters', url: TIN.reuters0312 },
+  { ngay: '2026-12-03', gia: 92.94, loai: 'chot', nguon: 'Reuters', url: TIN.reuters0312 },
 ];
 const fmtUsd = (n: number) => n.toFixed(2).replace('.', ',');
 const ngayNgan = (iso: string) => fmtNgay(iso).slice(0, 5);
@@ -457,6 +476,23 @@ const anhBaoGia = {
   creditText: LEGAL_SHORT, copyrightNotice: `© ${IMAGE_NGAY.slice(0, 4)} ${LEGAL_NAME}`,
   license: absUrl('/terms-of-service#noi-dung'), acquireLicensePage: absUrl('/contact'),
 };
+// Mục lục cột phải trên máy tính (04/12/2026, người dùng yêu cầu). Nhãn ngắn, trỏ tới id của từng mục.
+const mucLuc = [
+  ...(coGia ? [{ slug: 'tom-tat', text: 'Tóm tắt' }] : []),
+  { slug: 'bang-gia', text: 'Bảng giá dầu 68 phuy' },
+  ...(coGia && rows46.length ? [{ slug: 'bang-gia-46', text: 'Bảng giá dầu 46 phuy' }] : []),
+  ...(coGia && rowsXo68.length ? [{ slug: 'bang-gia-xo', text: 'Bảng giá dầu xô 68, 46' }] : []),
+  { slug: 'gui-yeu-cau', text: 'Gửi yêu cầu báo giá' },
+  { slug: 'dat-bao-nhieu', text: 'Chọn dầu, lượng cần mua' },
+  { slug: 'giao-hang', text: 'Đặt hàng, giao hàng' },
+  { slug: 'cam-ket', text: 'Cam kết chính hãng' },
+  { slug: 'danh-gia', text: 'Khách hàng đánh giá' },
+  { slug: 'doi-chieu', text: 'Đổi từ Shell, Mobil, Total' },
+  { slug: 'vi-sao-chenh', text: 'Vì sao giá chênh nhau' },
+  { slug: 'giu-gia', text: 'Cách giữ giá' },
+  { slug: 'hoi-dap', text: 'Câu hỏi thường gặp' },
+  { slug: 'thong-tin-doanh-nghiep', text: 'Về HT VINA và cách lập giá' },
+].map((m) => ({ ...m, depth: 2 }));
 const schemaData = [
   {
     '@context': 'https://schema.org',
@@ -531,11 +567,15 @@ const schemaData = [
 <Layout {title} {seoTitle} {description} type="article" image={IMAGE} published={NGAY_DANG} modified={lucSua} author={tacGia.name} {schemaData}>
   <div class="container price-page">
     <Breadcrumbs items={crumbs} />
+    <div class="luoi-gia">
+    <div class="cot-bai">
 
     {/* 02/12/2026: bỏ NoiDungBai trên bản 8, trang chỉ còn 1 khối Article (không lặp articleBody khoảng 47 KB). */}
     <header class="price-hero">
       <h1>{title}</h1>
-      <p class="sapo">Bảng giá sỉ dầu thủy lực chống mài mòn (ISO VG 68, 46) quy cách Phuy 200L và Xô 18L phân phối trực tiếp cho nhà máy, xưởng ép nhựa, đội xe cơ giới và công trình tại Hải Phòng, Hải Dương, Hưng Yên.</p>
+      {/* 04/12/2026 (người dùng yêu cầu): theo cấu trúc sapo bản nháp báo giá mỡ (PR #206), không ghi số tiền để không trùng khối Tóm tắt. */}
+      <p class="sapo"><strong>Giá dầu thủy lực{thang ? ` tháng ${thang}` : ''} tại kho HT VINA thay đổi theo mã dầu, độ nhớt 68 hay 46, quy cách phuy hay xô</strong> ({vat}, giá chính thức được xác nhận bằng văn bản khi đặt hàng). Vì các hãng đóng phuy 200, 208 hoặc 209 lít và xô 18 hoặc 20 lít, nếu chỉ nhìn giá nguyên phuy hay nguyên xô thì rất dễ so nhầm.</p>
+      <p class="sapo">Bảng dưới đây quy đổi về đơn giá mỗi lít, ghi rõ máy nên dùng và tình trạng hàng của từng mã, giúp bạn chọn đúng dầu và tính đúng ngân sách ngay từ đầu.</p>
       <div class="doc-wrap">
       {/* Thu gọn còn dòng tóm tắt, vẫn giữ tên người viết, người duyệt và ngày. Toàn bộ khối luôn nằm trong HTML. */}
       <script is:inline>document.currentScript.parentElement.classList.add('co-thu-gon', 'is-thu-gon');</script>
@@ -579,19 +619,20 @@ const schemaData = [
 
 
       {coGia && (
-        <div class="summary">
+        <div class="summary" id="tom-tat">
           <p class="summary__label">Tóm tắt giá{thang ? ` tháng ${thang}` : ''}</p>
+          {/* 04/12/2026 (người dùng yêu cầu): mỗi dòng ứng với một mục H2, đúng thứ tự trên trang; nhãn là link tới mục đó.
+              Google đang lấy dòng tóm tắt làm đoạn mô tả, nên dòng đầu phải là giá phuy và ghi rõ dung tích. */}
           <ul>
-            {/* 21/11/2026 (người dùng chốt thứ tự): phuy → xô → quy đổi lít → miễn phí vận chuyển → số mã trong kho → giao trong ngày.
-                Google đang lấy dòng tóm tắt làm đoạn mô tả, nên dòng đầu phải là giá phuy và ghi rõ dung tích. */}
-            {phuyThap && <li>{dungTich(phuy, 'Phuy')} dầu thủy lực 68: <strong>{fmtVnd(phuyThap)} – {fmtVnd(phuyCao)} đ</strong> ({vat}), tùy mã.</li>}
-            {phuy46.length > 0 && <li>{dungTich(phuy46, 'Phuy')} dầu thủy lực 46: <strong>{khoangGia(phuy46)}</strong> ({vat}), tùy mã. Xem <a href="#bang-gia-46">bảng giá dầu 46</a>.</li>}
-            {xoThap && xoCao && <li>{dungTich(xo, 'Xô')} dầu thủy lực 68: <strong>{fmtVnd(xoThap)} – {fmtVnd(xoCao)} đ</strong>{xo46.length > 0 && <>, dầu 46: <strong>{khoangGia(xo46)}</strong></>} ({vat}). Xem <a href="#bang-gia-xo">bảng giá xô</a>.</li>}
-            {litThap && <li>Quy đổi theo lít: <strong>{fmtVnd(litThap)} – {fmtVnd(litCao)} đ/lít</strong>, mua xô đắt hơn mua phuy khi tính theo lít.</li>}
-            <li><strong><a href="/chinh-sach-giao-hang">Miễn phí vận chuyển 80 km</a></strong> từ 3 kho {BA_KHO}.</li>
-            <li>{soMa} mã ISO VG 68 có hàng tại hệ thống 3 kho, tùy mã từng kho: {hangs.join(', ')}. {rows46.length} mã có thêm cấp 46, cũng có sẵn tại kho.</li>
-            <li>Giao trong ngày các KCN gần kho khi chốt đơn trước {PROMO.sameDayCutoff}, thứ Hai đến thứ Sáu. KCN xa hơn theo lịch hẹn.</li>
-            <li>Giá chính xác theo số phuy và nơi giao được gửi trong ngày làm việc. Có hóa đơn VAT, CO/CQ theo lô với hãng có cấp.</li>
+            {phuyThap && <li><a href="#bang-gia">Dầu 68 phuy</a><span>{dungTich(phuy, 'Phuy')} dầu thủy lực 68: <strong>{fmtVnd(phuyThap)} – {fmtVnd(phuyCao)} đ</strong> ({vat}), tùy mã. {soMa} mã ISO VG 68 có hàng: {hangs.join(', ')}.</span></li>}
+            {phuy46.length > 0 && <li><a href="#bang-gia-46">Dầu 46 phuy</a><span>{dungTich(phuy46, 'Phuy')} dầu thủy lực 46: <strong>{khoangGia(phuy46)}</strong> ({vat}), {rows46.length} mã có sẵn.</span></li>}
+            {xoThap && xoCao && <li><a href="#bang-gia-xo">Dầu xô</a><span>{dungTich(xo, 'Xô')} dầu thủy lực 68: <strong>{fmtVnd(xoThap)} – {fmtVnd(xoCao)} đ</strong>{xo46.length > 0 && <>, dầu 46: <strong>{khoangGia(xo46)}</strong></>} ({vat}).{litThap && <> Quy đổi cả phuy và xô 68: <strong>{fmtVnd(litThap)} – {fmtVnd(litCao)} đ/lít</strong>.</>}</span></li>}
+            <li><a href="#dat-bao-nhieu">Lượng cần mua</a><span>Nhập số máy và dung tích thùng để tính số phuy, số xô cần đặt.</span></li>
+            <li><a href="#giao-hang">Giao hàng</a><span><strong>Miễn phí vận chuyển 80 km</strong> từ 3 kho {BA_KHO}. Giao trong ngày các KCN gần kho khi chốt đơn trước {PROMO.sameDayCutoff}, thứ Hai đến thứ Sáu.</span></li>
+            <li><a href="#cam-ket">Chính hãng</a><span>Cam kết ghi trong hợp đồng đặt hàng. Có hóa đơn VAT, CO/CQ theo lô với hãng có cấp.</span></li>
+            <li><a href="#doi-chieu">Đổi từ hãng khác</a><span>Đang dùng Shell, Mobil hay Total: đối chiếu sang mã có tại kho theo TDS.</span></li>
+            <li><a href="#vi-sao-chenh">Vì sao chênh giá</a><span>Do thương hiệu, phê duyệt hãng bơm, quy cách, số lượng và giá dầu gốc.</span></li>
+            <li><a href="#giu-gia">Giữ giá</a><span>Đặt cọc chốt giá đầu tháng, lấy hàng chia đợt.</span></li>
           </ul>
         </div>
       )}
@@ -608,11 +649,11 @@ const schemaData = [
     <section class="price-body" id="bang-gia">
       <h2>Bảng giá dầu thủy lực 68 phuy tại kho HT VINA</h2>
       {/* 02/12/2026 (người dùng yêu cầu): chú thích chữ nhỏ cột Tình trạng, đặt một lần trên cùng, dùng chung cho cả 4 bảng. */}
-      <p class="chu-thich-kho"><strong>Cột Tình trạng:</strong> <span class="ck ck--co">Có sẵn</span> = hàng đang có trong kho HT VINA (ghi tên kho), giao được ngay. <span class="ck ck--het">Tạm hết hàng</span> = kho đang hết, vẫn nhận đặt trước, gọi để hỏi ngày về hàng. <span class="ck ck--dat">Nhận đặt</span> = mã không có trong bảng, đặt theo đơn, báo giá và thời gian giao khi bạn gửi yêu cầu.</p>
+      <p class="chu-thich-kho"><strong>Cột Tình trạng:</strong> <span class="ck ck--co">Có sẵn</span> = hàng đang có trong kho HT VINA, giao được ngay. <span class="ck ck--het">Tạm hết hàng</span> = kho đang hết, vẫn nhận đặt trước, gọi để hỏi ngày về hàng. <span class="ck ck--dat">Nhận đặt</span> = mã không có trong bảng, đặt theo đơn, báo giá và thời gian giao khi bạn gửi yêu cầu. <strong>Cột Máy nên dùng</strong> là gợi ý; cấp dầu ghi trong hướng dẫn sử dụng của máy* luôn được ưu tiên.</p>
 
       {coGia ? (
         <>
-          <PriceTable rows={rowsBang} anCap {xemNhanh} {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} {khoCuaDong} {hetHang} boLoc gon />
+          <PriceTable rows={rowsBang} anCap {xemNhanh} {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} {khoCuaDong} {hetHang} {congDung} boLoc gon />
         </>
       ) : (
         <div class="empty">
@@ -633,7 +674,7 @@ const schemaData = [
         <>
           <h2 id="bang-gia-46">Bảng giá dầu thủy lực 46 phuy</h2>
           <p>Dầu thủy lực 46 dùng cho máy xúc, máy đào, xe nâng và hệ thống thủy lực tải trung bình. Các mã dưới đây là cấp ISO VG 46 của cùng dòng dầu ở bảng 68, đóng phuy.</p>
-          <PriceTable rows={rows46} anCap {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} gon />
+          <PriceTable rows={rows46} anCap {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} khoCuaDong={kho46} {congDung} gon />
           <ul class="notes">
             <li>Cấp 46 có sẵn tại kho, phuy. Gọi xác nhận kho và số lượng trước khi chốt.</li>
             <li>Máy đang dùng dầu 46 thì không thay bằng 68 cho rẻ. Xem <a href="/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau">hướng dẫn chọn độ nhớt 32, 46 hay 68</a>.</li>
@@ -643,17 +684,18 @@ const schemaData = [
 
       {coGia && rowsXo68.length > 0 && (
         <>
-          <h2 id="bang-gia-xo">Bảng giá dầu thủy lực 68 xô 18 L</h2>
+          <h2 id="bang-gia-xo">Bảng giá dầu thủy lực 68, 46 xô 18 L</h2>
+          <h3 id="bang-gia-xo-68">Dầu thủy lực 68 xô 18 L</h3>
           <p>Xô 18 L hợp với xưởng ít máy, cần dầu để thêm hằng tháng hoặc chỗ không có xe nâng để hạ phuy. Tính theo lít, xô đắt hơn phuy cùng mã, so ở cột "Quy đổi".</p>
-          <PriceTable rows={rowsXo68} anCap {xemNhanh} {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} {khoCuaDong} {hetHang} gon />
+          <PriceTable rows={rowsXo68} anCap {xemNhanh} {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} {khoCuaDong} {hetHang} {congDung} gon />
         </>
       )}
 
       {coGia && rowsXo46.length > 0 && (
         <>
-          <h2 id="bang-gia-xo-46">Bảng giá dầu thủy lực 46 xô 18 L</h2>
+          <h3 id="bang-gia-xo-46">Dầu thủy lực 46 xô 18 L</h3>
           <p>Cấp ISO VG 46 của cùng dòng dầu ở bảng xô 68, khoảng giá như cấp 68.</p>
-          <PriceTable rows={rowsXo46} anCap {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} gon />
+          <PriceTable rows={rowsXo46} anCap {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} khoCuaDong={kho46} {congDung} gon />
           <ul class="notes">
             <li>Đơn nhiều xô hoặc cần cả phuy lẫn xô thì gửi chung một yêu cầu để được tính giá theo tổng đơn.</li>
           </ul>
@@ -704,7 +746,7 @@ const schemaData = [
     </section>
 
     <section class="price-body" id="dat-bao-nhieu">
-      <h2>Hướng dẫn chọn dầu và tính toán lượng dầu cần mua. Nên đặt bao nhiêu dầu?</h2>
+      <h2>Chọn dầu, tính lượng cần mua và bảo quản</h2>
       <p>Trước khi đặt dầu, hãy trả lời bốn câu hỏi dưới đây. Đủ bốn ý này, công cụ bên dưới sẽ gợi ý mã dầu và số phuy, số xô cần mua.</p>
       <ol class="hd-chon">
         <li><strong>Máy của bạn là gì, đang dùng dầu nào?</strong> Ghi loại máy, hãng và đời máy, tên mã dầu trên nhãn phuy đang dùng, cấp độ nhớt (ISO VG 32, 46, 68) và yêu cầu đặc biệt nếu có: dầu có kẽm hay bắt buộc không kẽm, phê duyệt của hãng bơm. Cách phân biệt xem ở <a href="#ghi-chu-ky-thuat">ghi chú kỹ thuật 46, 68 và kẽm</a>; thông số từng mã xem bằng nút "Xem &amp; tải TDS" trong bảng giá.</li>
@@ -712,6 +754,7 @@ const schemaData = [
         <li><strong>Máy tiêu hao bao nhiêu dầu?</strong> Lượng dầu thêm gần nhất theo tuần hoặc theo tháng, dung tích thùng dầu và lịch thay dầu sắp tới. Số càng sát thực tế thì số phuy, số xô tính ra càng đúng.</li>
         <li><strong>Bạn muốn tối ưu điều gì?</strong> Chọn mã <strong>tương đương nhưng giá rẻ hơn</strong>, hay <strong>giữ nguyên chi phí và chọn mã có thông số tốt hơn</strong> trong cùng tầm giá. Mức chênh giữa hàng nội địa và nhập khẩu xem ở <a href="#noi-dia-nhap-khau">bảng so sánh</a>.</li>
       </ol>
+      <h3>Nên đặt bao nhiêu dầu?</h3>
       <p>Mua ít quá thì máy dừng chờ dầu, lại phải mua lẻ từng xô với giá tính theo lít cao hơn phuy (xem cột "Quy đổi" ở bảng trên). Mua nhiều quá thì tiền nằm trong kho, chiếm chỗ, và phuy đã mở để lâu dễ hút ẩm. Số lượng hợp lý tính từ hai nhu cầu khác nhau của máy:</p>
       <form class="calc" id="tinh-dau" autocomplete="off" onsubmit="return false">
         <h3>Công cụ chọn dầu và tính lượng dầu cần mua</h3>
@@ -816,10 +859,21 @@ const schemaData = [
       </div>
       <p>Kho HT VINA ở {AREA_TEXT}, giao trong ngày tới các KCN {KCN_NEAR.slice(0, 3).join(', ')}. Vì vậy xưởng gần kho không cần trữ nhiều dầu. Gửi số máy, dung tích thùng và lượng dầu thêm hằng tháng qua <a href={FORM} data-sp="Dầu thủy lực 68">form báo giá</a>, chúng tôi tính giúp số phuy, số xô và lịch giao hợp lý.</p>
       <p>Các bước xả, súc rửa và nạp dầu mới có trong <a href="/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc">hướng dẫn thay dầu thủy lực</a>. Chưa chắc dầu trong máy đã cần thay thì xem <a href="/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau">hướng dẫn test chất lượng dầu tại xưởng</a> trước khi mua: không thay sớm cũng là một cách tiết kiệm.</p>
+
+      <div class="muc-con" id="bao-quan">
+      <h3>Bảo quản dầu đã mua để không mất tiền oan</h3>
+      <ul>
+        <li><strong>Hạn dùng:</strong> theo <a href="https://www.mobil.com/lubricants/-/media/project/wep/mobil/mobil-row-us-1/new-pdf/shelf-life-recommendations.pdf" rel="noopener">khuyến cáo của ExxonMobil</a>, dầu nhờn thường dùng tốt trong khoảng 5 năm nếu còn nguyên thùng niêm và bảo quản đúng cách. Hạn ghi trên nhãn của từng phuy là con số chính thức.</li>
+        <li><strong>Để phuy trong nhà,</strong> khô, tránh nắng mưa. Buộc phải để ngoài trời thì đặt phuy nằm ngang, hai lỗ nắp ở vị trí 3 giờ và 9 giờ để nước mưa không đọng trên nắp rồi bị hút vào (theo <a href="https://petrocanadalubricants.com/lube-source-handbook/introduction/lubricants-handling-and-storage" rel="noopener">sổ tay bảo quản của Petro-Canada</a>).</li>
+        <li><strong>Nhập trước dùng trước.</strong> Ghi ngày nhận lên phuy, lấy phuy cũ trước.</li>
+        <li><strong>Phuy đã mở:</strong> đậy kín sau mỗi lần lấy, dùng bơm, can, phễu riêng cho dầu thủy lực. Dầu bẩn từ dụng cụ dùng chung làm hỏng cả phuy.</li>
+      </ul>
+      </div>
     </section>
 
     <section class="price-body" id="giao-hang">
-      <h2>Giao hàng và chứng từ</h2>
+      <h2>Đặt hàng, giao hàng và chứng từ</h2>
+      <h3>Giao hàng và chứng từ</h3>
       <div class="table-wrap">
         <table class="match">
           <tbody>
@@ -876,10 +930,9 @@ const schemaData = [
           <p class="small">Thuế VAT tính theo thuế suất hiện hành và ghi riêng trên hóa đơn điện tử. Giá mỡ là khoảng giá công khai; con số chốt nằm trong báo giá bằng văn bản gửi cho đơn hàng.</p>
         </div>
       )}
-    </section>
 
-    <section class="price-body" id="quy-trinh">
-      <h2>Quy trình đặt hàng: ai phụ trách bước nào</h2>
+      <div class="muc-con" id="quy-trinh">
+      <h3>Quy trình đặt hàng: ai phụ trách bước nào</h3>
       <p>Mọi bước đều liên hệ qua số <a href={`tel:${BUSINESS.phone}`} data-track="click_tel">{BUSINESS.phoneDisplay}</a> (gọi hoặc Zalo) và email <a href={`mailto:${BUSINESS.email}`} data-track="click_email">{BUSINESS.email}</a>. Hãy nói tên bước đang cần để được chuyển đúng người.</p>
       <ol class="steps">
         {quyTrinh.map((b) => (
@@ -891,6 +944,18 @@ const schemaData = [
         ))}
       </ol>
       <QuoteCta heading="Bắt đầu từ bước đặt hàng" item="Dầu thủy lực 68" danhMuc={CATEGORY} />
+      </div>
+    </section>
+
+    {/* 04/12/2026 (người dùng yêu cầu): học từ mục #cam-ket của bản nháp báo giá mỡ (PR #206). */}
+    <section class="price-body" id="cam-ket">
+      <h2>Cam kết bán dầu thủy lực chính hãng, ghi trong hợp đồng</h2>
+      <ul>
+        <li><strong>Ghi vào hợp đồng.</strong> Khi bạn đặt hàng, cam kết hàng chính hãng là một điều khoản trong hợp đồng đặt hàng.</li>
+        <li><strong>Có chứng từ.</strong> Mọi đơn có hóa đơn VAT. Hãng nào cấp CO (chứng nhận xuất xứ) và CQ (chứng nhận chất lượng) thì hàng giao kèm CO/CQ theo lô. TDS và SDS gửi khi bạn yêu cầu.</li>
+        <li><strong>Tự kiểm được khi nhận.</strong> Đối chiếu tên mã, cấp độ nhớt, nắp và niêm phong với đơn hàng trước khi ký nhận. Đổi trả trong 7 ngày theo <a href="/chinh-sach-doi-tra">chính sách đổi trả</a>.</li>
+        <li><strong>Chịu trách nhiệm trước pháp luật.</strong> HT VINA cam kết tuân thủ và chịu trách nhiệm trước pháp luật về mọi quyết định của mình khi bán hàng. Tìm hiểu thêm: <a href="https://thuvienphapluat.vn/phap-luat/phat-hien-hang-gia-nguoi-tieu-dung-co-duoc-boi-thuong-thiet-hai-khi-da-su-dung-trach-nhiem-boi-thuo-678347-269416.html" target="_blank" rel="noopener">quy định về trách nhiệm bồi thường khi bán hàng giả trên Thư viện Pháp luật</a>.</li>
+      </ul>
     </section>
 
     <section class="price-body" id="danh-gia">
@@ -898,7 +963,8 @@ const schemaData = [
     </section>
 
     <section class="price-body" id="doi-chieu">
-      <h2>Đang dùng Shell, Mobil hay Total: kiểm tra và đối chiếu theo mã dầu tại kho HT VINA</h2>
+      <h2>Đổi từ Shell, Mobil, Total: đối chiếu mã và hướng dẫn sử dụng của máy</h2>
+      <h3>Đối chiếu theo mã dầu tại kho HT VINA</h3>
       <p>Ba mã dưới đây kho không bán, chỉ nêu để tra cứu. Chúng cùng cấp ISO VG 68 và cùng nhóm dầu với các mã bên cột phải theo tài liệu của hãng, và hai mã tại kho đều công bố đạt DIN 51524-2. Cùng nhóm không có nghĩa là thay thế được trong mọi trường hợp, nên hãy đối chiếu với yêu cầu trong hướng dẫn sử dụng của máy*.</p>
       <div class="table-wrap">
         <table class="match">
@@ -913,10 +979,9 @@ const schemaData = [
         </table>
       </div>
       <p>Nếu máy của bạn bắt buộc phải tuân thủ loại dầu khuyến nghị trong hướng dẫn sử dụng của nhà sản xuất, hãy kiểm tra yêu cầu đó trên TDS của mã mới. Trước khi đổi hãng, hỏi chúng tôi về việc thêm dầu mới vào dầu cũ hay súc rửa, vì câu trả lời phụ thuộc tình trạng dầu đang có trong máy. Các bước làm có trong <a href="/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc">hướng dẫn thay dầu thủy lực</a>.</p>
-    </section>
 
-    <section class="price-body" id="truoc-khi-so-gia">
-      <h2>Trước khi so giá: đối chiếu hướng dẫn sử dụng của máy</h2>
+      <div class="muc-con" id="truoc-khi-so-gia">
+      <h3>Trước khi so giá: đối chiếu hướng dẫn sử dụng của máy</h3>
       <p>Mã rẻ nhất trong bảng chỉ có lợi khi nó đúng loại máy cần. Mở hướng dẫn sử dụng của máy* (hoặc nhãn trên thùng dầu) và xem ba thông tin: <strong>cấp độ nhớt</strong>, <strong>loại dầu</strong> và <strong>phê duyệt của hãng bơm</strong>.</p>
       <div class="table-wrap">
         <table class="match">
@@ -965,9 +1030,10 @@ const schemaData = [
         </ul>
         <p class="small">* Số ở 60 °C và 20 °C do chúng tôi tính theo ASTM D341 từ <a href="https://cglapps.chevron.com/sdspds/PDSDetailPage.aspx?docDataId=338972&docFormat=PDF" rel="noopener">TDS Caltex Hydraulic Oil AW</a> (chỉ số độ nhớt khoảng 95–105); dầu chỉ số độ nhớt cao đổi độ nhớt chậm hơn. Đọc thêm: <a href="/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau">dầu thủy lực 32, 46, 68 khác nhau thế nào</a> và <a href="/ho-tro-ky-thuat/dau-thuy-luc-khong-kem-ashless-zddp">khi nào cần dầu không kẽm</a>.</p>
       </aside>
+      </div>
     </section>
 
-    <section class="price-body">
+    <section class="price-body" id="vi-sao-chenh">
       <h2>Vì sao cùng dầu thủy lực 68 mà giá chênh nhau</h2>
       <ul>
         <li><strong>Thương hiệu và phê duyệt.</strong> Các mã thương hiệu quốc tế (ENEOS, Castrol) thường cao hơn mã thương hiệu trong nước (EMER, X-One, EMI, APEX), như bạn thấy ở bảng trên. Phần chênh đáng trả khi hướng dẫn sử dụng của máy* bắt buộc phê duyệt hãng bơm; máy ép, máy dập chỉ ghi HM hoặc HLP thì không cần trả thêm cho phê duyệt mình không dùng tới.</li>
@@ -992,16 +1058,6 @@ const schemaData = [
       <p class="small">Số trong bảng do HT VINA tự tính từ bảng giá phuy 68 ở trên; bình quân là trung bình giữa khoảng giá của từng mã. * EMI: nhà cung cấp cho biết hàng nhập khẩu từ Dubai, chúng tôi đang chờ nhãn và TDS để xác nhận. Shell, Mobil, Total báo giá theo đơn, xem <a href="#doi-chieu">đối chiếu mã</a>.</p>
     </section>
 
-    <section class="price-body" id="bao-quan">
-      <h2>Bảo quản dầu đã mua để không mất tiền oan</h2>
-      <ul>
-        <li><strong>Hạn dùng:</strong> theo <a href="https://www.mobil.com/lubricants/-/media/project/wep/mobil/mobil-row-us-1/new-pdf/shelf-life-recommendations.pdf" rel="noopener">khuyến cáo của ExxonMobil</a>, dầu nhờn thường dùng tốt trong khoảng 5 năm nếu còn nguyên thùng niêm và bảo quản đúng cách. Hạn ghi trên nhãn của từng phuy là con số chính thức.</li>
-        <li><strong>Để phuy trong nhà,</strong> khô, tránh nắng mưa. Buộc phải để ngoài trời thì đặt phuy nằm ngang, hai lỗ nắp ở vị trí 3 giờ và 9 giờ để nước mưa không đọng trên nắp rồi bị hút vào (theo <a href="https://petrocanadalubricants.com/lube-source-handbook/introduction/lubricants-handling-and-storage" rel="noopener">sổ tay bảo quản của Petro-Canada</a>).</li>
-        <li><strong>Nhập trước dùng trước.</strong> Ghi ngày nhận lên phuy, lấy phuy cũ trước.</li>
-        <li><strong>Phuy đã mở:</strong> đậy kín sau mỗi lần lấy, dùng bơm, can, phễu riêng cho dầu thủy lực. Dầu bẩn từ dụng cụ dùng chung làm hỏng cả phuy.</li>
-      </ul>
-    </section>
-
     <section class="price-body" id="giu-gia">
       <h2>Giá dầu biến động: cách giữ giá cho đơn hàng của bạn</h2>
       <p>Giá dầu thủy lực chịu ảnh hưởng của giá dầu gốc thế giới và tỷ giá. Dầu gốc và phụ gia để pha dầu nhờn tại Việt Nam phần lớn phải nhập khẩu: <a href="https://plc.petrolimex.com.vn/nd/tt-co-dong/bao-cao-thuong-nien-2025.html" rel="noopener">báo cáo thường niên 2025 của Petrolimex (PLC)</a> ghi dầu gốc và phụ gia của họ "đều phải nhập khẩu", và tỷ giá tăng từ đầu năm 2025 làm giá nguyên liệu tăng theo. Nhà máy dùng dầu đều đặn có thể giảm rủi ro này bằng ba cách:</p>
@@ -1023,14 +1079,20 @@ const schemaData = [
         <p class="tin-tieu-de" id={TIN_MOI.id}><strong>{TIN_MOI.tieuDe}</strong></p>
         <p class="tin-gio">Cập nhật lúc <time datetime={TIN_MOI.capNhatLuc}>{TIN_MOI.capNhatLuc.slice(11, 16)}, {fmtNgay(TIN_MOI.capNhatLuc)}</time> (giờ Việt Nam)</p>
         <p class="tin-lien-quan"><strong>Vì sao giá dầu thô liên quan tới giá dầu thủy lực:</strong> dầu thủy lực gốc khoáng có thành phần chính là dầu gốc nhóm I, nhóm II, mà dầu gốc được tinh chế từ dầu thô. Vì vậy giá dầu thô đi trước, giá dầu gốc thường theo sau vài tuần, rồi mới tới giá dầu thành phẩm của các hãng.</p>
-        <p class="tin-tom-tat">Tháng 11 Brent giảm khoảng 19%, nhưng dầu gốc mới chỉ giảm ở nhóm II, nhóm I vẫn tăng. Bảng giá tháng 12 ở trên theo báo giá ký ngày 01/12/2026, chỉ mã AIO đổi giá so với giữa tháng 11.</p>
+        <p class="tin-tom-tat">Brent chốt 92,94 USD/thùng phiên 03/12. Tháng 11 Brent giảm khoảng 19%, nhưng dầu gốc mới chỉ giảm ở nhóm II, nhóm I vẫn tăng. Bảng giá tháng 12 ở trên theo báo giá ký ngày 01/12/2026, chỉ mã AIO đổi giá so với giữa tháng 11.</p>
         <details class="tin-chi-tiet">
           <summary data-track="click_tin_gia_dau">Đọc chi tiết: số liệu, biểu đồ Brent và dự báo</summary>
         <ul>
-          <li><strong>Dầu thô Brent quanh 90–91 USD/thùng.</strong> Hợp đồng Brent tháng 2 chốt 90,44 USD/thùng phiên 30/11, sáng 01/12 khoảng 91,07 USD/thùng, tăng nhẹ vì lo ngại tàu chở dầu bị tấn công ở eo Hormuz. Cả tháng 11, Brent giảm khoảng 19% (<a href={TIN.energyNow0112} rel="noopener">EnergyNow, 01/12</a>).</li>
-          <li><strong>Dầu gốc: nhóm II bắt đầu giảm, nhóm I vẫn tăng.</strong> Báo cáo ngày 30/11 ghi dầu gốc nhóm II châu Á giảm 20 USD/tấn sau ba tuần dầu thô đi xuống; nhóm I lại tăng 20 USD/tấn vì nhà sản xuất Indonesia không chào hàng giao ngay tới cuối năm, còn hàng Thái Lan chủ yếu đã bán theo hợp đồng (<a href={TIN.lubes3011} rel="noopener">Lubes'N'Greases</a>).</li>
-          <li><strong>Dự báo tháng 12:</strong> trong báo cáo ngày 10/11, Cơ quan Thông tin Năng lượng Mỹ (EIA) dự báo Brent bình quân khoảng 100 USD/thùng trong tháng 11 và 12, sau đó giảm dần, xuống dưới 90 USD trong quý II/2027 và khoảng 77 USD trong quý IV/2027 khi tồn kho thế giới tăng lại (<a href={TIN.eiaSteo} rel="noopener">EIA STEO</a>). Giá thực tế cuối tháng 11 đang thấp hơn mức EIA dự báo khoảng 10 USD. EIA cũng lưu ý dòng dầu từ Trung Đông vẫn dễ bị gián đoạn, nên giá ngắn hạn có thể dao động mạnh hơn dự báo.</li>
-          <li><strong>Với người mua:</strong> các nguồn trên chưa cho thấy giá dầu thủy lực sẽ giảm ngay trong tháng 12, vì dầu gốc nhóm I vẫn tăng và nhóm II mới giảm nhẹ. Nếu đã rõ lượng dầu dùng tới Tết, có thể <a href="#giu-gia">chốt giá và lấy hàng chia đợt</a>; chưa rõ thì <a href="#dat-bao-nhieu">tính theo nhu cầu của máy</a> thay vì mua trữ.</li>
+          <li><strong>Dầu thô Brent: 92,94 USD/thùng.</strong> Phiên 03/12, Brent giảm 2,39 USD (2,5%) vì tồn kho dầu Mỹ tăng và sản lượng Mỹ lập kỷ lục tuần thứ sáu liên tiếp. Các vụ tấn công tàu quanh eo Hormuz vẫn giữ giá khỏi giảm sâu (<a href={TIN.reuters0312} rel="noopener">Reuters, đăng lại trên New Straits Times</a>). Trước đó, cả tháng 11 Brent giảm khoảng 19% (<a href={TIN.energyNow0112} rel="noopener">EnergyNow, 01/12</a>).</li>
+          <li><strong>Dầu gốc: nhóm II giảm, nhóm I vẫn tăng.</strong> Báo cáo ngày 30/11 ghi dầu gốc nhóm II châu Á giảm 20 USD/tấn sau ba tuần dầu thô đi xuống; nhóm I lại tăng 20 USD/tấn vì nhà sản xuất Indonesia không chào hàng giao ngay tới cuối năm, còn hàng Thái Lan chủ yếu đã bán theo hợp đồng (<a href={TIN.lubes3011} rel="noopener">Lubes'N'Greases</a>). Sáng 04/12 chưa có báo cáo tuần mới.</li>
+          <li><strong>Tỷ giá:</strong> sáng 04/12, tỷ giá trung tâm giữ 25.700 đồng/USD. Vietcombank bán ra 26.470 đồng/USD, tăng 30 đồng (<a href={TIN.tyGia0412} rel="noopener">VOV</a>). USD tăng thì chi phí nhập dầu gốc và dầu thành phẩm tăng theo.</li>
+        </ul>
+        <h4>Dự báo giá dầu tháng 12: yếu tố kéo giảm và giữ giá</h4>
+        <ul>
+          <li><strong>Kéo giảm:</strong> Cơ quan Năng lượng Quốc tế (IEA) dự báo nguồn cung quý IV/2026 nhiều hơn nhu cầu khoảng 1,7 triệu thùng/ngày, do xuất khẩu từ vùng Vịnh phục hồi (<a href={TIN.ieaThang11} rel="noopener">báo cáo tháng 11 của IEA, theo Economy Middle East</a>).</li>
+          <li><strong>Giữ giá:</strong> Cơ quan Thông tin Năng lượng Mỹ (EIA), trong báo cáo ngày 10/11, dự báo Brent quanh 100 USD/thùng trong tháng 11 và 12, xuống dưới 90 USD trong quý II/2027 và khoảng 77 USD trong quý IV/2027. EIA lưu ý dòng dầu từ Trung Đông vẫn dễ bị gián đoạn nên giá ngắn hạn có thể dao động mạnh (<a href={TIN.eiaSteo} rel="noopener">EIA STEO</a>). Giá chốt 03/12 đang thấp hơn mức dự báo này khoảng 7 USD. EIA ra báo cáo mới ngày 08/12.</li>
+          <li><strong>OPEC+ chưa đổi mục tiêu:</strong> cuộc họp 29/11 hoãn quyết định sản lượng năm 2027, dự kiến tới ngày 06/06/2027 hoặc sớm hơn nếu thị trường cho phép (<a href={TIN.ogjOpec} rel="noopener">Oil &amp; Gas Journal, 30/11</a>).</li>
+          <li><strong>Với người mua:</strong> các nguồn trên chưa cho thấy giá dầu thủy lực sẽ giảm ngay trong tháng 12, vì dầu gốc nhóm I vẫn tăng, nhóm II mới giảm nhẹ và USD đang tăng. Nếu đã rõ lượng dầu dùng tới Tết, có thể <a href="#giu-gia">chốt giá và lấy hàng chia đợt</a>; chưa rõ thì <a href="#dat-bao-nhieu">tính theo nhu cầu của máy</a> thay vì mua trữ.</li>
         </ul>
         <div class="table-wrap">
           <table class="match">
@@ -1054,7 +1116,7 @@ const schemaData = [
                 <circle cx={p.x} cy={p.y} r="14" fill="transparent" />
                 <circle cx={p.x} cy={p.y} r="5" class={p.loai === 'chot' ? 'brent-chart__diem' : 'brent-chart__diem brent-chart__diem--mo'} />
                 {(i === 0 || i === diemBrent.length - 1) && <text x={p.x} y={p.y - 11} text-anchor="middle" class="brent-chart__gia">{fmtUsd(p.gia)}</text>}
-                <text x={p.x} y={BD.cao - 6} text-anchor="middle" class="brent-chart__ngay">{ngayNgan(p.ngay)}</text>
+                {(i === diemBrent.length - 1 || (i % 3 === 0 && i < diemBrent.length - 2)) && <text x={p.x} y={BD.cao - 6} text-anchor="middle" class="brent-chart__ngay">{ngayNgan(p.ngay)}</text>}
               </g>
             ))}
           </svg>
@@ -1082,30 +1144,24 @@ const schemaData = [
       <p class="small" id="chu-thich-hdsd">* Hướng dẫn sử dụng của máy là gì? Là tài liệu hãng máy giao kèm theo máy, thường ở dạng sách, bìa, giấy, đôi khi kèm theo cả file PDF. Bạn có thể tìm tài liệu này trên trang chủ của mỗi hãng máy, hoặc liên hệ đại lý của hãng máy đang sử dụng để xin lại nếu bị mất.</p>
     </section>
 
-    {/* 02/12/2026 (người dùng chốt, chỉ trên bản nháp 8): gộp "Cách chúng tôi viết bài" và "Chính sách kiểm chứng giá và tồn kho" thành một khối ngắn. */}
-    <section class="cvb-gon" id="cach-viet-bai" aria-labelledby="tieu-de-cvb">
-      <h2 id="tieu-de-cvb">Cách chúng tôi lập giá, cập nhật và kiểm chứng</h2>
-      <ul>
-        <li><strong>Khoảng giá:</strong> lập từ giá bán tại kho HT VINA vào ngày rà soát ghi ở đầu trang. Biên độ của khoảng phản ánh số lượng, quy cách và điểm giao.</li>
-        <li><strong>Người viết:</strong> <a href={personUrl(nguoiGia)}>{displayName(nguoiGia)}</a>, {nguoiGia.role.toLowerCase()}. <strong>Người duyệt:</strong> <a href={personUrl(nguoiDuyet)}>{displayName(nguoiDuyet)}</a>, {nguoiDuyet.role.toLowerCase()} HT VINA. Giá và thông số đều qua người duyệt trước khi lên trang.</li>
-        <li><strong>Giá:</strong> rà soát toàn bộ mỗi tuần một lần và cập nhật ngay trong ngày khi một mã bất kỳ đổi giá.{cauHinh.ngay_ra_soat && <> Lần rà soát gần nhất: <time datetime={cauHinh.ngay_ra_soat}>{fmtNgay(cauHinh.ngay_ra_soat)}</time>.</>} Thông số lấy theo TDS mới nhất của hãng.</li>
-        <li><strong>Hiệu lực:</strong> giá trên trang để tham khảo tại thời điểm cập nhật. Giá chính thức và tồn kho thực tế được xác nhận khi bạn gửi <a href={FORM} data-sp="Dầu thủy lực 68">yêu cầu báo giá</a>; đơn hàng chỉ có hiệu lực khi nhân viên kinh doanh của {LEGAL_SHORT} xác nhận bằng văn bản.</li>
-        <li><strong>Giao hàng, thanh toán:</strong> xem <a href="/chinh-sach-giao-hang">chính sách giao hàng</a> và <a href="/chinh-sach-thanh-toan">chính sách thanh toán</a>.{promoConHan() && <> Ưu đãi theo số lượng {PROMO.label} xem ở trang <a href={PROMO.path}>khuyến mại dầu thủy lực AW 68</a>.</>}</li>
-        <li><strong>Báo sai sót:</strong> gọi hoặc nhắn Zalo <a href={`tel:${BUSINESS.phone}`} data-track="click_tel">{BUSINESS.phoneDisplay}</a>, email <a href={`mailto:${BUSINESS.email}`} data-track="click_email">{BUSINESS.email}</a>. Quy trình đầy đủ ở trang <a href="/quy-trinh-bien-tap">quy trình biên soạn nội dung</a>.</li>
-      </ul>
-    </section>
-    {/* 02/12/2026 (người dùng chốt, bản nháp 8): thông tin doanh nghiệp rút gọn, dữ liệu đối chiếu với dauthau.net (xác thực 01/12/2026). */}
+    {/* 04/12/2026 (người dùng yêu cầu): gộp "Cách chúng tôi lập giá" và "Thông tin doanh nghiệp" thành một khối.
+        Giữ id cach-viet-bai vì bài blog và dòng người viết còn trỏ tới. Dữ liệu doanh nghiệp đối chiếu với dauthau.net (01/12/2026); link tra cứu trỏ về cổng nhà nước (04/12/2026, người dùng yêu cầu). */}
     <section class="ttdn-gon" id="thong-tin-doanh-nghiep" aria-labelledby="tieu-de-ttdn">
-      <h2 id="tieu-de-ttdn">Thông tin doanh nghiệp</h2>
+      <h2 id="tieu-de-ttdn">Thông tin doanh nghiệp và cách chúng tôi lập giá</h2>
       <p><strong>{LEGAL_SHORT}</strong> ({LEGAL_NAME}) thành lập ngày <time datetime={DKKD.lanDau}>{fmtNgay(DKKD.lanDau)}</time>, có <strong>hơn {soNamHoatDong} năm</strong> phân phối dầu thủy lực, dầu nhớt và mỡ bôi trơn công nghiệp cho nhà máy, xưởng và đội xe tại Hải Phòng, Hải Dương cũ và Hưng Yên.</p>
       <dl>
-        <div><dt>Mã số thuế</dt><dd>{TAX_ID} · <a href={DAUTHAU_URL} rel="noopener" target="_blank">tra cứu trên DauThau.net</a></dd></div>
-        <div><dt>Người đại diện</dt><dd><a href={personUrl(nguoiDuyet)}>{displayName(nguoiDuyet)}</a>, Giám đốc</dd></div>
+        <div><dt>Mã số thuế</dt><dd>{TAX_ID} · <a href="https://dangkykinhdoanh.gov.vn" rel="noopener" target="_blank">tra cứu mã số thuế trên dangkykinhdoanh.gov.vn</a></dd></div>
         <div><dt>Trụ sở, kho chính</dt><dd>{ADDRESS_TEXT} (Hải Dương cũ). Kho phụ: {KHO_GIAO_HANG.map((k) => k.name.replace('Kho ', '')).join(', ')}</dd></div>
-        <div><dt>Liên hệ</dt><dd><a href={`tel:${BUSINESS.phone}`} data-track="click_tel">{BUSINESS.phoneDisplay}</a> (gọi, Zalo) · <a href={`mailto:${BUSINESS.email}`} data-track="click_email">{BUSINESS.email}</a></dd></div>
+        <div><dt>Liên hệ, báo sai sót</dt><dd><a href={`tel:${BUSINESS.phone}`} data-track="click_tel">{BUSINESS.phoneDisplay}</a> (gọi, Zalo) · <a href={`mailto:${BUSINESS.email}`} data-track="click_email">{BUSINESS.email}</a></dd></div>
+        <div id="cach-viet-bai"><dt>Người viết, duyệt</dt><dd><a href={personUrl(nguoiGia)}>{displayName(nguoiGia)}</a>, {nguoiGia.role.toLowerCase()}, lập giá. <a href={personUrl(nguoiDuyet)}>{displayName(nguoiDuyet)}</a>, giám đốc và người đại diện HT VINA, duyệt trước khi lên trang.</dd></div>
+        <div><dt>Cách lập giá</dt><dd>Lấy từ giá bán tại kho; khoảng giá rộng hay hẹp tùy số lượng, quy cách và điểm giao. Rà soát toàn bộ mỗi tuần, sửa trong ngày khi có mã đổi giá.{cauHinh.ngay_ra_soat && <> Lần rà soát gần nhất: <time datetime={cauHinh.ngay_ra_soat}>{fmtNgay(cauHinh.ngay_ra_soat)}</time>.</>} Thông số lấy theo TDS mới nhất của hãng.</dd></div>
+        <div><dt>Hiệu lực</dt><dd>Giá để tham khảo tại thời điểm cập nhật. Giá chính thức và tồn kho được xác nhận khi bạn gửi <a href={FORM} data-sp="Dầu thủy lực 68">yêu cầu báo giá</a>; đơn hàng chỉ có hiệu lực khi {LEGAL_SHORT} xác nhận bằng văn bản.</dd></div>
       </dl>
-      <p class="small"><a href="/chinh-sach">Chính sách mua hàng</a></p>
     </section>
+
+    </div>
+    <aside class="cot-muc-luc"><MucLucBen items={mucLuc} /></aside>
+    </div>
 
     {/* 02/12/2026: hộp "Xem & tải TDS". Máy tính: hộp giữa màn hình, tab Tóm tắt / Xem PDF, nút Download TDS góc dưới phải.
         Điện thoại: tấm trượt từ cạnh dưới (bottom sheet), chỉ hiện tóm tắt dạng thẻ, thanh nút cố định dưới cùng. */}
@@ -1389,8 +1445,18 @@ const schemaData = [
   }
   .summary { background: #f1f5f9; border-left: 4px solid var(--color-primary); border-radius: 4px; padding: 14px 18px; margin-bottom: 14px; }
   .summary__label { font-weight: 700; color: var(--color-primary); margin-bottom: 6px; }
-  .summary ul { margin: 0 0 0 20px; }
-  .summary li { margin-bottom: 4px; }
+  .summary ul { list-style: none; margin: 0; padding: 0; }
+  .summary li { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px; padding: 7px 0; border-top: 1px solid #dbe3ec; line-height: 1.5; }
+  .summary li > a { color: var(--color-primary); font-weight: 700; text-decoration: underline; }
+  @media (max-width: 640px) { .summary li { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+  /* Mục lục cột phải: chỉ trên màn hình rộng; điện thoại dùng các link trong khối Tóm tắt. */
+  .cot-muc-luc { display: none; }
+  .cot-bai { min-width: 0; }
+  @media (min-width: 1280px) {
+    .price-page { max-width: 1440px; }
+    .luoi-gia { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 22px; }
+    .cot-muc-luc { display: block; }
+  }
   .trust { margin: 0 0 4px 20px; }
   .trust li { margin-bottom: 4px; }
   .price-body h2 { color: var(--color-primary); margin-bottom: 16px; }
@@ -1432,7 +1498,7 @@ const schemaData = [
   .ttdn-gon dl > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px; padding: 6px 0; border-top: 1px solid #eef1f4; line-height: 1.55; }
   .ttdn-gon dt { color: #555; font-weight: 600; }
   .ttdn-gon dd { margin: 0; }
-  .ttdn-gon a, .cvb-gon a { color: var(--color-accent); text-decoration: underline; }
+  .ttdn-gon a { color: var(--color-accent); text-decoration: underline; }
   .tds-hop__nut { white-space: nowrap; }
   @media (max-width: 640px) { .ttdn-gon dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
   .tds-hop { position: fixed; inset: 0; margin: auto; height: fit-content; width: min(820px, 94vw); max-height: 88vh; padding: 0; border: 0; border-radius: 10px; box-shadow: 0 20px 50px rgba(15, 23, 42, .35); overflow: hidden; }
@@ -1475,10 +1541,6 @@ const schemaData = [
     .tds-hop__nut--phu { margin-right: 0; }
   }
   @keyframes tds-len { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
-  .cvb-gon { margin: 24px 0; padding: 18px clamp(14px, 3vw, 24px); background: #f7f9fb; border: 1px solid var(--border-color, #e2e8f0); border-left: 4px solid var(--color-primary); border-radius: 8px; }
-  .cvb-gon h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.3; color: var(--color-primary); }
-  .cvb-gon ul { margin: 0 0 0 20px; line-height: 1.7; }
-  .cvb-gon li { margin-bottom: 6px; }
   .tin-gia h3 { margin-top: 4px; font-size: 1rem; }
   .tin-tom-tat { margin-bottom: 6px; }
   .tin-chi-tiet > summary { display: inline-block; margin-top: 6px; min-height: 44px; padding: 10px 18px; background: #fff; color: var(--color-primary); border: 1px solid var(--color-primary); border-radius: 6px; font-weight: 700; cursor: pointer; list-style: none; }
@@ -1535,6 +1597,8 @@ const schemaData = [
   .doc-info dt { font-size: 0.82rem; color: var(--color-text-light); }
   .doc-info dd { margin: 0; font-weight: 600; }
   .doc-info a { color: var(--color-primary); text-decoration: underline; }
+  .price-page .summary, .price-page #cach-viet-bai { scroll-margin-top: 90px; }
+  .price-body .muc-con { margin-top: 28px; padding-top: 10px; border-top: 1px solid var(--border-color, #e2e8f0); scroll-margin-top: 90px; }
   .price-page section[id] { scroll-margin-top: 90px; }
   .chu-thich-kho { margin: 0 0 10px; font-size: 0.85rem; line-height: 1.5; color: var(--color-text-light); }
   .ck { font-weight: 600; white-space: nowrap; }

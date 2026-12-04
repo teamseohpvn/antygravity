@@ -1,7 +1,7 @@
 ---
 // Trang hồ sơ tác giả: người kiểm duyệt nội dung kỹ thuật (có bio trong src/lib/nhan-su.ts).
 // Trang sản phẩm link về đây từ dòng "Tác giả"; schema ProfilePage + Person.
-// noindex, follow (12/10/2026): không để hồ sơ cá nhân hiện riêng trên Google; Google vẫn đọc được trang qua link tác giả.
+// Mặc định noindex, follow (12/10/2026). Chỉ hồ sơ có congKhai: true mới được Google lập chỉ mục (03/12/2026: anh Toàn, chị Hồng).
 import Layout from '../../layouts/Layout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getActivePosts, getActiveProducts, postPath } from '../../lib/content';
@@ -60,7 +60,7 @@ const schemaData = [
   seoTitle={`${name} – ${p.role} | ${SITE_NAME}`}
   description={(p.metaDescription ?? `${name}, ${p.degree}, ${p.affiliation}. ${p.role} của ${LEGAL_SHORT}.`).slice(0, 160)}
   image={p.photo}
-  noindex
+  noindex={!p.congKhai}
   {schemaData}
 >
   <div class="container author-page">
