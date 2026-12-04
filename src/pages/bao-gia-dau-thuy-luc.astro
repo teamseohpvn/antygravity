@@ -195,6 +195,11 @@ const TIN = {
   // Tin cập nhật 02/12/2026 (đọc sáng 02/12 giờ Việt Nam).
   lubes3011: 'https://www.lubesngreases.com/bor-asia/weekly-asia-base-oil-price-report-131/',
   energyNow0112: 'https://energynow.com/2026/12/oil-prices-rebound-on-middle-east-shipping-threats-after-wti-and-brent-suffer-steep-november-losses/',
+  // Tin cập nhật 04/12/2026 (đọc sáng 04/12 giờ Việt Nam). Lubes'N'Greases chưa có báo cáo sau 30/11.
+  reuters0312: 'https://www.nst.com.my/business/economy/2026/12/1591947/oil-settles-us2-barrel-lower-market-weighs-mounting-supply-and',
+  ogjOpec: 'https://www.ogj.com/general-interest/economics-markets/news/55421942/opec-defers-2027-output-decision-amid-production-capacity-disputes',
+  ieaThang11: 'https://economymiddleeast.com/news/iea-sees-oil-market-swing-to-1-7-million-bpd-q4-surplus-as-gulf-exports-rebound/',
+  tyGia0412: 'https://vov.vn/thi-truong/ty-gia-usd-hom-nay-412-ty-gia-usd-tai-cac-ngan-hang-thuong-bien-dong-post1355379.vov',
   eiaSteo: 'https://www.eia.gov/outlooks/steo/report/global_oil.php',
 };
 
@@ -211,6 +216,13 @@ const DAU_GOC = [
 // Mỗi đợt tin có ngày riêng, mới nhất đứng đầu. capNhatLuc là lúc sửa thật, hiện trên trang và đưa vào schema, sitemap.
 // Khi thêm tin: thêm một dòng ở đây, thêm khối tin trong mục #nhan-dinh, thêm phiên vào BRENT_PHIEN nếu có giá mới.
 const CAP_NHAT_TIN = [
+  {
+    id: 'tin-2026-12-04',
+    capNhatLuc: '2026-12-04T10:10:00+07:00',
+    tieuDe: 'Cập nhật ngày 04/12/2026: Brent giảm 2,5% còn 92,94 USD; nguồn cung tăng nhưng dầu gốc nhóm I vẫn khan hàng',
+    moTa: 'Brent chốt 92,94 USD/thùng phiên 03/12, giảm 2,39 USD vì tồn kho và sản lượng dầu Mỹ tăng (Reuters). IEA dự báo quý IV/2026 thừa khoảng 1,7 triệu thùng/ngày. EIA (10/11) dự báo Brent quanh 100 USD trong tháng 11–12. OPEC+ ngày 29/11 hoãn quyết định sản lượng 2027. Dầu gốc châu Á 30/11: nhóm II giảm, nhóm I tăng (Lubes\'N\'Greases).',
+    nguon: [TIN.reuters0312, TIN.ieaThang11, TIN.eiaSteo, TIN.ogjOpec, TIN.lubes3011, TIN.lubes0911, TIN.tyGia0412, TIN.energyNow0112],
+  },
   {
     id: 'tin-2026-12-02',
     capNhatLuc: '2026-12-02T07:00:00+07:00',
@@ -242,6 +254,9 @@ const BRENT_PHIEN = [
   // 30/11: giá chốt hợp đồng tháng 2/2027 (đã chuyển kỳ hạn, nên lệch nhẹ so với hợp đồng tháng 1 ở các phiên trước).
   { ngay: '2026-11-30', gia: 90.44, loai: 'chot', nguon: 'EnergyNow', url: TIN.energyNow0112 },
   { ngay: '2026-12-01', gia: 91.07, loai: 'tham-khao', nguon: 'EnergyNow', url: TIN.energyNow0112 },
+  // 02/12: Reuters ghi phiên 03/12 chốt 92,94 USD, giảm 2,39 USD, nên phiên 02/12 chốt 95,33 USD.
+  { ngay: '2026-12-02', gia: 95.33, loai: 'chot', nguon: 'Reuters', url: TIN.reuters0312 },
+  { ngay: '2026-12-03', gia: 92.94, loai: 'chot', nguon: 'Reuters', url: TIN.reuters0312 },
 ];
 const fmtUsd = (n: number) => n.toFixed(2).replace('.', ',');
 const ngayNgan = (iso: string) => fmtNgay(iso).slice(0, 5);
@@ -1062,14 +1077,20 @@ const schemaData = [
         <p class="tin-tieu-de" id={TIN_MOI.id}><strong>{TIN_MOI.tieuDe}</strong></p>
         <p class="tin-gio">Cập nhật lúc <time datetime={TIN_MOI.capNhatLuc}>{TIN_MOI.capNhatLuc.slice(11, 16)}, {fmtNgay(TIN_MOI.capNhatLuc)}</time> (giờ Việt Nam)</p>
         <p class="tin-lien-quan"><strong>Vì sao giá dầu thô liên quan tới giá dầu thủy lực:</strong> dầu thủy lực gốc khoáng có thành phần chính là dầu gốc nhóm I, nhóm II, mà dầu gốc được tinh chế từ dầu thô. Vì vậy giá dầu thô đi trước, giá dầu gốc thường theo sau vài tuần, rồi mới tới giá dầu thành phẩm của các hãng.</p>
-        <p class="tin-tom-tat">Tháng 11 Brent giảm khoảng 19%, nhưng dầu gốc mới chỉ giảm ở nhóm II, nhóm I vẫn tăng. Bảng giá tháng 12 ở trên theo báo giá ký ngày 01/12/2026, chỉ mã AIO đổi giá so với giữa tháng 11.</p>
+        <p class="tin-tom-tat">Brent chốt 92,94 USD/thùng phiên 03/12. Tháng 11 Brent giảm khoảng 19%, nhưng dầu gốc mới chỉ giảm ở nhóm II, nhóm I vẫn tăng. Bảng giá tháng 12 ở trên theo báo giá ký ngày 01/12/2026, chỉ mã AIO đổi giá so với giữa tháng 11.</p>
         <details class="tin-chi-tiet">
           <summary data-track="click_tin_gia_dau">Đọc chi tiết: số liệu, biểu đồ Brent và dự báo</summary>
         <ul>
-          <li><strong>Dầu thô Brent quanh 90–91 USD/thùng.</strong> Hợp đồng Brent tháng 2 chốt 90,44 USD/thùng phiên 30/11, sáng 01/12 khoảng 91,07 USD/thùng, tăng nhẹ vì lo ngại tàu chở dầu bị tấn công ở eo Hormuz. Cả tháng 11, Brent giảm khoảng 19% (<a href={TIN.energyNow0112} rel="noopener">EnergyNow, 01/12</a>).</li>
-          <li><strong>Dầu gốc: nhóm II bắt đầu giảm, nhóm I vẫn tăng.</strong> Báo cáo ngày 30/11 ghi dầu gốc nhóm II châu Á giảm 20 USD/tấn sau ba tuần dầu thô đi xuống; nhóm I lại tăng 20 USD/tấn vì nhà sản xuất Indonesia không chào hàng giao ngay tới cuối năm, còn hàng Thái Lan chủ yếu đã bán theo hợp đồng (<a href={TIN.lubes3011} rel="noopener">Lubes'N'Greases</a>).</li>
-          <li><strong>Dự báo tháng 12:</strong> trong báo cáo ngày 10/11, Cơ quan Thông tin Năng lượng Mỹ (EIA) dự báo Brent bình quân khoảng 100 USD/thùng trong tháng 11 và 12, sau đó giảm dần, xuống dưới 90 USD trong quý II/2027 và khoảng 77 USD trong quý IV/2027 khi tồn kho thế giới tăng lại (<a href={TIN.eiaSteo} rel="noopener">EIA STEO</a>). Giá thực tế cuối tháng 11 đang thấp hơn mức EIA dự báo khoảng 10 USD. EIA cũng lưu ý dòng dầu từ Trung Đông vẫn dễ bị gián đoạn, nên giá ngắn hạn có thể dao động mạnh hơn dự báo.</li>
-          <li><strong>Với người mua:</strong> các nguồn trên chưa cho thấy giá dầu thủy lực sẽ giảm ngay trong tháng 12, vì dầu gốc nhóm I vẫn tăng và nhóm II mới giảm nhẹ. Nếu đã rõ lượng dầu dùng tới Tết, có thể <a href="#giu-gia">chốt giá và lấy hàng chia đợt</a>; chưa rõ thì <a href="#dat-bao-nhieu">tính theo nhu cầu của máy</a> thay vì mua trữ.</li>
+          <li><strong>Dầu thô Brent: 92,94 USD/thùng.</strong> Phiên 03/12, Brent giảm 2,39 USD (2,5%) vì tồn kho dầu Mỹ tăng và sản lượng Mỹ lập kỷ lục tuần thứ sáu liên tiếp. Các vụ tấn công tàu quanh eo Hormuz vẫn giữ giá khỏi giảm sâu (<a href={TIN.reuters0312} rel="noopener">Reuters, đăng lại trên New Straits Times</a>). Trước đó, cả tháng 11 Brent giảm khoảng 19% (<a href={TIN.energyNow0112} rel="noopener">EnergyNow, 01/12</a>).</li>
+          <li><strong>Dầu gốc: nhóm II giảm, nhóm I vẫn tăng.</strong> Báo cáo ngày 30/11 ghi dầu gốc nhóm II châu Á giảm 20 USD/tấn sau ba tuần dầu thô đi xuống; nhóm I lại tăng 20 USD/tấn vì nhà sản xuất Indonesia không chào hàng giao ngay tới cuối năm, còn hàng Thái Lan chủ yếu đã bán theo hợp đồng (<a href={TIN.lubes3011} rel="noopener">Lubes'N'Greases</a>). Sáng 04/12 chưa có báo cáo tuần mới.</li>
+          <li><strong>Tỷ giá:</strong> sáng 04/12, tỷ giá trung tâm giữ 25.700 đồng/USD. Vietcombank bán ra 26.470 đồng/USD, tăng 30 đồng (<a href={TIN.tyGia0412} rel="noopener">VOV</a>). USD tăng thì chi phí nhập dầu gốc và dầu thành phẩm tăng theo.</li>
+        </ul>
+        <h4>Dự báo giá dầu tháng 12: yếu tố kéo giảm và giữ giá</h4>
+        <ul>
+          <li><strong>Kéo giảm:</strong> Cơ quan Năng lượng Quốc tế (IEA) dự báo nguồn cung quý IV/2026 nhiều hơn nhu cầu khoảng 1,7 triệu thùng/ngày, do xuất khẩu từ vùng Vịnh phục hồi (<a href={TIN.ieaThang11} rel="noopener">báo cáo tháng 11 của IEA, theo Economy Middle East</a>).</li>
+          <li><strong>Giữ giá:</strong> Cơ quan Thông tin Năng lượng Mỹ (EIA), trong báo cáo ngày 10/11, dự báo Brent quanh 100 USD/thùng trong tháng 11 và 12, xuống dưới 90 USD trong quý II/2027 và khoảng 77 USD trong quý IV/2027. EIA lưu ý dòng dầu từ Trung Đông vẫn dễ bị gián đoạn nên giá ngắn hạn có thể dao động mạnh (<a href={TIN.eiaSteo} rel="noopener">EIA STEO</a>). Giá chốt 03/12 đang thấp hơn mức dự báo này khoảng 7 USD. EIA ra báo cáo mới ngày 08/12.</li>
+          <li><strong>OPEC+ chưa đổi mục tiêu:</strong> cuộc họp 29/11 hoãn quyết định sản lượng năm 2027, dự kiến tới ngày 06/06/2027 hoặc sớm hơn nếu thị trường cho phép (<a href={TIN.ogjOpec} rel="noopener">Oil &amp; Gas Journal, 30/11</a>).</li>
+          <li><strong>Với người mua:</strong> các nguồn trên chưa cho thấy giá dầu thủy lực sẽ giảm ngay trong tháng 12, vì dầu gốc nhóm I vẫn tăng, nhóm II mới giảm nhẹ và USD đang tăng. Nếu đã rõ lượng dầu dùng tới Tết, có thể <a href="#giu-gia">chốt giá và lấy hàng chia đợt</a>; chưa rõ thì <a href="#dat-bao-nhieu">tính theo nhu cầu của máy</a> thay vì mua trữ.</li>
         </ul>
         <div class="table-wrap">
           <table class="match">
@@ -1093,7 +1114,7 @@ const schemaData = [
                 <circle cx={p.x} cy={p.y} r="14" fill="transparent" />
                 <circle cx={p.x} cy={p.y} r="5" class={p.loai === 'chot' ? 'brent-chart__diem' : 'brent-chart__diem brent-chart__diem--mo'} />
                 {(i === 0 || i === diemBrent.length - 1) && <text x={p.x} y={p.y - 11} text-anchor="middle" class="brent-chart__gia">{fmtUsd(p.gia)}</text>}
-                <text x={p.x} y={BD.cao - 6} text-anchor="middle" class="brent-chart__ngay">{ngayNgan(p.ngay)}</text>
+                {(i === diemBrent.length - 1 || (i % 3 === 0 && i < diemBrent.length - 2)) && <text x={p.x} y={BD.cao - 6} text-anchor="middle" class="brent-chart__ngay">{ngayNgan(p.ngay)}</text>}
               </g>
             ))}
           </svg>
