@@ -558,7 +558,9 @@ const schemaData = [
     {/* 02/12/2026: bỏ NoiDungBai trên bản 8, trang chỉ còn 1 khối Article (không lặp articleBody khoảng 47 KB). */}
     <header class="price-hero">
       <h1>{title}</h1>
-      <p class="sapo"><strong>Giá dầu thủy lực</strong> mỗi mã một khác, tùy cấp độ nhớt, thương hiệu, quy cách phuy hay xô và số lượng đặt. Trang này gom các mã 68 và 46 tại kho HT VINA vào bảng giá sỉ, kèm máy nên dùng và tình trạng hàng, để nhà máy, xưởng ép nhựa, đội xe cơ giới và công trình tại Hải Phòng, Hải Dương, Hưng Yên dễ so sánh trước khi đặt.</p>
+      {/* 04/12/2026 (người dùng yêu cầu): theo cấu trúc sapo bản nháp báo giá mỡ (PR #206), không ghi số tiền để không trùng khối Tóm tắt. */}
+      <p class="sapo"><strong>Giá dầu thủy lực{thang ? ` tháng ${thang}` : ''} tại kho HT VINA thay đổi theo mã dầu, độ nhớt 68 hay 46, quy cách phuy hay xô</strong> ({vat}, giá chính thức được xác nhận bằng văn bản khi đặt hàng). Vì các hãng đóng phuy 200, 208 hoặc 209 lít và xô 18 hoặc 20 lít, nếu chỉ nhìn giá nguyên phuy hay nguyên xô thì rất dễ so nhầm.</p>
+      <p class="sapo">Bảng dưới đây quy đổi về đơn giá mỗi lít, ghi rõ máy nên dùng và tình trạng hàng của từng mã, giúp bạn chọn đúng dầu và tính đúng ngân sách ngay từ đầu.</p>
       <div class="doc-wrap">
       {/* Thu gọn còn dòng tóm tắt, vẫn giữ tên người viết, người duyệt và ngày. Toàn bộ khối luôn nằm trong HTML. */}
       <script is:inline>document.currentScript.parentElement.classList.add('co-thu-gon', 'is-thu-gon');</script>
