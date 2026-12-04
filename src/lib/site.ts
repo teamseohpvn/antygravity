@@ -43,6 +43,7 @@ export const BUSINESS = {
 export const MANG_XA_HOI = [
   { ten: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61597352784013', track: 'click_facebook', icon: 'facebook' },
   { ten: 'YouTube', href: 'https://www.youtube.com/@dauthuyluc68', track: 'click_youtube', icon: 'youtube' },
+  { ten: 'Pinterest', href: 'https://www.pinterest.com/daucongnghiephp', track: 'click_pinterest', icon: 'pinterest' },
   { ten: 'about.me', href: 'https://about.me/daucongnghiephp', track: 'click_aboutme', icon: 'aboutme' },
   { ten: 'Email', href: `mailto:${BUSINESS.email}`, track: 'click_email', icon: 'email' },
 ] as const;
