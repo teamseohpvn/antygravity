@@ -30,7 +30,7 @@ interface Props {
   anCap?: boolean;
   /** Slug các trang sản phẩm có nút "Xem & tải TDS" (mở hộp thoại trên trang thay cho link tải; trang gọi tự dựng hộp thoại). */
   xemNhanh?: Set<string>;
-  /** Có truyền thì thêm cột "Máy nên dùng" và bỏ cột nút Báo giá: lời gọi hỏi giá / đặt trước nằm gọn trong cột Tình trạng (cần khoCuaDong). */
+  /** Có truyền thì thêm cột "Máy nên dùng" và bỏ cột nút Báo giá: nút nhỏ nhạt Báo giá / Đặt trước nằm gọn trong cột Tình trạng (cần khoCuaDong). */
   congDung?: (r: DongGiaCongKhai) => string | undefined;
 }
 
@@ -116,7 +116,7 @@ const nutLoc = [
                   {hetHang?.(r)
                     ? <><span class="stock__off">Tạm hết hàng</span>{!congDung && <small>Hỏi ngày về hàng</small>}</>
                     : <><span class="stock__on">Có sẵn</span>{(!congDung || khoCuaDong(r).length > 0) && <small>{khoCuaDong(r).length ? `Kho ${khoCuaDong(r).join(', ')}` : 'Hỏi kho gần bạn'}</small>}</>}
-                  {congDung && <NutBaoGia sp={tenBaoGia(r)} danhMuc={category} class="hoi-gia">{hetHang?.(r) ? 'Đặt trước' : 'Hỏi giá'}<span class="sr-only"> {tenBaoGia(r)}</span></NutBaoGia>}
+                  {congDung && <NutBaoGia sp={tenBaoGia(r)} danhMuc={category} class="hoi-gia">{hetHang?.(r) ? 'Đặt trước' : 'Báo giá'}<span class="sr-only"> {tenBaoGia(r)}</span></NutBaoGia>}
                 </td>
               )}
               {!congDung && (
@@ -219,20 +219,20 @@ const nutLoc = [
     .price-table--gon .btn-row__them { display: none; }
   }
 
-  /* Bảng có cột Máy nên dùng: hỏi giá là link chữ trong cột Tình trạng, không còn nút cam từng dòng. */
+  /* Bảng có cột Máy nên dùng: Báo giá là nút nhỏ nhạt màu trong cột Tình trạng, không còn nút cam từng dòng. */
   .price-table--cd .cong-dung { min-width: 170px; font-size: 0.88rem; line-height: 1.4; }
   .price-table--cd { font-size: 0.9rem; }
   @media (min-width: 701px) {
     .price-table--cd th, .price-table--cd td { padding: 8px 10px; }
-    .price-table--cd td[data-label="Sản phẩm"] .tds-link { margin-left: 0; }
+    .price-table--cd td[data-label="Sản phẩm"] .tds-link { display: block; width: max-content; margin: 4px 0 0; }
   }
-  .price-table--cd .hoi-gia { display: block; min-height: 28px; padding: 2px 0; border: 0; background: none; color: var(--color-primary); font: inherit; font-size: 0.85rem; font-weight: 600; text-decoration: underline; white-space: nowrap; cursor: pointer; }
-  .price-table--cd .hoi-gia:hover { color: #c2410c; }
+  .price-table--cd .hoi-gia { display: block; width: max-content; margin-top: 5px; padding: 5px 16px; border: 1px solid #3573b1; border-radius: 999px; background: #3573b1; color: #fff; font: inherit; font-size: 0.9rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+  .price-table--cd .hoi-gia:hover { border-color: #285d94; background: #285d94; }
   @media (max-width: 700px) {
     .price-table--cd .cong-dung { grid-column: 1 / -1; grid-row: 5; min-width: 0; padding-top: 4px; }
     .price-table.price-table--gon.price-table--cd td.cong-dung::before { content: 'Máy nên dùng: '; color: var(--color-text-light); }
     .price-table--gon.price-table--cd td[data-label="Quy đổi"] { grid-column: 1 / -1; }
     .price-table--cd td.stock { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .price-table--cd .hoi-gia { min-height: 44px; padding: 0 4px; }
+    .price-table--cd .hoi-gia { min-height: 36px; margin: 0; padding: 0 12px; font-size: 0.85rem; }
   }
 </style>
