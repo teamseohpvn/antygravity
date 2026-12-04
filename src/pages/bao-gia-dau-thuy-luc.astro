@@ -18,7 +18,7 @@ import { bangGiaTuJson, giaSanPham } from '../lib/gia-json';
 import { timNhanSu, bylineLabel, personUrl, personRef, personSchema, displayName, credentialLine } from '../lib/nhan-su';
 import { traTieuChuan } from '../lib/tieu-chuan';
 import { tinhLuongDau, moTaMua, LIT_PHUY, LIT_XO } from '../lib/tinh-luong-dau';
-import { PROMO, promoConHan } from '../lib/promo';
+import { PROMO } from '../lib/promo';
 import { HIEU_LUC, CHUYEN_GIAO } from '../data/bao-gia-dau-thuy-luc';
 import DanhGiaGoogle from '../components/DanhGiaGoogle.astro';
 import { TAX_ID, DKKD, absUrl, LEGAL_SHORT, breadcrumbSchema, ORG_ID, BUSINESS, AREA_TEXT, KCN_NEAR, ADDRESS_TEXT, KHO_GIAO_HANG, LEGAL_NAME } from '../lib/site';
@@ -1134,7 +1134,6 @@ const schemaData = [
         <div id="cach-viet-bai"><dt>Người viết, duyệt</dt><dd><a href={personUrl(nguoiGia)}>{displayName(nguoiGia)}</a>, {nguoiGia.role.toLowerCase()}, lập giá. <a href={personUrl(nguoiDuyet)}>{displayName(nguoiDuyet)}</a>, giám đốc và người đại diện HT VINA, duyệt trước khi lên trang.</dd></div>
         <div><dt>Cách lập giá</dt><dd>Lấy từ giá bán tại kho; khoảng giá rộng hay hẹp tùy số lượng, quy cách và điểm giao. Rà soát toàn bộ mỗi tuần, sửa trong ngày khi có mã đổi giá.{cauHinh.ngay_ra_soat && <> Lần rà soát gần nhất: <time datetime={cauHinh.ngay_ra_soat}>{fmtNgay(cauHinh.ngay_ra_soat)}</time>.</>} Thông số lấy theo TDS mới nhất của hãng.</dd></div>
         <div><dt>Hiệu lực</dt><dd>Giá để tham khảo tại thời điểm cập nhật. Giá chính thức và tồn kho được xác nhận khi bạn gửi <a href={FORM} data-sp="Dầu thủy lực 68">yêu cầu báo giá</a>; đơn hàng chỉ có hiệu lực khi {LEGAL_SHORT} xác nhận bằng văn bản.</dd></div>
-        <div><dt>Chính sách</dt><dd><a href="/chinh-sach">Chính sách mua hàng</a> · <a href="/chinh-sach-giao-hang">giao hàng</a> · <a href="/chinh-sach-thanh-toan">thanh toán</a> · <a href="/quy-trinh-bien-tap">quy trình biên soạn</a>{promoConHan() && <> · <a href={PROMO.path}>ưu đãi theo số lượng {PROMO.label}</a></>}</dd></div>
       </dl>
     </section>
 
