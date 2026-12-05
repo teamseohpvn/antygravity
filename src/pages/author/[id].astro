@@ -58,7 +58,7 @@ const schemaData = [
 <Layout
   title={`${name}, ${p.role}`}
   seoTitle={`${name} – ${p.role} | ${SITE_NAME}`}
-  description={(p.metaDescription ?? `${name}, ${p.degree}, ${p.affiliation}. ${p.role} của ${LEGAL_SHORT}.`).slice(0, 160)}
+  description={(p.metaDescription ?? `${name}, ${p.degree}, ${p.affiliation}. ${p.role} của ${SITE_NAME} (${LEGAL_SHORT}).`).slice(0, 160)}
   image={p.photo}
   noindex={!p.congKhai}
   {schemaData}
@@ -67,10 +67,10 @@ const schemaData = [
     <Breadcrumbs items={crumbs} />
     <article class="author-card">
       <header class="author-head">
-        {p.photo && <img src={p.photo} alt={`${p.name}, ${p.role} ${LEGAL_SHORT}`} width="160" height="160" loading="eager" />}
+        {p.photo && <img src={p.photo} alt={`${p.name}, ${p.role} ${SITE_NAME} (${LEGAL_SHORT})`} width="160" height="160" loading="eager" />}
         <div>
           <h1>{name}</h1>
-          <p class="role">{p.role}, {LEGAL_SHORT}{p.chucDanhChuyenMon && <><br />{p.chucDanhChuyenMon}</>}</p>
+          <p class="role">{p.role}, {SITE_NAME} ({LEGAL_SHORT}){p.chucDanhChuyenMon && <><br />{p.chucDanhChuyenMon}</>}</p>
           <ul class="facts">
             {p.degree && <li><strong>Học vị, trình độ:</strong> {p.degree}</li>}
             {p.affiliation && <li><strong>Nơi công tác chuyên môn:</strong> {p.affiliation}</li>}

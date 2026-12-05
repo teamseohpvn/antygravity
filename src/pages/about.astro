@@ -25,7 +25,7 @@ const schemaData = [
   {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
-    name: `Giới thiệu ${LEGAL_SHORT} – ${SITE_NAME}`,
+    name: `Giới thiệu ${SITE_NAME} (${LEGAL_SHORT})`,
     url: absUrl('/about'),
     inLanguage: 'vi-VN',
     dateModified: UPDATED,
@@ -40,8 +40,8 @@ const initials = (name: string) => name.split(' ').slice(-2).map((w) => w[0]).jo
 
 <Layout
   title="Giới Thiệu"
-  seoTitle="Giới Thiệu HT VINA – Dầu Công Nghiệp Hải Phòng (Hải Dương cũ)"
-  description="HT VINA cung cấp dầu thủy lực, dầu bánh răng, dầu máy nén khí, mỡ bôi trơn công nghiệp cho nhà máy. Kho tại TP Hải Phòng (Hải Dương cũ), có CO/CQ, VAT, TDS."
+  seoTitle="Giới Thiệu Dầu Công Nghiệp HP (HT VINA) – Kho Hải Phòng (Hải Dương cũ)"
+  description="Dầu Công Nghiệp HP (HT VINA) cung cấp dầu thủy lực, dầu bánh răng, dầu máy nén khí, mỡ bôi trơn công nghiệp cho nhà máy. Kho tại TP Hải Phòng (Hải Dương cũ), có CO/CQ, VAT, TDS."
   image="/images/og-kho-ht-vina.jpg"
   {schemaData}
 >
@@ -49,7 +49,7 @@ const initials = (name: string) => name.split(' ').slice(-2).map((w) => w[0]).jo
     <Breadcrumbs items={crumbs} />
 
     <article class="about-card">
-      <h1>Giới thiệu {LEGAL_SHORT}: dầu nhớt công nghiệp cho nhà máy tại {AREA_TEXT}</h1>
+      <h1>Giới thiệu {SITE_NAME} ({LEGAL_SHORT}): dầu nhớt công nghiệp cho nhà máy tại {AREA_TEXT}</h1>
 
       <p class="lead">
         <strong>{SITE_NAME}</strong> là thương hiệu của <strong>{LEGAL_NAME}</strong>. Chúng tôi cung cấp dầu nhớt và mỡ bôi trơn

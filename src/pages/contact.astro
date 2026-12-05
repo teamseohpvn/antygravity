@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import QuoteCta from '../components/QuoteCta.astro';
 import BanDoKho from '../components/BanDoKho.astro';
-import { BUSINESS, ADDRESS_FULL, KHO_GIAO_HANG, AREA_TEXT, LEGAL_NAME, TAX_ID, KCN_NEAR, KCN_FAR, breadcrumbSchema, absUrl, ORG_ID, GIO_LAM_VIEC } from '../lib/site';
+import { BUSINESS, ADDRESS_FULL, KHO_GIAO_HANG, AREA_TEXT, LEGAL_NAME, TAX_ID, KCN_NEAR, KCN_FAR, breadcrumbSchema, absUrl, ORG_ID, GIO_LAM_VIEC, SITE_NAME } from '../lib/site';
 
 const crumbs = [
   { name: 'Trang chủ', href: '/' },
@@ -31,7 +31,7 @@ const crumbs = [
   <div class="container contact-page">
     <Breadcrumbs items={crumbs} />
     <div class="contact-card">
-      <h1>Liên hệ</h1>
+      <h1>Liên hệ {SITE_NAME}</h1>
       <dl>
         <dt>Doanh nghiệp</dt>
         <dd>{LEGAL_NAME}<br />Mã số thuế: {TAX_ID}</dd>
