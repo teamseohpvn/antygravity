@@ -61,7 +61,7 @@ const initials = (name: string) => name.split(' ').slice(-2).map((w) => w[0]).jo
 
       <ThongTinDoanhNghiep />
 
-      <h2>Chúng tôi cung cấp những gì</h2>
+      <h2>{SITE_NAME} cung cấp những gì</h2>
       <p>
         Danh mục tập trung vào dầu và mỡ dùng trong sản xuất công nghiệp. Mỗi nhóm có trang riêng với bảng chọn cấp độ nhớt,
         tiêu chuẩn và sản phẩm tương đương giữa các hãng.
@@ -84,9 +84,9 @@ const initials = (name: string) => name.split(' ').slice(-2).map((w) => w[0]).jo
         và <strong>xô 16–18kg</strong> cho mỡ. Quy cách cụ thể của từng mã hàng được ghi trong báo giá.
       </p>
 
-      <h2>Các hãng dầu có tại kho</h2>
+      <h2>Các hãng dầu có tại kho {SITE_NAME}</h2>
       <p>
-        Chúng tôi bán nhiều hãng, không phải đại lý độc quyền của một hãng nào. Hàng đang có tại kho gồm:
+        {SITE_NAME} bán nhiều hãng, không phải đại lý độc quyền của một hãng nào. Hàng đang có tại kho gồm:
       </p>
       <ul class="brand-list">
         {BRANDS.map((b) => <li>{b}</li>)}
@@ -96,7 +96,7 @@ const initials = (name: string) => name.split(' ').slice(-2).map((w) => w[0]).jo
         ứng yêu cầu của nhà sản xuất thiết bị và điều kiện vận hành thực tế: nhiệt độ, tải, tốc độ, môi trường bụi hay ẩm.
       </p>
 
-      <h2>Cách chúng tôi tư vấn chọn dầu</h2>
+      <h2>Cách {SITE_NAME} tư vấn chọn dầu</h2>
       <ol class="steps">
         <li>
           <strong>Đọc yêu cầu của máy.</strong> Cấp độ nhớt, tiêu chuẩn và phê duyệt ghi trong tài liệu hướng dẫn hoặc trên
@@ -120,9 +120,9 @@ const initials = (name: string) => name.split(' ').slice(-2).map((w) => w[0]).jo
         dẫn tại mục <a href="/ho-tro-ky-thuat">hỗ trợ kỹ thuật</a>.
       </p>
 
-      <h2 id="doi-ngu">Đội ngũ</h2>
+      <h2 id="doi-ngu">Đội ngũ {SITE_NAME}</h2>
       <p>
-        Nội dung kỹ thuật trên website, gồm thông số, khuyến cáo sử dụng và hướng dẫn kiểm tra dầu, do cố vấn kỹ thuật sản phẩm
+        Đội ngũ của {SITE_NAME} gồm người sáng lập, bộ phận bán hàng, tư vấn chất lượng, kho vận, marketing và cố vấn kỹ thuật bên ngoài. Nội dung kỹ thuật trên website, gồm thông số, khuyến cáo sử dụng và hướng dẫn kiểm tra dầu, do cố vấn kỹ thuật sản phẩm
         kiểm duyệt trước khi đăng (xem <a href="/quy-trinh-bien-tap">quy trình biên soạn</a>).
       </p>
       {/* data-nosnippet: không lấy thông tin nhân sự làm đoạn trích trên kết quả tìm kiếm; trang vẫn index bình thường. */}
@@ -130,7 +130,7 @@ const initials = (name: string) => name.split(' ').slice(-2).map((w) => w[0]).jo
         {NHAN_SU.map((p) => (
           <section class="member" id={p.id}>
             {p.photo
-              ? <img src={p.photo} alt={`${p.name}, ${p.role} ${LEGAL_SHORT}`} width="96" height="96" loading="lazy" />
+              ? <img src={p.photo} alt={`${p.name}, ${p.role} ${SITE_NAME} (${LEGAL_SHORT})`} width="96" height="96" loading="lazy" />
               : <span class="avatar" aria-hidden="true">{initials(p.name)}</span>}
             <div>
               <h3>{p.name}</h3>
@@ -157,9 +157,9 @@ const initials = (name: string) => name.split(' ').slice(-2).map((w) => w[0]).jo
         <li><strong>SDS (Safety Data Sheet):</strong> phiếu an toàn hóa chất, dùng cho hồ sơ an toàn và kho bãi.</li>
       </ul>
 
-      <h2>Kho hàng và khu vực giao hàng</h2>
+      <h2>Kho hàng {SITE_NAME} và khu vực giao hàng</h2>
       <p>
-        Kho của chúng tôi đặt tại {ADDRESS_FULL}. Theo Nghị quyết 202/2025/QH15 của Quốc hội, tỉnh Hải Dương và TP Hải Phòng
+        Kho chính của {SITE_NAME} đặt tại {ADDRESS_FULL}. Theo Nghị quyết 202/2025/QH15 của Quốc hội, tỉnh Hải Dương và TP Hải Phòng
         hợp nhất thành TP Hải Phòng từ ngày 01/07/2025. Vì vậy, địa chỉ kho hiện ghi là TP Hải Phòng, dù vị trí vẫn ở khu vực
         TP Hải Dương cũ.
       </p>
@@ -170,14 +170,14 @@ const initials = (name: string) => name.split(' ').slice(-2).map((w) => w[0]).jo
       </p>
       <BanDoKho />
 
-      <h2>Chúng tôi phục vụ ai</h2>
+      <h2>{SITE_NAME} phục vụ ai</h2>
       <ul>
         <li><strong>Kỹ sư, tổ trưởng bảo trì:</strong> cần đúng loại dầu theo yêu cầu thiết bị, có TDS để đối chiếu.</li>
         <li><strong>Nhân viên mua hàng:</strong> cần báo giá rõ quy cách, hóa đơn VAT và hồ sơ CO/CQ cho từng lô.</li>
         <li><strong>Chủ xưởng cơ khí, đội máy công trình:</strong> cần tư vấn nhanh qua Zalo và mua số lượng vừa phải.</li>
       </ul>
 
-      <h2>Liên hệ và nhận báo giá</h2>
+      <h2>Liên hệ {SITE_NAME} và nhận báo giá</h2>
       <p>
         Gửi danh sách sản phẩm, quy cách và số lượng cần mua qua <a href="/bao-gia">form báo giá</a>, hoặc gọi, nhắn Zalo
         {' '}{BUSINESS.phoneDisplay}. Thông tin chi tiết xem tại trang <a href="/contact">liên hệ</a>.
