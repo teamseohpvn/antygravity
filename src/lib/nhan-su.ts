@@ -118,9 +118,9 @@ export const NHAN_SU: NhanSu[] = [
     desc: 'Người sáng lập, điều hành Công ty Cổ phần Thương mại Dịch vụ HT VINA. Kỹ sư Công nghệ ô tô, phụ trách dầu làm mát và bôi trơn tại nhà máy chế tạo thiết bị làm mát ở Taiwan từ 2009 trước khi thành lập HT VINA; duyệt nội dung kỹ thuật mảng mỡ bôi trơn.',
     metaDescription: 'Vũ Minh Toàn, Giám đốc HT VINA, kỹ sư Công nghệ ô tô; từ 2009 phụ trách dầu làm mát, bôi trơn tại nhà máy thiết bị làm mát ở Taiwan; duyệt nội dung mỡ bôi trơn.',
     bio: [
-      'Vũ Minh Toàn là người sáng lập và Giám đốc Công ty Cổ phần Thương mại Dịch vụ HT VINA. Anh học Khoa Cơ khí Ô tô, Trường Đại học Công nghiệp Hà Nội từ năm 2005 và tốt nghiệp kỹ sư Công nghệ ô tô năm 2009.',
+      'Vũ Minh Toàn là người sáng lập và Giám đốc Công ty Cổ phần Thương mại Dịch vụ HT VINA, đơn vị đứng sau thương hiệu Dầu Công Nghiệp HP. Anh học Khoa Cơ khí Ô tô, Trường Đại học Công nghiệp Hà Nội từ năm 2005 và tốt nghiệp kỹ sư Công nghệ ô tô năm 2009.',
       'Từ năm 2009 đến năm 2015, anh Toàn làm việc tại nhà máy 玉鼎電機實業有限公司 (Dali District, Taichung, Taiwan), đơn vị sản xuất, chế tạo thiết bị làm mát và điều nhiệt. Tại đây anh phụ trách mảng dầu làm mát và dầu mỡ bôi trơn của nhà máy. Kinh nghiệm về bôi trơn của anh vì vậy có từ trước khi thành lập HT VINA.',
-      'Năm 2015, anh Toàn thành lập HT VINA. Từ đó đến nay anh làm việc trực tiếp với các nhà máy cơ khí, xi măng, khai khoáng, ép nhựa, dệt may ở miền Bắc về chọn và dùng dầu, mỡ bôi trơn. Tính từ năm 2009, anh có hơn 17 năm làm việc với dầu làm mát và dầu mỡ bôi trơn công nghiệp.',
+      'Năm 2015, anh Toàn thành lập HT VINA, nay bán hàng dưới thương hiệu Dầu Công Nghiệp HP. Từ đó đến nay anh làm việc trực tiếp với các nhà máy cơ khí, xi măng, khai khoáng, ép nhựa, dệt may ở miền Bắc về chọn và dùng dầu, mỡ bôi trơn. Tính từ năm 2009, anh có hơn 17 năm làm việc với dầu làm mát và dầu mỡ bôi trơn công nghiệp.',
       'Trên website, anh Toàn là người kiểm duyệt kỹ thuật các trang về mỡ bôi trơn và các trang liệt kê ở cuối hồ sơ này.',
     ],
     thucTe: [
@@ -192,7 +192,7 @@ export const NHAN_SU: NhanSu[] = [
     desc: 'Phụ trách quản lý bán hàng, hóa đơn và các thủ tục liên quan.',
     metaDescription: 'Nguyễn Thị Hồng, Quản lý bán hàng HT VINA. Lập giá dầu nhớt, mỡ bôi trơn tại kho; phụ trách báo giá, hóa đơn và chứng từ bán hàng.',
     bio: [
-      'Nguyễn Thị Hồng là Quản lý bán hàng của Công ty Cổ phần Thương mại Dịch vụ HT VINA, phụ trách quản lý bán hàng, hóa đơn và các thủ tục liên quan.',
+      'Nguyễn Thị Hồng là Quản lý bán hàng của Công ty Cổ phần Thương mại Dịch vụ HT VINA (thương hiệu Dầu Công Nghiệp HP), phụ trách quản lý bán hàng, hóa đơn và các thủ tục liên quan.',
       'Với các trang báo giá, Nguyễn Thị Hồng lập giá từ giá bán tại kho, rồi chuyển Giám đốc Vũ Minh Toàn duyệt trước khi đăng.',
       'Trên website, Nguyễn Thị Hồng đứng tên người viết hoặc người lập giá các trang liệt kê ở cuối hồ sơ này.',
     ],
