@@ -25,21 +25,29 @@ citations:
   - "https://www.icis.com/explore/resources/global-base-oils-outlook-content/"
   - "https://www.baseoilnews.com/asia/vietnam/vietnam-base-oil-imports-market-share-2023"
   - "https://aioil.vn/tai-lieu/msds-aio-hm-46-hm-68.pdf"
+  - "https://aioil.vn/tai-lieu/tds-aio-hm-46-hm-68.pdf"
+  - "https://www.lubesngreases.com/magazine/29_11/u-s-base-oil-production-falters/"
+  - "https://www.lube-media.com/wp-content/uploads/DE01-Base-oil-report-WEB-ONLY-Article-Jan26b.pdf"
+  - "https://www.spglobal.com/energy/en/news-research/latest-news/refined-products/122925-commodities-2026-asia-europe-ramp-up-base-oil-capacity-us-market-cautious"
+  - "https://lubricantexpo.com/eu/wp-content/uploads/sites/3/2025/09/1545_1_Milind_Phadke_09.09_FINAL.pdf"
+  - "https://cdn.haiphong.gov.vn/gov-hpg/1/steeringdocument/2026/10/giay-phep-moi-truong-cong-ty-tnhh-thuong-mai-dich-vu-toan-thang-639280828666843340.pdf"
+  - "https://plc.petrolimex.com.vn/linh-vuc-kinh-doanh/dau-mo-nhon-petrolimex/dau-cong-nghiep.html"
+  - "https://hoadauvhp.com/spinaxawsuper-nid14.html"
 date: "2026-12-05"
 updated: "2026-12-05"
 image: "/images/blog/dau-thuy-luc-la-gi-og.webp"
-image_alt: "Biểu đồ công suất dầu gốc thế giới theo nhóm API từ 2005 đến 2025, nhóm II vượt nhóm I, Việt Nam chưa có nhà máy dầu gốc"
+image_alt: "Biểu đồ công suất dầu gốc thế giới theo nhóm API từ 2005 đến 2025, nhóm II vượt nhóm I"
 tags: ["dầu thủy lực", "dầu gốc", "thành phần dầu", "an toàn hóa chất", "dầu thủy lực Việt Nam"]
 ---
 
 Mở nắp một phuy dầu thủy lực 200 lít, gần như toàn bộ chất lỏng bên trong là **dầu gốc**, phần còn lại chỉ khoảng một phần trăm là gói phụ gia. Hiểu được hai thứ này là hiểu được dầu thủy lực tốt hay kém ở đâu, có độc không, và vì sao một thùng dầu pha chế tại Việt Nam vẫn phụ thuộc vào nhà máy lọc dầu ở Hàn Quốc hay Singapore.
 
-**Trả lời nhanh:** dầu thủy lực là chất lỏng dùng để **truyền lực và chuyển động** trong hệ thủy lực kín (bơm đẩy dầu tới xi lanh, mô tơ), đồng thời bôi trơn, làm mát và chống gỉ cho các chi tiết bên trong. Loại phổ biến nhất được làm từ **dầu gốc khoáng** chưng cất và tinh chế từ dầu thô, pha thêm phụ gia chống mài mòn, chống ô xy hóa, chống gỉ, chống tạo bọt. Dầu thủy lực khoáng loại tinh chế cao **không được xếp vào nhóm gây ung thư** và ít độc khi tiếp xúc thông thường, nhưng nguy hiểm khi bị dầu áp cao phun xuyên da, khi nuốt phải, và là chất thải nguy hại nếu đổ ra đất, nước. Việt Nam đã pha chế được dầu thủy lực mang thương hiệu trong nước (PVOIL, VHP, Quốc Trung, AIO…), nhưng **chưa có nhà máy sản xuất dầu gốc**, nên toàn bộ dầu gốc và phụ gia đều nhập khẩu.
+**Trả lời nhanh:** dầu thủy lực là chất lỏng dùng để **truyền lực và chuyển động** trong hệ thủy lực kín (bơm đẩy dầu tới xi lanh, mô tơ), đồng thời bôi trơn, làm mát và chống gỉ cho các chi tiết bên trong. Loại phổ biến nhất được làm từ **dầu gốc khoáng** chưng cất và tinh chế từ dầu thô, pha thêm phụ gia chống mài mòn, chống ô xy hóa, chống gỉ, chống tạo bọt. Dầu thủy lực khoáng loại tinh chế cao **không được xếp vào nhóm gây ung thư** và ít độc khi tiếp xúc thông thường, nhưng nguy hiểm khi bị dầu áp cao phun xuyên da, khi nuốt phải, và là chất thải nguy hại nếu đổ ra đất, nước. Việt Nam đã pha chế được dầu thủy lực mang thương hiệu trong nước (PLC, PVOIL, VHP, Quốc Trung, AIO…), nhưng các nhà máy lọc hóa dầu trong nước **chưa có phân xưởng sản xuất dầu gốc**, nên gần như toàn bộ dầu gốc và phụ gia đều phải nhập khẩu.
 
 > **Tóm tắt**
 > - Theo phiếu an toàn hóa chất của AIO HM 46/68, dầu gốc chiếm 98,9–99,3% khối lượng, phụ gia 0,7–1,1%. Chúng tôi tính ra: trong một phuy 200 lít có khoảng **198 lít là dầu gốc nhập khẩu**.
 > - Dầu gốc chia 5 nhóm theo API 1509: nhóm I tinh chế bằng dung môi, nhóm II và III xử lý bằng hydro, nhóm IV là PAO tổng hợp, nhóm V là các loại còn lại.
-> - IARC xếp dầu khoáng **chưa xử lý hoặc xử lý nhẹ** vào nhóm 1 (gây ung thư cho người); dầu khoáng **tinh chế cao** thì không xếp được vào nhóm gây ung thư. Dầu thủy lực khoáng ngày nay dùng loại tinh chế cao.
+> - IARC xếp dầu khoáng **chưa xử lý hoặc xử lý nhẹ** vào nhóm 1 (gây ung thư cho người); dầu khoáng **tinh chế cao** thì không xếp được vào nhóm gây ung thư. Muốn biết một mã dầu dùng gốc tinh chế cao hay không, xem mục 3 và mục 11 trong SDS của hãng.
 > - Năm 2025, thế giới có khoảng **65,1 triệu tấn/năm** công suất dầu gốc; nhóm II chiếm khoảng 43%. Ở châu Á, Trung Quốc làm ra 41% sản lượng dầu gốc, Hàn Quốc 19%, Singapore 10%, Ấn Độ 6%.
 > - Việt Nam nhập hơn 243.000 tấn dầu gốc năm 2023; tháng 9/2023, hơn 90% lượng nhập đến từ Hàn Quốc và Singapore.
 
@@ -49,7 +57,7 @@ Mở nắp một phuy dầu thủy lực 200 lít, gần như toàn bộ chất 
 
 Dầu thủy lực (còn gọi là nhớt thủy lực, chất lỏng thủy lực) là chất lỏng nằm trong mạch kín gồm thùng dầu, bơm, van, đường ống, xi lanh hoặc mô tơ thủy lực. Bơm đẩy dầu đi, tải cản lại tạo ra áp suất, và áp suất ấy đẩy pít-tông xi lanh nâng gầu máy xúc, ép khuôn máy ép nhựa hay kéo bàn máy dập. Vì chất lỏng gần như không nén được, lực đặt ở đầu bơm truyền gần như nguyên vẹn tới đầu xi lanh.
 
-Ngoài việc truyền lực, dầu còn phải làm thêm mấy việc mà nước không làm được: tạo màng bôi trơn giữa bánh răng, cánh gạt, pít-tông với vỏ bơm; mang nhiệt từ bơm, van về thùng để tản đi; giữ cho chi tiết thép không bị gỉ; và tách nước, tách bọt khí để máy chạy êm. Đó là lý do dầu thủy lực cho máy ép, máy xúc luôn là dầu có phụ gia, không phải dầu khoáng trơn.
+Ngoài việc truyền lực, dầu còn phải làm thêm mấy việc mà nước không làm được: tạo màng bôi trơn giữa bánh răng, cánh gạt, pít-tông với vỏ bơm; mang nhiệt từ bơm, van về thùng để tản đi; giữ cho chi tiết thép không bị gỉ; và tách nước, tách bọt khí để máy chạy êm. Đó là lý do dầu thủy lực cho máy ép, máy xúc gần như luôn là dầu có phụ gia, không phải dầu khoáng trơn.
 
 Theo ATSDR (Cơ quan đăng ký chất độc và bệnh tật Hoa Kỳ), bất kỳ chất lỏng nào dùng để truyền áp suất trong hệ kín đều là chất lỏng thủy lực, và về hóa học có thể chia làm bảy họ: este phốt phát, nhũ tương dầu trong nước và nước trong dầu, polyalphaolefin, hydrocarbon halogen hóa, polyglycol, este silicat, silicone. Trong thực tế xưởng ở Việt Nam, gần như mọi máy dùng **dầu thủy lực gốc khoáng** loại chống mài mòn HM (DIN gọi là HLP); các loại khó cháy, phân hủy sinh học chỉ gặp ở mỏ hầm lò, xưởng đúc hay công trình sát nguồn nước. Cách phân loại HM, HV, HG, HS theo ISO 6743-4 có ở bài [phân biệt dầu thủy lực HM, HV, HG, HS](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs).
 
@@ -73,13 +81,15 @@ Dầu thủy lực khoáng đi qua hai chặng: nhà máy lọc dầu làm ra **
 
 Với dầu thủy lực, điều đáng nhớ là: **cùng cấp ISO VG 68, dầu pha từ gốc nhóm II thường bền ô xy hóa hơn dầu pha từ gốc nhóm I**, vì gốc nhóm II ít lưu huỳnh và ít hợp chất thơm, là những chỗ dễ bị ô xy hóa thành cặn. Dầu gốc nhóm II trong suốt nên dầu thành phẩm hay có màu nhạt, nhiều hãng còn pha thêm chất màu. Vì thế màu dầu không phải cách chắc chắn để nhận ra nhóm dầu gốc; cách chắc chắn là đọc TDS hoặc phiếu an toàn hóa chất của hãng. Ảnh hưởng của dầu gốc lên độ nhớt theo nhiệt độ có ở bài [chỉ số độ nhớt VI của dầu thủy lực](/ho-tro-ky-thuat/chi-so-do-nhot-vi-dau-thuy-luc).
 
+Dầu gốc còn là nguyên liệu chính của nhiều loại dầu mỡ khác: cũng từ các phân đoạn dầu gốc ấy, nhà máy pha chế làm ra [dầu bánh răng](/dau-banh-rang), [dầu máy nén khí](/dau-may-nen-khi), [dầu động cơ diesel](/dau-dong-co-diesel), [dầu truyền nhiệt](/dau-truyen-nhiet); còn [mỡ bôi trơn công nghiệp](/mo-boi-tron-cong-nghiep) là dầu gốc được làm đặc bằng xà phòng lithium, canxi hoặc chất làm đặc khác. Vì thế khi giá dầu gốc lên xuống, giá của cả nhóm hàng này đi cùng chiều, có thể thấy rõ trên [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc) và [bảng giá mỡ bôi trơn](/bao-gia-mo-boi-tron).
+
 ## Thành phần dầu thủy lực: khoảng 99% dầu gốc, 1% phụ gia {#thanh-phan}
 
 Một mẫu dầu thủy lực chống mài mòn HM thông dụng gồm hai phần: dầu gốc khoáng chiếm phần lớn khối lượng, và gói phụ gia chiếm phần nhỏ. Lấy ví dụ AIO HM 46/68: phiếu an toàn hóa chất (SDS) phiên bản 3.0 ngày 26/10/2026 ghi dầu gốc paraffin hydro hóa (số CAS 8042-47-5) chiếm **98,9–99,3%**, phụ gia **0,7–1,1%** khối lượng.
 
 <small style="color:#64748b">Nguồn: [SDS AIO HM 46 / HM 68, mục 3](https://aioil.vn/tai-lieu/msds-aio-hm-46-hm-68.pdf), HT VINA công bố 26/10/2026.</small>
 
-**Con số chúng tôi tự tính:** một phuy 200 lít AIO HM 68 có khoảng 200 × 98,9% ≈ **198 lít dầu gốc** (tính theo mức thấp của khoảng ghi trong SDS, coi tỷ trọng dầu gốc và phụ gia gần bằng nhau). Toàn bộ lượng dầu gốc và phụ gia này đều nhập khẩu, vì Việt Nam chưa có nhà máy làm ra chúng (xem [mục Việt Nam](#viet-nam)). Tỷ lệ cụ thể khác nhau theo từng hãng và từng mã, nhưng các dầu thủy lực HM có kẽm thường cùng một khung như vậy: gốc là chính, phụ gia là phần nhỏ nhưng quyết định dầu đạt tiêu chuẩn nào.
+**Con số chúng tôi tự tính:** một phuy 200 lít AIO HM 68 có khoảng 200 × 98,9% ≈ **198 lít dầu gốc** (tính theo mức thấp của khoảng ghi trong SDS, coi tỷ trọng dầu gốc và phụ gia gần bằng nhau). Lượng dầu gốc và phụ gia này gần như toàn bộ là hàng nhập khẩu, vì các nhà máy lọc hóa dầu Việt Nam chưa có phân xưởng làm ra chúng (xem [mục Việt Nam](#viet-nam)). Tỷ lệ cụ thể khác nhau theo từng hãng và từng mã, nhưng các dầu thủy lực HM có kẽm thường cùng một khung như vậy: gốc là chính, phụ gia là phần nhỏ nhưng quyết định dầu đạt tiêu chuẩn nào.
 
 Các phụ gia thường có trong dầu thủy lực chống mài mòn và việc chúng làm trong máy:
 
@@ -87,9 +97,9 @@ Các phụ gia thường có trong dầu thủy lực chống mài mòn và vi�
 |---|---|---|
 | Chống mài mòn (thường là kẽm dialkyl dithiophosphat, ZDDP; hoặc loại không kẽm) | Tạo lớp màng bảo vệ trên mặt thép khi màng dầu bị ép mỏng ở bơm cánh gạt, bơm pít-tông | Là khác biệt chính giữa dầu HM và dầu HL; xem bài [dầu thủy lực có kẽm và không kẽm](/ho-tro-ky-thuat/dau-thuy-luc-khong-kem-ashless-zddp) |
 | Chống ô xy hóa | Làm chậm quá trình dầu bị ô xy hóa thành axit, cặn, vecni khi dầu nóng | Dầu càng nóng, phụ gia này càng mau cạn |
-| Chống gỉ, chống ăn mòn | Bảo vệ thép và đồng khi trong dầu có hơi nước | Kiểm bằng phép thử ASTM D665 (gỉ), ASTM D130 (ăn mòn đồng) |
-| Chống tạo bọt | Làm bọt khí vỡ nhanh trên mặt thùng dầu | Kiểm bằng ASTM D892 |
-| Hạ điểm đông đặc | Giữ dầu chảy được khi trời lạnh | Ít quan trọng ở miền Bắc Việt Nam |
+| Chống gỉ, chống ăn mòn | Bảo vệ thép và đồng khi trong dầu có hơi nước | Kiểm tra bằng phép thử ASTM D665 (gỉ), ASTM D130 (ăn mòn đồng) |
+| Chống tạo bọt | Làm bọt khí vỡ nhanh trên mặt thùng dầu | Kiểm tra bằng ASTM D892 |
+| Hạ điểm đông đặc | Giữ dầu chảy được khi trời lạnh | Ít quan trọng ở Việt Nam, trừ máy làm việc ngoài trời ở vùng núi phía Bắc mùa đông |
 | Tăng chỉ số độ nhớt (chỉ có ở dầu HV) | Giữ độ nhớt ít thay đổi khi nhiệt độ thay đổi nhiều | Dùng cho máy ngoài trời, vùng lạnh |
 
 <small style="color:#64748b">Nguồn: chức năng phụ gia và phương pháp thử ASTM theo TDS các hãng, ví dụ [TDS AIO HM 46/68](https://aioil.vn/tai-lieu/tds-aio-hm-46-hm-68.pdf) và [ENEOS Super Hyrando](https://www.eneos.com.vn/en/product/super-hyrando/); ATSDR ghi nhận phụ gia este phốt phát hữu cơ được dùng làm chống mài mòn trong dầu thủy lực khoáng ([NCBI Bookshelf, chương 2](https://www.ncbi.nlm.nih.gov/books/NBK595479/)).</small>
@@ -118,13 +128,13 @@ Dầu thủy lực khoáng **phân hủy chậm và là chất gây ô nhiễm**
 
 <small style="color:#64748b">Nguồn: CDC/ATSDR, [ToxFAQs: Hydraulic Fluids](https://wwwn.cdc.gov/tsp/ToxFAQs/ToxFAQsDetails.aspx?faqid=756&toxid=141), mục "What happens to hydraulic fluids when they enter the environment?".</small>
 
-Về khả năng phân hủy sinh học, dầu được coi là "phân hủy sinh học nhanh" khi ít nhất 60% lượng carbon chuyển thành CO₂ trong 28 ngày theo phép thử OECD 301B hoặc ASTM D5864. Dầu gốc khoáng thường chỉ đạt **dưới 40%** trong phép thử này, nên chỉ được xếp vào loại "phân hủy sinh học vốn có" (inherently biodegradable), vẫn là chất ô nhiễm và vẫn phải thu gom, xử lý khi rò ra môi trường. Những nơi máy làm việc sát sông, biển, hồ chứa (cảng, đập thủy điện, tàu nạo vét) mới cần tới dầu thủy lực phân hủy sinh học gốc este tổng hợp hoặc dầu thực vật (ISO 6743-4 gọi là HETG, HEES, HEPG, HEPR).
+Về khả năng phân hủy sinh học, dầu được coi là "phân hủy sinh học nhanh" khi ít nhất 60% lượng carbon chuyển thành CO₂ trong 28 ngày theo phép thử OECD 301B hoặc ASTM D5864. Dầu gốc khoáng thường chỉ đạt **dưới 40%** trong phép thử này, nên không đạt mức "phân hủy sinh học nhanh"; STLE xếp dầu gốc khoáng vào nhóm "phân hủy sinh học vốn có" (inherently biodegradable), tức vẫn là chất ô nhiễm và vẫn phải thu gom, xử lý khi rò ra môi trường. Những nơi máy làm việc sát sông, biển, hồ chứa (cảng, đập thủy điện, tàu nạo vét) mới cần tới dầu thủy lực phân hủy sinh học gốc este tổng hợp hoặc dầu thực vật (ISO 6743-4 gọi là HETG, HEES, HEPG, HEPR).
 
 <small style="color:#64748b">Nguồn: STLE, [Biodegradable lubricants: Working definitions, review of key applications and prospects for growth](https://www.stle.org/files/TLTArchives/2020/12_December/Feature.aspx), *Tribology & Lubrication Technology*, 12/2020.</small>
 
 Ở Việt Nam, dầu thủy lực đã qua sử dụng thuộc **danh mục chất thải nguy hại**, nhóm mã 17 01 (dầu thủy lực thải, gồm các mã 17 01 05, 17 01 06, 17 01 07). Nhà máy phải chứa dầu thải trong thùng kín có nhãn, thuê đơn vị có giấy phép xử lý chất thải nguy hại thu gom, không đổ xuống cống, không bán cho cơ sở "nấu nhớt" không phép, không đốt trong lò hơi tự chế. Giẻ lau, lõi lọc dính dầu cũng là chất thải nguy hại.
 
-<small style="color:#64748b">Nguồn: danh mục chất thải nguy hại theo Thông tư 36/2015/TT-BTNMT ([LuatVietnam](https://luatvietnam.vn/tai-nguyen/thong-tu-36-2015-tt-btnmt-bo-tai-nguyen-va-moi-truong-96339-d1.html)), mã 17 01 tiếp tục được dùng trong giấy phép môi trường cấp năm 2026, ví dụ [giấy phép do UBND TP Hải Phòng cấp](https://cdn.haiphong.gov.vn/gov-hpg/1/steeringdocument/2026/10/giay-phep-moi-truong-cong-ty-tnhh-thuong-mai-dich-vu-toan-thang-639280828666843340.pdf).</small>
+<small style="color:#64748b">Nguồn: Phụ lục III ban hành kèm [Thông tư 02/2022/TT-BTNMT](https://congbao.chinhphu.vn/van-ban/thong-tu-so-02-2022-tt-btnmt-36691.htm) (mã 17 01 05: dầu thủy lực gốc khoáng thải không có clo hữu cơ; 17 01 06: dầu thủy lực tổng hợp thải; 17 01 07: các loại dầu thủy lực thải khác), thay cho danh mục cũ trong [Thông tư 36/2015/TT-BTNMT](https://luatvietnam.vn/tai-nguyen/thong-tu-36-2015-tt-btnmt-bo-tai-nguyen-va-moi-truong-96339-d1.html); các mã này đang được ghi trong giấy phép môi trường cấp năm 2026, ví dụ [giấy phép do UBND TP Hải Phòng cấp](https://cdn.haiphong.gov.vn/gov-hpg/1/steeringdocument/2026/10/giay-phep-moi-truong-cong-ty-tnhh-thuong-mai-dich-vu-toan-thang-639280828666843340.pdf).</small>
 
 Cách giảm tác động môi trường hiệu quả nhất lại là cách giảm chi phí: giữ dầu sạch, khô và mát để **dầu dùng được lâu hơn**, thay dầu theo kết quả kiểm tra thay vì theo lịch, và sửa rò rỉ sớm. Quy trình xả dầu, súc rửa, thu gom dầu cũ xem ở [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc).
 
@@ -136,14 +146,14 @@ Theo số liệu Lubes'N'Greases Factbook, năm 2025 thế giới có khoảng *
 
 <small style="color:#64748b">Nguồn: Lubes'N'Greases Factbook, [Global Production Capacity Trends](https://www.lubesngreases.com/factbook/fb-article/production-capacity-trends/), cập nhật 19/06/2026; tỷ trọng do chúng tôi tính từ bảng công suất theo nhóm API trong bài.</small>
 
-<img src="/images/blog/san-luong-dau-goc-chau-a-2025.svg" alt="Biểu đồ thanh tỷ trọng sản lượng dầu gốc châu Á năm 2025: Trung Quốc 41%, Hàn Quốc 19%, Singapore 10%, Ấn Độ 6%, các nước còn lại 24%, Việt Nam chưa có nhà máy dầu gốc" width="760" height="330" loading="lazy" decoding="async" style="width:100%;height:auto" />
+<img src="/images/blog/san-luong-dau-goc-chau-a-2025.svg" alt="Biểu đồ thanh tỷ trọng sản lượng dầu gốc châu Á năm 2025: Trung Quốc 41%, Hàn Quốc 19%, Singapore 10%, Ấn Độ 6%, các nước còn lại 24%, Việt Nam chưa có phân xưởng sản xuất dầu gốc" width="760" height="330" loading="lazy" decoding="async" style="width:100%;height:auto" />
 
 Không có bảng xếp hạng công khai, miễn phí nào chia công suất dầu gốc theo từng nước cho cả thế giới, nên chúng tôi ghép từ các nguồn ngành có thể kiểm tra được:
 
 - **Trung Quốc** là nước có công suất lớn nhất: khoảng 30 nhà sản xuất chính với tổng công suất **16,72 triệu tấn** năm 2025, và chiếm **41%** sản lượng dầu gốc châu Á. Dù vậy, Trung Quốc vẫn nhập khoảng 1,47 triệu tấn dầu gốc năm 2025, tức khoảng 14% nhu cầu, chủ yếu là gốc cao cấp.
 - **Mỹ** là trung tâm dầu gốc lớn của Bắc Mỹ, tập trung vào nhóm II. Theo số liệu EIA mà Lubes'N'Greases dẫn, sáu tháng đầu năm 2023 nước này sản xuất 26,7 triệu thùng dầu gốc.
 - **Hàn Quốc** chiếm **19%** sản lượng châu Á, công suất ổn định nhiều năm và là nước xuất khẩu dầu gốc nhóm II, III lớn. Trong nguồn cung dầu gốc nhóm III toàn cầu năm 2024, riêng SK chiếm 27%, S-Oil (thuộc Aramco) 17%.
-- **Singapore** chiếm **10%** sản lượng châu Á. Riêng dự án mở rộng 1 triệu tấn/năm dầu gốc nhóm II của ExxonMobil tại Jurong, chạy từ quý 4/2025, bằng khoảng 5% công suất nhóm II toàn cầu.
+- **Singapore** chiếm **10%** sản lượng châu Á. Riêng dự án mở rộng 1 triệu tấn/năm dầu gốc nhóm II của ExxonMobil tại Jurong, chạy từ quý 4/2025, theo cơ sở dữ liệu của ICIS bằng khoảng 5% công suất nhóm II toàn cầu năm 2025 (nếu tính theo số của Lubes'N'Greases thì khoảng 3,6%, vì hai nguồn đếm công suất khác nhau).
 - **Trung Đông** (Qatar, Ả Rập Xê Út, UAE, Bahrain) đã thành trung tâm xuất khẩu dầu gốc nhóm III; Bapco (Bahrain) chiếm 6% nguồn cung nhóm III năm 2024.
 - **Ấn Độ** chiếm **6%** sản lượng châu Á, đang xây thêm nhóm II, III để bớt phụ thuộc nhập khẩu.
 
@@ -155,8 +165,8 @@ Chất lượng dầu gốc **gắn với nhóm API và từng nhà máy**, khô
 
 | Nước / khu vực | Hướng công nghệ chính | Nhận xét về chất lượng và nguồn cung | Nguồn |
 |---|---|---|---|
-| Trung Quốc | Chuyển rất nhanh từ nhóm I sang nhóm II, nay là nước làm nhiều nhóm III; nhà máy lọc dầu độc lập chiếm khoảng 58% công suất nhóm II | Chất lượng cải thiện rõ, các hãng dầu nhờn Trung Quốc ngày càng dùng gốc nội địa; gốc cao cấp (PAO, este) vẫn nhập khoảng 30% | Lubes'N'Greases 2026 |
-| Hàn Quốc | Xử lý hydro, mạnh nhất về nhóm III (SK, S-Oil) | Nguồn nhóm II, III ổn định, là nguồn chính của nhiều nhà pha chế ở Đông Nam Á, kể cả Việt Nam | Lubricant Expo 2025; Base Oil News 2024 |
+| Trung Quốc | Chuyển rất nhanh từ nhóm I sang nhóm II, nay là nước làm nhiều nhóm III; nhà máy lọc dầu độc lập chiếm khoảng 58% công suất nhóm II | Chất lượng cải thiện rõ, các hãng dầu nhờn Trung Quốc ngày càng dùng gốc nội địa; riêng gốc cao cấp (PAO, este) vẫn phải nhập khoảng 30% nhu cầu | Lubes'N'Greases 2026 |
+| Hàn Quốc | Xử lý hydro, mạnh nhất về nhóm III (SK, S-Oil) | Nguồn nhóm II, III ổn định, cùng Singapore chiếm hơn 90% lượng dầu gốc nhập vào Việt Nam (tháng 9/2023) | Lubricant Expo 2025; Base Oil News 2024 |
 | Singapore | Nhóm II quy mô lớn (ExxonMobil Jurong), có thêm loại nhóm II độ nhớt cao thay cho bright stock nhóm I | Nguồn nhóm II gần Việt Nam, thời gian vận chuyển ngắn | ICIS 2026; Base Oil News 2024 |
 | Mỹ | Chủ yếu nhóm II; ExxonMobil, Chevron đang thêm nhóm III | Công nghệ xử lý hydro trưởng thành, thị trường thường dư cung nhóm II | Lubes'N'Greases Factbook; Argus 2025 |
 | Trung Đông | Đầu tư mới, thiên về nhóm III, có dầu gốc GTL làm từ khí tại Qatar (nhà máy Pearl GTL của Shell) | Chất lượng cao nhưng nguồn cung chịu rủi ro địa chính trị (eo biển Hormuz năm 2026) | Lubes'N'Greases Factbook; Lubes'N'Greases 2026 |
@@ -170,38 +180,39 @@ Chất lượng dầu gốc **gắn với nhóm API và từng nhà máy**, khô
 
 ## Việt Nam đã sản xuất được dầu thủy lực chưa? {#viet-nam}
 
-**Có, nếu hiểu "sản xuất" là pha chế và đóng gói; chưa, nếu tính cả dầu gốc.** Các nhà máy dầu nhờn ở Việt Nam đều là nhà máy pha chế: nhập dầu gốc và phụ gia, trộn theo công thức, kiểm tra chất lượng rồi đóng phuy, xô. Việt Nam có hai nhà máy lọc dầu lớn là Dung Quất và Nghi Sơn, nhưng cả hai chỉ làm nhiên liệu (xăng, dầu diesel, nhiên liệu bay…), không có phân xưởng sản xuất dầu gốc.
+**Có, nếu hiểu "sản xuất" là pha chế và đóng gói; chưa, nếu tính cả dầu gốc.** Các nhà máy dầu nhờn ở Việt Nam đều là nhà máy pha chế: nhập dầu gốc và phụ gia, trộn theo công thức, kiểm tra chất lượng rồi đóng phuy, xô. Việt Nam có hai nhà máy lọc hóa dầu lớn là Dung Quất và Nghi Sơn, nhưng cả hai chủ yếu làm nhiên liệu (xăng, dầu diesel, nhiên liệu bay…), chưa có phân xưởng sản xuất dầu gốc, nên gần như toàn bộ dầu gốc cho các nhà máy dầu nhờn phải nhập khẩu.
 
-Số liệu hải quan mà Base Oil News tổng hợp cho thấy Việt Nam nhập **hơn 243.000 tấn dầu gốc** năm 2023, tăng 10% so với 2022; Castrol BP Petco là đơn vị nhập nhiều nhất, tiếp theo là Vilube (Motul), Chevron. Riêng tháng 9/2023, **Hàn Quốc và Singapore chiếm hơn 90%** lượng dầu gốc nhập vào Việt Nam, chủ yếu là nhóm II. So với khoảng 65,1 triệu tấn công suất dầu gốc toàn cầu, lượng nhập của Việt Nam chỉ bằng khoảng 0,37% (chúng tôi tính: 243.000 ÷ 65.100.000).
+Số liệu hải quan mà Base Oil News tổng hợp cho thấy Việt Nam nhập **hơn 243.000 tấn dầu gốc** năm 2023, tăng 10% so với 2022; Castrol BP Petco là đơn vị nhập nhiều nhất, tiếp theo là Vilube (Motul), Chevron, Hóa dầu Petrolimex (PLC) và Shell. Riêng tháng 9/2023, **Hàn Quốc và Singapore chiếm hơn 90%** lượng dầu gốc nhập vào Việt Nam, chủ yếu là nhóm II. So với khoảng 65,1 triệu tấn công suất dầu gốc toàn cầu, lượng nhập của Việt Nam chỉ bằng khoảng 0,37% (chúng tôi tính: 243.000 ÷ 65.100.000, chỉ để hình dung quy mô, vì một bên là lượng nhập, một bên là công suất).
 
-<small style="color:#64748b">Nguồn: Iain Pocock, [Castrol BP Petco Vietnam's largest base oils importer in 2023](https://www.baseoilnews.com/asia/vietnam/vietnam-base-oil-imports-market-share-2023), Base Oil News, 30/01/2024. Về việc Việt Nam chưa sản xuất được dầu gốc và phụ gia: [VnExpress, "Dầu nhớt thương hiệu Việt"](https://vnexpress.net/dau-nhot-thuong-hieu-viet-2717407.html), 05/01/2012; báo cáo thị trường của [ESKA Singapore](https://eska.vn/eskas-blog/bao-cao-thi-truong-dau-nhot-viet-nam-nam-2020-bai-4-nguyen-lieu-chinh-sach-thue-san-xuat-va-moi-truong/), 16/10/2022 (Dung Quất, Nghi Sơn không có phân xưởng dầu gốc; phụ gia cũng nhập 100%). Chúng tôi tra cứu lại ngày 05/12/2026 và chưa thấy công bố nào về nhà máy dầu gốc mới ở Việt Nam.</small>
+<small style="color:#64748b">Nguồn: Iain Pocock, [Castrol BP Petco Vietnam's largest base oils importer in 2023](https://www.baseoilnews.com/asia/vietnam/vietnam-base-oil-imports-market-share-2023), Base Oil News, 30/01/2024. Về việc Việt Nam chưa sản xuất được dầu gốc và phụ gia: [VnExpress, "Dầu nhớt thương hiệu Việt"](https://vnexpress.net/dau-nhot-thuong-hieu-viet-2717407.html), 05/01/2012; báo cáo thị trường của [ESKA Singapore](https://eska.vn/eskas-blog/bao-cao-thi-truong-dau-nhot-viet-nam-nam-2020-bai-4-nguyen-lieu-chinh-sach-thue-san-xuat-va-moi-truong/), 16/10/2022 (Dung Quất, Nghi Sơn không có phân xưởng dầu gốc; phụ gia cũng nhập 100%). Hai nguồn này đã cũ và một nguồn là blog của doanh nghiệp dầu nhớt, nên căn cứ chính là lần tra cứu lại của chúng tôi ngày 05/12/2026: chưa thấy công bố nào về phân xưởng dầu gốc tại Dung Quất, Nghi Sơn hay nhà máy dầu gốc mới ở Việt Nam.</small>
 
 ### Những thương hiệu dầu thủy lực pha chế tại Việt Nam
 
-Dưới đây là một số thương hiệu dầu thủy lực pha chế trong nước mà chúng tôi có tài liệu kiểm chứng. Tất cả đều dùng dầu gốc và phụ gia nhập khẩu.
+Dưới đây là một số thương hiệu dầu thủy lực pha chế trong nước mà chúng tôi có tài liệu kiểm chứng. Các thương hiệu này đều dùng dầu gốc và phụ gia nhập khẩu.
 
 | Thương hiệu | Doanh nghiệp | Mã dầu thủy lực tiêu biểu | Dầu gốc theo tài liệu hãng | Nguồn |
 |---|---|---|---|---|
+| PLC (Petrolimex) | Tổng công ty Hóa dầu Petrolimex, nhà máy dầu nhờn Thượng Lý (Hải Phòng) và Nhà Bè (TP Hồ Chí Minh) | Hydroil HL, Hydroil HM, AW Hydroil | Website hãng không ghi nhóm dầu gốc | [plc.petrolimex.com.vn](https://plc.petrolimex.com.vn/linh-vuc-kinh-doanh/dau-mo-nhon-petrolimex/dau-cong-nghiep.html) |
 | PVOIL | Công ty CP Dầu nhờn PVOIL (thuộc Tổng công ty Dầu Việt Nam) | PV Hydraulic VG 46M, 68M | Website hãng không ghi | [pvoillube.vn](https://pvoillube.vn/san-pham/san-pham-dan-dung/dau-thuy-luc-da-dung/pv-hydraulic-vg-46m-dau-thuy-luc-chat-luong-cao/) |
 | VHP | Công ty CP Hóa dầu VHP, nhà máy ở Cẩm Giàng (Hải Dương cũ) | [Spinax AW, Spinax AW Super](/dau-thuy-luc/vhp-spinax-aw) | Spinax AW Super: dầu gốc nhóm II | [hoadauvhp.com](https://hoadauvhp.com/spinaxawsuper-nid14.html) |
 | Quốc Trung | Công ty TNHH TM Quốc Trung | [APEX TL 68](/dau-thuy-luc/apex-tl-68) | Chưa có TDS công khai | Nhãn can tại kho HT VINA |
 | AIO | HT VINA đứng tên thương hiệu; pha chế tại nhà máy đối tác ở KCN Hải Sơn, Tây Ninh; bán từ 30/10/2026 | [AIO HM 46, HM 68](/dau-thuy-luc/aio-hm-68) | Paraffin hydro hóa 98,9–99,3% | [SDS AIO](https://aioil.vn/tai-lieu/msds-aio-hm-46-hm-68.pdf) |
 
-Ngoài các thương hiệu Việt, nhiều hãng nước ngoài cũng pha chế dầu thủy lực ngay tại Việt Nam, ví dụ ENEOS có nhà máy ở KCN Đình Vũ, Hải Phòng, làm ra [ENEOS Super Hyrando 68](/dau-thuy-luc/eneos-super-hyrando-68). Những dầu này cũng dùng dầu gốc nhập khẩu, như mọi dầu pha chế khác trong nước.
+Ngoài các thương hiệu Việt, nhiều hãng nước ngoài cũng pha chế dầu thủy lực ngay tại Việt Nam, ví dụ ENEOS có nhà máy ở KCN Đình Vũ, Hải Phòng ([Tạp chí Công Thương](https://tapchicongthuong.vn/tap-doan-hang-dau-nhat-ban-khanh-thanh-nha-may-san-xuat-dau-nhon-tai-hai-phong-35135.htm)), làm ra [ENEOS Super Hyrando 68](/dau-thuy-luc/eneos-super-hyrando-68). Những dầu này cũng dùng dầu gốc nhập khẩu, như mọi dầu pha chế khác trong nước.
 
 ![Hai phuy 200 lít dầu thủy lực AIO đặt trước dây chuyền máy ép gạch trong nhà xưởng](/images/san-pham/aio-hm-68-phuy-200l-xuong-may-ep-gach.webp)
 
-**Về AIO, thương hiệu của chính chúng tôi:** AIO HM 46 và HM 68 là dầu thủy lực chống mài mòn cấp L-HM theo ISO 6743-4, theo tiêu chuẩn cơ sở TCCS 01:2026/HTVINA. Phần làm ở Việt Nam là công thức, pha chế, kiểm tra từng lô và đóng phuy; dầu gốc paraffin hydro hóa và gói phụ gia là hàng nhập khẩu, giống mọi thương hiệu trong bảng trên. Điểm chúng tôi làm được là công khai đủ TDS, SDS 16 mục và COA theo lô. Điểm còn thiếu: AIO là thương hiệu mới, chưa có thời gian dùng dài trên thị trường, và chưa công bố đạt DIN 51524-2 hay chấp thuận của hãng bơm nào.
+**Về AIO, thương hiệu của chính chúng tôi:** AIO HM 46 và HM 68 là dầu thủy lực chống mài mòn cấp L-HM theo ISO 6743-4, theo tiêu chuẩn cơ sở TCCS 01:2026/HTVINA ghi trong [TDS AIO HM 46/68](https://aioil.vn/tai-lieu/tds-aio-hm-46-hm-68.pdf). Phần làm ở Việt Nam là công thức, pha chế, kiểm tra từng lô và đóng phuy; dầu gốc paraffin hydro hóa và gói phụ gia là hàng nhập khẩu, giống mọi thương hiệu trong bảng trên. Điểm chúng tôi làm được là công khai TDS và SDS 16 mục trên website, còn phiếu kiểm nghiệm (COA) được gửi kèm theo từng lô khi giao hàng. Điểm còn thiếu: AIO là thương hiệu mới, chưa có thời gian dùng dài trên thị trường, và chưa công bố đạt DIN 51524-2 hay chấp thuận của hãng bơm nào.
 
-> **Vì sao dầu "sản xuất tại Việt Nam" vẫn chịu giá dầu thế giới?** Vì gần như toàn bộ một phuy dầu là dầu gốc nhập khẩu, giá dầu thủy lực trong nước đi theo giá dầu gốc nhóm II ở châu Á và tỷ giá. Năm 2026, khi eo biển Hormuz bị gián đoạn, giá dầu gốc nhóm I và II ở châu Á từng tăng gấp đôi, nhóm III tăng gấp ba (theo ICIS, dẫn trong Lubes'N'Greases 04/08/2026). Diễn biến giá theo tháng có ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc).
+> **Vì sao dầu "sản xuất tại Việt Nam" vẫn chịu giá dầu thế giới?** Vì gần như toàn bộ một phuy dầu là dầu gốc nhập khẩu, giá dầu thủy lực trong nước đi theo giá dầu gốc nhóm II ở châu Á và tỷ giá. Từ tháng 3/2026, khi eo biển Hormuz bị đóng làm gián đoạn dầu thô, giá dầu gốc nhóm I và II trên thị trường Trung Quốc từng tăng gấp đôi, nhóm III tăng gấp ba (theo ICIS, dẫn trong [Lubes'N'Greases 04/08/2026](https://www.lubesngreases.com/lubereport-americas/11_31/china-base-oil-exports-grow-as-domestic-supply-expands/)). Diễn biến giá theo tháng có ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc).
 
-Muốn so chi tiết các mã pha chế trong nước với dầu nhập khẩu theo TDS, xem [danh mục dầu thủy lực](/dau-thuy-luc) và bài [các hãng dầu thủy lực phổ biến](/top-6-dau-thuy-luc-2026).
+So sánh chi tiết giá, dầu gốc, TDS và SDS của từng thương hiệu pha chế trong nước có ở bài [dầu thủy lực sản xuất tại Việt Nam: ENEOS, PVOIL, VHP, Quốc Trung, AIO](/dau-thuy-luc-viet-nam). Muốn so với dầu nhập khẩu như Castrol, Shell, Caltex, xem [danh mục dầu thủy lực](/dau-thuy-luc) và bài [các hãng dầu thủy lực phổ biến](/top-6-dau-thuy-luc-2026); giá từng mã theo phuy, xô xem ở [bảng giá dầu thủy lực 68, 46](/bao-gia-dau-thuy-luc).
 
 ## Câu hỏi thường gặp {#hoi-dap}
 
 ### Dầu thủy lực có phải là dầu nhớt động cơ không? {#khac-dau-dong-co}
 
-Không. Hai loại cùng dùng dầu gốc khoáng nhưng gói phụ gia khác hẳn: dầu động cơ có nhiều phụ gia tẩy rửa, phân tán để giữ muội than lơ lửng, còn dầu thủy lực cần tách nước, tách bọt nhanh và lọc được qua lõi lọc mịn. Chỉ dùng dầu động cơ cho hệ thủy lực khi hướng dẫn sử dụng của máy cho phép.
+Không phải, vì hai loại tuy cùng dùng dầu gốc khoáng nhưng gói phụ gia khác hẳn: dầu động cơ có nhiều phụ gia tẩy rửa, phân tán để giữ muội than lơ lửng, còn dầu thủy lực cần tách nước, tách bọt nhanh và lọc được qua lõi lọc mịn. Chỉ dùng dầu động cơ cho hệ thủy lực khi hướng dẫn sử dụng của máy cho phép.
 
 ### Dầu thủy lực có cháy không? {#co-chay-khong}
 
@@ -217,6 +228,6 @@ Với dầu thủy lực, dầu gốc nhóm II thường bền ô xy hóa hơn v
 
 ### Việt Nam có nhà máy dầu gốc chưa? {#nha-may-dau-goc}
 
-Chưa. Tính tới ngày 05/12/2026, chúng tôi chưa thấy công bố nào về nhà máy sản xuất dầu gốc mới tại Việt Nam; các nhà máy lọc dầu Dung Quất, Nghi Sơn chỉ làm nhiên liệu. Mọi dầu thủy lực pha chế trong nước, kể cả AIO của chúng tôi, đều dùng dầu gốc nhập khẩu.
+Hiện chưa có: tính tới ngày 05/12/2026, chúng tôi chưa thấy công bố nào về phân xưởng sản xuất dầu gốc tại các nhà máy lọc hóa dầu Việt Nam; Dung Quất, Nghi Sơn chủ yếu làm nhiên liệu. Vì vậy gần như toàn bộ dầu thủy lực pha chế trong nước, kể cả AIO của chúng tôi, đều dùng dầu gốc nhập khẩu.
 
 *Bài viết tổng hợp từ tài liệu của API, IARC, ATSDR, STLE, các báo cáo ngành dầu gốc (Lubes'N'Greases, ICIS, Argus, S&P Global, Base Oil News), các nghiên cứu y khoa đã dẫn và phiếu an toàn hóa chất của hãng, tra cứu ngày 05/12/2026. Số liệu công suất dầu gốc thay đổi hằng năm; khi cần số mới, hãy xem lại các nguồn đã dẫn.*
