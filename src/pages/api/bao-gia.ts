@@ -1,17 +1,20 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
+import { tachCauLenh } from '../../lib/khoi-tao';
+import bangYeuCauSql from '../../../migrations/0002_yeu_cau_bao_gia.sql?raw';
 
 // Route chạy phía server trên Cloudflare Workers (không prerender).
 export const prerender = false;
 
 /**
- * Nhận yêu cầu báo giá và chuyển tiếp tới kênh thông báo đã cấu hình.
+ * Nhận yêu cầu báo giá: lưu vào D1, gửi email, rồi chuyển tiếp tới các kênh tùy chọn.
  *
- * Biến môi trường (đặt bằng `wrangler secret put` hoặc trong Cloudflare dashboard):
- * - QUOTE_TELEGRAM_BOT_TOKEN + QUOTE_TELEGRAM_CHAT_ID: gửi tin nhắn Telegram.
- * - QUOTE_WEBHOOK_URL: POST JSON { text, lead } tới webhook bất kỳ
- *   (Google Apps Script ghi Google Sheet, Make, Zapier, n8n...).
- * Có thể cấu hình một hoặc cả hai. Nếu không có kênh nào, API trả 503.
+ * 1. D1 (binding DB, bảng yeu_cau_bao_gia — migrations/0002_yeu_cau_bao_gia.sql): luôn lưu, tự tạo bảng.
+ * 2. Email (binding SEND_EMAIL trong wrangler.jsonc): gửi tới QUOTE_EMAIL_TO
+ *    (mặc định baogia@daucongnghiephp.com.vn), người gửi QUOTE_EMAIL_FROM (mặc định web@daucongnghiephp.com.vn).
+ * 3. Tùy chọn: QUOTE_TELEGRAM_BOT_TOKEN + QUOTE_TELEGRAM_CHAT_ID (Telegram), QUOTE_WEBHOOK_URL (POST JSON { text, lead }).
+ * Khách nhận "thành công" khi ít nhất một kênh (D1, email, Telegram, webhook) nhận được.
+ * File này chỉ là API phía server: không đổi HTML của trang nào.
  */
 
 interface QuoteItem {
@@ -33,7 +36,15 @@ interface Lead {
   submittedAt: string;
 }
 
+interface SendEmailBinding {
+  send(message: { to: string; from: string | { email: string; name: string }; subject: string; text: string }): Promise<unknown>;
+}
+
 type Env = {
+  DB?: D1Database;
+  SEND_EMAIL?: SendEmailBinding;
+  QUOTE_EMAIL_TO?: string;
+  QUOTE_EMAIL_FROM?: string;
   QUOTE_TELEGRAM_BOT_TOKEN?: string;
   QUOTE_TELEGRAM_CHAT_ID?: string;
   QUOTE_WEBHOOK_URL?: string;
@@ -96,31 +107,80 @@ function toText(lead: Lead): string {
   return lines.filter(Boolean).join('\n');
 }
 
+let daTaoBang = false;
+
+/** Lưu vào D1. Trả về id dòng mới, hoặc null nếu không lưu được. */
+async function saveToD1(lead: Lead, db: D1Database | undefined): Promise<number | null> {
+  if (!db) return null;
+  try {
+    if (!daTaoBang) {
+      await db.batch(tachCauLenh(bangYeuCauSql).map((c) => db.prepare(c)));
+      daTaoBang = true;
+    }
+    const r = await db
+      .prepare(
+        `INSERT INTO yeu_cau_bao_gia (gui_luc, ho_ten, dien_thoai, cong_ty, mst, giao_tai, can_hang, ghi_chu, san_pham, trang_gui)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      )
+      .bind(
+        lead.submittedAt, lead.name, lead.phone, lead.company,
+        lead.taxId || null, lead.location || null, lead.deadline || null, lead.note || null,
+        JSON.stringify(lead.items), lead.page || null,
+      )
+      .run();
+    return Number(r.meta?.last_row_id ?? 0) || 0;
+  } catch (e) {
+    console.error('bao-gia: lưu D1 lỗi', e);
+    return null;
+  }
+}
+
+async function sendEmail(lead: Lead, text: string, cfg: Env, id: number | null): Promise<boolean> {
+  if (!cfg.SEND_EMAIL) return false;
+  const gioVN = new Date(lead.submittedAt).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
+  try {
+    await cfg.SEND_EMAIL.send({
+      to: cfg.QUOTE_EMAIL_TO || 'baogia@daucongnghiephp.com.vn',
+      from: { email: cfg.QUOTE_EMAIL_FROM || 'web@daucongnghiephp.com.vn', name: 'Form báo giá website' },
+      subject: `[Báo giá${id ? ` #${id}` : ''}] ${lead.company} – ${lead.name} – ${lead.phone}`,
+      text: `${text}\nThời gian: ${gioVN}${id ? `\nMã lưu D1: #${id}` : ''}`,
+    });
+    return true;
+  } catch (e: any) {
+    console.error('bao-gia: gửi email lỗi', e?.code, e?.message ?? e);
+    return false;
+  }
+}
+
 async function deliver(lead: Lead, cfg: Env): Promise<boolean> {
   const text = toText(lead);
-  const jobs: Promise<Response>[] = [];
+  const id = await saveToD1(lead, cfg.DB);
+  const jobs: Promise<boolean>[] = [sendEmail(lead, text, cfg, id)];
+  const ok = (p: Promise<Response>) => p.then((r) => r.ok).catch(() => false);
   if (cfg.QUOTE_TELEGRAM_BOT_TOKEN && cfg.QUOTE_TELEGRAM_CHAT_ID) {
     jobs.push(
-      fetch(`https://api.telegram.org/bot${cfg.QUOTE_TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      ok(fetch(`https://api.telegram.org/bot${cfg.QUOTE_TELEGRAM_BOT_TOKEN}/sendMessage`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ chat_id: cfg.QUOTE_TELEGRAM_CHAT_ID, text }),
-      }),
+      })),
     );
   }
   if (cfg.QUOTE_WEBHOOK_URL) {
     jobs.push(
-      fetch(cfg.QUOTE_WEBHOOK_URL, {
+      ok(fetch(cfg.QUOTE_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ text, lead }),
-      }),
+      })),
     );
   }
-  if (!jobs.length) return false;
-  const results = await Promise.allSettled(jobs);
-  // Thành công khi ít nhất một kênh nhận được.
-  return results.some((r) => r.status === 'fulfilled' && r.value.ok);
+  const results = await Promise.all(jobs);
+  if (id && results[0]) {
+    await cfg.DB!.prepare('UPDATE yeu_cau_bao_gia SET email_ok = 1 WHERE id = ?').bind(id).run().catch(() => {});
+  }
+  // Thành công khi ít nhất một kênh nhận được (kể cả chỉ lưu được D1).
+  return id !== null || results.some(Boolean);
 }
 
 export const POST: APIRoute = async ({ request, redirect }) => {
@@ -144,7 +204,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   if (!lead) return reply(400, { ok: false, error });
 
   const cfg = env as unknown as Env;
-  if (!cfg.QUOTE_TELEGRAM_BOT_TOKEN && !cfg.QUOTE_WEBHOOK_URL) {
+  if (!cfg.DB && !cfg.SEND_EMAIL && !cfg.QUOTE_TELEGRAM_BOT_TOKEN && !cfg.QUOTE_WEBHOOK_URL) {
     return reply(503, { ok: false, error: 'Form chưa được cấu hình kênh nhận. Vui lòng gọi hoặc nhắn Zalo.', reason: 'not_configured' });
   }
 
