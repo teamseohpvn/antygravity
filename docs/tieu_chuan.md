@@ -81,6 +81,7 @@ Dùng trong đoạn mô tả sản phẩm, ví dụ "đạt HM theo ISO 11158 (t
 | Mã gốc | Chỉ tiêu | TCVN tương đương | Mức tương đương |
 | :--- | :--- | :--- | :--- |
 | [ISO 3448](https://www.iso.org/obp/ui/#iso:std:iso:3448:en) | Phân loại cấp độ nhớt ISO VG | [TCVN 10507:2014](https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+10507%3A2014) | IDT ISO 3448:1992 |
+| [ISO 6743-3](https://www.iso.org/obp/ui/#iso:std:iso:6743:-3:en) | Phân loại dầu máy nén khí, máy nén khí ga, máy nén lạnh (họ D) | – | Chưa có TCVN tương đương |
 | [ISO 6743-4](https://www.iso.org/obp/ui/#iso:std:iso:6743:-4:en) | Phân loại dầu thủy lực (họ H) | [TCVN 8939-4:2019](https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+8939-4%3A2019) | IDT ISO 6743-4:2015 |
 | [ISO 11158](https://www.iso.org/standard/84812.html) | Yêu cầu kỹ thuật dầu thủy lực khoáng HH, HL, HM, HV, HG | [TCVN 12416:2019](https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+12416%3A2019) | IDT ISO 11158:2009 |
 | [ISO 12925-1](https://www.iso.org/obp/ui/#iso:std:iso:12925:-1:en) | Yêu cầu kỹ thuật dầu bánh răng kín (họ C) | [TCVN 13622-1:2023](https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+13622-1%3A2023) | IDT ISO 12925-1:2018/Amd 1:2020 |

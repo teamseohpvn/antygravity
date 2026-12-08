@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">
+<title id="t">Sơ đồ phân loại máy nén khí</title>
+<desc id="d">Máy nén khí chia hai nhóm. Nhóm nén thể tích gồm máy pít-tông (tác dụng đơn, tác dụng kép) và máy kiểu quay (trục vít, cánh gạt, xoắn ốc, vòng chất lỏng, cánh khế). Nhóm nén động lực gồm máy ly tâm và máy hướng trục. Vẽ lại theo sổ tay Improving Compressed Air System Performance của Bộ Năng lượng Mỹ.</desc>
+<rect width="760" height="420" fill="#ffffff"/>
+<text x="20" y="30" font-size="17" font-weight="700" fill="#111827">Các loại máy nén khí</text>
+<text x="20" y="52" font-size="13" fill="#4b5563">Màu cam: dầu đi vào buồng nén (máy ngâm dầu). Màu xanh: dầu chỉ bôi trơn bánh răng, ổ trục.</text>
+<rect x="300" y="70" width="160" height="44" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/><text x="380.0" y="97.0" font-size="14" text-anchor="middle" font-weight="700" fill="#111827">Máy nén khí</text>
+<path d="M380 114 V132.0 H190 V150" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M380 114 V132.0 H600 V150" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="80" y="150" width="220" height="50" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/><text x="190.0" y="171.0" font-size="14" text-anchor="middle" font-weight="600" fill="#111827">Nén thể tích</text><text x="190.0" y="189.0" font-size="11.5" text-anchor="middle" fill="#4b5563">nhốt khí rồi thu nhỏ buồng nén</text>
+<rect x="490" y="150" width="220" height="50" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/><text x="600.0" y="171.0" font-size="14" text-anchor="middle" font-weight="600" fill="#111827">Nén động lực</text><text x="600.0" y="189.0" font-size="11.5" text-anchor="middle" fill="#4b5563">cánh quạt tăng tốc dòng khí</text>
+<path d="M190 200 V220.0 H95 V240" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M190 200 V220.0 H300 V240" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="20" y="240" width="150" height="50" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="95.0" y="261.0" font-size="14" text-anchor="middle" font-weight="600" fill="#111827">Pít-tông</text><text x="95.0" y="279.0" font-size="11.5" text-anchor="middle" fill="#4b5563">VG 100–150</text>
+<rect x="225" y="240" width="150" height="50" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/><text x="300.0" y="270.0" font-size="14" text-anchor="middle" font-weight="600" fill="#111827">Kiểu quay</text>
+<path d="M600 200 V220.0 H535 V240" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M600 200 V220.0 H670 V240" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="470" y="240" width="130" height="50" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/><text x="535.0" y="261.0" font-size="14" text-anchor="middle" font-weight="600" fill="#111827">Ly tâm</text><text x="535.0" y="279.0" font-size="11.5" text-anchor="middle" fill="#4b5563">VG 32–68 ổ trục</text>
+<rect x="615" y="240" width="125" height="50" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/><text x="677.5" y="261.0" font-size="14" text-anchor="middle" font-weight="600" fill="#111827">Hướng trục</text><text x="677.5" y="279.0" font-size="11.5" text-anchor="middle" fill="#4b5563">lưu lượng rất lớn</text>
+<path d="M95 290 V310.0 H95 V330" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="20" y="330" width="150" height="50" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="95.0" y="351.0" font-size="14" text-anchor="middle" font-weight="600" fill="#111827">Tác dụng đơn / kép</text><text x="95.0" y="369.0" font-size="11.5" text-anchor="middle" fill="#4b5563">một phía / hai phía</text>
+<path d="M300 290 V310.0 H245 V330" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="185" y="330" width="120" height="50" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="245.0" y="351.0" font-size="14" text-anchor="middle" font-weight="600" fill="#111827">Trục vít</text><text x="245.0" y="369.0" font-size="11.5" text-anchor="middle" fill="#4b5563">ngâm dầu: VG 46</text>
+<path d="M300 290 V310.0 H380 V330" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="320" y="330" width="120" height="50" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="380.0" y="351.0" font-size="14" text-anchor="middle" font-weight="600" fill="#111827">Cánh gạt</text><text x="380.0" y="369.0" font-size="11.5" text-anchor="middle" fill="#4b5563">VG 68–150</text>
+<path d="M300 290 V310.0 H515 V330" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="455" y="330" width="120" height="50" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/><text x="515.0" y="351.0" font-size="14" text-anchor="middle" font-weight="600" fill="#111827">Xoắn ốc</text><text x="515.0" y="369.0" font-size="11.5" text-anchor="middle" fill="#4b5563">có dầu / không dầu</text>
+<path d="M300 290 V310.0 H665 V330" fill="none" stroke="#94a3b8" stroke-width="1.5"/><rect x="590" y="330" width="150" height="50" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/><text x="665.0" y="351.0" font-size="14" text-anchor="middle" font-weight="600" fill="#111827">Trục vít không dầu</text><text x="665.0" y="369.0" font-size="11.5" text-anchor="middle" fill="#4b5563">dầu cho bánh răng, ổ trục</text>
+<text x="740" y="408" font-size="11" text-anchor="end" fill="#6b7280">Nguồn: sổ tay Compressed Air Challenge / Bộ Năng lượng Mỹ; cấp dầu theo STLE và Precision Lubrication</text>
+</svg>

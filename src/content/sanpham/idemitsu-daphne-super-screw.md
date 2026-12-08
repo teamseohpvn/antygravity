@@ -122,7 +122,7 @@ Theo mốc giờ chạy của hãng máy nén, nhưng nên điều chỉnh theo 
 | Độ nhớt ở 40 °C | Lệch quá ±10%. VG 32: ngoài 29,2–35,8 mm²/s. VG 46: ngoài 40,8–49,8 mm²/s |
 | Nước ngưng | Nhiều nước ở đáy bình tách: kiểm tra nhiệt độ làm việc, van xả |
 
-Khi thay dầu, thay luôn lọc dầu và lọc tách. Cách kiểm tra xem [hướng dẫn kiểm tra chất lượng dầu tại xưởng](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau).
+Khi thay dầu, thay luôn lọc dầu và lọc tách. Cách kiểm tra xem [hướng dẫn kiểm tra chất lượng dầu tại xưởng](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau). Vì sao dầu máy trục vít xuống cấp nhanh khi máy chạy nóng hoặc chạy quá mát, xem bài [dầu máy nén khí có tác dụng gì](/ho-tro-ky-thuat/dau-may-nen-khi-co-tac-dung-gi). Khoảng giá của Daphne Super Screw đặt cạnh hai mã còn lại ở [bảng giá dầu máy nén khí](/dau-may-nen-khi#bang-gia).
 
 ## Câu hỏi thường gặp
 

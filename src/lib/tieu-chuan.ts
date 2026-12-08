@@ -84,6 +84,7 @@ const LIST: TieuChuan[] = [
 
   // ---- ISO: phân loại và yêu cầu kỹ thuật sản phẩm ----
   { code: 'ISO 3448', name: 'Phân loại cấp độ nhớt ISO VG', url: isoObp('3448'), tcvn: 'TCVN 10507:2014', tcvnNote: 'IDT ISO 3448:1992' },
+  { code: 'ISO 6743-3', name: 'Phân loại dầu máy nén khí, máy nén khí ga, máy nén lạnh (họ D)', url: isoObp('6743', '3') },
   { code: 'ISO 6743-4', name: 'Phân loại dầu thủy lực (họ H)', url: isoObp('6743', '4'), tcvn: 'TCVN 8939-4:2019', tcvnNote: 'IDT ISO 6743-4:2015' },
   { code: 'ISO 11158', name: 'Yêu cầu kỹ thuật dầu thủy lực khoáng HH, HL, HM, HV, HG', url: isoStd(84812), tcvn: 'TCVN 12416:2019', tcvnNote: 'IDT ISO 11158:2009' },
   { code: 'ISO 12925-1', name: 'Yêu cầu kỹ thuật dầu bánh răng kín (họ C)', url: isoObp('12925', '1'), tcvn: 'TCVN 13622-1:2023', tcvnNote: 'IDT ISO 12925-1:2018/Amd 1:2020' },

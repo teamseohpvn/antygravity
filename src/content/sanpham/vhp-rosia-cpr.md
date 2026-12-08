@@ -106,7 +106,7 @@ Theo mốc giờ chạy của hãng máy nén, nhưng nên điều chỉnh theo 
 | Độ nhớt ở 40 °C | Lệch quá ±10% so với dầu mới (lấy mẫu dầu mới cùng lô đo ở cùng nhiệt độ làm mốc) |
 | Nước ngưng | Nhiều nước ở đáy bình tách: kiểm tra nhiệt độ làm việc, van xả |
 
-Khi thay dầu, thay luôn lọc dầu và lọc tách. Cách kiểm tra xem [hướng dẫn kiểm tra chất lượng dầu tại xưởng](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau).
+Khi thay dầu, thay luôn lọc dầu và lọc tách. Cách kiểm tra xem [hướng dẫn kiểm tra chất lượng dầu tại xưởng](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau). Chưa rõ máy của bạn là trục vít hay pít-tông, xem cách nhận biết trong bài [các loại máy nén khí phổ biến](/ho-tro-ky-thuat/cac-loai-may-nen-khi). Mức giá mỗi lít của Rosia CPR so với dầu Nhật có ở [bảng giá dầu máy nén khí](/dau-may-nen-khi#bang-gia).
 
 ## Câu hỏi thường gặp
 
