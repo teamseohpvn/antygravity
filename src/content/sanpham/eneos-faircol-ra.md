@@ -113,7 +113,7 @@ Theo mốc giờ chạy của hãng máy nén, nhưng nên điều chỉnh theo 
 | Độ nhớt ở 40 °C | Ngoài khoảng 29,5–36 mm²/s (lệch quá ±10% so với 32,8 mm²/s theo TDS) |
 | Nước ngưng | Nhiều nước ở đáy bình tách: kiểm tra nhiệt độ làm việc, van xả |
 
-Khi thay dầu, thay luôn lọc dầu và lọc tách. Cách kiểm tra xem [hướng dẫn kiểm tra chất lượng dầu tại xưởng](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau).
+Khi thay dầu, thay luôn lọc dầu và lọc tách. Cách kiểm tra xem [hướng dẫn kiểm tra chất lượng dầu tại xưởng](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau). Nhiệt độ khí xả nên giữ ở mức nào để nước không ngưng lại trong dầu, xem bài [dầu máy nén khí có tác dụng gì](/ho-tro-ky-thuat/dau-may-nen-khi-co-tac-dung-gi). Cần cấp 46 hoặc dầu tổng hợp thì xem danh sách [dầu máy nén khí trục vít nhận đặt](/dau-may-nen-khi#nhan-dat).
 
 ## Câu hỏi thường gặp
 

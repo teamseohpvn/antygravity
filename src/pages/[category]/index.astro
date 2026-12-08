@@ -71,7 +71,10 @@ const khoangCua = (xs: DongGiaCongKhai[]): Khoang | null => {
   } : null;
 };
 const kPhuy = khoangCua(rowsGia.filter((r) => /phuy/i.test(r.quy_cach)));
-const kCan = khoangCua(rowsGia.filter((r) => /can|xô/i.test(r.quy_cach)));
+const dongCan = rowsGia.filter((r) => /can|xô|thùng/i.test(r.quy_cach));
+const kCan = khoangCua(dongCan);
+// Có thùng 20 L (dầu máy nén khí Idemitsu) thì nhãn ghi đủ "thùng 18–20 L"; danh mục chỉ có can, xô giữ nhãn cũ.
+const nhanCan = dongCan.some((r) => /thùng/i.test(r.quy_cach)) ? 'Can, xô, thùng 18–20 L' : 'Can, xô 18 L';
 const ngay = ngayBai(categoryInfo.data);
 // Bỏ ảnh khi file chưa được tạo (tránh og:image và schema trỏ tới ảnh 404).
 const image = publicImageExists(categoryInfo.data.image) ? categoryInfo.data.image : undefined;
@@ -189,7 +192,7 @@ const schemaData = [
             <h2 id="tieu-de-bang-gia">{coThang(bang_gia.tieu_de)}</h2>
             <ul class="gia-gop__tom-tat">
               {kPhuy && <li><strong>Phuy 200–209 L:</strong> {fmtKhoang(kPhuy.thap, kPhuy.cao)} đ/phuy, quy đổi {fmtKhoang(kPhuy.lThap, kPhuy.lCao)} đ/lít.</li>}
-              {kCan && <li><strong>Can, xô 18 L:</strong> {fmtKhoang(kCan.thap, kCan.cao)} đ/can, quy đổi {fmtKhoang(kCan.lThap, kCan.lCao)} đ/lít.</li>}
+              {kCan && <li><strong>{nhanCan}:</strong> {fmtKhoang(kCan.thap, kCan.cao)} đ/{/thùng/.test(nhanCan) ? 'can, thùng' : 'can'}, quy đổi {fmtKhoang(kCan.lThap, kCan.lCao)} đ/lít.</li>}
               <li>Giá {giaJson!.cauHinh.gom_vat ? 'đã gồm' : 'chưa gồm'} VAT, rà soát ngày <time datetime={giaJson!.cauHinh.ngay_ra_soat}>{fmtNgay(giaJson!.cauHinh.ngay_ra_soat)}</time>. Mỗi dòng là khoảng từ giá kho đến giá kho cộng 15%, giá chốt theo số lượng và nơi giao.</li>
             </ul>
             <PriceTable rows={rowsGia} {activePages} category={category!} gomVat={giaJson!.cauHinh.gom_vat} tds={tdsTheoTrang} gon />

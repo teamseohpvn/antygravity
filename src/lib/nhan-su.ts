@@ -151,6 +151,9 @@ export const NHAN_SU: NhanSu[] = [
       { ten: 'Trộn hai loại mỡ bôi trơn được không?', url: '/ho-tro-ky-thuat/tron-mo-boi-tron', vai: 'Viết bài' },
       { ten: 'Mỡ bôi trơn bị chảy, khô cứng, tách dầu', url: '/ho-tro-ky-thuat/mo-boi-tron-bi-chay-kho-tach-dau', vai: 'Viết bài' },
       { ten: 'Các loại bơm thủy lực', url: '/ho-tro-ky-thuat/cac-loai-bom-thuy-luc', vai: 'Viết bài' },
+      { ten: 'Dầu máy nén khí (kèm bảng giá)', url: '/dau-may-nen-khi', vai: 'Duyệt nội dung' },
+      { ten: 'Các loại máy nén khí phổ biến', url: '/ho-tro-ky-thuat/cac-loai-may-nen-khi', vai: 'Viết bài' },
+      { ten: 'Dầu máy nén khí có tác dụng gì', url: '/ho-tro-ky-thuat/dau-may-nen-khi-co-tac-dung-gi', vai: 'Viết bài' },
     ],
     knowsAbout: [
       'Sửa chữa, bảo dưỡng hệ thống thủy lực',
@@ -199,6 +202,7 @@ export const NHAN_SU: NhanSu[] = [
     method: [],
     trangPhuTrach: [
       { ten: 'Mỡ bôi trơn công nghiệp', url: '/mo-boi-tron-cong-nghiep', vai: 'Người viết' },
+      { ten: 'Dầu máy nén khí (kèm bảng giá)', url: '/dau-may-nen-khi', vai: 'Người viết' },
       { ten: 'Bảng giá dầu thủy lực', url: '/bao-gia-dau-thuy-luc', vai: 'Người viết, lập giá' },
       { ten: 'Báo giá mỡ bôi trơn', url: '/bao-gia-mo-boi-tron', vai: 'Người viết, lập giá' },
       { ten: 'Nhớt xe tải, dầu động cơ diesel (kèm bảng giá)', url: '/dau-dong-co-diesel', vai: 'Người viết' },
