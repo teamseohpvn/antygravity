@@ -10,7 +10,8 @@ export const prerender = false;
 
 Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
 Astro.response.headers.set('Cache-Control', 'no-store');
-Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+// same-origin (KHÔNG dùng no-referrer: trình duyệt sẽ gửi Origin: null khi submit form → Astro chặn "Cross-site POST").
+Astro.response.headers.set('Referrer-Policy', 'same-origin');
 
 const d = db();
 if (!d) return new Response('Chưa gắn D1 (binding DB).', { status: 503 });
