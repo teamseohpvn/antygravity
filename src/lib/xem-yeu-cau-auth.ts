@@ -48,7 +48,12 @@ async function dungMatKhau(pw: string): Promise<boolean> {
 let daTaoBang = false;
 export async function damBaoBang(d: D1Database): Promise<void> {
   if (daTaoBang) return;
-  await d.batch([...tachCauLenh(bangSql), ...tachCauLenh(bangYeuCauSql)].map((c) => d.prepare(c)));
+  // Chỉ chạy CREATE khi còn thiếu bảng (tránh chạy DDL ở mỗi lần Worker khởi động).
+  const { n } =
+    (await d
+      .prepare("SELECT count(*) AS n FROM sqlite_master WHERE type = 'table' AND name IN ('xem_yc_dang_nhap', 'xem_yc_phien', 'yeu_cau_bao_gia')")
+      .first<{ n: number }>()) ?? { n: 0 };
+  if (n < 3) await d.batch([...tachCauLenh(bangSql), ...tachCauLenh(bangYeuCauSql)].map((c) => d.prepare(c)));
   daTaoBang = true;
 }
 

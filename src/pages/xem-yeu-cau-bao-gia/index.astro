@@ -14,7 +14,13 @@ Astro.response.headers.set('Referrer-Policy', 'no-referrer');
 
 const d = db();
 if (!d) return new Response('Chưa gắn D1 (binding DB).', { status: 503 });
-await damBaoBang(d);
+try {
+  await damBaoBang(d);
+} catch {
+  // D1 bận tạm thời: thử lại một lần.
+  await new Promise((r) => setTimeout(r, 300));
+  await damBaoBang(d);
+}
 
 const ip = layIp(Astro.request);
 const token = Astro.cookies.get(COOKIE_XEM)?.value;
