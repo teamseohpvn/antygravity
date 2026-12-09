@@ -1,0 +1,181 @@
+---
+// Trang xem yêu cầu báo giá khách gửi từ form (bảng D1 yeu_cau_bao_gia).
+// Có mật khẩu, tối đa 3 lần nhập sai / 1 phút / IP (src/lib/xem-yeu-cau-auth.ts). Không index, không có link từ site.
+import AdminShell from '../../components/AdminShell.astro';
+import {
+  COOKIE_XEM, DUONG_DAN, cookieXem, cungNguon, damBaoBang, dangNhap, dangXuat, db, layIp, phienHopLe, thoiGianCho,
+} from '../../lib/xem-yeu-cau-auth';
+
+export const prerender = false;
+
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+
+const d = db();
+if (!d) return new Response('Chưa gắn D1 (binding DB).', { status: 503 });
+try {
+  await damBaoBang(d);
+} catch {
+  // D1 bận tạm thời: thử lại một lần.
+  await new Promise((r) => setTimeout(r, 300));
+  await damBaoBang(d);
+}
+
+const ip = layIp(Astro.request);
+const token = Astro.cookies.get(COOKIE_XEM)?.value;
+let loi = '';
+
+if (Astro.request.method === 'POST') {
+  if (!cungNguon(Astro.request)) return new Response('Forbidden', { status: 403 });
+  const form = await Astro.request.formData();
+  if (form.get('dang_xuat')) {
+    await dangXuat(d, token);
+    Astro.cookies.delete(COOKIE_XEM, { path: DUONG_DAN });
+    return Astro.redirect(DUONG_DAN, 303);
+  }
+  const kq = await dangNhap(d, ip, String(form.get('mat_khau') ?? '').slice(0, 200));
+  if (kq.ok) {
+    Astro.cookies.set(COOKIE_XEM, kq.cookie, cookieXem(Astro.url.protocol === 'https:'));
+    return Astro.redirect(DUONG_DAN, 303);
+  }
+  loi = kq.loi;
+}
+
+const daDangNhap = await phienHopLe(d, token);
+const cho = daDangNhap || loi ? 0 : await thoiGianCho(d, ip);
+
+type Dong = {
+  id: number; gui_luc: string; ho_ten: string; dien_thoai: string; cong_ty: string; mst: string | null;
+  giao_tai: string | null; can_hang: string | null; ghi_chu: string | null; san_pham: string; trang_gui: string | null;
+  email_ok: number; trang_thai: string;
+};
+let dong: Dong[] = [];
+let tong = 0;
+let homNay = 0;
+const q = (Astro.url.searchParams.get('q') ?? '').trim().slice(0, 100);
+
+if (daDangNhap) {
+  const loc = q ? `WHERE ho_ten LIKE ?1 OR dien_thoai LIKE ?1 OR cong_ty LIKE ?1 OR san_pham LIKE ?1 OR ghi_chu LIKE ?1` : '';
+  const stmt = d.prepare(`SELECT * FROM yeu_cau_bao_gia ${loc} ORDER BY id DESC LIMIT 500`);
+  dong = (await (q ? stmt.bind(`%${q}%`) : stmt).all<Dong>()).results ?? [];
+  // "Hôm nay" theo giờ Việt Nam (UTC+7).
+  const dauNgayVN = new Date(Math.floor((Date.now() + 7 * 3600e3) / 86400e3) * 86400e3 - 7 * 3600e3).toISOString();
+  const r = await d
+    .prepare('SELECT count(*) AS tong, sum(CASE WHEN gui_luc >= ? THEN 1 ELSE 0 END) AS hom_nay FROM yeu_cau_bao_gia')
+    .bind(dauNgayVN)
+    .first<{ tong: number; hom_nay: number | null }>();
+  tong = r?.tong ?? 0;
+  homNay = r?.hom_nay ?? 0;
+
+  if (Astro.url.searchParams.get('xuat') === 'csv') {
+    // Chặn công thức khi mở bằng Excel (ô bắt đầu bằng = + - @).
+    const o = (v: unknown) => `"${String(v ?? '').replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""')}"`;
+    const cot = ['id', 'gui_luc', 'ho_ten', 'dien_thoai', 'cong_ty', 'mst', 'giao_tai', 'can_hang', 'ghi_chu', 'san_pham', 'trang_gui', 'email_ok', 'trang_thai'] as const;
+    const csv = '﻿' + [cot.join(','), ...dong.map((x) => cot.map((c) => o(x[c])).join(','))].join('\r\n');
+    return new Response(csv, {
+      headers: {
+        'content-type': 'text/csv; charset=utf-8',
+        'content-disposition': `attachment; filename="yeu-cau-bao-gia-${new Date().toISOString().slice(0, 10)}.csv"`,
+        'cache-control': 'no-store',
+        'x-robots-tag': 'noindex, nofollow',
+      },
+    });
+  }
+}
+
+const gioVN = (iso: string) => new Date(iso).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false });
+const sanPham = (s: string): { product: string; packaging?: string; quantity?: string }[] => {
+  try { return JSON.parse(s); } catch { return []; }
+};
+---
+
+<AdminShell title="Yêu cầu báo giá">
+  {!daDangNhap ? (
+    <form class="login" method="post">
+      <h1>Yêu cầu báo giá của khách</h1>
+      {loi && <p class="err" role="alert">{loi}</p>}
+      {cho > 0 && <p class="err" role="alert">Đã nhập sai 3 lần trong 1 phút. Vui lòng thử lại sau {cho} giây.</p>}
+      <label>Mật khẩu
+        <input name="mat_khau" type="password" required autocomplete="current-password" autofocus />
+      </label>
+      <button type="submit">Đăng nhập</button>
+      <p class="hint">Tối đa 3 lần nhập sai trong 1 phút.</p>
+    </form>
+  ) : (
+    <>
+      <header class="top">
+        <strong>Yêu cầu báo giá</strong>
+        <span>Tổng: <b>{tong}</b> · Hôm nay: <b>{homNay}</b></span>
+        <form method="get" class="tim">
+          <input name="q" value={q} placeholder="Tìm tên, SĐT, công ty, sản phẩm…" />
+          <button>Tìm</button>
+        </form>
+        <a href={`${DUONG_DAN}?xuat=csv${q ? `&q=${encodeURIComponent(q)}` : ''}`}>Tải CSV</a>
+        <form method="post"><input type="hidden" name="dang_xuat" value="1" /><button class="link">Đăng xuất</button></form>
+      </header>
+      <main class="wrap">
+        {dong.length === 0 ? (
+          <p class="trong">{q ? 'Không có yêu cầu nào khớp.' : 'Chưa có yêu cầu báo giá nào trong D1.'}</p>
+        ) : (
+          <div class="bang-wrap">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Thời gian (VN)</th><th>Khách</th><th>Sản phẩm</th><th>Giao / cần hàng</th><th>Ghi chú</th><th>Email</th><th>Trang gửi</th></tr>
+              </thead>
+              <tbody>
+                {dong.map((x) => (
+                  <tr>
+                    <td>{x.id}</td>
+                    <td class="nowrap">{gioVN(x.gui_luc)}</td>
+                    <td>
+                      <b>{x.ho_ten}</b><br />
+                      <a href={`tel:${x.dien_thoai}`}>{x.dien_thoai}</a> · <a href={`https://zalo.me/${x.dien_thoai.replace(/^\+?84/, '0')}`} target="_blank" rel="noopener noreferrer">Zalo</a><br />
+                      {x.cong_ty}{x.mst && <><br /><small>MST: {x.mst}</small></>}
+                    </td>
+                    <td>
+                      <ol>{sanPham(x.san_pham).map((s) => <li>{s.product}{s.packaging && ` · ${s.packaging}`}{s.quantity && ` · SL: ${s.quantity}`}</li>)}</ol>
+                    </td>
+                    <td>{x.giao_tai}{x.can_hang && <><br /><small>Cần: {x.can_hang}</small></>}</td>
+                    <td class="ghi-chu">{x.ghi_chu}</td>
+                    <td>{x.email_ok ? <span class="ok">Đã gửi</span> : <span class="no">Chưa</span>}</td>
+                    <td><small>{x.trang_gui}</small></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <p class="hint">Hiện tối đa 500 yêu cầu mới nhất. Cột Email = email thông báo tới baogia@ đã gửi thành công hay chưa.</p>
+      </main>
+    </>
+  )}
+</AdminShell>
+
+<style>
+  .login { max-width: 380px; margin: 10vh auto; background: white; padding: 28px; border-radius: 10px; border: 1px solid #e2e8f0; display: grid; gap: 14px; }
+  .login h1 { font-size: 1.3rem; color: #003366; }
+  .login label { display: grid; gap: 6px; font-weight: 600; font-size: 0.92rem; }
+  input { padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; }
+  button { padding: 9px 14px; border: 0; border-radius: 6px; background: #003366; color: white; font-weight: 700; cursor: pointer; }
+  button.link { background: none; color: #b91c1c; padding: 0; font-weight: 600; }
+  .err { color: #b91c1c; background: #fef2f2; padding: 8px 10px; border-radius: 6px; }
+  .hint { font-size: 0.85rem; color: #64748b; margin-top: 10px; }
+  .top { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; background: #003366; color: white; padding: 12px 20px; }
+  .top a { color: #fde68a; }
+  .top .link { color: #fecaca; }
+  .tim { display: flex; gap: 6px; flex: 1; min-width: 240px; }
+  .tim input { flex: 1; }
+  .tim button { background: #c2410c; }
+  .wrap { padding: 16px 20px; }
+  .bang-wrap { overflow-x: auto; background: white; border: 1px solid #e2e8f0; border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; position: sticky; top: 0; }
+  td ol { padding-left: 18px; }
+  .nowrap { white-space: nowrap; }
+  .ghi-chu { max-width: 280px; white-space: pre-wrap; }
+  .ok { color: #15803d; font-weight: 600; }
+  .no { color: #b91c1c; font-weight: 600; }
+  .trong { padding: 30px; text-align: center; background: white; border-radius: 8px; }
+</style>
