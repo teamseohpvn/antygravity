@@ -2,7 +2,8 @@
 // 04/12/2026: CHƯA CÓ SỐ LIỆU THẬT. Người dùng sẽ gửi sau; tới lúc đó dùng số minh họa sinh cố định theo tên mã.
 // Khi có số thật: điền LICH_SU_THAT[tên mã] = 13 giá (đ/kg hoặc đ/xô, đ/phuy, miễn cùng một đơn vị),
 // từ tháng 12 năm trước tới tháng này, rồi đặt MINH_HOA = false.
-export const MINH_HOA = true;
+// 10/12/2026: tắt số minh họa (không đưa số không có thật lên trang). Bật lại khi có LICH_SU_THAT.
+export const MINH_HOA = false;
 export const SO_THANG = 13;
 
 export const LICH_SU_THAT: Record<string, number[]> = {};

@@ -108,7 +108,7 @@ const ANH_KHO = [
   { src: '/images/blog/kho-ht-vina-thanh-binh-1.webp', w: 1200, h: 900, alt: 'Xe nâng tay giữa các dãy phuy và xô dầu mỡ trong kho HT VINA Thanh Bình', ghi: 'Lối đi và xe nâng trong kho Thanh Bình' },
 ];
 const items = mucLuc([{ depth: 2, slug: 'bang-gia', text: H2_BANG }, ...getHeadings()]);
-items.splice(items.findIndex((i) => i.slug === 'vi-sao-chenh'), 0, { depth: 2, slug: 'cong-cu', text: H2_CC });
+items.splice(items.findIndex((i) => i.slug === 'tra-mo'), 0, { depth: 2, slug: 'cong-cu', text: H2_CC });
 items.splice(1, 0, { depth: 3, slug: 'tai-tds', text: 'Tải TDS theo mã' }, { depth: 3, slug: 'thong-so', text: 'Thông số và ngày TDS của từng mã' });
 items.push(
   { depth: 2, slug: 'gui-yeu-cau', text: 'Gửi yêu cầu báo giá' },

@@ -49,7 +49,7 @@ const loc = [['tat-ca', 'Tất cả', rows.length], ['phuy', 'Phuy 180 kg', dem(
     {loc.map(([id, ten, so], i) => <button type="button" data-loc={id} aria-pressed={i === 0 ? 'true' : 'false'} data-track="filter_price_table">{ten} ({so})</button>)}
   </div>
   <p class="sr-only" role="status" data-kq></p>
-  <p class="bgm__chu-bd"><svg viewBox="0 0 120 40" width="36" height="12" aria-hidden="true"><path d="M0 34 L30 30 L60 24 L90 18 L120 8" /></svg> Đường mờ trong cột "Khoảng giá" là giá của mã đó trong 12 tháng qua.{MINH_HOA && <strong> Số liệu hiện là minh họa, chưa phải giá thật.</strong>}</p>
+  {rows.some((r) => lichSuGia(r.ten)) && <p class="bgm__chu-bd"><svg viewBox="0 0 120 40" width="36" height="12" aria-hidden="true"><path d="M0 34 L30 30 L60 24 L90 18 L120 8" /></svg> Đường mờ trong cột "Khoảng giá" là giá của mã đó trong 12 tháng qua.{MINH_HOA && <strong> Số liệu hiện là minh họa, chưa phải giá thật.</strong>}</p>}
   <table>
     <caption class="sr-only">Giá mỡ bôi trơn công nghiệp, chia nhóm theo mục đích sử dụng, giá mỗi kg hoặc độ đặc NLGI</caption>
     <thead>
