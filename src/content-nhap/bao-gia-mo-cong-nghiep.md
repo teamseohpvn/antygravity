@@ -352,6 +352,13 @@ Nếu chưa biết mỡ cũ, hãy tháo và làm sạch ổ, hoặc hỏi trư�
 ### Giá mỡ bôi trơn công nghiệp bao nhiêu một kg?
 Tại kho HT VINA tháng 12/2026, giá từ 36.900 đến 215.600 đ/kg, chưa VAT. Mức thấp là PVOIL đóng phuy, mức cao là Shell Gadus S2 đóng xô.
 
+### Miễn phí giao hàng 80 km được tính như thế nào?
+80 km là quãng đường đi thực tế theo tuyến chỉ đường hai bên đã thống nhất, từ kho có hàng gần nhất tới địa chỉ nhận hàng của bạn. Chúng tôi không tính theo bán kính đường chim bay.
+
+**Khi địa chỉ nhận hàng ở xa hơn 80 km:** 80 km đầu vẫn miễn phí, phần quãng đường vượt quá 80 km tính phí theo mức hai bên thỏa thuận khi ký hợp đồng. Ví dụ, quãng đường thực tế là 95 km thì 80 km miễn phí, 15 km còn lại tính theo mức đã thỏa thuận. Đơn từ 3 phuy được miễn phí tới 150 km.
+
+**Khi phát sinh tình huống ngoài dự kiến:** tuyến đường ban đầu dưới 80 km, nhưng xe phải đi vòng vì tắc đường, thiên tai, cấm đường hoặc cấm xe theo tải trọng (đơn hàng lớn phải dùng xe nặng), làm quãng đường thực tế vượt 80 km. Khi đó vẫn tính như trên: 80 km đầu miễn phí, phần vượt tính theo mức đã thỏa thuận. Số km phát sinh thêm sẽ được báo cho bạn khi nhận hàng.
+
 ### Vì sao có mã ghi khoảng giá?
 Giá chốt tùy số lượng, nơi giao, thời hạn thanh toán và lô hàng. Mỡ nhập khẩu còn chịu ảnh hưởng của tỷ giá. Giá chính xác được ghi trên báo giá văn bản.
 
