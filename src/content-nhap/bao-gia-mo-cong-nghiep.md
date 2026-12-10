@@ -11,7 +11,7 @@ Mọi đơn đều có hóa đơn VAT. Hàng được giao miễn phí trong 80 
 | Bao lâu nhận hàng? | Trong ngày với các KCN dọc đường 5 cũ, nếu đặt trước 16h ngày làm việc và mã có sẵn |
 | Có giấy tờ gì? | Hóa đơn VAT; CO/CQ theo lô đi kèm mỡ nhập khẩu Shell, Sinopec; hãng khác theo chứng từ hãng cấp; TDS, SDS khi yêu cầu |
 | Ai bán và xuất hóa đơn? | Công ty Cổ phần Thương mại Dịch vụ HT VINA, mã số thuế 0801139564 |
-| Giá chưa gồm gì? | VAT, chiết khấu đơn lớn, bảo hiểm hàng hóa, phí giao gấp hoặc ngoài giờ. Khoản nào phát sinh đều ghi trên báo giá trước khi bạn đặt |
+| Giá chưa gồm gì? | VAT, chiết khấu đơn lớn, bảo hiểm hàng hóa, phí giao gấp hoặc ngoài giờ. Xem đủ ở mục [những khoản chưa gồm trong bảng giá](#chua-gom) |
 | Nơi nhận không có xe nâng? | Báo trước, vì phuy nặng trên 180 kg cả vỏ. Chi phí bốc xếp, nếu có, ghi trên báo giá |
 | Hàng xuất từ đâu? | Kho chính 108 Thanh Bình (Hải Dương cũ), kho Kiến An, kho Như Quỳnh. Hãy hỏi kho gần bạn có mã cần mua không. Xem [chính sách giao hàng](/chinh-sach-giao-hang) |
 | Khi nhận cần kiểm tra gì? | Tên mỡ, độ đặc NLGI, khối lượng, số lượng, nắp và niêm phong. Có sai lệch thì ghi ngay trên phiếu giao hàng |
