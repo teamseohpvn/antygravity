@@ -4,7 +4,7 @@
 import type { DongGiaCongKhai } from '../lib/gia';
 import { fmtKhoang } from '../lib/gia-tinh';
 import NutBaoGia from './NutBaoGia.astro';
-import { lichSuGia, veBieuDo, MINH_HOA } from '../data/lich-su-gia-mo';
+import { lichSuGia, veBieuDo, MINH_HOA, NUOC_NGOAI } from '../data/lich-su-gia-mo';
 
 interface Props {
   rows: DongGiaCongKhai[];
@@ -33,6 +33,9 @@ const theoMucDich = mucDich.map((ten, i) => ({ ten, i, ds: rows.filter((r) => mu
 const nhan = (r: DongGiaCongKhai) => [/phuy/i.test(r.quy_cach) ? 'phuy' : /xô/i.test(r.quy_cach) ? 'xo' : '', r.nguon].join(' ');
 const dem = (n: string) => rows.filter((r) => nhan(r).split(' ').includes(n)).length;
 const bieuDo = (r: DongGiaCongKhai) => { const ds = lichSuGia(r.ten); return ds && veBieuDo(ds); };
+const coThuc = rows.some((r) => lichSuGia(r.ten)?.thuc);
+const coMinhHoa = rows.some((r) => lichSuGia(r.ten) && !lichSuGia(r.ten)!.thuc);
+const fmtTien = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: 2 });
 const loc = [['tat-ca', 'Tất cả', rows.length], ['phuy', 'Phuy 180 kg', dem('phuy')], ['xo', 'Xô 15–18 kg', dem('xo')], ['nhap-khau', 'Hàng nhập khẩu', dem('nhap-khau')], ['trong-nuoc', 'Hàng trong nước', dem('trong-nuoc')]] as const;
 ---
 
@@ -49,7 +52,13 @@ const loc = [['tat-ca', 'Tất cả', rows.length], ['phuy', 'Phuy 180 kg', dem(
     {loc.map(([id, ten, so], i) => <button type="button" data-loc={id} aria-pressed={i === 0 ? 'true' : 'false'} data-track="filter_price_table">{ten} ({so})</button>)}
   </div>
   <p class="sr-only" role="status" data-kq></p>
-  {rows.some((r) => lichSuGia(r.ten)) && <p class="bgm__chu-bd"><svg viewBox="0 0 120 40" width="36" height="12" aria-hidden="true"><path d="M0 34 L30 30 L60 24 L90 18 L120 8" /></svg> Đường mờ trong cột "Khoảng giá" là giá của mã đó trong 12 tháng qua.{MINH_HOA && <strong> Số liệu hiện là minh họa, chưa phải giá thật.</strong>}</p>}
+  {(coThuc || coMinhHoa) && (
+    <div class="bgm__chu-bd">
+      <p><svg viewBox="0 0 120 40" width="36" height="12" aria-hidden="true"><path d="M0 34 L30 30 L60 24 L90 18 L120 8" /></svg> Đường mờ trong cột "Khoảng giá" là diễn biến giá khoảng 12 tháng (11/2025–12/2026).</p>
+      {coThuc && <p><strong class="thuc">Mỡ Shell:</strong> giá bán lẻ công khai tại Úc ở {Object.values(NUOC_NGOAI)[0].noiBan.replace(' (Úc)', '')}, tính bằng AUD cho xô 18 kg, đã gồm GST. Đây là giá thị trường nước ngoài, không phải giá kho của chúng tôi. Chỉ biết giá ở các ngày có ảnh lưu: {Object.entries(NUOC_NGOAI).map(([ten, n], k) => <>{k ? '; ' : ''}{ten}: {n.diem.map((d, i) => <>{i ? ', ' : ''}{d.luuTru ? <a href={d.luuTru} rel="nofollow noopener" target="_blank">{d.ngay.split('-').reverse().join('/')}</a> : <a href={n.url} rel="nofollow noopener" target="_blank">{d.ngay.split('-').reverse().join('/')}</a>} {fmtTien(d.gia)} {n.tien}</>)}</>)}.</p>}
+      {coMinhHoa && MINH_HOA && <p><strong>Mỡ trong nước và Sinopec: số liệu hiện là minh họa, chưa phải giá thật.</strong></p>}
+    </div>
+  )}
   <table>
     <caption class="sr-only">Giá mỡ bôi trơn công nghiệp, chia nhóm theo mục đích sử dụng, giá mỗi kg hoặc độ đặc NLGI</caption>
     <thead>
@@ -83,7 +92,7 @@ const loc = [['tat-ca', 'Tất cả', rows.length], ['phuy', 'Phuy 180 kg', dem(
               ); })()}
               <span class="o-gia__so">{fmtKhoang(r.thap, r.cao)} đ</span>
               {(() => { const b = bieuDo(r); return b && (
-                <small class="o-gia__xu">{b.doi > 0 ? '▲' : b.doi < 0 ? '▼' : '■'} {Math.abs(b.doi)}% / 12 tháng</small>
+                <small class:list={['o-gia__xu', { 'o-gia__xu--mh': !b.thuc }]} title={b.nguon ? `Giá bán lẻ ${b.nguon.goi} tại ${b.nguon.noiBan}, ${b.nguon.tien}` : 'Số minh họa'}>{b.thuc ? 'Giá Úc ' : ''}{b.doi > 0 ? '▲' : b.doi < 0 ? '▼' : '■'} {Math.abs(b.doi)}% {b.thuc ? `từ ${b.tuThang}` : '(minh họa)'}</small>
               ); })()}
             </td>
             <td class="o-kg">{r.thap_don_vi ? <>{fmtKhoang(r.thap_don_vi, r.cao_don_vi)} đ/kg</> : '–'}</td>
@@ -172,7 +181,11 @@ const loc = [['tat-ca', 'Tất cả', rows.length], ['phuy', 'Phuy 180 kg', dem(
   .o-gia__vung { fill: #f97316; opacity: .10; }
   .o-gia__duong { fill: none; stroke: #ea580c; stroke-width: 1.5; opacity: .45; vector-effect: non-scaling-stroke; }
   .o-gia__so { display: block; }
-  .bgm__chu-bd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 10px; font-size: .85rem; color: var(--color-text-light); }
+  .bgm__chu-bd { margin: 6px 0 10px; font-size: .85rem; color: var(--color-text-light); }
+  .bgm__chu-bd p { margin: 2px 0; }
+  .bgm__chu-bd p:first-child { display: flex; align-items: center; gap: 8px; }
+  .bgm__chu-bd strong.thuc { color: #9a3412; }
+  .o-gia__xu--mh { color: #b91c1c; font-weight: 400; }
   .bgm__chu-bd svg path { fill: none; stroke: #ea580c; stroke-width: 2.5; }
   .bgm__chu-bd strong { color: #b91c1c; }
   .o-gia__xu { display: block; margin-top: 2px; font-size: .75rem; font-weight: 500; color: #9a3412; }
