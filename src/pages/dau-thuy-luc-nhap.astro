@@ -268,7 +268,8 @@ const schemaData = [
       )}
 
       <div class="products-area">
-        {products.length > 0 && <h2 class="tieu-de-luoi">{bang_gia ? `Các mã ${(nav_label ?? title).toLowerCase()} có tại kho` : `Sản phẩm ${(nav_label ?? title).toLowerCase()}`}</h2>}
+        {/* 13/12/2026 (user chốt): tiêu đề lưới trên trang nháp. */}
+        {products.length > 0 && <h2 class="tieu-de-luoi" id="danh-sach">Danh sách dầu thủy lực phổ biến</h2>}
         {products.length > 0 ? (<>
           {/* 13/12/2026: lưới thu gọn, mặc định hiện HIEN_TRUOC mã đầu; cả 13 thẻ và link vẫn có sẵn trong HTML (chỉ ẩn bằng CSS). */}
           <div class:list={['grid', { 'thu-gon': products.length > HIEN_TRUOC }]} id="product-grid">
