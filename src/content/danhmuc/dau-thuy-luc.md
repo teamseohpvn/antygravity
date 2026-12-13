@@ -54,7 +54,7 @@ Người ta có nhiều cách phân loại dầu thủy lực tùy theo độ nh
 
 ### Theo độ nhớt: ISO VG 32, 46, 68
 
-Độ nhớt đo ở 40 °C theo ISO 3448. Số càng lớn dầu càng đặc, mỗi cấp cho phép lệch ±10% quanh giá trị danh định.
+Độ nhớt đo ở 40 °C theo ISO 3448 (Việt Nam áp dụng thành [TCVN 10507:2014](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+10507%3A2014)). Số càng lớn dầu càng đặc, mỗi cấp cho phép lệch ±10% quanh giá trị danh định.
 
 | Cấp độ nhớt | Độ nhớt ở 40 °C (cSt) | Tên gọi thường dùng | Thiết bị thường dùng |
 | :--- | :--- | :--- | :--- |
@@ -66,7 +66,7 @@ Dầu 68 đặc hơn dầu 46 khoảng 1,5 lần ở cùng nhiệt độ. Xem ph
 
 ### Theo tính năng: HL, HM, HV và các loại đặc biệt
 
-Tiêu chuẩn ISO 6743-4 đặt mỗi loại một ký hiệu. Chữ **AW** (anti-wear) hay thấy trên nhãn là cách gọi thông dụng, gần tương đương loại **HM**.
+Tiêu chuẩn ISO 6743-4 (tương đương [TCVN 8939-4:2019](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+8939-4%3A2019)) đặt mỗi loại một ký hiệu. Chữ **AW** (anti-wear) hay thấy trên nhãn là cách gọi thông dụng, gần tương đương loại **HM**.
 
 | Ký hiệu | Dầu có gì | Dùng khi nào |
 | :--- | :--- | :--- |
@@ -76,7 +76,7 @@ Tiêu chuẩn ISO 6743-4 đặt mỗi loại một ký hiệu. Chữ **AW** (ant
 | **HG** | HM thêm phụ gia chống giật cho băng trượt | Máy công cụ dùng chung một loại dầu cho thủy lực và băng trượt |
 | **HF…, HE…** | Dầu chống cháy (gốc nước, nước-glycol, tổng hợp) và dầu phân hủy sinh học | Gần nguồn nhiệt, khuôn đúc, hầm mỏ; gần sông, biển |
 
-Phần lớn máy trong nhà xưởng dùng dầu **HM / HLP**. Điểm khác nhau giữa [dầu HM, HV, HG, HS](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs) và vì sao dầu HV giữ độ nhớt tốt hơn (qua [chỉ số độ nhớt VI](/ho-tro-ky-thuat/chi-so-do-nhot-vi-dau-thuy-luc)) được giải thích riêng ở hai bài kỹ thuật.
+Phần lớn máy trong nhà xưởng dùng dầu **HM / HLP**. Yêu cầu kỹ thuật của dầu HL, HM, HV, HG nằm ở ISO 11158, tại Việt Nam là [TCVN 12416:2019](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+12416%3A2019). Điểm khác nhau giữa [dầu HM, HV, HG, HS](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs) và vì sao dầu HV giữ độ nhớt tốt hơn (qua [chỉ số độ nhớt VI](/ho-tro-ky-thuat/chi-so-do-nhot-vi-dau-thuy-luc)) được giải thích riêng ở hai bài kỹ thuật.
 
 ### Theo phụ gia kẽm: có kẽm hay không kẽm
 
@@ -383,6 +383,27 @@ Phuy còn niêm, để trong nhà, khô, tránh nắng mưa thường dùng tố
 ---
 
 **Xem thêm:** [Dầu thủy lực là gì](/ho-tro-ky-thuat/dau-thuy-luc-la-gi) · [Các loại bơm thủy lực](/ho-tro-ky-thuat/cac-loai-bom-thuy-luc) · [Top 6 hãng dầu thủy lực](/top-6-dau-thuy-luc-2026) · [Dầu thủy lực sản xuất tại Việt Nam](/dau-thuy-luc-viet-nam) · [Dầu bánh răng](/dau-banh-rang) · [Dầu rãnh trượt](/dau-ranh-truot)
+
+<div class="chu-thich-tieu-chuan">
+<p><strong>Tiêu chuẩn nhắc tới trong bài và TCVN tương đương</strong></p>
+<p>Phần lớn tiêu chuẩn về dầu thủy lực trong bài do Tổ chức Tiêu chuẩn hóa Quốc tế (<a href="https://www.iso.org" target="_blank" rel="noopener">ISO</a>), Hội Vật liệu và Thử nghiệm Hoa Kỳ (<a href="https://www.astm.org" target="_blank" rel="noopener">ASTM</a>) và Viện Tiêu chuẩn Đức (<a href="https://www.din.de" target="_blank" rel="noopener">DIN</a>) ban hành. Việt Nam chấp nhận một số tiêu chuẩn này thành tiêu chuẩn quốc gia TCVN; số hiệu và hiệu lực tra tại cổng tiêu chuẩn của <a href="https://tieuchuan.vsqi.gov.vn/" target="_blank" rel="noopener">Viện Tiêu chuẩn Chất lượng Việt Nam (VSQI)</a>. "Chưa có" nghĩa là chưa tìm thấy TCVN tương đương khi tra ngày 13/12/2026.</p>
+<table>
+<thead><tr><th>Tiêu chuẩn</th><th>Nội dung</th><th>TCVN tương đương</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.iso.org/obp/ui/#iso:std:iso:3448:en" target="_blank" rel="noopener">ISO 3448</a></td><td>Phân loại cấp độ nhớt ISO VG 32, 46, 68</td><td><a href="https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+10507%3A2014" target="_blank" rel="noopener">TCVN 10507:2014</a></td></tr>
+<tr><td><a href="https://www.iso.org/obp/ui/#iso:std:iso:6743:-4:en" target="_blank" rel="noopener">ISO 6743-4</a></td><td>Phân loại dầu thủy lực họ H: HL, HM, HV, HG, HF…, HE…</td><td><a href="https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+8939-4%3A2019" target="_blank" rel="noopener">TCVN 8939-4:2019</a></td></tr>
+<tr><td><a href="https://www.iso.org/standard/84812.html" target="_blank" rel="noopener">ISO 11158</a></td><td>Yêu cầu kỹ thuật dầu HH, HL, HM, HV, HG</td><td><a href="https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+12416%3A2019" target="_blank" rel="noopener">TCVN 12416:2019</a></td></tr>
+<tr><td><a href="https://www.iso.org/obp/ui/#iso:std:iso:12922:en" target="_blank" rel="noopener">ISO 12922</a></td><td>Yêu cầu kỹ thuật dầu thủy lực chống cháy (HF…)</td><td><a href="https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+12417%3A2019" target="_blank" rel="noopener">TCVN 12417:2019</a></td></tr>
+<tr><td><a href="https://www.iso.org/obp/ui/#iso:std:iso:15380:en" target="_blank" rel="noopener">ISO 15380</a></td><td>Yêu cầu kỹ thuật dầu thủy lực thân thiện môi trường (HE…)</td><td><a href="https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+12418%3A2019" target="_blank" rel="noopener">TCVN 12418:2019</a></td></tr>
+<tr><td><a href="https://www.astm.org/Standards/D445.htm" target="_blank" rel="noopener">ASTM D445</a></td><td>Đo độ nhớt động học (dòng độ nhớt trên TDS)</td><td><a href="https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+3171%3A2011" target="_blank" rel="noopener">TCVN 3171:2011</a></td></tr>
+<tr><td><a href="https://www.astm.org/Standards/D2270.htm" target="_blank" rel="noopener">ASTM D2270</a></td><td>Tính chỉ số độ nhớt VI</td><td><a href="https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+6019%3A2010" target="_blank" rel="noopener">TCVN 6019:2010</a></td></tr>
+<tr><td>DIN 51524-2 / -3</td><td>Dầu HLP / HVLP theo tiêu chuẩn Đức</td><td>Chưa có</td></tr>
+<tr><td><a href="https://www.iso.org/obp/ui/#iso:std:iso:4406:en" target="_blank" rel="noopener">ISO 4406</a></td><td>Mã độ sạch dầu (ví dụ 23/21/18)</td><td>Chưa có</td></tr>
+<tr><td><a href="https://www.iso.org/obp/ui/#iso:std:iso:16889:en" target="_blank" rel="noopener">ISO 16889</a></td><td>Hiệu quả lọc theo hệ số beta</td><td>Chưa có</td></tr>
+<tr><td><a href="https://www.astm.org/Standards/D1401.htm" target="_blank" rel="noopener">ASTM D1401</a></td><td>Khả năng tách nước</td><td>Chưa có</td></tr>
+</tbody>
+</table>
+</div>
 
 <p id="chu-thich-hdsd"><small>* Hướng dẫn sử dụng của máy là gì? Là tài liệu hãng máy giao kèm theo máy, thường ở dạng sách giấy đi kèm máy hoặc file PDF. Bạn có thể tìm tài liệu này trên trang chủ của mỗi hãng máy, hoặc liên hệ đại lý của hãng máy đang sử dụng để xin lại nếu bị mất.</small></p>
 

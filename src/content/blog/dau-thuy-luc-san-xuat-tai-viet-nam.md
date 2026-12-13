@@ -26,7 +26,7 @@ citations:
   - "https://www.eneos.co.jp/english/products/lubricants/pdf/ind-2506-2405e.pdf"
   - "https://plc.petrolimex.com.vn/linh-vuc-kinh-doanh/dau-mo-nhon-petrolimex/dau-cong-nghiep.html"
   - "https://www.baseoilnews.com/asia/vietnam/vietnam-base-oil-imports-market-share-2023"
-  - "https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+12416%3A2019"
+  - "https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+12416%3A2019"
 date: "2026-12-05"
 updated: "2026-12-05"
 image: "/images/san-pham/eneos-super-hyrando-68-phuy-200l.webp"
@@ -111,7 +111,7 @@ Khi độ nhớt gần như ngang nhau, chất lượng thật của dầu thủ
 
 - **PVOIL PV Hydraulic VG M** công bố nhiều phê duyệt thiết bị nhất trong nhóm: DIN 51524-2 HLP, Denison HF-2, Vickers I-286-S. Các phê duyệt của hãng bơm (Denison, Vickers) có ý nghĩa khi máy dùng bơm cánh gạt hoặc bơm pít-tông của các hãng này.
 - **ENEOS Super Hyrando** ghi DIN 51524-2, tương đương HLP. Bảng phân loại HM, HLP xem ở bài [phân biệt dầu thủy lực HM, HV, HG, HS](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs).
-- **VHP Spinax** ghi ISO 11158 HM (tương đương [TCVN 12416:2019](https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+12416%3A2019)), là tiêu chuẩn yêu cầu kỹ thuật của dầu HM.
+- **VHP Spinax** ghi ISO 11158 HM (tương đương [TCVN 12416:2019](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+12416%3A2019)), là tiêu chuẩn yêu cầu kỹ thuật của dầu HM.
 - **AIO HM** ghi cấp L-HM theo ISO 6743-4 và tiêu chuẩn cơ sở TCCS 01:2026/HTVINA. AIO **không công bố** đạt DIN 51524-2 hay phê duyệt của hãng bơm nào.
 - **APEX TL 68** chỉ có tiêu chuẩn cơ sở TCCS 08 in trên nhãn.
 

@@ -87,7 +87,7 @@ date: "2026-11-19"
 updated: "2026-12-01"
 ---
 
-**AIO HM 68** và **AIO HM 46** là [dầu thủy lực](/dau-thuy-luc) chống mài mòn cấp độ nhớt ISO VG 68 và ISO VG 46, pha từ dầu gốc khoáng paraffin hydro hóa cùng phụ gia chống mài mòn, chống gỉ, chống oxy hóa và chống tạo bọt. Dầu được công bố đạt cấp chất lượng **L-HM** theo [ISO 6743-4](https://www.iso.org/obp/ui/#iso:std:iso:6743:-4) (tương đương [TCVN 8939-4:2019](https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+8939-4%3A2019)), sản xuất tại Việt Nam theo tiêu chuẩn cơ sở TCCS 01:2026/HTVINA, chính thức bán ra từ ngày 30/10/2026.
+**AIO HM 68** và **AIO HM 46** là [dầu thủy lực](/dau-thuy-luc) chống mài mòn cấp độ nhớt ISO VG 68 và ISO VG 46, pha từ dầu gốc khoáng paraffin hydro hóa cùng phụ gia chống mài mòn, chống gỉ, chống oxy hóa và chống tạo bọt. Dầu được công bố đạt cấp chất lượng **L-HM** theo [ISO 6743-4](https://www.iso.org/obp/ui/#iso:std:iso:6743:-4) (tương đương [TCVN 8939-4:2019](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+8939-4%3A2019)), sản xuất tại Việt Nam theo tiêu chuẩn cơ sở TCCS 01:2026/HTVINA, chính thức bán ra từ ngày 30/10/2026.
 
 **Xin nói rõ trước:** AIO (AI OIL) là thương hiệu của chính Công ty Cổ phần Thương mại Dịch vụ HT VINA, đơn vị vận hành website này. Công thức do AI LUBRICANT LAB, bộ phận nghiên cứu phát triển của HT VINA, xây dựng; dầu được sản xuất tại nhà máy ở KCN Hải Sơn, Đức Hòa, Tây Ninh. Vì là hàng của mình, chúng tôi chỉ đưa số liệu in trong [TDS](/tai-lieu/tds/aio-hm-68.pdf) và để bạn tự so với các hãng khác bằng số, không dùng lời khen.
 
