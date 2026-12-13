@@ -1,5 +1,5 @@
 // Bảng tra phương pháp thử / tiêu chuẩn dầu nhớt: link công bố gốc của tổ chức phát hành
-// và TCVN tương đương (tra trên tieuchuan.vsqi.gov.vn, 06/10/2026).
+// và TCVN tương đương (tra trên tieuchuan.vsqi.gov.vn, 06/10/2026; bổ sung họ H và link tìm kiếm 13/12/2026).
 // Bản dễ đọc cho người viết nội dung: docs/tieu_chuan.md. Sửa ở đây thì cập nhật file đó.
 //
 // Link ASTM dạng www.astm.org/Standards/D445.htm tự chuyển tới bản mới nhất trên store.astm.org.
@@ -24,7 +24,9 @@ const astm = (n: string) => `https://www.astm.org/Standards/D${n}.htm`;
 const isoStd = (id: number) => `https://www.iso.org/standard/${id}.html`;
 const isoObp = (num: string, part?: string) =>
   `https://www.iso.org/obp/ui/#iso:std:iso:${num}${part ? `:-${part}` : ''}:en`;
-const vsqi = (so: string) => `https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=${encodeURIComponent(so).replace(/%20/g, '+')}`;
+// 13/12/2026: trang chi tiết /tieuchuan/view?sohieu=... của VSQI trả lỗi 500 (Error #8192) với mọi số hiệu;
+// dùng trang tìm kiếm theo số hiệu (si=), vẫn hiện đúng tên TCVN và nút Xem chi tiết.
+const vsqi = (so: string) => `https://tieuchuan.vsqi.gov.vn/tim-kiem?si=${encodeURIComponent(so).replace(/%20/g, '+')}`;
 
 const LIST: TieuChuan[] = [
   // ---- ASTM: phương pháp thử ----
@@ -87,6 +89,10 @@ const LIST: TieuChuan[] = [
   { code: 'ISO 6743-3', name: 'Phân loại dầu máy nén khí, máy nén khí ga, máy nén lạnh (họ D)', url: isoObp('6743', '3') },
   { code: 'ISO 6743-4', name: 'Phân loại dầu thủy lực (họ H)', url: isoObp('6743', '4'), tcvn: 'TCVN 8939-4:2019', tcvnNote: 'IDT ISO 6743-4:2015' },
   { code: 'ISO 11158', name: 'Yêu cầu kỹ thuật dầu thủy lực khoáng HH, HL, HM, HV, HG', url: isoStd(84812), tcvn: 'TCVN 12416:2019', tcvnNote: 'IDT ISO 11158:2009' },
+  { code: 'ISO 12922', name: 'Yêu cầu kỹ thuật chất lỏng thủy lực chống cháy HFAE, HFAS, HFB, HFC, HFDR, HFDU', url: isoObp('12922'), tcvn: 'TCVN 12417:2019', tcvnNote: 'Tương đương ISO 12922 (tra VSQI 13/12/2026)' },
+  { code: 'ISO 15380', name: 'Yêu cầu kỹ thuật chất lỏng thủy lực thân thiện môi trường HETG, HEES, HEPG, HEPR', url: isoObp('15380'), tcvn: 'TCVN 12418:2019', tcvnNote: 'Tương đương ISO 15380 (tra VSQI 13/12/2026)' },
+  { code: 'ISO 4406', name: 'Mã hóa mức nhiễm bẩn hạt rắn (độ sạch dầu thủy lực)', url: isoObp('4406') },
+  { code: 'ISO 16889', name: 'Đánh giá hiệu quả lọc theo hệ số beta (multi-pass)', url: isoObp('16889') },
   { code: 'ISO 12925-1', name: 'Yêu cầu kỹ thuật dầu bánh răng kín (họ C)', url: isoObp('12925', '1'), tcvn: 'TCVN 13622-1:2023', tcvnNote: 'IDT ISO 12925-1:2018/Amd 1:2020' },
   { code: 'ISO 6743-9', name: 'Phân loại mỡ bôi trơn (họ X)', url: isoObp('6743', '9'), tcvn: 'TCVN 8939-9:2011', tcvnNote: 'IDT ISO 6743-9:2003' },
   { code: 'ISO 12924', name: 'Yêu cầu kỹ thuật mỡ bôi trơn (họ X)', url: isoObp('12924'), tcvn: 'TCVN 8938:2011', tcvnNote: 'IDT ISO 12924:2010' },

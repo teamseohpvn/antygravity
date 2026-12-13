@@ -205,7 +205,7 @@ Không đo thì không biết dầu còn bảo vệ được bơm hay không, c�
 
 | Chỉ tiêu | Mức nên thay dầu | Dụng cụ đo tại xưởng |
 | :--- | :--- | :--- |
-| Độ nhớt ở 40 °C ([ASTM D445](https://www.astm.org/Standards/D445.htm), tương đương [TCVN 3171:2011](https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+3171%3A2011)) | Ngoài khoảng 62,6–76,5 mm²/s (lệch quá ±10% so với 69,5 mm²/s) | [Máy đo độ nhớt cầm tay LND-1](/thiet-bi-kiem-tra-dau/may-do-do-nhot-cam-tay-lnd-1) |
+| Độ nhớt ở 40 °C ([ASTM D445](https://www.astm.org/Standards/D445.htm), tương đương [TCVN 3171:2011](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+3171%3A2011)) | Ngoài khoảng 62,6–76,5 mm²/s (lệch quá ±10% so với 69,5 mm²/s) | [Máy đo độ nhớt cầm tay LND-1](/thiet-bi-kiem-tra-dau/may-do-do-nhot-cam-tay-lnd-1) |
 | Trị số axit (TAN) | Tăng thêm 0,2 mg KOH/g so với dầu mới (mức cảnh báo theo [ASTM D6224](https://www.astm.org/Standards/D6224.htm)) | [Bộ kit test TAN](/thiet-bi-kiem-tra-dau/bo-kit-test-tan-biolab-tlb) |
 | Nước | Trên 0,05% (500 ppm), hoặc dầu đục màu sữa | [Kiểm tra nước trong dầu tại hiện trường](/ho-tro-ky-thuat/test-nuoc-trong-dau-tai-hien-truong) |
 

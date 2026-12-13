@@ -11,7 +11,7 @@ related_products: ["castrol-hyspin-aws-68", "eneos-super-hyrando-68", "castrol-h
 author: "nguyen-thiet-lap"
 citations:
   - "https://cdn.standards.iteh.ai/samples/60483/c15f6a97af6b4e94ae52d24e44fe4158/ISO-6743-4-2015.pdf"
-  - "https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+8939-4%3A2019"
+  - "https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+8939-4%3A2019"
   - "https://www.iso.org/standard/84812.html"
   - "https://www.dinmedia.de/de/norm/din-51524-2/272262662"
   - "https://www.dinmedia.de/en/standard/din-51524-3/272262707"
