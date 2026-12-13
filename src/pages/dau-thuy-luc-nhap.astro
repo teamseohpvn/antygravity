@@ -1,4 +1,5 @@
 ---
+import DanhGiaGoogle from '../components/DanhGiaGoogle.astro';
 import Layout from '../layouts/Layout.astro';
 import ContentBody from '../components/ContentBody.astro';
 import BangTdsThuyLuc from '../components/BangTdsThuyLuc.astro';
@@ -312,7 +313,7 @@ const schemaData = [
 
         <div class="seo-content markdown-body">
           <div class="muc-luc-trong-bai"><MucLuc items={mucLucItems} /></div>
-          <ContentBody phan={bang_gia || coTachDau ? 'sau' : undefined}><Content /><BangTdsThuyLuc slot="chen" /></ContentBody>
+          <ContentBody phan={bang_gia || coTachDau ? 'sau' : undefined}><Content /><BangTdsThuyLuc slot="chen" /><DanhGiaGoogle slot="chen-danh-gia" level={3} heading="Khách hàng đánh giá Dầu Công Nghiệp HP trên Google" chuDe={['chat-luong', 'phuc-vu']} ten={['Huu P. N.', 'Phuong N. N.']} toiDa={2} moTaNhom="về chất lượng hàng và cách phục vụ" /></ContentBody>
           <QuoteCta item={nav_label ?? title} danhMuc={category} bangGia={bangGia} heading={bangGia?.tuVan} />
           {!tacGia && (reviewed_by || updated) && (
             <p class="review-meta">
@@ -358,6 +359,8 @@ const schemaData = [
 </script>
 
 <style>
+  .seo-content :global(.khung-tac-gia .gg-reviews p) { font-style: normal; }
+  .seo-content :global(.khung-tac-gia .gg-reviews) { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #fdba74; }
   .seo-content :global(.tom-tat-bai) { margin: 18px 0 22px; padding: 14px 20px 10px; border: 1px solid #93c5fd; border-left: 5px solid #1d4ed8; border-radius: 8px; background: #eff6ff; }
   .seo-content :global(.tom-tat-bai__tieu-de) { margin: 0 0 8px; font-weight: 700; color: #1d4ed8; }
   .seo-content :global(.tom-tat-bai ul) { margin: 0; padding-left: 1.2rem; list-style: disc; }

@@ -26,6 +26,9 @@ output = await doiKhoiXemThem(output);
 // Slot "chen" (13/12/2026): nội dung chèn đúng chỗ dòng <!-- chen --> trong markdown (ví dụ bảng có bộ lọc).
 const chen = Astro.slots.has('chen') ? await Astro.slots.render('chen') : '';
 if (chen && output.includes('<!-- chen -->')) output = output.replace('<!-- chen -->', chen);
+// Slot "chen-danh-gia": khối trích đánh giá Google chèn đúng chỗ <!-- chen-danh-gia --> trong markdown.
+const chenDanhGia = Astro.slots.has('chen-danh-gia') ? await Astro.slots.render('chen-danh-gia') : '';
+if (chenDanhGia && output.includes('<!-- chen-danh-gia -->')) output = output.replace('<!-- chen-danh-gia -->', chenDanhGia);
 if (sauDoanDau) {
   const i = output.indexOf('</p>');
   output = i >= 0 ? output.slice(0, i + 4) + sauDoanDau + output.slice(i + 4) : sauDoanDau + output;

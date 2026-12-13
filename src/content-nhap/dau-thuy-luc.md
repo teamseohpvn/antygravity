@@ -294,6 +294,8 @@ Bài viết này do **[Vũ Minh Toàn](/author/vu-minh-toan)**, Giám đốc Cô
 
 **Dầu Công Nghiệp HP** là thương hiệu của HT VINA, chuyên về dầu thủy lực và dầu mỡ bôi trơn công nghiệp. Nội dung kỹ thuật trên trang được TS. Nguyễn Thiết Lập, giảng viên chính Khoa Cơ khí, Trường Đại học Giao thông vận tải, đối chiếu với TDS của hãng.
 
+<!-- chen-danh-gia -->
+
 </div>
 
 Nếu chưa chắc máy của mình nên dùng dầu nào, hoặc dầu đang có dấu hiệu lạ, bạn có thể gửi cho Dầu Công Nghiệp HP qua Zalo **[0901 511 313](tel:0901511313)**:
@@ -316,6 +318,30 @@ Không có một con số chung, làm theo hướng dẫn sử dụng của máy
 ### Dầu thủy lực có dùng thay dầu động cơ được không?
 
 Không nên, vì dầu động cơ chứa phụ gia tẩy rửa và thiếu phụ gia chống bọt (xem chi tiết tại mục [đổ lẫn hai loại dầu](#do-lan)). Một số máy công trình đời cũ được hãng cho phép dùng dầu động cơ đơn cấp cho hệ thủy lực; khi đó làm đúng theo hướng dẫn sử dụng của máy.
+
+### Dầu thủy lực AW 68 và HM 68 có giống nhau không?
+
+Về cơ bản là cùng một nhóm dầu. AW (anti-wear) là cách gọi thông dụng của dầu có phụ gia chống mài mòn, gần tương đương loại HM theo ISO 6743-4 và HLP theo DIN 51524-2. Tuy vậy, chữ AW trên nhãn không phải tiêu chuẩn, nên muốn chắc chắn hãy xem dòng tiêu chuẩn đạt được trên TDS của mã dầu. Bảng ký hiệu đầy đủ ở mục [phân loại theo tính năng](#phan-loai).
+
+### Máy cũ, bơm đã mòn có nên tăng độ nhớt từ 46 lên 68 không?
+
+Có thể cân nhắc. Máy nhập bãi tuổi đời cao thường có khe hở trong bơm, giữa pít-tông và xi-lanh đã lớn; dầu đặc hơn giảm rò nội nên máy có thể khỏe hơn. Đổi lại, bơm hút khó hơn khi khởi động nguội, và nếu máy yếu vì bơm, xi-lanh đã mòn nặng thì tăng độ nhớt chỉ che bệnh tạm thời. Nên kiểm tra bơm, xi-lanh, két làm mát trước, rồi mới đổi cấp. Xem mục [nên chọn 68 hay 46](#46-hay-68).
+
+### Có nên lọc lại dầu thủy lực cũ để dùng tiếp không?
+
+Với máy xúc cỡ trung và lớn, máy dùng van servo, van tỉ lệ hoặc bơm pít-tông áp cao thì không: thay dầu mới. Lọc không giữ hết hạt mịn, và không lấy lại được phụ gia đã cạn, sản phẩm oxy hóa hay nước đã nhũ hóa trong dầu. Máy thông thường mà dầu còn trong, màu còn tốt, chỉ bẩn hạt rắn thì lọc tuần hoàn vẫn có ích. Chi tiết ở mục [thay dầu, đừng lọc dầu để dùng tiếp](#thay-khong-loc).
+
+### Dầu thủy lực mới mua về có cần lọc trước khi đổ vào máy không?
+
+Với máy có bơm pít-tông hoặc van servo thì nên. Dầu mới lấy từ phuy thường có độ sạch khoảng 23/21/18 theo ISO 4406, bẩn hơn nhiều so với mức 16/14/12 mà bơm pít-tông chạy trên 210 bar cần. Nên bơm dầu qua lọc khi nạp, dùng bơm, phễu riêng cho dầu thủy lực và đậy kín phuy đã mở. Yêu cầu độ sạch của từng loại bơm có ở bảng [chọn dầu theo loại bơm](#bom).
+
+### Đổ lẫn hai hãng dầu thủy lực khác nhau được không?
+
+Thêm một lượng nhỏ dầu cùng loại, cùng cấp độ nhớt thường không gây sự cố. Không được lẫn dầu có kẽm vào hệ yêu cầu không kẽm, dầu động cơ vào thùng thủy lực, hoặc dầu gốc khoáng với dầu chống cháy. Khi đổi hẳn sang hãng khác, xả một lần chưa đủ vì dầu cũ còn lại nhiều trong ống, xi-lanh; cách làm ở mục [đổ lẫn hai loại dầu](#do-lan).
+
+### Dầu thủy lực để trong kho được bao lâu?
+
+Phuy còn niêm, để trong nhà, khô, tránh nắng mưa thường dùng tốt khoảng 5 năm theo khuyến cáo của ExxonMobil; hạn ghi trên nhãn từng phuy là con số chính thức. Phuy đã mở thì đậy kín, nhập trước dùng trước. Xem mục [cất giữ dầu](#luong-dau).
 
 ---
 
