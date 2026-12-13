@@ -51,10 +51,10 @@ const { nav_label, reviewed_by, tac_gia, updated, bang_gia } = categoryInfo.data
 const giaJson = bang_gia ? bangGiaTuJson(category!) : undefined;
 const thangGia = fmtNgay(giaJson?.cauHinh.ngay_ra_soat, 'thang');
 const coThang = (t: string) => t.replace('{thang}', thangGia).replace(/\s*\{thang\}/, '');
-// 13/12/2026: user giữ nguyên title và H1 của bản live; chỉ meta description mới (khi duyệt thì chép vào src/content/danhmuc/dau-thuy-luc.md).
-const title = coThang(categoryInfo.data.title);
-const seo_title = categoryInfo.data.seo_title ? coThang(categoryInfo.data.seo_title) : undefined;
-const description = 'Dầu thủy lực (nhớt thủy lực) ISO VG 32, 46, 68: phân loại HM, HV, có kẽm, không kẽm; chọn theo máy, bơm; mã tương đương Shell, Mobil và các mã có sẵn tại kho.';
+// 13/12/2026: bộ Title, H1 và Meta Description mới theo hướng Hub kỹ thuật + danh mục (khi duyệt thì chép vào src/content/danhmuc/dau-thuy-luc.md).
+const title = 'Dầu Thủy Lực 68, 46, 32: Phân Loại & Cách Chọn';
+const seo_title = 'Dầu Thủy Lực 68, 46, 32: Các Hãng Phổ Biến & Cách Chọn';
+const description = 'Danh mục dầu thủy lực 68, 46, 32 phổ biến. So sánh dầu theo thông số TDS, hướng dẫn chọn mã tương đương theo máy, bơm và cách kiểm tra, nhận biết dầu cần thay.';
 // 13/12/2026: sapo dưới H1 tách khỏi meta description theo ý user (tên gọi khác + 3 cách phân loại).
 const sapo = 'Dầu thủy lực, tên gọi khác là nhớt thủy lực hoặc dầu nhớt thủy lực, được phân loại theo độ nhớt ISO VG 32, 46, 68, theo tính năng HM, HV và theo phụ gia có kẽm hoặc không kẽm.';
 const rowsGia: DongGiaCongKhai[] = giaJson ? [
