@@ -2,9 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import ContentBody from '../components/ContentBody.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import NoiDungBai from '../components/NoiDungBai.astro';
 import QuoteCta from '../components/QuoteCta.astro';
-import StockTable from '../components/StockTable.astro';
 import NutBaoGia from '../components/NutBaoGia.astro';
 import PriceTable from '../components/PriceTable.astro';
 import CachVietBai from '../components/CachVietBai.astro';
@@ -15,6 +13,7 @@ import { fmtNgay, fmtKhoang } from '../lib/gia-tinh';
 import type { DongGiaCongKhai } from '../lib/gia';
 import { trangBaoGiaCua } from '../lib/bao-gia-danh-muc';
 import stockRows from '../data/san-pham-kho.json';
+import giaCongKhai from '../data/gia-cong-khai.json';
 import { getActiveProducts, getActiveCategories } from '../lib/content';
 import { ngayBai } from '../lib/ngay';
 import { timNhanSu, DEFAULT_REVIEWER_ID, DEFAULT_PRODUCT_AUTHOR_ID, bylineLabel, personRef, personUrl, personSchema } from '../lib/nhan-su';
@@ -46,9 +45,10 @@ const { nav_label, reviewed_by, tac_gia, updated, bang_gia } = categoryInfo.data
 const giaJson = bang_gia ? bangGiaTuJson(category!) : undefined;
 const thangGia = fmtNgay(giaJson?.cauHinh.ngay_ra_soat, 'thang');
 const coThang = (t: string) => t.replace('{thang}', thangGia).replace(/\s*\{thang\}/, '');
-const title = coThang(categoryInfo.data.title);
-const seo_title = categoryInfo.data.seo_title ? coThang(categoryInfo.data.seo_title) : undefined;
-const description = coThang(categoryInfo.data.description);
+// NHÁP 13/12/2026: title/H1/meta theo hướng tìm hiểu + chọn dầu + danh mục (chỉ ở bản nháp; khi duyệt thì chép vào src/content/danhmuc/dau-thuy-luc.md).
+const title = 'Dầu Thủy Lực 68, 46, 32: Phân Loại và Cách Chọn Theo Máy';
+const seo_title: string | undefined = 'Dầu Thủy Lực 32, 46, 68: Phân Loại, Cách Chọn, Mã Có Tại Kho';
+const description = 'Dầu thủy lực (nhớt thủy lực) ISO VG 32, 46, 68: phân loại HM, HV, có kẽm, không kẽm; chọn theo máy, bơm; mã tương đương Shell, Mobil và các mã có sẵn tại kho.';
 const rowsGia: DongGiaCongKhai[] = giaJson ? [
   ...giaJson.rows.filter((r) => r.thap && r.cao),
   ...(bang_gia?.lien_he ?? []).map((r) => ({ ...r, trang: r.trang ?? null, thap: null, cao: null, thap_don_vi: null, cao_don_vi: null, don_vi_do: 'L' as const })),
@@ -89,11 +89,18 @@ const crumbs = [
 
 // Bộ lọc chỉ hiện khi có từ 2 giá trị trở lên, lấy từ sản phẩm thật trong danh mục.
 const brands = [...new Set(products.map((p) => p.data.brand))].sort();
-const grades = [...new Set(products.map((p) => (p.data.vg ? `VG ${p.data.vg}` : p.data.nlgi ? `NLGI ${p.data.nlgi}` : null)).filter(Boolean))] as string[];
+// 13/12/2026: cấp VG lấy từ bảng giá công khai (một trang sản phẩm có thể bán cả VG 46 và 68), không chỉ trường vg.
+const capTheoTrang = new Map<string, Set<string>>();
+for (const r of giaCongKhai.rows as { trang?: string | null; cap?: string; danh_muc?: string }[]) {
+  const m = r.danh_muc === category && r.trang && r.cap?.match(/VG\s*(\d+)/);
+  if (m) capTheoTrang.set(r.trang!, (capTheoTrang.get(r.trang!) ?? new Set()).add(`VG ${m[1]}`));
+}
+const capCua = (p: (typeof products)[number]) =>
+  [...(capTheoTrang.get(p.id) ?? (p.data.vg ? [`VG ${p.data.vg}`] : []))].sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)));
+const grades = [...new Set(products.flatMap(capCua))].sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)));
 const showFilter = products.length >= 4 && (brands.length > 1 || grades.length > 1);
 
-const productGrade = (p: (typeof products)[number]) =>
-  p.data.vg ? `VG ${p.data.vg}` : p.data.nlgi ? `NLGI ${p.data.nlgi}` : null;
+const productGrade = (p: (typeof products)[number]) => (capCua(p).length ? capCua(p).join(', ') : null);
 
 // Tác giả: Ms. Hồng (tac_gia); duyệt nội dung: TS. Lập (reviewed_by). Giống trang sản phẩm.
 const tacGia = timNhanSu(tac_gia) ?? timNhanSu(DEFAULT_PRODUCT_AUTHOR_ID);
@@ -159,7 +166,6 @@ const schemaData = [
   <div class="container">
     <Breadcrumbs items={crumbs} />
 
-    <NoiDungBai articleId={PAGE_ID} type={PAGE_TYPE} field="text">
     <header class="category-header">
       <h1>{title}</h1>
       {tacGia && (
@@ -204,16 +210,16 @@ const schemaData = [
         <aside class="sidebar">
           <div class="filter-box" id="product-filter">
             <p class="filter-title">Lọc sản phẩm</p>
+            {grades.length > 1 && (
+              <fieldset class="filter-group">
+                <legend>Cấp độ nhớt</legend>
+                {grades.map((g) => <label><input type="checkbox" name="grade" value={g} /> {g}</label>)}
+              </fieldset>
+            )}
             {brands.length > 1 && (
               <fieldset class="filter-group">
                 <legend>Thương hiệu</legend>
                 {brands.map((b) => <label><input type="checkbox" name="brand" value={b} /> {b}</label>)}
-              </fieldset>
-            )}
-            {grades.length > 1 && (
-              <fieldset class="filter-group">
-                <legend>Cấp độ nhớt / độ cứng</legend>
-                {grades.map((g) => <label><input type="checkbox" name="grade" value={g} /> {g}</label>)}
               </fieldset>
             )}
           </div>
@@ -225,7 +231,7 @@ const schemaData = [
         {products.length > 0 ? (
           <div class="grid" id="product-grid">
             {products.map((product) => (
-              <article class="product-card" data-brand={product.data.brand} data-grade={productGrade(product) ?? ''}>
+              <article class="product-card" data-brand={product.data.brand} data-grade={capCua(product).join('|')}>
                 {productImages(product.data)[0] && (
               <img src={productImages(product.data)[0].src} srcset={webpSrcset(productImages(product.data)[0].src)} sizes="(max-width: 600px) 100vw, 400px" alt={productImages(product.data)[0].alt} width="400" height="200" loading="lazy" decoding="async" />
             )}
@@ -252,7 +258,7 @@ const schemaData = [
           </div>
         )}
 
-        {!bang_gia && <StockTable category={category!} label={nav_label ?? title} pages={products.map((p) => p.id)} coTrangGia={Boolean(bangGia)} />}
+        {/* 13/12/2026: bỏ bảng "có tại kho" (StockTable) vì trùng lưới sản phẩm ngay trên. */}
 
         <div class="seo-content markdown-body">
           <MucLuc items={mucLucItems} />
@@ -274,7 +280,6 @@ const schemaData = [
         </div>
       </div>
     </div>
-    </NoiDungBai>
   </div>
 </Layout>
 
@@ -289,7 +294,7 @@ const schemaData = [
     const grades = picked('grade');
     cards.forEach((card) => {
       const okBrand = !brands.length || brands.includes(card.dataset.brand ?? '');
-      const okGrade = !grades.length || grades.includes(card.dataset.grade ?? '');
+      const okGrade = !grades.length || (card.dataset.grade ?? '').split('|').some((g) => grades.includes(g));
       card.hidden = !(okBrand && okGrade);
     });
   });
