@@ -283,7 +283,7 @@ Cất giữ dầu trong kho:
 
 Gửi tên máy hoặc ảnh nhãn dầu đang dùng qua Zalo **[0901 511 313](tel:0901511313)**, chúng tôi làm ba việc: đối chiếu yêu cầu dầu trong tài liệu của hãng máy, gợi ý mã có sẵn tại kho cùng cấp và cùng tiêu chuẩn, và nói rõ nếu máy cần phê duyệt mà mã ở kho không có.
 
-**Dầu Công Nghiệp HP** là thương hiệu bán hàng của Công ty Cổ phần Thương mại Dịch ụ HT VINA, thành lập năm 2015, có 11 năm kinh nghiệm cung cấp dầu thủy lực và dầu mỡ bôi trơn cho nhà máy ở miền Bắc. Giám đốc [Vũ Minh Toàn](/author/vu-minh-toan) là kỹ sư Công nghệ ô tô, làm mảng dầu làm mát và dầu mỡ bôi trơn từ năm 2009, trước khi thành lập HT VINA. Nội dung kỹ thuật trên trang được TS. Nguyễn Thiết Lập, giảng viên chính Khoa Cơ khí, Trường Đại học Giao thông vận tải, đối chiếu với TDS của hãng.
+**Dầu Công Nghiệp HP** là thương hiệu bán hàng của Công ty Cổ phần Thương mại Dịch vụ HT VINA, thành lập năm 2015, có 11 năm kinh nghiệm cung cấp dầu thủy lực và dầu mỡ bôi trơn cho nhà máy ở miền Bắc. Giám đốc [Vũ Minh Toàn](/author/vu-minh-toan) là kỹ sư Công nghệ ô tô, làm mảng dầu làm mát và dầu mỡ bôi trơn từ năm 2009, trước khi thành lập HT VINA. Nội dung kỹ thuật trên trang được TS. Nguyễn Thiết Lập, giảng viên chính Khoa Cơ khí, Trường Đại học Giao thông vận tải, đối chiếu với TDS của hãng.
 
 - **Quy cách:** phuy 200–209 lít; xô 18 hoặc 20 lít, tùy mã hàng.
 - **Giấy tờ:** CO/CQ theo lô, hóa đơn VAT, TDS và SDS (phiếu an toàn hóa chất).
