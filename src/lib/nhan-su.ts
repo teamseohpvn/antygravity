@@ -147,7 +147,6 @@ export const NHAN_SU: NhanSu[] = [
       { ten: 'Bảng giá dầu thủy lực', url: '/bao-gia-dau-thuy-luc', vai: 'Duyệt giá, duyệt nội dung' },
       { ten: 'Nhớt xe tải, dầu động cơ diesel (kèm bảng giá)', url: '/dau-dong-co-diesel', vai: 'Duyệt nội dung' },
       { ten: 'Báo giá mỡ bôi trơn', url: '/bao-gia-mo-boi-tron', vai: 'Duyệt giá, duyệt nội dung' },
-      { ten: 'Dầu thủy lực: phân loại, chọn dầu, kiểm tra và thay dầu', url: '/dau-thuy-luc', vai: 'Viết bài' },
       { ten: 'Mỡ cho vòng bi động cơ điện', url: '/ho-tro-ky-thuat/mo-vong-bi-dong-co-dien', vai: 'Viết bài' },
       { ten: 'Trộn hai loại mỡ bôi trơn được không?', url: '/ho-tro-ky-thuat/tron-mo-boi-tron', vai: 'Viết bài' },
       { ten: 'Mỡ bôi trơn bị chảy, khô cứng, tách dầu', url: '/ho-tro-ky-thuat/mo-boi-tron-bi-chay-kho-tach-dau', vai: 'Viết bài' },
@@ -284,10 +283,7 @@ export function personSchema(p: NhanSu) {
     ...(p.telephone ? { telephone: p.telephone } : {}),
     ...(p.publications
       ? { workExample: p.publications.map((x) => ({ '@type': 'CreativeWork', name: x.title, datePublished: String(x.year), description: x.venue })) }
-      // 13/12/2026: người không có ấn phẩm khoa học thì workExample = các trang trên site do chính người đó viết (vai "Viết bài").
-      : p.trangPhuTrach?.some((t) => /viết bài/i.test(t.vai))
-        ? { workExample: p.trangPhuTrach.filter((t) => /viết bài/i.test(t.vai)).map((t) => ({ '@type': 'CreativeWork', name: t.ten, url: `${SITE_URL}${t.url}` })) }
-        : {}),
+      : {}),
     ...(p.press
       ? { subjectOf: p.press.map((a) => ({ '@type': 'NewsArticle', headline: a.title, url: a.url, datePublished: a.date, publisher: { '@type': 'Organization', name: a.publisher } })) }
       : {}),

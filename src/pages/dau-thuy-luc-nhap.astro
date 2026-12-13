@@ -162,7 +162,16 @@ const schemaData = [
     isPartOf: { '@id': absUrl('/') + '#website' },
     publisher: { '@id': ORG_ID },
   },
-  ...(tacGia ? [personSchema(tacGia)] : []),
+  // 13/12/2026: chỉ ở trang nháp: tác giả kèm workExample = các bài tự viết trên site (thư viện nhan-su.ts giữ nguyên như bản public).
+  ...(tacGia ? [{
+    ...personSchema(tacGia),
+    ...(tacGia.trangPhuTrach?.some((t) => /viết bài/i.test(t.vai)) ? {
+      workExample: [
+        { '@type': 'CreativeWork', name: title, url: absUrl('/dau-thuy-luc') },
+        ...tacGia.trangPhuTrach.filter((t) => /viết bài/i.test(t.vai)).map((t) => ({ '@type': 'CreativeWork', name: t.ten, url: absUrl(t.url) })),
+      ],
+    } : {}),
+  }] : []),
   ...(reviewer && reviewer.id !== tacGia?.id ? [personSchema(reviewer)] : []),
   breadcrumbSchema(crumbs),
   ...(products.length

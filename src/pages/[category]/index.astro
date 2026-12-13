@@ -167,8 +167,7 @@ const schemaData = [
   <div class="container">
     <Breadcrumbs items={crumbs} />
 
-    {/* 13/12/2026: /dau-thuy-luc không xuất khối JSON-LD toàn văn (user chỉ bỏ ở trang này, các danh mục khác giữ). */}
-    <NoiDungBai articleId={PAGE_ID} type={PAGE_TYPE} field="text" khongSchema={category === 'dau-thuy-luc'}>
+    <NoiDungBai articleId={PAGE_ID} type={PAGE_TYPE} field="text">
     <header class="category-header">
       <h1>{title}</h1>
       {tacGia && (
