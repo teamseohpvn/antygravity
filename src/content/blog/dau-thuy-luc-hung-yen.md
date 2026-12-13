@@ -1,6 +1,6 @@
 ---
 ma: "BV-029"
-active: true
+active: false   # Tắt 13/12/2026 theo yêu cầu: tránh bị coi là trang địa phương mỏng, nội dung lặp (spam). URL chuyển 301 về /dau-thuy-luc.
 loai: "huong-dan-su-dung"
 title: "Mua Dầu Thủy Lực Tại Hưng Yên: Kho Như Quỳnh Trên QL5, Giao Trong Ngày Phố Nối"
 seo_title: "Mua Dầu Thủy Lực Tại Hưng Yên: Kho Như Quỳnh, Giao Nhanh"

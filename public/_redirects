@@ -41,3 +41,8 @@
 /bang-gia-dau-thuy-luc.html /bao-gia-dau-thuy-luc 301
 /bao-gia-dau-thuy-luc-68 /bao-gia-dau-thuy-luc 301
 /bao-gia-dau-thuy-luc-68.html /bao-gia-dau-thuy-luc 301
+# Tắt 2 bài địa phương Hưng Yên, Quảng Ninh (13/12/2026): tránh trang địa phương lặp nội dung, chuyển về hub dầu thủy lực.
+/dau-thuy-luc-hung-yen /dau-thuy-luc 301
+/dau-thuy-luc-hung-yen.html /dau-thuy-luc 301
+/dau-thuy-luc-quang-ninh /dau-thuy-luc 301
+/dau-thuy-luc-quang-ninh.html /dau-thuy-luc 301
