@@ -4,7 +4,7 @@ title: "NHÁP 13/12/2026: thân bài mới cho /dau-thuy-luc (bài kỹ thuật,
 
 **Dầu thủy lực** (còn gọi là **dầu nhớt thủy lực**, **nhớt thủy lực**) là dầu dùng để truyền lực trong bơm, van và xi-lanh, đồng thời bôi trơn, làm mát và chống gỉ cho cả hệ thống. Ba cấp dùng nhiều nhất là **ISO VG 32, 46 và 68**: máy ép nhựa, máy ép trong xưởng hay dùng **dầu thủy lực 68**, máy xúc, máy đào hay dùng **dầu thủy lực 46**, máy CNC và hệ điều khiển chính xác dùng cấp **32**. Cấp đúng cho máy của bạn là cấp ghi trong hướng dẫn sử dụng của máy\*.
 
-Trang này đi lần lượt từ dầu thủy lực là gì, có những loại nào, đến cách chọn cho từng loại máy, loại bơm và cách xử lý khi dầu có vấn đề. Nếu bạn đã biết mình cần gì, có thể đi thẳng:
+Đi thẳng tới phần bạn cần:
 
 - Máy đang dùng dầu gì, mua mã nào cho đúng → [chọn dầu theo máy](#chon-dau)
 - Máy nạp sẵn Shell, Mobil, muốn đổi mã dễ mua hơn → [bảng mã tương đương](#ma-tuong-duong)
@@ -36,7 +36,7 @@ Dầu thủy lực gồm hai phần: **dầu gốc** chiếm phần lớn thể 
 | **Nhóm IV** | Dầu tổng hợp PAO | Dầu thủy lực tổng hợp cho điều kiện khắc nghiệt |
 | **Nhóm V** | Các loại còn lại, ví dụ ester | Dầu thủy lực sinh học, dầu chống cháy |
 
-Không phải TDS nào cũng ghi nhóm dầu gốc. Trong các mã có tại kho, VHP công bố Spinax AW Super dùng dầu gốc nhóm II. Shell cũng công bố Tellus S2 MX dùng dầu gốc nhóm II ([Shell](https://www.shell.com/business-customers/lubricants-for-business/sector-expertise/metals/products-and-services/_jcr_content/root/main/section/simple/simple/promo_copy_copy/links/item0.stream/1750154276758/e7f5d62b8bec7fb138763e5f19d4673d49432791/shell-sls-whitepaper-02-v7edited.pdf)).
+Không phải TDS nào cũng ghi nhóm dầu gốc. Trong các mã có tại kho, VHP công bố [Spinax AW Super dùng dầu gốc nhóm II](https://hoadauvhp.com/spinaxawsuper-nid14.html). Shell cũng công bố Tellus S2 MX dùng dầu gốc nhóm II ([Shell](https://www.shell.com/business-customers/lubricants-for-business/sector-expertise/metals/products-and-services/_jcr_content/root/main/section/simple/simple/promo_copy_copy/links/item0.stream/1750154276758/e7f5d62b8bec7fb138763e5f19d4673d49432791/shell-sls-whitepaper-02-v7edited.pdf)).
 
 Phụ gia trong dầu thủy lực thường gồm:
 
@@ -114,18 +114,18 @@ Nếu chưa tìm được tài liệu, bảng dưới cho biết các loại má
 | Loại máy | Tài liệu thường ghi | Lưu ý khi chọn |
 | :--- | :--- | :--- |
 | Máy ép nhựa (Haitian, Sumitomo, JSW, Nissei) | ISO VG 68 hoặc 46, loại HM / HLP | Thùng dầu nóng khi chạy 3 ca, nên ưu tiên dầu bền oxy hóa |
-| Máy ép thủy lực, máy chấn tôn, máy dập | ISO VG 46 hoặc 68, HM | Máy tải nặng, dầu trong thùng thường trên 55 °C thì cấp 68 giữ màng dầu tốt hơn |
+| Máy ép thủy lực, máy chấn tôn, máy dập | ISO VG 46 hoặc 68, HM | Dùng đúng cấp hãng máy ghi. Dầu thường xuyên nóng trên khoảng 68 °C thì cấp 46 đã loãng, xem mục 46 hay 68 bên dưới |
 | Máy xúc, máy đào | VG 46, có hãng ghi theo nhiệt độ | Komatsu ghi dầu [HO46-HM](https://www.komatsu.com/content/dam/komatsu/websites/south-africa/documents/parts/2-3.%20Oil%20-%20Hydraulic%20Oil.pdf); Hyundai R140LC-9 ghi [VG 15, 46 hoặc 68 theo nhiệt độ môi trường](https://plantforce.com/wp-content/uploads/2022/12/R140LC-9_EN_operator-manual_English.pdf). Còn bảo hành thì dùng đúng dầu hãng yêu cầu. Xem thêm bài [dầu thủy lực máy xúc](/ho-tro-ky-thuat/dau-thuy-luc-may-xuc) |
 | Xe nâng | VG 32 hoặc 46 | Theo hướng dẫn của hãng xe |
 | Máy công cụ CNC | VG 32, HM hoặc HG | Dầu băng trượt là loại riêng, xem [dầu rãnh trượt](/dau-ranh-truot) |
-| Bơm bê tông | HLP theo DIN 51524-2 | Putzmeister không chấp nhận dầu không kẽm |
+| Bơm bê tông Putzmeister | HLP theo DIN 51524-2 | Putzmeister không chấp nhận dầu không kẽm. Bơm bê tông hãng khác xem tài liệu riêng |
 | Cẩu cảng, tời neo, sà lan | VG 46 hoặc 68 | Gần nước biển, cần dầu tách nước tốt (chỉ tiêu ASTM D1401 trên TDS) |
 
 **Khi không còn hướng dẫn sử dụng của máy\*:** chụp nhãn phuy dầu đang dùng, hoặc ghi tên và đời máy, gửi qua Zalo **[0901 511 313](tel:0901511313)**. Chúng tôi đối chiếu với tài liệu của hãng máy rồi gợi ý mã phù hợp.
 
 ### 46 hay 68 khi dầu trong thùng nóng?
 
-Hãng bơm không ghi "dùng dầu 46" hay "dùng dầu 68", mà ghi **dải độ nhớt** bơm chạy tốt. Ví dụ bơm pít-tông Rexroth A10VSO chạy tốt nhất khi độ nhớt dầu trong khoảng 16–36 mm²/s. Chúng tôi tính từ TDS ENEOS Super Hyrando: dầu VG 46 nằm trong dải này khi dầu ở khoảng **46–68 °C**, dầu VG 68 ở khoảng **55–78 °C**. Nghĩa là máy có dầu thường xuyên trên 65 °C mới thật sự hợp với cấp 68. Cách tính có ở bài [các loại bơm thủy lực](/ho-tro-ky-thuat/cac-loai-bom-thuy-luc).
+Hãng bơm không ghi "dùng dầu 46" hay "dùng dầu 68", mà ghi **dải độ nhớt** bơm chạy tốt. Ví dụ bơm pít-tông Rexroth A10VSO chạy tốt nhất khi độ nhớt dầu trong khoảng 16–36 mm²/s. Chúng tôi tính từ TDS ENEOS Super Hyrando: dầu VG 46 nằm trong dải này khi dầu ở khoảng **46–68 °C**, dầu VG 68 ở khoảng **55–78 °C**. Trong khoảng 55–68 °C cả hai cấp đều nằm trong dải. Dầu thường xuyên nóng trên khoảng 68 °C thì cấp 46 đã quá loãng cho bơm này, còn dầu ít khi lên tới 55 °C thì cấp 46 hợp hơn. Cách tính có ở bài [các loại bơm thủy lực](/ho-tro-ky-thuat/cac-loai-bom-thuy-luc).
 
 Dù vậy, không nên tự đổi cấp độ nhớt khi máy đang chạy bình thường. Máy ghi 46 mà đổi lên 68, bơm sẽ hút khó hơn lúc khởi động nguội.
 
@@ -139,7 +139,7 @@ Có ba trường hợp không nên lẫn:
 - **Dầu có kẽm vào hệ yêu cầu không kẽm**, hoặc ngược lại.
 - **Dầu gốc khoáng với dầu chống cháy** gốc nước-glycol (HFC) hoặc gốc ester.
 
-**Khi đổi hẳn sang hãng khác, xả một lần chưa đủ.** Dầu nằm trong ống và xi-lanh có thể gần bằng dầu trong thùng: theo [bảng bảo dưỡng của Yanmar](https://www.yanmar.com/jp/construction/service_support/oil/cycle.html), máy xúc ViO80-1B có 60 L trong thùng và 56 L ngoài thùng. Chuyên gia thủy lực Brendan Casey viết rằng thay thùng một lần thì [dầu cũ có thể còn khoảng 25%](https://www.powermotiontech.com/hydraulics-at-work/article/21886607/one-thing-you-must-do-before-you-change-your-hydraulic-oil), phải thay ít nhất 4 lần mới xuống dưới 5%. Ông cũng gợi ý một phép thử đơn giản trước khi đổi: trộn hai loại dầu trong lọ, lắc đều, để yên rồi xem có vẩn đục hay tách lớp không.
+**Khi đổi hẳn sang hãng khác, xả một lần chưa đủ.** Dầu nằm trong ống và xi-lanh có thể gần bằng dầu trong thùng: theo [bảng bảo dưỡng của Yanmar](https://www.yanmar.com/jp/construction/service_support/oil/cycle.html), máy xúc ViO80-1B có 60 L trong thùng và 56 L ngoài thùng. Vì vậy chỉ xả thùng một lần, dầu cũ vẫn còn lại đáng kể. Trong thử nghiệm trên máy xúc, máy xúc lật, chuyên gia thủy lực Brendan Casey phải [thay thùng ít nhất 4 lần](https://www.powermotiontech.com/hydraulics-at-work/article/21886607/one-thing-you-must-do-before-you-change-your-hydraulic-oil) (nạp dầu mới, chạy 10–15 phút, xả lại) thì dầu cũ mới còn dưới 5%. Ông cũng gợi ý một phép thử đơn giản trước khi đổi: trộn hai loại dầu trong lọ, lắc đều, để yên rồi xem có vẩn đục hay tách lớp không.
 
 ## Đổi từ Shell, Mobil sang mã khác: mã nào thay được mã nào? {#ma-tuong-duong}
 
@@ -163,7 +163,7 @@ Hai mã cùng hàng trong bảng có cùng loại tiêu chuẩn, nhưng **không
 
 1. **Đọc lại yêu cầu của máy:** cấp VG, loại dầu, có bắt buộc phê duyệt Denison, Eaton hay Rexroth không.
 2. **Đối chiếu với bảng so sánh TDS bên dưới:** mã mới phải cùng cấp VG, cùng loại tiêu chuẩn, có đủ phê duyệt máy yêu cầu.
-3. **Xả sạch dầu cũ** theo [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc). Dầu cũ đã đục hoặc sẫm màu thì súc rửa trước khi nạp dầu mới.
+3. **Xả dầu cũ, nạp, chạy rồi xả lại** khi đổi hẳn hãng (xem mục [đổ lẫn](#do-lan)), theo [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc).
 4. **Theo dõi những tuần đầu:** nhiệt độ dầu, bọt trên mặt thùng, màu dầu. Ghi lại làm mốc cho các lần [kiểm tra dầu định kỳ](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau).
 
 ### So sánh dầu thủy lực 68 các hãng theo TDS
@@ -202,7 +202,7 @@ Không. Ba loại bơm chính đòi dầu khác nhau ở ba điểm: **độ nh�
 
 | Loại bơm | Áp điển hình | Độ sạch hãng yêu cầu (ISO 4406) | Dầu cần lưu ý |
 | :--- | :--- | :--- | :--- |
-| **Bơm bánh răng** | 20–175 bar | 20/18/15 | Chịu dầu đặc và dầu kém sạch khá hơn. Rexroth AZPF khuyên dùng độ nhớt 20–100 mm²/s |
+| **Bơm bánh răng** | 20–175 bar (sách); Rexroth AZPF tới 250 bar | 20/18/15 | Chịu dầu đặc và dầu kém sạch khá hơn. Rexroth AZPF khuyên dùng độ nhớt 20–100 mm²/s |
 | **Bơm cánh gạt** | 20–175 bar | 20/18/15 đến 18/16/13 tùy mức áp | Đầu cánh gạt cọ sát liên tục với vỏ nên cần dầu chống mài mòn tốt (HM). Vickers V10/V20 yêu cầu độ nhớt hẹp, có máy hợp với VG 32 hơn |
 | **Bơm pít-tông** (hướng trục, hướng kính) | 70–350 bar | Tới 16/14/12 khi chạy trên 210 bar (Vickers) | Khe hở chỉ vài micromet, đòi dầu sạch nhất. Rexroth A10VSO chạy tốt nhất ở 16–36 mm²/s |
 
@@ -225,7 +225,7 @@ Phần này tổng hợp từ các chủ đề trên diễn đàn kỹ thuật n
 
 ### Dầu đục trắng: đã lẫn nước
 
-Nhiều người trên các diễn đàn kể cùng một chuyện: thay dầu xong một thời gian, dầu lại đục. Nguyên nhân thường là nước vẫn vào từ chỗ cũ. Một thợ máy đã nghỉ hưu trên Heavy Equipment Forums kể máy xúc của ông [cứ bị lẫn nước chừng nào còn để ngoài trời](https://heavyequipmentforums.com/threads/575e-hydraulic-oil-change.120717/), nước lọt qua nắp đổ dầu. Ông thay nắp kín hơn và cất máy vào nhà kho thì hết.
+Thay dầu xong một thời gian mà dầu lại đục, nguyên nhân thường là nước vẫn vào từ chỗ cũ. Một thợ máy đã nghỉ hưu trên Heavy Equipment Forums kể máy xúc của ông [cứ bị lẫn nước chừng nào còn để ngoài trời](https://heavyequipmentforums.com/threads/575e-hydraulic-oil-change.120717/), nước lọt qua nắp đổ dầu. Ông thay nắp kín hơn và cất máy vào nhà kho thì hết.
 
 Cách xử lý mà nhiều thành viên trên TractorByNet [khuyên một chủ máy có dầu trắng sữa](https://tractorbynet.com/forums/threads/hydraulic-system-flush.420049/):
 
@@ -246,13 +246,13 @@ Với máy đã chạy lâu năm mà đột nhiên thấy nhiều mạt sáng, �
 
 Một chủ máy trên Practical Machinist mô tả trường hợp rất điển hình: [máy chạy tốt khi xưởng mát hơn vài độ, nhưng ở nhiệt độ bình thường thì không đủ áp](https://www.practicalmachinist.com/forum/threads/will-more-dense-hydraulic-fluid-raise-the-pressure.91749/), dù đã chỉnh hết cỡ. Người hỏi muốn thêm chất làm đặc vào thùng dầu.
 
-Phần lớn người trả lời đều chỉ về một hướng: dầu nóng thì loãng hơn, và dầu loãng lọt qua bơm, xi-lanh, phớt đã mòn nhanh hơn dầu nguội. Đổi sang dầu đặc hơn chỉ che bệnh tạm thời. Gợi ý của họ là kiểm tra bơm, kiểm tra xi-lanh bằng cách tăng áp rồi khóa lại xem có tụt không, và xem lại hệ làm mát.
+Nhiều người trả lời trong chủ đề đó chỉ về một hướng: dầu nóng thì loãng hơn, và dầu loãng lọt qua bơm, xi-lanh, phớt đã mòn nhanh hơn dầu nguội. Đổi sang dầu đặc hơn chỉ che bệnh tạm thời. Gợi ý của họ là kiểm tra bơm, kiểm tra xi-lanh bằng cách tăng áp rồi khóa lại xem có tụt không, và xem lại hệ làm mát.
 
 Lời khuyên của chúng tôi cho trường hợp này:
 
 - **Đo nhiệt độ dầu trong thùng.** Thường xuyên trên 60 °C thì kiểm tra két làm mát, quạt, lọc tắc trước.
 - **Không tự đổi lên cấp độ nhớt cao hơn** để chữa cháy khi chưa hỏi hãng máy.
-- **Không thêm dầu động cơ** vào thùng thủy lực, dù trên diễn đàn có người gợi ý.
+- **Không thêm dầu động cơ** vào thùng thủy lực (xem mục [đổ lẫn](#do-lan)).
 
 ### Bơm hú, dầu nổi bọt sau khi thay dầu
 
@@ -281,9 +281,9 @@ Cất giữ dầu trong kho:
 
 ## Cần tư vấn chọn dầu và mua ở đâu? {#mua}
 
-**Dầu Công Nghiệp HP** là thương hiệu bán hàng của Công ty Cổ phần Thương mại Dịch vụ HT VINA, thành lập năm 2015. Giám đốc [Vũ Minh Toàn](/author/vu-minh-toan) là kỹ sư Công nghệ ô tô, làm mảng dầu làm mát và dầu mỡ bôi trơn từ năm 2009, trước khi thành lập HT VINA. Nội dung kỹ thuật trên trang được TS. Nguyễn Thiết Lập, giảng viên chính Khoa Cơ khí, Trường Đại học Giao thông vận tải, đối chiếu với TDS của hãng.
+Gửi tên máy hoặc ảnh nhãn dầu đang dùng qua Zalo **[0901 511 313](tel:0901511313)**, chúng tôi làm ba việc: đối chiếu yêu cầu dầu trong tài liệu của hãng máy, gợi ý mã có sẵn tại kho cùng cấp và cùng tiêu chuẩn, và nói rõ nếu máy cần phê duyệt mà mã ở kho không có.
 
-Khi bạn gửi tên máy hoặc ảnh nhãn dầu đang dùng, chúng tôi làm ba việc: đối chiếu yêu cầu dầu trong tài liệu của hãng máy, gợi ý mã có sẵn tại kho cùng cấp và cùng tiêu chuẩn, và nói rõ nếu máy cần phê duyệt mà mã ở kho không có. Gọi hoặc nhắn Zalo **[0901 511 313](tel:0901511313)**.
+**Dầu Công Nghiệp HP** là thương hiệu bán hàng của Công ty Cổ phần Thương mại Dịch vụ HT VINA, thành lập năm 2015. Giám đốc [Vũ Minh Toàn](/author/vu-minh-toan) là kỹ sư Công nghệ ô tô, làm mảng dầu làm mát và dầu mỡ bôi trơn từ năm 2009, trước khi thành lập HT VINA. Nội dung kỹ thuật trên trang được TS. Nguyễn Thiết Lập, giảng viên chính Khoa Cơ khí, Trường Đại học Giao thông vận tải, đối chiếu với TDS của hãng.
 
 - **Quy cách:** phuy 200–209 lít; xô 18 hoặc 20 lít, tùy mã hàng.
 - **Giấy tờ:** CO/CQ theo lô, hóa đơn VAT, TDS và SDS (phiếu an toàn hóa chất).
@@ -305,7 +305,7 @@ Kho Như Quỳnh ở **xã Như Quỳnh, tỉnh Hưng Yên (TT Như Quỳnh cũ)
 
 ### Mua dầu thủy lực ở Quảng Ninh
 
-Quảng Ninh chưa có kho riêng, hàng giao từ kho Kiến An, thời gian giao báo khi xác nhận đơn. Các điểm trong bán kính 80 km từ kho được miễn phí vận chuyển; đơn từ 3 phuy trở lên được miễn phí tới 150 km. Cẩu cảng, tời và sà lan ở Quảng Ninh làm việc gần nước biển, nên ưu tiên dầu tách nước tốt. Chi tiết ở bài [mua dầu thủy lực tại Quảng Ninh](/dau-thuy-luc-quang-ninh).
+Quảng Ninh chưa có kho riêng, hàng giao từ kho Kiến An, thời gian giao báo khi xác nhận đơn. Các điểm trong bán kính 80 km từ kho được miễn phí vận chuyển; đơn từ 3 phuy trở lên được miễn phí tới 150 km. Cẩu cảng, tời và sà lan ở Quảng Ninh làm việc gần nước biển, nên ưu tiên dầu tách nước tốt như đã nói ở [bảng chọn dầu theo máy](#chon-dau). Chi tiết ở bài [mua dầu thủy lực tại Quảng Ninh](/dau-thuy-luc-quang-ninh).
 
 ### Thực tế giao 25 phuy dầu thủy lực X-One cho Nhôm Đông Á
 
@@ -321,19 +321,19 @@ Giờ làm việc, phí và thời gian giao chi tiết có ở [chính sách gi
 
 ### Dầu thủy lực 46 và 68 khác nhau thế nào?
 
-Dầu 68 đặc hơn dầu 46 khoảng 1,5 lần ở cùng nhiệt độ (68 so với 46 cSt ở 40 °C). Dầu 68 giữ màng dầu dày hơn khi thùng dầu nóng và tải nặng. Dầu 46 bơm nhẹ hơn khi khởi động và hợp với máy làm việc ở nhiệt độ vừa phải. Không nên tự đổi 46 sang 68 hay ngược lại nếu nhà sản xuất máy không cho phép.
+Dầu 68 đặc hơn, giữ màng dầu tốt hơn khi dầu nóng và tải nặng; dầu 46 bơm nhẹ hơn khi khởi động. Không tự đổi cấp nếu hãng máy không cho phép. Xem mục [46 hay 68 khi dầu nóng](#chon-dau).
 
 ### Bao lâu thì thay dầu thủy lực?
 
-Không có một con số chung. Chu kỳ phụ thuộc nhiệt độ dầu, độ sạch và loại dầu. Nhiều nhà máy thay sau khoảng 4.000–8.000 giờ chạy hoặc 1–2 năm; Yanmar ghi chu kỳ thay dầu thùng thủy lực máy xúc mini là 1.000 giờ. Cách chính xác nhất là **phân tích mẫu dầu định kỳ** (độ nhớt, chỉ số axit TAN, hàm lượng nước, độ sạch) và thay khi các chỉ số vượt ngưỡng cảnh báo.
+Không có một con số chung. Chu kỳ phụ thuộc nhiệt độ dầu, độ sạch và loại dầu. Nhiều nhà máy thay sau khoảng 4.000–8.000 giờ chạy hoặc 1–2 năm; [Yanmar](https://www.yanmar.com/jp/construction/service_support/oil/cycle.html) ghi chu kỳ thay dầu thùng thủy lực máy xúc mini là 1.000 giờ. Cách chính xác nhất là **phân tích mẫu dầu định kỳ** (độ nhớt, chỉ số axit TAN, hàm lượng nước, độ sạch) và thay khi các chỉ số vượt ngưỡng cảnh báo.
 
 ### Dầu thủy lực có dùng thay dầu động cơ, hoặc ngược lại được không?
 
-Không nên. Dầu động cơ có phụ gia tẩy rửa, phân tán và thiếu phụ gia chống bọt của dầu thủy lực, lẫn vào có thể làm dầu tạo bọt và khó tách nước. Một số máy công trình đời cũ được hãng cho phép dùng dầu động cơ đơn cấp cho hệ thủy lực; khi đó làm đúng theo hướng dẫn sử dụng của máy\*.
+Không nên, lý do ở mục [đổ lẫn](#do-lan). Một số máy công trình đời cũ được hãng cho phép dùng dầu động cơ đơn cấp cho hệ thủy lực; khi đó làm đúng theo hướng dẫn sử dụng của máy\*.
 
 ### Dầu thủy lực mua về để được bao lâu?
 
-Phuy còn niêm, để trong nhà khô ráo thường dùng tốt khoảng 5 năm theo khuyến cáo của ExxonMobil. Hạn chính thức là hạn ghi trên nhãn từng phuy. Phuy đã mở nên dùng hết sớm và luôn đậy kín sau mỗi lần lấy.
+Phuy còn niêm, để trong nhà thường dùng tốt khoảng 5 năm; hạn chính thức ghi trên nhãn từng phuy. Xem mục [cất giữ dầu](#luong-dau).
 
 ---
 
