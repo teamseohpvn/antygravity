@@ -67,7 +67,7 @@ Câu trả lời nằm trong hướng dẫn sử dụng của máy hoặc trên 
 2. **Loại dầu:** HM, HLP, HV, AW hoặc tiêu chuẩn riêng của hãng máy.
 3. **Phê duyệt của hãng bơm** (nếu có): Parker Denison, Eaton, Bosch Rexroth.
 
-Nếu chưa tìm được tài liệu, bảng dưới cho biết các loại máy thường ghi gì. Đây là điểm xuất phát để đối chiếu, không thay cho tài liệu của máy.
+Nếu chưa tìm được tài liệu, bảng dưới cho biết các loại máy thường ghi gì. Bảng này chỉ dùng để tham khảo nhanh, không thay thế hướng dẫn sử dụng của máy.
 
 | Loại máy | Tài liệu thường ghi | Lưu ý khi chọn |
 | :--- | :--- | :--- |
@@ -137,7 +137,7 @@ Có ba trường hợp không nên lẫn:
 - **Dầu có kẽm vào hệ yêu cầu không kẽm**, hoặc ngược lại.
 - **Dầu gốc khoáng với dầu chống cháy** gốc nước-glycol (HFC) hoặc gốc ester.
 
-**Khi đổi hẳn sang hãng khác, xả một lần chưa đủ.** Theo [bảng bảo dưỡng của Yanmar](https://www.yanmar.com/jp/construction/service_support/oil/cycle.html), máy xúc ViO80-1B có 60 L dầu trong thùng và 56 L ngoài thùng, nên xả thùng một lần, dầu cũ vẫn còn lại gần một nửa. Chuyên gia thủy lực Brendan Casey phải [thay thùng ít nhất 4 lần](https://www.powermotiontech.com/hydraulics-at-work/article/21886607/one-thing-you-must-do-before-you-change-your-hydraulic-oil) (nạp dầu mới, chạy 10–15 phút, xả lại) thì dầu cũ mới còn dưới 5%. Trước khi đổi, ông gợi ý trộn thử hai loại dầu trong lọ, lắc đều, để yên rồi xem có vẩn đục hay tách lớp không.
+**Khi đổi hẳn sang hãng khác, xả một lần chưa đủ.** Theo [bảng bảo dưỡng của Yanmar](https://www.yanmar.com/jp/construction/service_support/oil/cycle.html), máy xúc ViO80-1B có 60 L dầu trong thùng và 56 L ngoài thùng, nên xả thùng một lần, dầu cũ vẫn còn lại gần một nửa. Theo chuyên gia thủy lực Brendan Casey, cần [xả, nạp thùng ít nhất 4 lần](https://www.powermotiontech.com/hydraulics-at-work/article/21886607/one-thing-you-must-do-before-you-change-your-hydraulic-oil) (nạp dầu mới, chạy 10–15 phút, xả lại) thì dầu cũ mới còn dưới 5%. Trước khi đổi, ông gợi ý trộn thử hai loại dầu trong lọ, lắc đều, để yên rồi xem có vẩn đục hay tách lớp không.
 
 ## Dấu hiệu máy gặp sự cố do dầu thủy lực và cách xử lý {#su-co}
 
@@ -244,9 +244,9 @@ Với các máy dưới đây, khi dầu đã đổi màu, lẫn nước hoặc 
 
 Lý do:
 
-1. **Màng lọc nào cũng để lọt hạt.** Hiệu quả lọc được ghi bằng hệ số beta theo ISO 16889. Theo bảng của [Donaldson](https://www.donaldson.com/en/resources/technical-articles/understanding-beta-ratings/), ngay ở đúng cỡ hạt danh định, lọc beta 10 vẫn để lọt 1 trong 10 hạt, beta 200 để lọt 1 trong 200 hạt; hạt càng nhỏ hơn cỡ đó thì lọt càng nhiều. Donaldson ví như ống tay áo chặn được viên bi nhưng không chặn được bột tan. Khe hở trong bơm pít-tông và van servo chỉ vài micromet, đúng cỡ những hạt dễ lọt.
-2. **Lọc chỉ giữ được hạt rắn.** Phụ gia đã cạn, sản phẩm oxy hóa tan trong dầu và nước đã nhũ hóa (dầu đục) không lọc ra được, dầu lọc xong vẫn là dầu đã hết tuổi.
-3. **Tiền dầu nhỏ hơn nhiều so với tiền bơm.** Thay một bơm chính hoặc một cụm van servo tốn gấp nhiều lần tiền một lần thay dầu, chưa kể những ngày máy nằm chờ phụ tùng. Tiết kiệm tiền dầu bằng cách lọc lại dầu cũ trên những máy này là đánh cược bơm để lấy một khoản nhỏ.
+1. **Màng lọc nào cũng để lọt hạt.** Hiệu quả lọc được ghi bằng hệ số beta theo ISO 16889. Theo bảng của [Donaldson](https://www.donaldson.com/en/resources/technical-articles/understanding-beta-ratings/), ngay ở đúng cỡ hạt danh định, lọc beta 10 vẫn để lọt 1 trong 10 hạt, beta 200 để lọt 1 trong 200 hạt; hạt càng nhỏ hơn cỡ đó thì lọt càng nhiều. Giống như tấm lưới chặn được viên sỏi nhưng không giữ nổi cát mịn. Khe hở trong bơm pít-tông và van servo chỉ vài micromet, đúng cỡ những hạt dễ lọt.
+2. **Lọc chỉ giữ được hạt rắn.** Phụ gia đã cạn, sản phẩm oxy hóa tan trong dầu và nước đã nhũ hóa (dầu đục) không lọc ra được, dầu lọc xong vẫn là dầu đã xuống cấp, mất tính năng.
+3. **Tiền dầu nhỏ hơn nhiều so với tiền bơm.** Thay một bơm chính hoặc một cụm van servo tốn gấp nhiều lần tiền một lần thay dầu, chưa kể những ngày máy nằm chờ phụ tùng. Lọc lại dầu cũ cho nhóm máy này chẳng khác nào đánh đổi cả cụm bơm đắt tiền để tiết kiệm một khoản dầu nhỏ.
 
 Với máy thông thường mà dầu còn trong, màu còn tốt, chỉ bẩn hạt rắn, lọc tuần hoàn để giữ dầu sạch vẫn có ích. Ranh giới là màu dầu và loại máy: dầu đã đổi màu, lẫn nước, hoặc máy thuộc nhóm trên thì thay.
 
@@ -254,7 +254,7 @@ Với máy thông thường mà dầu còn trong, màu còn tốt, chỉ bẩn h
 
 Chu kỳ **thay** dầu và lọc theo hướng dẫn sử dụng của máy. Ví dụ, sách hướng dẫn máy xúc [Komatsu PC88MR-10](https://www.gawest.com/assets/uploads/KOMATSU-PC88MR-10.pdf) ghi thay lọc dầu thủy lực mỗi 1.000 giờ, thay dầu thùng thủy lực mỗi 5.000 giờ; máy mới thay lọc lần đầu sau 100–150 giờ; máy lắp búa phá đá thì dầu xuống cấp nhanh hơn nên phải rút ngắn cả hai mốc theo tỷ lệ giờ dùng búa. Chu kỳ **kiểm tra** thì nên dày hơn nhiều, vì dầu hỏng sớm hơn lịch thay là chuyện thường gặp khi máy chạy nóng, bụi hoặc gần nước.
 
-Nhiệt độ là yếu tố lớn nhất. Theo quy tắc gần đúng mà [Machinery Lubrication](https://www.machinerylubrication.com/Read/32752/how-heat-affects-lubricants-understanding-the-arrhenius-rate-rule) giải thích, dầu nóng thêm khoảng 10 °C thì tốc độ oxy hóa tăng gấp đôi, tuổi dầu giảm khoảng một nửa. Dầu thường chạy ở 70 °C sẽ già nhanh gấp đôi dầu chạy ở 60 °C.
+Nhiệt độ là yếu tố lớn nhất. Theo quy tắc gần đúng mà [Machinery Lubrication](https://www.machinerylubrication.com/Read/32752/how-heat-affects-lubricants-understanding-the-arrhenius-rate-rule) giải thích, dầu nóng thêm khoảng 10 °C thì tốc độ oxy hóa tăng gấp đôi, tuổi thọ dầu giảm khoảng một nửa. Dầu thường chạy ở 70 °C sẽ oxy hóa nhanh gấp đôi dầu chạy ở 60 °C.
 
 Bảng dưới là **khuyến cáo của Dầu Công Nghiệp HP** về lịch kiểm tra theo loại máy, nhiệt độ dầu và điều kiện làm việc. Đây là lịch kiểm tra, không thay lịch thay dầu của hãng máy.
 
