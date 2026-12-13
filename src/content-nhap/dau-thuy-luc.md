@@ -31,7 +31,7 @@ Phần lớn dầu thủy lực công nghiệp pha từ **dầu gốc khoáng nh
 
 ## Có những loại dầu thủy lực nào? AW, HM là gì? {#phan-loai}
 
-Trên nhãn thùng và tài liệu kỹ thuật, dầu thủy lực thường được phân loại theo 3 tiêu chí chính:
+Người ta có nhiều cách phân loại dầu thủy lực tùy theo độ nhớt, tiêu chuẩn, phụ gia, mục đích sử dụng, loại máy… Nhưng thông thường được phân loại theo 3 tiêu chí chính sau đây:
 
 - Phân loại theo tiêu chuẩn **độ nhớt** ISO VG 32, 46, 68
 - Theo **tính năng**, tiêu chuẩn
