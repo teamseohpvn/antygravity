@@ -83,7 +83,7 @@ const COT_SO = [
               {d.href ? <a href={d.href}>{d.ten}</a> : d.ten}
               <small class="bang-tds__hang">{d.hang}</small>
               {d.tds
-                ? <a class="tds-link" href={d.tds.url} target="_blank" rel="noopener" data-track="download_tds" title={`Nguồn: TDS ${d.tds.nhan}`}>Tải TDS<span class="bang-tds__nguon"> · {d.tds.nhan}</span></a>
+                ? <><a class="tds-link" href={d.tds.url} target="_blank" rel="noopener" data-track="download_tds" title={`Nguồn: TDS ${d.tds.nhan}`}>Tải TDS</a><small class="bang-tds__nguon">Nguồn: {d.tds.nhan}</small></>
                 : <small class="muted">Chưa có TDS đủ chỉ tiêu</small>}
             </th>
             <td data-cot="Cấp độ nhớt">{`VG ${d.cap.join(', ')}`}</td>
@@ -206,10 +206,10 @@ const COT_SO = [
   .bang-tds tbody th { font-weight: 700; min-width: 170px; }
   .bang-tds tbody tr:nth-child(even) { background: #f8fafc; }
   .bang-tds__hang { display: block; font-weight: 400; color: var(--color-text-light); }
-  .bang-tds .tds-link, .seo-content .bang-tds .tds-link { text-decoration: none; }
+  .bang-tds a.tds-link { text-decoration: none !important; }
   .bang-tds .tds-link { display: inline-block; margin-top: 6px; padding: 2px 9px; border: 1px solid var(--color-primary); border-radius: 999px; font-size: .78rem; font-weight: 600; text-decoration: none; }
   .bang-tds .tds-link:hover { background: var(--color-primary); color: #fff; }
-  .bang-tds__nguon { font-weight: 400; }
+  .bang-tds__nguon { display: block; margin-top: 3px; font-size: .72rem; font-weight: 400; line-height: 1.35; color: var(--color-text-light); }
   .bang-tds__trong { padding: 10px; background: #fff7ed; border-radius: 6px; }
   .bang-tds__ss { margin-top: 14px; padding: 12px; border: 2px solid #c2410c; border-radius: 8px; }
   .bang-tds__ss-dau { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
