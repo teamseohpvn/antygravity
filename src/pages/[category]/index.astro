@@ -25,8 +25,8 @@ export async function getStaticPaths() {
   const products = await getActiveProducts();
   const categories = await getActiveCategories();
 
-  // /mo-boi-tron-cong-nghiep dùng trang riêng src/pages/mo-boi-tron-cong-nghiep.astro.
-  return categories.filter((cat) => cat.id !== 'mo-boi-tron-cong-nghiep').map((cat) => ({
+  // /mo-boi-tron-cong-nghiep và /dau-thuy-luc (13/12/2026) dùng trang riêng trong src/pages.
+  return categories.filter((cat) => !['mo-boi-tron-cong-nghiep', 'dau-thuy-luc'].includes(cat.id)).map((cat) => ({
     params: { category: cat.id },
     props: {
       products: products.filter((p) => p.data.category === cat.id),

@@ -13,15 +13,19 @@ interface Props {
   /** Mô tả nhóm đánh giá được trích, ví dụ "về giao hàng, phục vụ và chất lượng hàng". */
   moTaNhom: string;
   toiDa?: number;
+  /** Chỉ lấy các đánh giá có tên này (theo đúng thứ tự), bỏ qua chuDe. */
+  ten?: string[];
 }
 
-const { heading, level = 2, chuDe, moTaNhom, toiDa = 4 } = Astro.props;
+const { heading, level = 2, chuDe, moTaNhom, toiDa = 4, ten } = Astro.props;
 const H = level === 2 ? 'h2' : 'h3';
 const hang = (cd: ChuDeDanhGia[]) => {
   const i = chuDe.findIndex((c) => cd.includes(c));
   return i === -1 ? Infinity : i;
 };
-const chon = DANH_GIA_GOOGLE.danhSach
+const chon = ten
+  ? ten.map((t) => DANH_GIA_GOOGLE.danhSach.find((r) => r.ten === t)).filter((r) => r !== undefined).slice(0, toiDa)
+  : DANH_GIA_GOOGLE.danhSach
   .filter((r) => hang(r.chuDe) !== Infinity)
   .sort((a, b) => hang(a.chuDe) - hang(b.chuDe))
   .slice(0, toiDa);
