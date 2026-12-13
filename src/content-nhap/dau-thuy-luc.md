@@ -301,11 +301,11 @@ Kho chính ở **108 đường Thanh Bình, P. Lê Thanh Nghị, TP Hải Phòng
 
 ### Mua dầu thủy lực ở Hưng Yên
 
-Kho Như Quỳnh ở **xã Như Quỳnh, tỉnh Hưng Yên (TT Như Quỳnh cũ)**. Đơn giao tới KCN Phố Nối được giao trong ngày nếu chốt trước 16:00, thứ Hai đến thứ Sáu. Chi tiết ở bài [mua dầu thủy lực tại Hưng Yên](/dau-thuy-luc-hung-yen).
+Kho Như Quỳnh ở **xã Như Quỳnh, tỉnh Hưng Yên (TT Như Quỳnh cũ)**. Đơn giao tới KCN Phố Nối được giao trong ngày nếu chốt trước 16:00, thứ Hai đến thứ Sáu.
 
 ### Mua dầu thủy lực ở Quảng Ninh
 
-Quảng Ninh chưa có kho riêng, hàng giao từ kho Kiến An, thời gian giao báo khi xác nhận đơn. Các điểm trong bán kính 80 km từ kho được miễn phí vận chuyển; đơn từ 3 phuy trở lên được miễn phí tới 150 km. Cẩu cảng, tời và sà lan ở Quảng Ninh làm việc gần nước biển, nên ưu tiên dầu tách nước tốt như đã nói ở [bảng chọn dầu theo máy](#chon-dau). Chi tiết ở bài [mua dầu thủy lực tại Quảng Ninh](/dau-thuy-luc-quang-ninh).
+Quảng Ninh chưa có kho riêng, hàng giao từ kho Kiến An, thời gian giao báo khi xác nhận đơn. Các điểm trong bán kính 80 km từ kho được miễn phí vận chuyển; đơn từ 3 phuy trở lên được miễn phí tới 150 km. Cẩu cảng, tời và sà lan ở Quảng Ninh làm việc gần nước biển, nên ưu tiên dầu tách nước tốt như đã nói ở [bảng chọn dầu theo máy](#chon-dau).
 
 ### Thực tế giao 25 phuy dầu thủy lực X-One cho Nhôm Đông Á
 
