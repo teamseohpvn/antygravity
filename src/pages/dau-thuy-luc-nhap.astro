@@ -34,7 +34,7 @@ const dsSanPham = (await getActiveProducts()).filter((p) => p.data.category === 
 const trangGia = trangBaoGiaCua(category);
 // Thứ tự hãng trong lưới (29/11/2026): các hãng ưu tiên lên đầu, hãng khác giữ thứ tự cũ phía sau.
 const THU_TU_HANG: Record<string, string[]> = {
-  'dau-thuy-luc': ['AIO', 'Castrol', 'ENEOS', 'EMI', 'X-One', 'EMER'],
+  'dau-thuy-luc': ['ENEOS', 'EMI', 'AIO', 'X-One', 'Castrol', 'EMER'],
 };
 const uuTien = THU_TU_HANG[category!] ?? [];
 const viTri = (brand: string) => (uuTien.indexOf(brand) === -1 ? uuTien.length : uuTien.indexOf(brand));
