@@ -2,15 +2,17 @@
 title: "NHÁP 13/12/2026 (bản gọn): thân bài mới cho /dau-thuy-luc (bài kỹ thuật, bố cục theo câu hỏi người đọc)"
 ---
 
-**Dầu thủy lực** (còn gọi là **dầu nhớt thủy lực**, **nhớt thủy lực**) là dầu dùng để truyền lực trong bơm, van và xi-lanh, đồng thời bôi trơn, làm mát và chống gỉ cho cả hệ thống. Ba cấp dùng nhiều nhất là **ISO VG 32, 46 và 68**: máy ép nhựa, máy ép trong xưởng hay dùng **dầu thủy lực 68**, máy xúc, máy đào hay dùng **dầu thủy lực 46**, máy CNC và hệ điều khiển chính xác dùng cấp **32**. Cấp đúng cho máy của bạn là cấp ghi trong hướng dẫn sử dụng của máy<sup><a href="#chu-thich-hdsd" aria-label="Chú thích: hướng dẫn sử dụng của máy">*</a></sup>.
+Công dụng chính của **dầu thủy lực** là làm môi chất truyền áp lực giữa bơm, van và xi-lanh trong hệ thống thủy lực, đồng thời bôi trơn, làm mát và chống mài mòn cho toàn bộ hệ thống.
 
-Đi thẳng tới phần bạn cần:
+Dầu trong hệ thống thủy lực làm việc ở áp suất rất cao, ngoài ra thường ở nhiệt độ cao. Vì vậy, trong bài viết này chúng tôi giúp bạn phân loại dầu, phân tích đặc điểm và một số khái niệm cơ bản của dầu, từ đó chọn được loại dầu phù hợp với máy móc, thiết bị (điều kiện làm việc, tải trọng, thời gian vận hành liên tục…), hạn chế tối đa các sự cố xước bơm, kẹt van hay nóng dầu do chọn sai dầu. Ba cấp dùng nhiều nhất: máy ép nhựa, máy ép trong xưởng hay dùng **dầu thủy lực 68**, máy xúc, máy đào hay dùng **dầu thủy lực 46**, máy CNC dùng cấp **32**; cấp đúng cho máy của bạn là cấp ghi trong hướng dẫn sử dụng của máy<sup><a href="#chu-thich-hdsd" aria-label="Chú thích: hướng dẫn sử dụng của máy">*</a></sup>.
 
-- Máy đang dùng dầu gì, chọn loại nào cho đúng → [chọn dầu theo máy](#chon-dau)
-- Máy nạp sẵn Shell, Mobil, muốn đổi sang mã khác → [bảng mã tương đương](#ma-tuong-duong)
-- So sánh thông số 2 mã dầu bất kỳ theo TDS → [bảng so sánh có bộ lọc](#so-sanh-tds)
-- Dầu đục, có mạt, máy yếu khi nóng → [xử lý sự cố](#su-co)
-- Xem 3 ca kiểm tra dầu thực tế có ảnh → [dầu thế nào thì phải thay](#dau-can-thay)
+**Tóm tắt nội dung bài:**
+
+- **Cấu tạo:** dầu gốc khoáng nhóm I, nhóm II cộng gói phụ gia → [công dụng và thành phần](#cong-dung)
+- **Phân loại:** theo độ nhớt ISO VG 32, 46, 68; theo tiêu chuẩn HM (AW), HV; có kẽm, không kẽm → [các loại dầu thủy lực](#phan-loai)
+- **Chọn dầu:** theo máy móc, loại bơm và điều kiện làm việc thực tế → [chọn dầu theo máy](#chon-dau), [theo loại bơm](#bom)
+- **Đọc TDS:** đối chiếu thông số, so sánh 2 mã dầu khác nhau → [bảng so sánh TDS](#so-sanh-tds), [mã tương đương Shell, Mobil](#ma-tuong-duong)
+- **Kiểm tra dầu và phân tích sự cố:** dấu hiệu hỏng, 3 ca thực tế có ảnh, lịch thay → [sự cố](#su-co), [3 ca kiểm tra dầu](#dau-can-thay), [lịch kiểm tra](#lich-kiem-tra)
 
 <!-- phan-sau -->
 
