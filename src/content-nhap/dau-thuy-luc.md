@@ -109,27 +109,11 @@ Trường hợp hay gặp: máy nhập khẩu được nạp sẵn Shell Tellus 
 
 Mobil đang thay DTE 24 / 25 / 26 bằng bản **Ultra**; trên [trang của Mobil](https://www.mobil.com/en/sap/our-products/product-series/mobil-dte-20-ultra-series), DTE 26 bản cũ được ghi là sắp ngừng. Hai mã cùng hàng trong bảng có cùng loại tiêu chuẩn, nhưng **không phải lúc nào cũng có cùng phê duyệt của hãng bơm**. Khi đổi mã: đọc lại yêu cầu của máy, đối chiếu bảng TDS bên dưới, xả và nạp theo [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc), rồi theo dõi nhiệt độ, bọt, màu dầu trong những tuần đầu.
 
-### So sánh dầu thủy lực 68 các hãng theo TDS
+### So sánh dầu thủy lực 68 các hãng theo TDS {#so-sanh-tds}
 
-Mọi con số lấy từ bảng thông số kỹ thuật (TDS) do hãng công bố, ghi ở cột Nguồn. Ô "–" nghĩa là TDS không ghi. Số điển hình đo trên mẫu đại diện, từng lô có thể lệch một chút.
+Mọi con số lấy từ bảng thông số kỹ thuật (TDS) do hãng công bố; nút **Tải TDS** dưới tên mã mở đúng tài liệu gốc, kèm tên hãng và ngày phát hành. Ô "–" nghĩa là TDS không ghi. Số điển hình đo trên mẫu đại diện, từng lô có thể lệch một chút. Thông số trong bảng là của cấp 68; cột "Cấp có bán" cho biết mã nào có thêm cấp 46 tại kho. Cột "Các loại máy phù hợp" lấy theo ứng dụng hãng ghi trên TDS và trang sản phẩm. EMI AW 68, EMER LAW 68, APEX TL 68 và Maxima 68 chưa có TDS công bố đủ chỉ tiêu.
 
-| Mã | Tiêu chuẩn công bố | Độ nhớt 40 °C (mm²/s) | Chỉ số độ nhớt (VI) | Chớp cháy cốc hở (°C) | Đông đặc (°C) | Phê duyệt hãng bơm | Kẽm | Tại kho | Nguồn |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68) | ISO 11158 HM, DIN 51524-2 HLP | 68 | > 95 | 225 | −21 | Parker Denison HF-0/HF-1/HF-2, Eaton | Có | Có sẵn | [TDS Castrol 01/2023](https://www.castrol.com/content/dam/castrol/country-sites-new/en_us/united-states/home/documents/product/castrol-hyspin-aws-range-pds.pdf) |
-| [Castrol Hyspin HLP-Z 68](/dau-thuy-luc/castrol-hyspin-hlpz-68) | DIN 51524-2 HLP, ISO 11158 HM | 68 | 93 | 245 | −27 | – | Có | Có sẵn | [TDS Castrol 06/2025](https://msdspds.castrol.com/bpglis/FusionPDS.nsf/Files/7F11F8ABD67B12B8802584BB0056F949/$File/bpxe-bjaedc.pdf) |
-| [ENEOS Super Hyrando 68](/dau-thuy-luc/eneos-super-hyrando-68) | DIN 51524-2, ISO HM | 69,5 | 104 | 258 | −25 | – | Không công bố (bản SE không kẽm) | Có sẵn | [TDS ENEOS bản tiếng Việt 10/2015](https://www.eneos.com.vn/en/product/super-hyrando/) |
-| [ENEOS Super Mulpus DX 68](/dau-thuy-luc/eneos-super-mulpus-dx) | – | 68,2 | 103 | 252 | −27,5 | – | – | Có sẵn | [TDS ENEOS 05/2024](https://www.eneos.co.jp/english/products/lubricants/pdf/ind-2506-2405e.pdf) |
-| [Caltex Hydraulic Oil AW 68](/dau-thuy-luc/caltex-hydraulic-aw-68) | – | 65 | 95 (tối thiểu) | 240 | −21 | – | – | Có sẵn | [PDS Chevron châu Á – Thái Bình Dương](https://cglapps.chevron.com/sdspds/PDSDetailPage.aspx?docDataId=338972&docFormat=PDF) |
-| [VHP Spinax AW Super 68](/dau-thuy-luc/vhp-spinax-aw) | ISO 11158 HM | 68 | 105 | 200 | < −15 | – | – | Có sẵn | [TDS VHP 06/2023](https://hoadauvhp.com/spinaxawsuper-nid14.html) |
-| [X-One AW 68](/dau-thuy-luc/x-one-aw-68) | – | 75,1 | 147 | 242 | −24 | – | Có (148 ppm) | Có sẵn | [TDS X-One 12/10/2026](/tai-lieu/tds/x-one-aw-68.pdf) |
-| [AIO HM 68](/dau-thuy-luc/aio-hm-68) (thương hiệu của HT VINA) | HM | 67,8 | 100 | 233 | −15 | – | – | Có sẵn | [TDS AIO 26/10/2026](/tai-lieu/tds/aio-hm-68.pdf) |
-| [Cosmo Hydro AW 68](/dau-thuy-luc/cosmo-hydro-aw-68) | ISO 11158 HM, DIN 51524-2 HLP | 68,66 | 103 | 250 | −22,5 | Tương đương Denison HF-0/HF-1/HF-2, Eaton (theo Cosmo) | – | Tạm hết phuy 200 L | [TDS Cosmo 08/2020](https://web.archive.org/web/20240229111434/https://www.cosmo-lube.co.jp/Portals/0/images/product/tech/tech3543100.pdf) |
-| Shell Tellus S2 MX 68 | ISO 11158 HM, DIN 51524-2 HLP | 68 | 105 | 230 | −24 | Parker Denison HF-0/HF-1/HF-2, Eaton, Bosch Rexroth | Có | Không bán | [TDS Shell (bản Mỹ, nhà phân phối đăng lại)](https://industrialfluidsmfg.twinoils.com/Asset/Tellus%20S2%20MX%2068.pdf) |
-| Mobil DTE 26 Ultra | ISO 11158 HM, DIN 51524-2 | 68,6 | 104 | 252 | −30 | Denison HF-0/HF-1/HF-2, Eaton, Bosch Rexroth | Có | Không bán | [Mobil](https://www.mobil.com/en/sap/our-products/product-series/mobil-dte-20-ultra-series) |
-| TotalEnergies Azolla ZS 68 | ISO 11158 HM, DIN 51524-2 HLP | 68 | 110 | 260 | −36 | Denison HF-0/HF-1/HF-2, Eaton, Bosch Rexroth | – | Không bán | [TDS TotalEnergies 11/2024](https://totaloilnz.co.nz/technical-documents/4063.pdf) |
-| Caltex Rando HD 68 | ISO 11158 HM, DIN 51524-2 HLP | 65 | 110 | 240 | −30 | Parker Denison HF-0, Eaton Vickers, Bosch Rexroth | – | Không bán | [PDS Chevron châu Á – Thái Bình Dương 10/2025](https://cglapps.chevron.com/sdspds/PDSDetailPage.aspx?docDataId=374108&docFormat=PDF) |
-
-EMI AW 68, EMER LAW 68, APEX TL 68 và Maxima 68 chưa có TDS công bố đủ chỉ tiêu nên chưa đưa vào bảng.
+<!-- chen -->
 
 **Đọc bảng thế nào cho nhanh:**
 
@@ -173,41 +157,65 @@ Khi nào cần thay dầu và cách kiểm tra màu, mùi, nước, độ nhớt
 
 ## Nhìn dầu thế nào thì biết phải thay dầu hay thay lọc? {#dau-can-thay}
 
-Cách kiểm tra nhanh nhất là lấy dầu từ thùng vào một cốc nhựa trong, đặt cạnh một cốc dầu mới cùng mã rồi so dưới ánh sáng ban ngày. Dầu thủy lực còn tốt thì trong, màu vàng nhạt đến vàng hổ phách, nhìn xuyên qua được. Các ảnh dưới đây là mẫu dầu lấy từ máy xúc và máy trong xưởng, mỗi ảnh ứng với một dấu hiệu hay gặp.
+Cách kiểm tra nhanh nhất là lấy dầu từ thùng vào một cốc nhựa trong, đặt cạnh một cốc dầu mới cùng mã rồi so dưới ánh sáng ban ngày. Dầu thủy lực còn tốt thì trong, màu vàng nhạt đến vàng hổ phách, nhìn xuyên qua được.
+
+**Sau đây là trải nghiệm thực tế khi Dầu Công Nghiệp HP đi kiểm tra, test dầu và xử lý sự cố cho khách hàng.** Ảnh do nhân viên Dầu Công Nghiệp HP chụp tại chỗ; tên khách hàng không ghi để giữ thông tin của khách.
+
+### Ca 1: máy xúc Kobelco ở Hải Phòng, tháng 12/2026: dầu lẫn nước
+
+Chúng tôi mở nắp thùng dầu thủy lực, lấy mẫu bằng ống hút sạch và đặt cạnh cốc dầu mới để so. Dầu trong máy đục, màu vàng xanh, không nhìn xuyên qua được, trong khi dầu mới trong và vàng nhạt. Đây là dấu hiệu dầu đã lẫn nước. Dầu lẫn nước đến mức đục như vậy thì lọc không tách được, nên khuyến cáo của chúng tôi là **xả bỏ, thay dầu mới**, và trước đó phải tìm ra đường nước vào (nắp thùng, ống thở, rửa máy bằng vòi), nếu không dầu mới sẽ lại đục.
 
 <div class="luoi-anh-dau">
 
 <figure class="bieu-do">
-<img src="/images/dau-thuy-luc/kiem-tra/lay-mau-dau-thuy-luc-tu-thung-may-xuc.webp" srcset="/images/dau-thuy-luc/kiem-tra/lay-mau-dau-thuy-luc-tu-thung-may-xuc-600.webp 600w, /images/dau-thuy-luc/kiem-tra/lay-mau-dau-thuy-luc-tu-thung-may-xuc.webp 1200w" sizes="(max-width: 600px) 100vw, 380px" alt="Mở nắp thùng dầu thủy lực máy xúc, dùng ống hút lấy mẫu dầu, cạnh đó là cốc nhựa đựng dầu mới màu vàng nhạt để so" width="719" height="1075" loading="lazy" decoding="async" style="width:100%;height:auto" />
-<figcaption>Lấy mẫu từ thùng dầu máy xúc bằng ống hút sạch, đặt cạnh cốc dầu mới để so màu.</figcaption>
+<img src="/images/dau-thuy-luc/kiem-tra/lay-mau-dau-thuy-luc-tu-thung-may-xuc.webp" srcset="/images/dau-thuy-luc/kiem-tra/lay-mau-dau-thuy-luc-tu-thung-may-xuc-600.webp 600w, /images/dau-thuy-luc/kiem-tra/lay-mau-dau-thuy-luc-tu-thung-may-xuc.webp 1200w" sizes="(max-width: 600px) 100vw, 380px" alt="Mở nắp thùng dầu thủy lực máy xúc Kobelco, dùng ống hút lấy mẫu dầu, cạnh đó là cốc dầu mới màu vàng nhạt để so" width="719" height="1075" loading="lazy" decoding="async" style="width:100%;height:auto" />
+<figcaption>Ca 1: lấy mẫu từ thùng dầu thủy lực máy xúc Kobelco, Hải Phòng, tháng 12/2026.</figcaption>
 </figure>
 
 <figure class="bieu-do">
-<img src="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-lan-nuoc-may-xuc-kobelco.webp" srcset="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-lan-nuoc-may-xuc-kobelco-600.webp 600w, /images/dau-thuy-luc/kiem-tra/dau-thuy-luc-lan-nuoc-may-xuc-kobelco.webp 1200w" sizes="(max-width: 600px) 100vw, 380px" alt="Cốc dầu thủy lực lấy từ máy xúc Kobelco đục màu vàng xanh như nước canh, bên cạnh là cốc dầu mới trong màu vàng nhạt và cốc dầu màu nâu đỏ" width="789" height="802" loading="lazy" decoding="async" style="width:100%;height:auto" />
-<figcaption>Máy xúc Kobelco: dầu đục, vàng xanh, không nhìn xuyên qua được (trái) so với dầu mới (phải). Dầu đã lẫn nước, phải thay dầu.</figcaption>
-</figure>
-
-<figure class="bieu-do">
-<img src="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-ban-may-xuc-komatsu-so-dau-moi.webp" srcset="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-ban-may-xuc-komatsu-so-dau-moi-600.webp 600w, /images/dau-thuy-luc/kiem-tra/dau-thuy-luc-ban-may-xuc-komatsu-so-dau-moi.webp 1200w" sizes="(max-width: 600px) 100vw, 380px" alt="Hai cốc dầu thủy lực đặt trên nắp thùng: cốc trái dầu mới màu vàng nhạt, cốc phải dầu đang dùng của máy xúc Komatsu màu nâu sẫm" width="788" height="972" loading="lazy" decoding="async" style="width:100%;height:auto" />
-<figcaption>Máy xúc Komatsu: dầu đang dùng (phải) đã ngả nâu sẫm so với dầu mới (trái). Cần lấy mẫu phân tích và kiểm tra lọc.</figcaption>
-</figure>
-
-<figure class="bieu-do">
-<img src="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-ban-do-loc-qua-han.webp" srcset="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-ban-do-loc-qua-han-600.webp 600w, /images/dau-thuy-luc/kiem-tra/dau-thuy-luc-ban-do-loc-qua-han.webp 1200w" sizes="(max-width: 600px) 100vw, 380px" alt="Tay cầm cốc dầu thủy lực màu nâu đục, có vẩn, lấy từ máy để lọc dầu quá hạn" width="786" height="1016" loading="lazy" decoding="async" style="width:100%;height:auto" />
-<figcaption>Dầu nâu đục, có vẩn: máy để lọc dầu quá hạn thay. Thay lọc và thay dầu cùng lúc.</figcaption>
-</figure>
-
-<figure class="bieu-do">
-<img src="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-oxy-hoa-do-nong.webp" srcset="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-oxy-hoa-do-nong-600.webp 600w, /images/dau-thuy-luc/kiem-tra/dau-thuy-luc-oxy-hoa-do-nong.webp 1200w" sizes="(max-width: 600px) 100vw, 380px" alt="Chai nhựa đựng dầu thủy lực màu cam đậm giơ lên trước máy trong xưởng" width="789" height="1075" loading="lazy" decoding="async" style="width:100%;height:auto" />
-<figcaption>Dầu ngả cam đậm, có mùi khét: dầu bị oxy hóa vì nóng lâu. Thay dầu và kiểm tra két làm mát.</figcaption>
-</figure>
-
-<figure class="bieu-do">
-<img src="/images/dau-thuy-luc/kiem-tra/luoi-loc-hut-dau-thuy-luc-phu-can.webp" srcset="/images/dau-thuy-luc/kiem-tra/luoi-loc-hut-dau-thuy-luc-phu-can-600.webp 600w, /images/dau-thuy-luc/kiem-tra/luoi-loc-hut-dau-thuy-luc-phu-can.webp 1200w" sizes="(max-width: 600px) 100vw, 380px" alt="Lưới lọc hút dầu thủy lực tháo ra, mặt lưới phủ kín lớp cặn đen dạng bùn" width="786" height="1016" loading="lazy" decoding="async" style="width:100%;height:auto" />
-<figcaption>Lưới lọc hút phủ kín cặn đen: máy chạy lâu không thay lọc. Cặn này đã đi qua bơm nhiều lần trước khi bị giữ lại.</figcaption>
+<img src="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-lan-nuoc-may-xuc-kobelco.webp" srcset="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-lan-nuoc-may-xuc-kobelco-600.webp 600w, /images/dau-thuy-luc/kiem-tra/dau-thuy-luc-lan-nuoc-may-xuc-kobelco.webp 1200w" sizes="(max-width: 600px) 100vw, 380px" alt="Cốc dầu thủy lực lấy từ máy xúc Kobelco đục màu vàng xanh, bên cạnh là cốc dầu mới trong màu vàng nhạt" width="789" height="802" loading="lazy" decoding="async" style="width:100%;height:auto" />
+<figcaption>Ca 1: dầu trong máy đục, vàng xanh (trái) so với dầu mới (phải): dầu đã lẫn nước.</figcaption>
 </figure>
 
 </div>
+
+### Ca 2: máy ép trong nhà máy cám ở Hải Dương, tháng 11/2026: dầu bẩn vì lọc quá hạn
+
+Mẫu dầu lấy từ máy ép trong nhà máy cám đã ngả nâu sẫm khi đặt cạnh dầu mới, cốc thứ hai đục và có vẩn. Bộ lọc dầu của máy đã dùng quá hạn thay, nên cặn bẩn không còn được giữ lại mà chạy vòng trong hệ. Chúng tôi đã **thay dầu mới cho máy** và khuyên khách thay lọc đúng lịch; máy chạy trong môi trường bụi cám thì lọc càng nhanh đầy.
+
+<div class="luoi-anh-dau">
+
+<figure class="bieu-do">
+<img src="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-may-ep-nha-may-cam-so-dau-moi.webp" srcset="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-may-ep-nha-may-cam-so-dau-moi-600.webp 600w, /images/dau-thuy-luc/kiem-tra/dau-thuy-luc-may-ep-nha-may-cam-so-dau-moi.webp 1200w" sizes="(max-width: 600px) 100vw, 380px" alt="Hai cốc dầu thủy lực đặt trên nắp thùng máy ép: cốc trái dầu mới màu vàng nhạt, cốc phải dầu đang dùng màu nâu sẫm" width="788" height="972" loading="lazy" decoding="async" style="width:100%;height:auto" />
+<figcaption>Ca 2: dầu đang dùng của máy ép (phải) đã nâu sẫm so với dầu mới (trái). Nhà máy cám, Hải Dương, tháng 11/2026.</figcaption>
+</figure>
+
+<figure class="bieu-do">
+<img src="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-ban-do-loc-qua-han.webp" srcset="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-ban-do-loc-qua-han-600.webp 600w, /images/dau-thuy-luc/kiem-tra/dau-thuy-luc-ban-do-loc-qua-han.webp 1200w" sizes="(max-width: 600px) 100vw, 380px" alt="Tay cầm cốc dầu thủy lực màu nâu đục, có vẩn, lấy từ máy ép có lọc dầu quá hạn" width="786" height="1016" loading="lazy" decoding="async" style="width:100%;height:auto" />
+<figcaption>Ca 2: dầu nâu đục, có vẩn do lọc dầu đã quá hạn thay.</figcaption>
+</figure>
+
+</div>
+
+### Ca 3: máy công trình, tháng 12/2026: dầu oxy hóa, lưới lọc phủ kín cặn
+
+Khách để máy chạy lâu không thay lọc. Mẫu dầu ngả màu cam đậm, dấu hiệu dầu đã bị oxy hóa vì nóng. Khi tháo ra, lưới lọc hút phủ kín một lớp cặn đen dạng bùn: lượng cặn này đã đi qua bơm nhiều vòng trước khi bị giữ lại. Chúng tôi đã **thay dầu và thay lọc dầu** cho máy, đồng thời khuyên khách theo dõi nhiệt độ dầu và kiểm tra két làm mát.
+
+<div class="luoi-anh-dau">
+
+<figure class="bieu-do">
+<img src="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-oxy-hoa-do-nong.webp" srcset="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-oxy-hoa-do-nong-600.webp 600w, /images/dau-thuy-luc/kiem-tra/dau-thuy-luc-oxy-hoa-do-nong.webp 1200w" sizes="(max-width: 600px) 100vw, 380px" alt="Chai nhựa đựng mẫu dầu thủy lực màu cam đậm giơ lên trước máy công trình" width="789" height="1075" loading="lazy" decoding="async" style="width:100%;height:auto" />
+<figcaption>Ca 3: mẫu dầu ngả cam đậm, dấu hiệu oxy hóa vì nóng. Tháng 12/2026.</figcaption>
+</figure>
+
+<figure class="bieu-do">
+<img src="/images/dau-thuy-luc/kiem-tra/luoi-loc-hut-dau-thuy-luc-phu-can.webp" srcset="/images/dau-thuy-luc/kiem-tra/luoi-loc-hut-dau-thuy-luc-phu-can-600.webp 600w, /images/dau-thuy-luc/kiem-tra/luoi-loc-hut-dau-thuy-luc-phu-can.webp 1200w" sizes="(max-width: 600px) 100vw, 380px" alt="Lưới lọc hút dầu thủy lực tháo ra từ máy công trình, mặt lưới phủ kín lớp cặn đen dạng bùn" width="786" height="1016" loading="lazy" decoding="async" style="width:100%;height:auto" />
+<figcaption>Ca 3: lưới lọc hút phủ kín cặn đen vì lâu không thay lọc. Đã thay dầu và thay lọc.</figcaption>
+</figure>
+
+</div>
+
+### Bảng tra nhanh: dầu nhìn thấy thế nào thì làm gì
 
 | Dầu nhìn thấy | Nghĩa là gì | Chúng tôi khuyên |
 | :--- | :--- | :--- |
@@ -215,7 +223,7 @@ Cách kiểm tra nhanh nhất là lấy dầu từ thùng vào một cốc nhự
 | Sẫm hơn dầu mới nhưng vẫn trong | Dầu đang già dần | Lấy mẫu phân tích, rút ngắn lần kiểm tra sau |
 | Đục, vàng xanh hoặc trắng sữa | Lẫn nước | **Thay dầu.** Tìm và chặn đường nước vào trước |
 | Nâu đục, có vẩn, có cặn lắng đáy cốc | Bẩn, lọc đã quá hạn | **Thay lọc và thay dầu**, vệ sinh lưới lọc hút |
-| Cam đậm hoặc nâu đen, mùi khét | Oxy hóa vì nóng | **Thay dầu**, kiểm tra két làm mát, quạt |
+| Cam đậm hoặc nâu đen | Oxy hóa vì nóng | **Thay dầu**, kiểm tra két làm mát, quạt |
 | Lưới lọc hút, nam châm phủ cặn đen, mạt sáng | Cặn và mạt đã chạy vòng trong hệ | **Thay dầu, thay lọc, súc thùng**; máy cũ nên kiểm tra bơm |
 
 Cách thử nước, thử độ nhớt bằng dụng cụ đơn giản tại xưởng có ở bài [hướng dẫn test chất lượng dầu](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau) và [test nước trong dầu](/ho-tro-ky-thuat/test-nuoc-trong-dau-tai-hien-truong).

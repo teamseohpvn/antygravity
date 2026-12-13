@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ContentBody from '../components/ContentBody.astro';
+import BangTdsThuyLuc from '../components/BangTdsThuyLuc.astro';
+import { BANG_TDS_THUY_LUC } from '../data/so-sanh-tds-thuy-luc';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import QuoteCta from '../components/QuoteCta.astro';
 import NutBaoGia from '../components/NutBaoGia.astro';
@@ -110,6 +112,7 @@ const reviewer = timNhanSu('nguyen-thiet-lap') ?? timNhanSu(reviewed_by) ?? timN
 const citation = [...new Set([
   ...products.map((p) => p.data.tds_url),
   ...((await import('../content-nhap/dau-thuy-luc.md?raw')).default.match(/https?:\/\/[^\s)"'<>]+/g) ?? []),
+  ...BANG_TDS_THUY_LUC.map((d) => d.nguon?.url).filter((u) => u?.startsWith('http')),
 ].filter((u): u is string => Boolean(u) && !u!.includes('daucongnghiephp.com.vn')))];
 
 const PAGE_ID = absUrl(pagePath) + '#webpage';
@@ -263,7 +266,7 @@ const schemaData = [
 
         <div class="seo-content markdown-body">
           <MucLuc items={mucLucItems} />
-          <ContentBody phan={bang_gia || coTachDau ? 'sau' : undefined}><Content /></ContentBody>
+          <ContentBody phan={bang_gia || coTachDau ? 'sau' : undefined}><Content /><BangTdsThuyLuc slot="chen" /></ContentBody>
           <QuoteCta item={nav_label ?? title} danhMuc={category} bangGia={bangGia} heading={bangGia?.tuVan} />
           {!tacGia && (reviewed_by || updated) && (
             <p class="review-meta">
