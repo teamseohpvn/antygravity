@@ -25,6 +25,7 @@ import { absUrl, breadcrumbSchema, ORG_ID, publicImageExists, webpSrcset, produc
 // không vào sitemap, không có link nội bộ trỏ tới. Dữ liệu danh mục (title, lưới sản phẩm) lấy từ bản live; chỉ thân bài lấy từ src/content-nhap/dau-thuy-luc.md.
 // Khi được duyệt: chép thân bài vào src/content/danhmuc/dau-thuy-luc.md, xóa file này và file nháp.
 import MucLuc from '../components/MucLuc.astro';
+import MucLucBen from '../components/MucLucBen.astro';
 import { mucLuc } from '../lib/muc-luc';
 import { Content, getHeadings } from '../content-nhap/dau-thuy-luc.md';
 const category = 'dau-thuy-luc';
@@ -227,6 +228,8 @@ const schemaData = [
               </fieldset>
             )}
           </div>
+          {/* 13/12/2026: mục lục "Nội dung chính" dính cột trái trên máy tính, dưới bộ lọc. */}
+          <div class="mlb-trai"><MucLucBen items={mucLucItems} /></div>
         </aside>
       )}
 
@@ -265,7 +268,7 @@ const schemaData = [
         {/* 13/12/2026: bỏ bảng "có tại kho" (StockTable) vì trùng lưới sản phẩm ngay trên. */}
 
         <div class="seo-content markdown-body">
-          <MucLuc items={mucLucItems} />
+          <div class="muc-luc-trong-bai"><MucLuc items={mucLucItems} /></div>
           <ContentBody phan={bang_gia || coTachDau ? 'sau' : undefined}><Content /><BangTdsThuyLuc slot="chen" /></ContentBody>
           <QuoteCta item={nav_label ?? title} danhMuc={category} bangGia={bangGia} heading={bangGia?.tuVan} />
           {!tacGia && (reviewed_by || updated) && (
@@ -321,7 +324,11 @@ const schemaData = [
   .layout-grid.no-filter { grid-template-columns: minmax(0, 1fr); }
   @media (max-width: 860px) { .layout-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
 
-  .sidebar .filter-box { background: white; padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); position: sticky; top: 90px; }
+  .sidebar .filter-box { background: white; padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); }
+  .sidebar { display: flex; flex-direction: column; gap: 20px; }
+  .mlb-trai { flex: 1; }
+  @media (max-width: 860px) { .mlb-trai { display: none; } }
+  @media (min-width: 861px) { .muc-luc-trong-bai { display: none; } }
   .filter-title { font-weight: 700; color: var(--color-primary); }
   .filter-group { border: 0; margin-top: 16px; }
   .filter-group legend { font-weight: 600; margin-bottom: 8px; }

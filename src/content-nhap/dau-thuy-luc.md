@@ -6,10 +6,9 @@ title: "NHÁP 13/12/2026 (bản gọn): thân bài mới cho /dau-thuy-luc (bài
 
 Đi thẳng tới phần bạn cần:
 
-- Máy đang dùng dầu gì, mua mã nào cho đúng → [chọn dầu theo máy](#chon-dau)
-- Máy nạp sẵn Shell, Mobil, muốn đổi mã dễ mua hơn → [bảng mã tương đương](#ma-tuong-duong)
+- Máy đang dùng dầu gì, chọn loại nào cho đúng → [chọn dầu theo máy](#chon-dau)
+- Máy nạp sẵn Shell, Mobil, muốn đổi sang mã khác → [bảng mã tương đương](#ma-tuong-duong)
 - Dầu đục, có mạt, máy yếu khi nóng → [xử lý sự cố](#su-co) và [dầu thế nào thì phải thay](#dau-can-thay)
-- Cần giá theo phuy, xô → [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc)
 
 <!-- phan-sau -->
 
@@ -19,7 +18,7 @@ Bơm đẩy dầu vào xi-lanh, dầu gần như không nén được nên đẩ
 
 Phần lớn dầu thủy lực công nghiệp pha từ **dầu gốc khoáng nhóm I hoặc nhóm II** (theo [API 1509, Phụ lục E](https://www.api.org/-/media/files/certification/engine-oil-diesel/publications/api%201509-%2021st%20edition%20annex%20e.pdf)) cùng gói phụ gia chống mài mòn, chống oxy hóa, chống gỉ, chống bọt. Nguyên lý, thành phần và năm nhóm dầu gốc có ở bài [dầu thủy lực là gì](/ho-tro-ky-thuat/dau-thuy-luc-la-gi).
 
-## Dầu thủy lực có những loại nào? {#phan-loai}
+## Có những loại dầu thủy lực nào? AW, HM là gì? {#phan-loai}
 
 Có ba cách phân loại hay gặp trên nhãn và trong hướng dẫn sử dụng của máy: theo **độ nhớt**, theo **tính năng** (tiêu chuẩn) và theo **phụ gia kẽm**. Một mã dầu luôn có đủ cả ba thông tin này, ví dụ "HM 68 có kẽm".
 
@@ -47,13 +46,13 @@ Tiêu chuẩn ISO 6743-4 đặt mỗi loại một ký hiệu. Chữ **AW** (ant
 | **HG** | HM thêm phụ gia chống giật cho băng trượt | Máy công cụ dùng chung một loại dầu cho thủy lực và băng trượt |
 | **HF…, HE…** | Dầu chống cháy (gốc nước, nước-glycol, tổng hợp) và dầu phân hủy sinh học | Gần nguồn nhiệt, khuôn đúc, hầm mỏ; gần sông, biển |
 
-Kho Dầu Công Nghiệp HP chủ yếu có dầu **HM / HLP**, là loại phần lớn máy trong xưởng dùng. Khác nhau giữa HM, HV, HG có ở bài [dầu thủy lực HM, HV, HG, HS](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs), chỉ số độ nhớt của dầu HV ở bài [chỉ số độ nhớt VI](/ho-tro-ky-thuat/chi-so-do-nhot-vi-dau-thuy-luc).
+Phần lớn máy trong nhà xưởng dùng dầu **HM / HLP**. Khác nhau giữa HM, HV, HG có ở bài [dầu thủy lực HM, HV, HG, HS](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs), chỉ số độ nhớt của dầu HV ở bài [chỉ số độ nhớt VI](/ho-tro-ky-thuat/chi-so-do-nhot-vi-dau-thuy-luc).
 
 ### Theo phụ gia kẽm: có kẽm hay không kẽm
 
 Dầu **có kẽm** (ZDDP) chống mài mòn tốt, dùng cho phần lớn hệ thủy lực công nghiệp. Dầu **không kẽm** (zinc-free, ashless) dùng khi bơm có chi tiết mạ bạc, hoặc khi nhà sản xuất bơm, máy yêu cầu. Chiều ngược lại cũng có: Putzmeister yêu cầu dầu HLP theo DIN 51524-2 cho bơm bê tông và [không chấp nhận dầu không kẽm](https://rallye.putzmeister.com/hydraulics). Cách nhận biết và chọn có ở bài [dầu thủy lực không kẽm](/ho-tro-ky-thuat/dau-thuy-luc-khong-kem-ashless-zddp).
 
-## Máy của bạn nên dùng dầu thủy lực gì? {#chon-dau}
+## Máy của bạn nên dùng loại dầu nào? {#chon-dau}
 
 Câu trả lời nằm trong hướng dẫn sử dụng của máy hoặc trên nhãn dán ở thùng dầu. Bạn chỉ cần tìm ba thông tin:
 
@@ -81,7 +80,7 @@ Hãng bơm không ghi "dùng dầu 46" hay "dùng dầu 68", mà ghi **dải đ�
 
 Dù vậy, không nên tự đổi cấp độ nhớt khi máy đang chạy bình thường. Máy ghi 46 mà đổi lên 68, bơm sẽ hút khó hơn lúc khởi động nguội.
 
-## Đổ lẫn hai loại dầu thủy lực có sao không? {#do-lan}
+## Đổ lẫn hai loại dầu có sao không? {#do-lan}
 
 **Thêm một lượng nhỏ dầu cùng loại, cùng cấp độ nhớt thường không gây sự cố.** Trên diễn đàn Practical Machinist, một thợ máy kể đã [thêm dầu AW 46 vào máy Okuma đang dùng AW 32](https://practicalmachinist.com/forum/threads/mixing-hydraulic-oils.445702/), và một người làm nghề 30 năm trả lời rằng chưa gặp sự cố vì việc này, chỉ lưu ý phụ gia của hai loại phải hợp nhau.
 
@@ -95,33 +94,33 @@ Có ba trường hợp không nên lẫn:
 
 ## Đổi từ Shell, Mobil sang mã khác: mã nào thay được mã nào? {#ma-tuong-duong}
 
-Trường hợp hay gặp: máy nhập khẩu được nạp sẵn Shell Tellus S2 MX 68 hoặc Mobil DTE 26, đến kỳ thay dầu thì muốn chuyển sang mã dễ mua hơn. Mỗi hãng đặt tên riêng, nhưng dòng chống mài mòn (HM / HLP) và dòng chỉ số độ nhớt cao (HV / HVLP) của các hãng lớn thay được cho nhau nếu cùng cấp VG. Shell, Mobil và TotalEnergies kho không bán, có trong bảng để bạn tra khi máy đang dùng các hãng này.
+Trường hợp hay gặp: máy nhập khẩu được nạp sẵn Shell Tellus S2 MX 68 hoặc Mobil DTE 26, đến kỳ thay dầu thì muốn chuyển sang mã khác dễ tìm hơn. Mỗi hãng đặt tên riêng, nhưng dòng chống mài mòn (HM / HLP) và dòng chỉ số độ nhớt cao (HV / HVLP) của các hãng lớn thay được cho nhau nếu cùng cấp VG.
 
-| Hãng | Dòng chống mài mòn (HM / HLP) | Dòng chỉ số độ nhớt cao (HV / HVLP) | Tại kho Dầu Công Nghiệp HP |
-| :--- | :--- | :--- | :--- |
-| Shell | Tellus S2 MX 32 / 46 / 68 | Tellus S2 VX 32 / 46 / 68 | Không bán |
-| Mobil | DTE 24 / 25 / 26 Ultra (thay dần DTE 24 / 25 / 26) | Univis N 32 / 46 / 68 | Không bán |
-| TotalEnergies | Azolla ZS 32 / 46 / 68 | Equivis ZS 32 / 46 / 68 | Không bán |
-| Caltex (Chevron) | Rando HD 32 / 46 / 68; Hydraulic Oil AW 68 | Rando HDZ 32 / 46 / 68 | Có Hydraulic Oil AW 68 |
-| Castrol | Hyspin AWS 32 / 46 / 68; Hyspin HLP-Z 68 | Hyspin AWH-M 32 / 46 / 68 | Có Hyspin AWS 68, 46; HLP-Z 68 |
-| ENEOS | Super Hyrando 32 / 46 / 68; Super Mulpus DX 46 / 68 | – | Có Super Hyrando 68, 46; Mulpus DX 68, 46 |
-| VHP, AIO, X-One, EMI, EMER, APEX, Maxima | AW / HM 68 (AIO có thêm HM 46) | – | Có, xem lưới sản phẩm ở đầu trang |
+| Hãng | Dòng chống mài mòn (HM / HLP) | Dòng chỉ số độ nhớt cao (HV / HVLP) |
+| :--- | :--- | :--- |
+| Shell | Tellus S2 MX 32 / 46 / 68 | Tellus S2 VX 32 / 46 / 68 |
+| Mobil | DTE 24 / 25 / 26 Ultra (thay dần DTE 24 / 25 / 26) | Univis N 32 / 46 / 68 |
+| TotalEnergies | Azolla ZS 32 / 46 / 68 | Equivis ZS 32 / 46 / 68 |
+| Caltex (Chevron) | Rando HD 32 / 46 / 68; Hydraulic Oil AW 68 | Rando HDZ 32 / 46 / 68 |
+| Castrol | Hyspin AWS 32 / 46 / 68; Hyspin HLP-Z 68 | Hyspin AWH-M 32 / 46 / 68 |
+| ENEOS | Super Hyrando 32 / 46 / 68; Super Mulpus DX 46 / 68 | – |
+| VHP, AIO, X-One, EMI, EMER, APEX, Maxima | AW / HM 68; AIO có thêm HM 46 | – |
 
 Mobil đang thay DTE 24 / 25 / 26 bằng bản **Ultra**; trên [trang của Mobil](https://www.mobil.com/en/sap/our-products/product-series/mobil-dte-20-ultra-series), DTE 26 bản cũ được ghi là sắp ngừng. Hai mã cùng hàng trong bảng có cùng loại tiêu chuẩn, nhưng **không phải lúc nào cũng có cùng phê duyệt của hãng bơm**. Khi đổi mã: đọc lại yêu cầu của máy, đối chiếu bảng TDS bên dưới, xả và nạp theo [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc), rồi theo dõi nhiệt độ, bọt, màu dầu trong những tuần đầu.
 
 ### So sánh dầu thủy lực 68 các hãng theo TDS {#so-sanh-tds}
 
-Mọi con số lấy từ bảng thông số kỹ thuật (TDS) do hãng công bố; nút **Tải TDS** dưới tên mã mở đúng tài liệu gốc, kèm tên hãng và ngày phát hành. Ô "–" nghĩa là TDS không ghi. Số điển hình đo trên mẫu đại diện, từng lô có thể lệch một chút. Thông số trong bảng là của cấp 68; cột "Cấp có bán" cho biết mã nào có thêm cấp 46 tại kho. Cột "Các loại máy phù hợp" lấy theo ứng dụng hãng ghi trên TDS và trang sản phẩm. EMI AW 68, EMER LAW 68, APEX TL 68 và Maxima 68 chưa có TDS công bố đủ chỉ tiêu.
+Mọi con số lấy từ bảng thông số kỹ thuật (TDS) do hãng công bố; nút **Tải TDS** dưới tên mã mở đúng tài liệu gốc, kèm tên hãng và ngày phát hành. Ô "–" nghĩa là TDS không ghi. Số điển hình đo trên mẫu đại diện, từng lô có thể lệch một chút. Thông số trong bảng là của cấp 68; cột "Cấp độ nhớt" cho biết dòng dầu đó có những cấp nào. Cột "Các loại máy phù hợp" lấy theo ứng dụng hãng ghi trên TDS. EMI AW 68, EMER LAW 68, APEX TL 68 và Maxima 68 chưa có TDS công bố đủ chỉ tiêu.
 
 <!-- chen -->
 
 **Đọc bảng thế nào cho nhanh:**
 
-- **Phê duyệt hãng bơm là chỗ khác nhau rõ nhất.** Trong các mã có sẵn tại kho, chỉ Castrol Hyspin AWS 68 có phê duyệt Denison và Eaton; Cosmo Hydro AW 68 được hãng công bố là tương đương. Máy không yêu cầu phê duyệt thì các mã HM 68 còn lại đều dùng được.
+- **Phê duyệt hãng bơm là chỗ khác nhau rõ nhất.** Castrol Hyspin AWS 68, Shell Tellus S2 MX 68, Mobil DTE 26 Ultra, TotalEnergies Azolla ZS 68 và Caltex Rando HD 68 có phê duyệt Denison, Eaton; Cosmo Hydro AW 68 được hãng công bố là tương đương. Máy không yêu cầu phê duyệt thì các mã HM 68 còn lại đều dùng được.
 - **Độ nhớt và VI:** 12 trong 13 mã nằm trong khoảng 61,2–74,8 mm²/s của cấp VG 68; VI phần lớn 93–110, đúng mức dầu HM. Riêng X-One AW 68 ghi 75,1 mm²/s và VI 147, gần mức dầu HV.
 - **Điểm chớp cháy** của mọi mã từ 200 °C trở lên, cao hơn nhiều so với nhiệt độ dầu khi máy chạy, nên không quyết định chọn mã nào.
 
-## Có phải dầu thủy lực nào cũng hợp với mọi loại bơm? {#bom}
+## Có phải bất kỳ dầu nào cũng phù hợp với mọi loại bơm? {#bom}
 
 Không. Ba loại bơm chính đòi dầu khác nhau ở ba điểm: **độ nhớt**, **độ sạch** và **khả năng chống mài mòn**.
 
@@ -244,7 +243,7 @@ Lý do:
 
 Với máy thông thường mà dầu còn trong, màu còn tốt, chỉ bẩn hạt rắn, lọc tuần hoàn để giữ dầu sạch vẫn có ích. Ranh giới là màu dầu và loại máy: dầu đã đổi màu, lẫn nước, hoặc máy thuộc nhóm trên thì thay.
 
-## Bao lâu thì kiểm tra dầu thủy lực một lần? {#lich-kiem-tra}
+## Bao lâu thì kiểm tra dầu một lần? {#lich-kiem-tra}
 
 Chu kỳ **thay** dầu và lọc theo hướng dẫn sử dụng của máy. Ví dụ, sách hướng dẫn máy xúc [Komatsu PC88MR-10](https://www.gawest.com/assets/uploads/KOMATSU-PC88MR-10.pdf) ghi thay lọc dầu thủy lực mỗi 1.000 giờ, thay dầu thùng thủy lực mỗi 5.000 giờ; máy mới thay lọc lần đầu sau 100–150 giờ; máy lắp búa phá đá thì dầu xuống cấp nhanh hơn nên phải rút ngắn cả hai mốc theo tỷ lệ giờ dùng búa. Chu kỳ **kiểm tra** thì nên dày hơn nhiều, vì dầu hỏng sớm hơn lịch thay là chuyện thường gặp khi máy chạy nóng, bụi hoặc gần nước.
 
@@ -265,21 +264,22 @@ Bảng dưới là **khuyến cáo của Dầu Công Nghiệp HP** về lịch k
 
 Gặp một trong các dấu hiệu ở [bảng màu dầu](#dau-can-thay) thì không chờ đến lịch: lấy mẫu ngay và xử lý theo khuyến cáo ở đó. Đo nhiệt độ dầu bằng súng đo nhiệt chĩa vào thành thùng dầu là đủ để biết máy của bạn đang ở hàng nào trong bảng.
 
-## Mua bao nhiêu dầu và cất giữ thế nào? {#luong-dau}
+## Cần bao nhiêu dầu và cất giữ thế nào? {#luong-dau}
 
-Lượng dầu cần mua gồm dầu để **thay định kỳ** (dầu trong thùng cộng dầu trong ống, xi-lanh) và dầu để **thêm bù hằng tháng**. Ví dụ minh họa: xưởng có 3 máy ép, mỗi máy thùng 200 L và khoảng 40 L trong ống, xi-lanh, thêm bù trung bình 36 L mỗi tháng. Tháng thay dầu một máy cần khoảng 240 + 36 = 276 L, tức **2 phuy 200 L**; phuy thứ hai còn niêm để dùng thêm bù những tháng sau. Xưởng chỉ 1–2 máy thì mua xô 18 L để thêm bù, đến kỳ thay dầu mới đặt phuy.
+Lượng dầu cần chuẩn bị gồm dầu để **thay định kỳ** (dầu trong thùng cộng dầu trong ống, xi-lanh) và dầu để **thêm bù hằng tháng**. Ví dụ minh họa: xưởng có 3 máy ép, mỗi máy thùng 200 L và khoảng 40 L trong ống, xi-lanh, thêm bù trung bình 36 L mỗi tháng. Tháng thay dầu một máy cần khoảng 240 + 36 = 276 L, tức **2 phuy 200 L**; phuy thứ hai còn niêm để dùng thêm bù những tháng sau. Xưởng chỉ 1–2 máy thì để sẵn một xô 18 L để thêm bù, đến kỳ thay dầu mới chuẩn bị phuy.
 
 Cất giữ: để phuy trong nhà, khô, tránh nắng mưa; nhập trước dùng trước; phuy đã mở thì đậy kín và dùng bơm, phễu riêng cho dầu thủy lực. Phuy còn niêm, bảo quản đúng cách thường dùng tốt khoảng 5 năm theo [khuyến cáo của ExxonMobil](https://www.mobil.com/lubricants/-/media/project/wep/mobil/mobil-row-us-1/new-pdf/shelf-life-recommendations.pdf); hạn ghi trên nhãn từng phuy là con số chính thức. Các bước xả, súc, nạp dầu có ở bài [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc).
 
-## Cần tư vấn chọn dầu thì hỏi ai? {#mua}
+## Cần tư vấn chọn dầu thì hỏi ai? {#tu-van}
 
-Gửi tên máy hoặc ảnh nhãn dầu đang dùng qua Zalo **[0901 511 313](tel:0901511313)**, chúng tôi đối chiếu yêu cầu dầu trong tài liệu của hãng máy, gợi ý mã có sẵn tại kho cùng cấp và cùng tiêu chuẩn, và nói rõ nếu máy cần phê duyệt mà mã ở kho không có.
+Bài viết này do **[Vũ Minh Toàn](/author/vu-minh-toan)**, Giám đốc Công ty Cổ phần Thương mại Dịch vụ HT VINA, biên soạn. Vũ Minh Toàn là kỹ sư Công nghệ ô tô, Trường Đại học Công nghiệp Hà Nội; từ năm 2009 phụ trách dầu làm mát và bôi trơn tại một nhà máy chế tạo thiết bị làm mát, rồi thành lập HT VINA năm 2015. Đến nay là **11 năm** làm trong lĩnh vực dầu thủy lực và dầu mỡ bôi trơn: đi kiểm tra dầu, xử lý sự cố và tư vấn chọn dầu cho nhà máy, công trường ở miền Bắc, như ba ca thực tế ở [mục màu dầu](#dau-can-thay). Nội dung kỹ thuật được TS. Nguyễn Thiết Lập, giảng viên chính Khoa Cơ khí, Trường Đại học Giao thông vận tải, đối chiếu với TDS của hãng.
 
-**Dầu Công Nghiệp HP** là thương hiệu bán hàng của Công ty Cổ phần Thương mại Dịch vụ HT VINA, thành lập năm 2015, có 11 năm kinh nghiệm cung cấp dầu thủy lực và dầu mỡ bôi trơn cho nhà máy ở miền Bắc. Giám đốc [Vũ Minh Toàn](/author/vu-minh-toan) là kỹ sư Công nghệ ô tô, làm mảng dầu làm mát và dầu mỡ bôi trơn từ năm 2009. Nội dung kỹ thuật trên trang được TS. Nguyễn Thiết Lập, giảng viên chính Khoa Cơ khí, Trường Đại học Giao thông vận tải, đối chiếu với TDS của hãng. Mọi mã có CO/CQ theo lô, hóa đơn VAT, TDS và SDS.
+Nếu chưa chắc máy của mình nên dùng dầu nào, hoặc dầu đang có dấu hiệu lạ, bạn có thể gửi cho Dầu Công Nghiệp HP qua Zalo **[0901 511 313](tel:0901511313)**:
 
-Hàng xuất từ ba kho: kho chính ở Hải Dương cũ ([Google Maps](https://www.google.com/maps?cid=7563996296023599602)), kho Kiến An (Hải Phòng) và kho Như Quỳnh (Hưng Yên). Lịch giao tới từng KCN có ở bài [mua dầu thủy lực tại Hải Phòng](/dau-thuy-luc-hai-phong), [tại Hải Dương](/dau-thuy-luc-hai-duong) và [chính sách giao hàng](/chinh-sach-giao-hang). Ngày 31/10/2026, HT VINA giao 25 phuy dầu thủy lực X-One cho nhà máy Nhôm Đông Á (nhà máy đã đồng ý cho đăng hình ảnh), xem [video chuyến giao](https://www.youtube.com/watch?v=viOPDZPIcBQ).
+- tên máy, đời máy, hoặc ảnh nhãn dầu đang dùng;
+- ảnh mẫu dầu đựng trong cốc nhựa trong, chụp cạnh cốc dầu mới dưới ánh sáng ban ngày, giống các ảnh ở trên.
 
-![Hai người hạ phuy dầu màu đỏ từ thùng xe tải trong nhà xưởng Nhôm Đông Á](/images/blog/giao-dau-nhom-dong-a-3.webp)
+Chúng tôi đối chiếu yêu cầu dầu trong tài liệu của hãng máy, xem màu dầu, gợi ý loại dầu cùng cấp độ nhớt, cùng tiêu chuẩn, và nói rõ nếu máy cần phê duyệt của hãng bơm.
 
 ## Câu hỏi thường gặp
 

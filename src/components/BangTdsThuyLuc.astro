@@ -7,7 +7,7 @@ import giaCongKhai from '../data/gia-cong-khai.json';
 import { getActiveProducts } from '../lib/content';
 
 const sp = new Map((await getActiveProducts()).filter((p) => p.data.category === 'dau-thuy-luc').map((p) => [p.id, p]));
-// Cấp VG có bán theo trang sản phẩm, lấy từ bảng giá công khai.
+// Cấp VG của từng dòng dầu (trang sản phẩm), lấy từ dữ liệu cấp trong bảng giá công khai.
 const capBan = new Map<string, Set<number>>();
 for (const r of giaCongKhai.rows as { trang?: string | null; cap?: string; danh_muc?: string }[]) {
   const m = r.danh_muc === 'dau-thuy-luc' && r.trang && r.cap?.match(/VG\s*(\d+)/);
@@ -28,7 +28,6 @@ const dong = BANG_TDS_THUY_LUC.filter((d) => !d.trang || sp.has(d.trang)).map((d
 });
 const hangs = [...new Set(dong.map((d) => d.hang))].sort((a, b) => a.localeCompare(b, 'vi'));
 const nhoms = NHOM_MAY.map((n) => n.nhan).filter((n) => dong.some((d) => d.nhom.includes(n)));
-const khoNhan = { 'co-san': 'Có sẵn', 'tam-het': 'Tạm hết', 'khong-ban': 'Không bán' } as const;
 const COT_SO = [
   { key: 'nhot', nhan: 'Độ nhớt 40 °C (mm²/s)' },
   { key: 'vi', nhan: 'Chỉ số độ nhớt (VI)' },
@@ -39,7 +38,7 @@ const COT_SO = [
 
 <div class="bang-tds" id="bang-tds">
   <div class="bang-tds__loc" role="group" aria-label="Lọc bảng so sánh">
-    <label>Cấp độ nhớt có bán
+    <label>Cấp độ nhớt
       <select data-loc="cap">
         <option value="">Tất cả</option>
         <option value="46">VG 46</option>
@@ -58,7 +57,6 @@ const COT_SO = [
         {hangs.map((h) => <option value={h}>{h}</option>)}
       </select>
     </label>
-    <label class="bang-tds__chi-kho"><input type="checkbox" data-loc="kho" /> Chỉ mã có tại kho</label>
     <button type="button" class="bang-tds__nut-ss" data-ss disabled>So sánh 2 mã đã chọn</button>
   </div>
   <p class="bang-tds__goi-y" data-goi-y>Tích ô ở cột <strong>Chọn</strong> của 2 mã để so sánh nhanh. Bấm tên cột số để sắp xếp.</p>
@@ -69,17 +67,16 @@ const COT_SO = [
         <tr>
           <th scope="col">Chọn</th>
           <th scope="col">Mã dầu</th>
-          <th scope="col">Cấp có bán</th>
+          <th scope="col">Cấp độ nhớt</th>
           <th scope="col">Các loại máy phù hợp</th>
           <th scope="col">Tiêu chuẩn, phê duyệt hãng bơm</th>
           {COT_SO.map((c) => <th scope="col" aria-sort="none"><button type="button" data-sap={c.key}>{c.nhan}</button></th>)}
           <th scope="col">Kẽm</th>
-          <th scope="col">Tại kho</th>
         </tr>
       </thead>
       <tbody>
         {dong.map((d) => (
-          <tr data-ma={d.ten} data-hang={d.hang} data-cap={d.cap.join(' ')} data-nhom={d.nhom.join('|')} data-kho={d.kho}
+          <tr data-ma={d.ten} data-hang={d.hang} data-cap={d.cap.join(' ')} data-nhom={d.nhom.join('|')}
             data-nhot={so(d.nhot)} data-vi={so(d.vi)} data-chopchay={so(d.chopChay)} data-dongdac={so(d.dongDac)}>
             <td data-cot="Chọn"><input type="checkbox" aria-label={`Chọn ${d.ten} để so sánh`} data-chon /></td>
             <th scope="row" data-cot="Mã dầu">
@@ -89,7 +86,7 @@ const COT_SO = [
                 ? <a class="tds-link" href={d.tds.url} target="_blank" rel="noopener" data-track="download_tds" title={`Nguồn: TDS ${d.tds.nhan}`}>Tải TDS<span class="bang-tds__nguon"> · {d.tds.nhan}</span></a>
                 : <small class="muted">Chưa có TDS đủ chỉ tiêu</small>}
             </th>
-            <td data-cot="Cấp có bán">{d.kho === 'khong-ban' ? `Dòng có VG ${d.cap.join(', ')}` : d.cap.map((c) => `VG ${c}`).join(', ')}</td>
+            <td data-cot="Cấp độ nhớt">{`VG ${d.cap.join(', ')}`}</td>
             <td data-cot="Các loại máy phù hợp">{d.may}</td>
             <td data-cot="Tiêu chuẩn, phê duyệt hãng bơm">{d.chuan}{d.pheDuyet !== '–' && <><br /><strong>Phê duyệt:</strong> {d.pheDuyet}</>}</td>
             <td data-cot="Độ nhớt 40 °C (mm²/s)">{d.nhot}</td>
@@ -97,7 +94,6 @@ const COT_SO = [
             <td data-cot="Chớp cháy cốc hở (°C)">{d.chopChay}</td>
             <td data-cot="Đông đặc (°C)">{d.dongDac}</td>
             <td data-cot="Kẽm">{d.kem}</td>
-            <td data-cot="Tại kho">{d.ghiKho ?? khoNhan[d.kho]}</td>
           </tr>
         ))}
       </tbody>
@@ -127,13 +123,11 @@ const COT_SO = [
 
     const apDungLoc = () => {
       const cap = loc('cap').value, nhom = loc('nhom').value, h = loc('hang').value;
-      const chiKho = (loc('kho') as HTMLInputElement).checked;
       let con = 0;
       for (const r of hang) {
         const ok = (!cap || r.dataset.cap!.split(' ').includes(cap))
           && (!nhom || r.dataset.nhom!.split('|').includes(nhom))
-          && (!h || r.dataset.hang === h)
-          && (!chiKho || r.dataset.kho === 'co-san');
+          && (!h || r.dataset.hang === h);
         r.hidden = !ok;
         if (ok) con++;
       }
@@ -195,12 +189,11 @@ const COT_SO = [
   .bang-tds__loc { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
   .bang-tds__loc label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; font-weight: 600; color: var(--color-primary); }
   .bang-tds__loc select { min-height: 40px; padding: 4px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; font-weight: 400; background: #fff; }
-  .bang-tds__loc .bang-tds__chi-kho { flex-direction: row; align-items: center; min-height: 40px; }
   .bang-tds__nut-ss { min-height: 40px; padding: 6px 14px; border: 1px solid #c2410c; border-radius: 6px; background: #c2410c; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
   .bang-tds__nut-ss:disabled { background: #fff; color: #94a3b8; border-color: #cbd5e1; cursor: not-allowed; }
   .bang-tds__goi-y { font-size: .85rem; color: var(--color-text-light); margin: 6px 0 8px; }
   .bang-tds__cuon { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .bang-tds table, .seo-content .bang-tds table { display: table; width: 100%; border-collapse: collapse; font-size: .88rem; min-width: 1100px; margin: 0; overflow: visible; }
+  .bang-tds table, .seo-content .bang-tds table { display: table; width: 100%; border-collapse: collapse; font-size: .88rem; min-width: 1000px; margin: 0; overflow: visible; }
   .bang-tds thead th:first-child, .bang-tds td[data-cot="Chọn"] { width: 52px; white-space: nowrap; text-align: center; }
   .bang-tds thead th { white-space: normal; min-width: 80px; }
   .bang-tds td[data-cot="Các loại máy phù hợp"] { min-width: 200px; }
