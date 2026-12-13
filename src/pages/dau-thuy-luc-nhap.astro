@@ -103,8 +103,9 @@ const showFilter = products.length >= 4 && (brands.length > 1 || grades.length >
 const productGrade = (p: (typeof products)[number]) => (capCua(p).length ? capCua(p).join(', ') : null);
 
 // Tác giả: Ms. Hồng (tac_gia); duyệt nội dung: TS. Lập (reviewed_by). Giống trang sản phẩm.
-const tacGia = timNhanSu(tac_gia) ?? timNhanSu(DEFAULT_PRODUCT_AUTHOR_ID);
-const reviewer = timNhanSu(reviewed_by) ?? timNhanSu(DEFAULT_REVIEWER_ID);
+// 13/12/2026 (user duyệt): tác giả Vũ Minh Toàn (kinh nghiệm thực tế), duyệt TS. Nguyễn Thiết Lập. Khi xuất bản: tac_gia: vu-minh-toan trong danhmuc.
+const tacGia = timNhanSu('vu-minh-toan') ?? timNhanSu(tac_gia) ?? timNhanSu(DEFAULT_PRODUCT_AUTHOR_ID);
+const reviewer = timNhanSu('nguyen-thiet-lap') ?? timNhanSu(reviewed_by) ?? timNhanSu(DEFAULT_REVIEWER_ID);
 // Nguồn dẫn: TDS của các sản phẩm trong danh mục + liên kết ra ngoài site trong nội dung bài danh mục.
 const citation = [...new Set([
   ...products.map((p) => p.data.tds_url),
@@ -301,6 +302,12 @@ const schemaData = [
 </script>
 
 <style>
+  /* 13/12/2026: lưới ảnh mẫu dầu (mục #dau-can-thay), 2 cột trên máy tính, 1 cột trên điện thoại. */
+  .seo-content :global(.luoi-anh-dau) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
+  .seo-content :global(.luoi-anh-dau figure) { margin: 0; }
+  .seo-content :global(.luoi-anh-dau img) { border-radius: 6px; aspect-ratio: 3 / 4; object-fit: cover; }
+  .seo-content :global(.luoi-anh-dau figcaption) { font-size: .85rem; color: var(--color-text-light); margin-top: .35rem; line-height: 1.45; }
+  @media (max-width: 600px) { .seo-content :global(.luoi-anh-dau) { grid-template-columns: 1fr; } }
   .category-header { background: white; padding: 32px; border-radius: 8px; margin: 0 0 30px; border: 1px solid var(--border-color); }
   .category-header h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); color: var(--color-primary); margin-bottom: 10px; line-height: 1.25; text-wrap: balance; }
   .category-header p { max-width: 75ch; color: var(--color-text-light); }

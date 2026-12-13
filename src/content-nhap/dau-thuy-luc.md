@@ -8,7 +8,7 @@ title: "NHÁP 13/12/2026 (bản gọn): thân bài mới cho /dau-thuy-luc (bài
 
 - Máy đang dùng dầu gì, mua mã nào cho đúng → [chọn dầu theo máy](#chon-dau)
 - Máy nạp sẵn Shell, Mobil, muốn đổi mã dễ mua hơn → [bảng mã tương đương](#ma-tuong-duong)
-- Dầu đục, có mạt, máy yếu khi nóng → [xử lý sự cố](#su-co)
+- Dầu đục, có mạt, máy yếu khi nóng → [xử lý sự cố](#su-co) và [dầu thế nào thì phải thay](#dau-can-thay)
 - Cần giá theo phuy, xô → [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc)
 
 <!-- phan-sau -->
@@ -171,6 +171,92 @@ Bảng dưới tổng hợp từ tài liệu của hãng và các chủ đề tr
 
 Khi nào cần thay dầu và cách kiểm tra màu, mùi, nước, độ nhớt tại xưởng có ở bài [hướng dẫn test chất lượng dầu](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau).
 
+## Nhìn dầu thế nào thì biết phải thay dầu hay thay lọc? {#dau-can-thay}
+
+Cách kiểm tra nhanh nhất là lấy dầu từ thùng vào một cốc nhựa trong, đặt cạnh một cốc dầu mới cùng mã rồi so dưới ánh sáng ban ngày. Dầu thủy lực còn tốt thì trong, màu vàng nhạt đến vàng hổ phách, nhìn xuyên qua được. Các ảnh dưới đây là mẫu dầu lấy từ máy xúc và máy trong xưởng, mỗi ảnh ứng với một dấu hiệu hay gặp.
+
+<div class="luoi-anh-dau">
+
+<figure class="bieu-do">
+<img src="/images/dau-thuy-luc/kiem-tra/lay-mau-dau-thuy-luc-tu-thung-may-xuc.webp" srcset="/images/dau-thuy-luc/kiem-tra/lay-mau-dau-thuy-luc-tu-thung-may-xuc-600.webp 600w, /images/dau-thuy-luc/kiem-tra/lay-mau-dau-thuy-luc-tu-thung-may-xuc.webp 1200w" sizes="(max-width: 600px) 100vw, 380px" alt="Mở nắp thùng dầu thủy lực máy xúc, dùng ống hút lấy mẫu dầu, cạnh đó là cốc nhựa đựng dầu mới màu vàng nhạt để so" width="719" height="1075" loading="lazy" decoding="async" style="width:100%;height:auto" />
+<figcaption>Lấy mẫu từ thùng dầu máy xúc bằng ống hút sạch, đặt cạnh cốc dầu mới để so màu.</figcaption>
+</figure>
+
+<figure class="bieu-do">
+<img src="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-lan-nuoc-may-xuc-kobelco.webp" srcset="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-lan-nuoc-may-xuc-kobelco-600.webp 600w, /images/dau-thuy-luc/kiem-tra/dau-thuy-luc-lan-nuoc-may-xuc-kobelco.webp 1200w" sizes="(max-width: 600px) 100vw, 380px" alt="Cốc dầu thủy lực lấy từ máy xúc Kobelco đục màu vàng xanh như nước canh, bên cạnh là cốc dầu mới trong màu vàng nhạt và cốc dầu màu nâu đỏ" width="789" height="802" loading="lazy" decoding="async" style="width:100%;height:auto" />
+<figcaption>Máy xúc Kobelco: dầu đục, vàng xanh, không nhìn xuyên qua được (trái) so với dầu mới (phải). Dầu đã lẫn nước, phải thay dầu.</figcaption>
+</figure>
+
+<figure class="bieu-do">
+<img src="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-ban-may-xuc-komatsu-so-dau-moi.webp" srcset="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-ban-may-xuc-komatsu-so-dau-moi-600.webp 600w, /images/dau-thuy-luc/kiem-tra/dau-thuy-luc-ban-may-xuc-komatsu-so-dau-moi.webp 1200w" sizes="(max-width: 600px) 100vw, 380px" alt="Hai cốc dầu thủy lực đặt trên nắp thùng: cốc trái dầu mới màu vàng nhạt, cốc phải dầu đang dùng của máy xúc Komatsu màu nâu sẫm" width="788" height="972" loading="lazy" decoding="async" style="width:100%;height:auto" />
+<figcaption>Máy xúc Komatsu: dầu đang dùng (phải) đã ngả nâu sẫm so với dầu mới (trái). Cần lấy mẫu phân tích và kiểm tra lọc.</figcaption>
+</figure>
+
+<figure class="bieu-do">
+<img src="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-ban-do-loc-qua-han.webp" srcset="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-ban-do-loc-qua-han-600.webp 600w, /images/dau-thuy-luc/kiem-tra/dau-thuy-luc-ban-do-loc-qua-han.webp 1200w" sizes="(max-width: 600px) 100vw, 380px" alt="Tay cầm cốc dầu thủy lực màu nâu đục, có vẩn, lấy từ máy để lọc dầu quá hạn" width="786" height="1016" loading="lazy" decoding="async" style="width:100%;height:auto" />
+<figcaption>Dầu nâu đục, có vẩn: máy để lọc dầu quá hạn thay. Thay lọc và thay dầu cùng lúc.</figcaption>
+</figure>
+
+<figure class="bieu-do">
+<img src="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-oxy-hoa-do-nong.webp" srcset="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-oxy-hoa-do-nong-600.webp 600w, /images/dau-thuy-luc/kiem-tra/dau-thuy-luc-oxy-hoa-do-nong.webp 1200w" sizes="(max-width: 600px) 100vw, 380px" alt="Chai nhựa đựng dầu thủy lực màu cam đậm giơ lên trước máy trong xưởng" width="789" height="1075" loading="lazy" decoding="async" style="width:100%;height:auto" />
+<figcaption>Dầu ngả cam đậm, có mùi khét: dầu bị oxy hóa vì nóng lâu. Thay dầu và kiểm tra két làm mát.</figcaption>
+</figure>
+
+<figure class="bieu-do">
+<img src="/images/dau-thuy-luc/kiem-tra/luoi-loc-hut-dau-thuy-luc-phu-can.webp" srcset="/images/dau-thuy-luc/kiem-tra/luoi-loc-hut-dau-thuy-luc-phu-can-600.webp 600w, /images/dau-thuy-luc/kiem-tra/luoi-loc-hut-dau-thuy-luc-phu-can.webp 1200w" sizes="(max-width: 600px) 100vw, 380px" alt="Lưới lọc hút dầu thủy lực tháo ra, mặt lưới phủ kín lớp cặn đen dạng bùn" width="786" height="1016" loading="lazy" decoding="async" style="width:100%;height:auto" />
+<figcaption>Lưới lọc hút phủ kín cặn đen: máy chạy lâu không thay lọc. Cặn này đã đi qua bơm nhiều lần trước khi bị giữ lại.</figcaption>
+</figure>
+
+</div>
+
+| Dầu nhìn thấy | Nghĩa là gì | Chúng tôi khuyên |
+| :--- | :--- | :--- |
+| Trong, vàng nhạt, gần giống dầu mới | Dầu còn tốt | Giữ lịch kiểm tra bình thường |
+| Sẫm hơn dầu mới nhưng vẫn trong | Dầu đang già dần | Lấy mẫu phân tích, rút ngắn lần kiểm tra sau |
+| Đục, vàng xanh hoặc trắng sữa | Lẫn nước | **Thay dầu.** Tìm và chặn đường nước vào trước |
+| Nâu đục, có vẩn, có cặn lắng đáy cốc | Bẩn, lọc đã quá hạn | **Thay lọc và thay dầu**, vệ sinh lưới lọc hút |
+| Cam đậm hoặc nâu đen, mùi khét | Oxy hóa vì nóng | **Thay dầu**, kiểm tra két làm mát, quạt |
+| Lưới lọc hút, nam châm phủ cặn đen, mạt sáng | Cặn và mạt đã chạy vòng trong hệ | **Thay dầu, thay lọc, súc thùng**; máy cũ nên kiểm tra bơm |
+
+Cách thử nước, thử độ nhớt bằng dụng cụ đơn giản tại xưởng có ở bài [hướng dẫn test chất lượng dầu](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau) và [test nước trong dầu](/ho-tro-ky-thuat/test-nuoc-trong-dau-tai-hien-truong).
+
+### Máy đắt tiền, bơm nhạy với mạt: thay dầu, đừng lọc dầu để dùng tiếp {#thay-khong-loc}
+
+Với các máy dưới đây, khi dầu đã đổi màu, lẫn nước hoặc có mạt, **lời khuyên của chúng tôi là bắt buộc thay dầu mới, không lọc lại dầu cũ để dùng tiếp**:
+
+- **Máy xúc, máy đào cỡ trung và lớn:** bơm chính là bơm pít-tông hướng trục, van điều khiển có khe hở rất nhỏ.
+- **Máy ép nhựa, máy ép thủy lực dùng van servo hoặc van tỉ lệ:** Moog khuyên dầu cho van servo ở độ sạch [15/13/10, tối đa 17/14/11](https://www.moog.com/content/dam/moog/literature/products/servovalves/761_Manual_CDS6673_F.pdf) theo ISO 4406, sạch hơn nhiều so với dầu mới lấy từ phuy.
+- **Máy có bơm pít-tông chạy áp cao**, như Rexroth A10VSO, A4VSO trên máy ép, máy cán, máy đúc áp lực.
+
+Lý do:
+
+1. **Màng lọc nào cũng để lọt hạt.** Hiệu quả lọc được ghi bằng hệ số beta theo ISO 16889. Theo bảng của [Donaldson](https://www.donaldson.com/en/resources/technical-articles/understanding-beta-ratings/), ngay ở đúng cỡ hạt danh định, lọc beta 10 vẫn để lọt 1 trong 10 hạt, beta 200 để lọt 1 trong 200 hạt; hạt càng nhỏ hơn cỡ đó thì lọt càng nhiều. Donaldson ví như ống tay áo chặn được viên bi nhưng không chặn được bột tan. Khe hở trong bơm pít-tông và van servo chỉ vài micromet, đúng cỡ những hạt dễ lọt.
+2. **Lọc chỉ giữ được hạt rắn.** Phụ gia đã cạn, sản phẩm oxy hóa tan trong dầu và nước đã nhũ hóa (dầu đục) không lọc ra được, dầu lọc xong vẫn là dầu đã hết tuổi.
+3. **Tiền dầu nhỏ hơn nhiều so với tiền bơm.** Thay một bơm chính hoặc một cụm van servo tốn gấp nhiều lần tiền một lần thay dầu, chưa kể những ngày máy nằm chờ phụ tùng. Tiết kiệm tiền dầu bằng cách lọc lại dầu cũ trên những máy này là đánh cược bơm để lấy một khoản nhỏ.
+
+Với máy thông thường mà dầu còn trong, màu còn tốt, chỉ bẩn hạt rắn, lọc tuần hoàn để giữ dầu sạch vẫn có ích. Ranh giới là màu dầu và loại máy: dầu đã đổi màu, lẫn nước, hoặc máy thuộc nhóm trên thì thay.
+
+## Bao lâu thì kiểm tra dầu thủy lực một lần? {#lich-kiem-tra}
+
+Chu kỳ **thay** dầu và lọc theo hướng dẫn sử dụng của máy. Ví dụ, sách hướng dẫn máy xúc [Komatsu PC88MR-10](https://www.gawest.com/assets/uploads/KOMATSU-PC88MR-10.pdf) ghi thay lọc dầu thủy lực mỗi 1.000 giờ, thay dầu thùng thủy lực mỗi 5.000 giờ; máy mới thay lọc lần đầu sau 100–150 giờ; máy lắp búa phá đá thì dầu xuống cấp nhanh hơn nên phải rút ngắn cả hai mốc theo tỷ lệ giờ dùng búa. Chu kỳ **kiểm tra** thì nên dày hơn nhiều, vì dầu hỏng sớm hơn lịch thay là chuyện thường gặp khi máy chạy nóng, bụi hoặc gần nước.
+
+Nhiệt độ là yếu tố lớn nhất. Theo quy tắc gần đúng mà [Machinery Lubrication](https://www.machinerylubrication.com/Read/32752/how-heat-affects-lubricants-understanding-the-arrhenius-rate-rule) giải thích, dầu nóng thêm khoảng 10 °C thì tốc độ oxy hóa tăng gấp đôi, tuổi dầu giảm khoảng một nửa. Dầu thường chạy ở 70 °C sẽ già nhanh gấp đôi dầu chạy ở 60 °C.
+
+Bảng dưới là **khuyến cáo của Dầu Công Nghiệp HP** về lịch kiểm tra theo loại máy, nhiệt độ dầu và điều kiện làm việc. Đây là lịch kiểm tra, không thay lịch thay dầu của hãng máy.
+
+| Loại máy | Điều kiện làm việc | Nhiệt độ dầu trong thùng (thường gặp) | Xem mức và màu dầu | Lấy mẫu so màu, thử nước |
+| :--- | :--- | :--- | :--- | :--- |
+| Máy xúc, máy đào | Đào đất, xúc bình thường | Dưới 60 °C | Hằng ngày trước ca | Mỗi 250 giờ |
+| Máy xúc, máy đào | Mùa hè miền Bắc, chạy liên tục, công trường bụi | 60–80 °C | Hằng ngày trước ca | Mỗi 100–150 giờ |
+| Máy xúc lắp búa phá đá | Búa chạy nhiều giờ mỗi ca | Thường trên 70 °C | Hằng ngày, xem cả lọc búa | Mỗi 100 giờ |
+| Máy làm việc gần nước: đóng cọc, sà lan, cẩu cảng, công trường ngập | Mưa lớn, rửa máy bằng vòi, nước biển | Thay đổi | Hằng ngày, sau mỗi trận mưa lớn | Mỗi 250 giờ và sau mỗi lần ngập, rửa máy |
+| Máy thi công: bơm bê tông, khoan cọc nhồi, cẩu bánh lốp | Chạy theo đợt, nghỉ dài giữa các công trình | Dưới 60 °C | Trước mỗi đợt chạy | Mỗi 250 giờ hoặc trước khi đưa máy ra công trình mới |
+| Máy ép nhựa, máy ép, máy dập trong xưởng | 1–2 ca, có két làm mát | 40–55 °C | Hằng tuần | Mỗi 3 tháng |
+| Máy ép nhựa, máy ép trong xưởng | 3 ca liên tục, xưởng nóng | 55–65 °C | Hằng ngày | Mỗi tháng |
+| Máy có van servo, van tỉ lệ, bơm pít-tông áp cao | Mọi điều kiện | Mọi mức | Hằng ngày | Mỗi tháng, kèm đo độ sạch ISO 4406 |
+
+Gặp một trong các dấu hiệu ở [bảng màu dầu](#dau-can-thay) thì không chờ đến lịch: lấy mẫu ngay và xử lý theo khuyến cáo ở đó. Đo nhiệt độ dầu bằng súng đo nhiệt chĩa vào thành thùng dầu là đủ để biết máy của bạn đang ở hàng nào trong bảng.
+
 ## Mua bao nhiêu dầu và cất giữ thế nào? {#luong-dau}
 
 Lượng dầu cần mua gồm dầu để **thay định kỳ** (dầu trong thùng cộng dầu trong ống, xi-lanh) và dầu để **thêm bù hằng tháng**. Ví dụ minh họa: xưởng có 3 máy ép, mỗi máy thùng 200 L và khoảng 40 L trong ống, xi-lanh, thêm bù trung bình 36 L mỗi tháng. Tháng thay dầu một máy cần khoảng 240 + 36 = 276 L, tức **2 phuy 200 L**; phuy thứ hai còn niêm để dùng thêm bù những tháng sau. Xưởng chỉ 1–2 máy thì mua xô 18 L để thêm bù, đến kỳ thay dầu mới đặt phuy.
@@ -195,7 +281,7 @@ Dầu 68 đặc hơn, giữ màng dầu tốt hơn khi dầu nóng và tải n�
 
 ### Bao lâu thì thay dầu thủy lực?
 
-Không có một con số chung. Nhiều nhà máy thay sau khoảng 4.000–8.000 giờ chạy hoặc 1–2 năm; [Yanmar](https://www.yanmar.com/jp/construction/service_support/oil/cycle.html) ghi chu kỳ thay dầu thùng thủy lực máy xúc mini là 1.000 giờ. Cách chính xác nhất là **phân tích mẫu dầu định kỳ** (độ nhớt, chỉ số axit TAN, nước, độ sạch) và thay khi các chỉ số vượt ngưỡng cảnh báo.
+Không có một con số chung, làm theo hướng dẫn sử dụng của máy: [Komatsu PC88MR-10](https://www.gawest.com/assets/uploads/KOMATSU-PC88MR-10.pdf) ghi thay dầu thùng thủy lực mỗi 5.000 giờ, còn [Yanmar](https://www.yanmar.com/jp/construction/service_support/oil/cycle.html) ghi 1.000 giờ cho máy xúc mini. Máy chạy nóng, lắp búa hoặc gần nước thì dầu hỏng sớm hơn lịch, nên kiểm tra theo [lịch kiểm tra](#lich-kiem-tra) và thay ngay khi dầu có [dấu hiệu ở bảng màu dầu](#dau-can-thay).
 
 ### Dầu thủy lực có dùng thay dầu động cơ được không?
 
