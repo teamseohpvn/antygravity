@@ -9,9 +9,10 @@ Cấp đúng là cấp ghi trong hướng dẫn sử dụng của máy\*. Khi kh
 | Loại máy | Nhiệt độ dầu khi chạy ổn định | Cấp nên dùng |
 | :--- | :--- | :--- |
 | Máy CNC, hệ điều khiển chính xác, máy hay khởi động nguội | Khoảng 37–58 °C | **ISO VG 32** |
-| Máy ép, máy dập, máy chấn tải vừa; xe nâng | Khoảng 46–68 °C | **ISO VG 46** |
+| Máy ép, máy dập, máy chấn tải vừa | Khoảng 46–68 °C | **ISO VG 46** |
 | Máy ép nhựa, máy ép tải nặng chạy 2–3 ca | Khoảng 55–78 °C | **ISO VG 68** |
 | Máy xúc, máy đào, máy làm việc ngoài trời | Theo nhiệt độ môi trường, hãng máy ghi cụ thể | Thường VG 46, theo đúng hãng máy |
+| Xe nâng | Theo hãng xe | Thường VG 32 hoặc 46, theo hướng dẫn của hãng xe |
 
 Cột nhiệt độ là **số chúng tôi tự tính**: khoảng nhiệt độ mà mỗi cấp dầu giữ được độ nhớt 16–36 mm²/s, dải tối ưu của bơm pít-tông Rexroth A10VSO. Số liệu độ nhớt lấy từ TDS ENEOS Super Hyrando (cấp 46, 68) và PDS Chevron Hydraulic Oil AW (cấp 32), tính theo phương trình nhiệt độ – độ nhớt ASTM D341. Bơm khác hãng có dải khác, nhưng thứ tự 32 → 46 → 68 theo nhiệt độ thì giống nhau.
 
@@ -72,10 +73,10 @@ Máy nhập khẩu thường được nạp sẵn Shell Tellus S2 MX 68 hoặc M
 | VHP (Việt Nam) | Spinax AW 68; Spinax AW Super 68 | – | Có [Spinax AW, AW Super](/dau-thuy-luc/vhp-spinax-aw) |
 | AIO (thương hiệu của HT VINA) | HM 46 / 68 | – | Có [AIO HM 68, HM 46](/dau-thuy-luc/aio-hm-68) |
 
-Hai mã cùng hàng có cùng loại tiêu chuẩn, nhưng **không phải lúc nào cũng có cùng phê duyệt của hãng bơm**. Máy bắt buộc dầu được Parker Denison, Eaton hay Bosch Rexroth chấp thuận thì phải đối chiếu từng mã ở bảng TDS phía trên. Khi đổi hẳn hãng, nên xả dầu cũ, nạp, chạy rồi xả lại theo [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc), vì dầu nằm trong ống và xi-lanh có thể gần bằng lượng trong thùng.
+Hai mã cùng hàng có cùng loại tiêu chuẩn, nhưng **không phải lúc nào cũng có cùng phê duyệt của hãng bơm**. Máy bắt buộc dầu được Parker Denison, Eaton hay Bosch Rexroth chấp thuận thì phải đối chiếu từng mã ở bảng TDS phía trên. Khi đổi hẳn hãng, nên xả dầu cũ, nạp, chạy rồi xả lại theo [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc), vì dầu nằm trong ống và xi-lanh không ít: máy xúc Yanmar ViO80-1B có [60 L trong thùng và 56 L ngoài thùng](https://www.yanmar.com/jp/construction/service_support/oil/cycle.html).
 
 ## 3 sai lầm hay gặp khi chọn dầu thủy lực {#sai-lam}
 
-- **Dùng dầu 46 cho máy ép chạy nóng liên tục.** Dầu trong thùng thường xuyên trên 68 °C thì cấp 46 đã quá loãng, màng dầu mỏng, phớt rò nhiều hơn. Ngược lại, máy ghi 46 mà tự đổi lên 68 thì bơm hút khó lúc khởi động nguội.
+- **Tự đổi cấp độ nhớt theo cảm tính.** Dùng 46 cho máy ép chạy rất nóng thì màng dầu mỏng, phớt rò nhiều hơn; tự đổi máy ghi 46 lên 68 thì bơm hút khó lúc khởi động nguội. Chọn theo [bảng nhiệt độ ở trên](#chon-do-nhot).
 - **Dùng dầu có kẽm cho bơm yêu cầu dầu không kẽm.** Máy ghi "zinc-free" hoặc "ashless" thì chọn đúng dòng không kẽm, dù dầu có kẽm rẻ và dễ mua hơn.
-- **Thêm nhầm dầu động cơ vào thùng thủy lực.** Dầu động cơ có phụ gia tẩy rửa, phân tán và thiếu phụ gia chống bọt của dầu thủy lực, lẫn vào dễ làm dầu nổi bọt và khó tách nước. Nên dán tên dầu lên nắp thùng và dùng can, phễu riêng.
+- **Thêm nhầm dầu động cơ vào thùng thủy lực.** Dầu động cơ có nhiều phụ gia tẩy rửa, phân tán, giữ nước lẫn trong dầu ở dạng nhũ, nên lẫn vào thùng thủy lực dễ làm dầu khó tách nước, nổi bọt và nhanh tắc lọc. Nên dán tên dầu lên nắp thùng và dùng can, phễu riêng.
