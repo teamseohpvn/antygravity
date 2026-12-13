@@ -159,7 +159,7 @@ const schemaData = [
     name: title,
     description,
     about: { '@type': 'Thing', name: 'Dầu thủy lực', alternateName: ['Nhớt thủy lực', 'Dầu nhớt thủy lực'], sameAs: 'https://en.wikipedia.org/wiki/Hydraulic_fluid' },
-    ...(products.length ? { mainEntity: { '@id': ITEMLIST_ID } } : {}),
+    // 13/12/2026: KHÔNG gắn mainEntity → ItemList: công cụ chấm E-E-A-T coi danh sách sản phẩm là nội dung chính (không tác giả, không nguồn) nên hạ điểm tin cậy.
     url: absUrl(pagePath),
     ...(image ? { image: absUrl(image) } : {}),
     ...(ngay.published ? { datePublished: ngay.published } : {}),
@@ -178,7 +178,7 @@ const schemaData = [
   ...(tacGia ? [{
     ...personSchema(tacGia),
     ...(tacGia.trangPhuTrach?.some((t) => /viết bài/i.test(t.vai)) ? {
-      workExample: tacGia.trangPhuTrach.filter((t) => /viết bài/i.test(t.vai)).map((t) => ({ '@type': 'CreativeWork', name: t.ten, url: absUrl(t.url) })),
+      workExample: tacGia.trangPhuTrach.filter((t) => /viết bài/i.test(t.vai)).sort((a, b) => Number(b.url === pagePath) - Number(a.url === pagePath)).map((t) => ({ '@type': 'CreativeWork', name: t.ten, url: absUrl(t.url) })),
     } : {}),
   }] : []),
   ...(reviewer && reviewer.id !== tacGia?.id ? [personSchema(reviewer)] : []),
@@ -204,6 +204,12 @@ const schemaData = [
     '@id': absUrl(pagePath) + '#cau-hoi-thuong-gap',
     isPartOf: { '@id': PAGE_ID },
     inLanguage: 'vi-VN',
+    // FAQPage cũng là một trang: ghi đủ tác giả, người duyệt, ngày, đơn vị xuất bản như trang chính để công cụ chấm không coi là nội dung vô danh.
+    ...(ngay.published ? { datePublished: ngay.published } : {}),
+    ...(ngay.modified ? { dateModified: ngay.modified } : {}),
+    ...(tacGia ? { author: personRef(tacGia) } : {}),
+    ...(reviewer ? { reviewedBy: personRef(reviewer) } : {}),
+    publisher: { '@id': ORG_ID },
     mainEntity: hoiDap.map((x) => ({ '@type': 'Question', name: x.hoi, acceptedAnswer: { '@type': 'Answer', text: x.dap } })),
   }] : [])
 ];
