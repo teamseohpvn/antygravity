@@ -150,6 +150,7 @@ export const NHAN_SU: NhanSu[] = [
       { ten: 'Mỡ cho vòng bi động cơ điện', url: '/ho-tro-ky-thuat/mo-vong-bi-dong-co-dien', vai: 'Viết bài' },
       { ten: 'Trộn hai loại mỡ bôi trơn được không?', url: '/ho-tro-ky-thuat/tron-mo-boi-tron', vai: 'Viết bài' },
       { ten: 'Mỡ bôi trơn bị chảy, khô cứng, tách dầu', url: '/ho-tro-ky-thuat/mo-boi-tron-bi-chay-kho-tach-dau', vai: 'Viết bài' },
+      { ten: 'Dầu thủy lực 68, 46, 32: phân loại và cách chọn', url: '/dau-thuy-luc', vai: 'Viết bài' },
       { ten: 'Các loại bơm thủy lực', url: '/ho-tro-ky-thuat/cac-loai-bom-thuy-luc', vai: 'Viết bài' },
       { ten: 'Dầu máy nén khí (kèm bảng giá)', url: '/dau-may-nen-khi', vai: 'Duyệt nội dung' },
       { ten: 'Các loại máy nén khí phổ biến', url: '/ho-tro-ky-thuat/cac-loai-may-nen-khi', vai: 'Viết bài' },

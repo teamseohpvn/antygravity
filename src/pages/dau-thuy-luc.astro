@@ -22,15 +22,15 @@ import { ngayBai } from '../lib/ngay';
 import { timNhanSu, DEFAULT_REVIEWER_ID, DEFAULT_PRODUCT_AUTHOR_ID, bylineLabel, personRef, personUrl, personSchema } from '../lib/nhan-su';
 import { absUrl, breadcrumbSchema, ORG_ID, publicImageExists, webpSrcset, productImages } from '../lib/site';
 
-// NHÁP 13/12/2026: thân bài mới cho /dau-thuy-luc (bài kỹ thuật theo câu hỏi người đọc). URL riêng để đọc, noindex,
-// không vào sitemap, không có link nội bộ trỏ tới. Dữ liệu danh mục (title, lưới sản phẩm) lấy từ bản live; chỉ thân bài lấy từ src/content-nhap/dau-thuy-luc.md.
-// Khi được duyệt: chép thân bài vào src/content/danhmuc/dau-thuy-luc.md, xóa file này và file nháp.
+// 13/12/2026: trang riêng cho /dau-thuy-luc (bài kỹ thuật + danh mục: bảng so sánh TDS có bộ lọc, đánh giá Google, mục lục bên).
+// Thân bài, title, H1, meta, tác giả nằm ở src/content/danhmuc/dau-thuy-luc.md; [category]/index.astro bỏ qua danh mục này.
 import MucLuc from '../components/MucLuc.astro';
 import MucLucBen from '../components/MucLucBen.astro';
 import { mucLuc } from '../lib/muc-luc';
-import { Content, getHeadings } from '../content-nhap/dau-thuy-luc.md';
+import { render } from 'astro:content';
 const category = 'dau-thuy-luc';
 const categoryInfo = (await getActiveCategories()).find((c) => c.id === category)!;
+const { Content, headings } = await render(categoryInfo);
 const dsSanPham = (await getActiveProducts()).filter((p) => p.data.category === category);
 const trangGia = trangBaoGiaCua(category);
 // Thứ tự hãng trong lưới (29/11/2026): các hãng ưu tiên lên đầu, hãng khác giữ thứ tự cũ phía sau.
@@ -44,17 +44,16 @@ const products = [...dsSanPham].sort((a, b) => viTri(a.data.brand) - viTri(b.dat
 const HIEN_TRUOC = 6;
 // Danh mục không có bảng giá gộp: phần trên dòng <!-- phan-sau --> (đoạn trả lời ngắn) hiện trước lưới sản phẩm.
 const coTachDau = true;
-const mucLucItems = mucLuc(getHeadings());
+const mucLucItems = mucLuc(headings);
 const { nav_label, reviewed_by, tac_gia, updated, bang_gia } = categoryInfo.data;
 
 // Danh mục gộp báo giá (trường bang_gia, 20/11/2026): bảng giá nằm ngay trong trang danh mục.
 const giaJson = bang_gia ? bangGiaTuJson(category!) : undefined;
 const thangGia = fmtNgay(giaJson?.cauHinh.ngay_ra_soat, 'thang');
 const coThang = (t: string) => t.replace('{thang}', thangGia).replace(/\s*\{thang\}/, '');
-// 13/12/2026: bộ Title, H1 và Meta Description mới theo hướng Hub kỹ thuật + danh mục (khi duyệt thì chép vào src/content/danhmuc/dau-thuy-luc.md).
-const title = 'Dầu Thủy Lực 68, 46, 32: Phân Loại & Cách Chọn';
-const seo_title = 'Dầu Thủy Lực 68, 46, 32: Các Hãng Phổ Biến & Cách Chọn';
-const description = 'Danh mục dầu thủy lực 68, 46, 32 phổ biến. So sánh dầu theo thông số TDS, hướng dẫn chọn mã tương đương theo máy, bơm và cách kiểm tra, nhận biết dầu cần thay.';
+const title = coThang(categoryInfo.data.title);
+const seo_title = categoryInfo.data.seo_title ? coThang(categoryInfo.data.seo_title) : undefined;
+const description = coThang(categoryInfo.data.description);
 // 13/12/2026: sapo dưới H1 tách khỏi meta description theo ý user (tên gọi khác + 3 cách phân loại).
 const sapo = 'Dầu thủy lực, tên gọi khác là nhớt thủy lực hoặc dầu nhớt thủy lực, được phân loại theo độ nhớt ISO VG 32, 46, 68, theo tính năng HM, HV và theo phụ gia có kẽm hoặc không kẽm.';
 const rowsGia: DongGiaCongKhai[] = giaJson ? [
@@ -77,7 +76,7 @@ const nhanCan = dongCan.some((r) => /thùng/i.test(r.quy_cach)) ? 'Can, xô, th�
 const ngay = ngayBai(categoryInfo.data);
 // Bỏ ảnh khi file chưa được tạo (tránh og:image và schema trỏ tới ảnh 404).
 const image = publicImageExists(categoryInfo.data.image) ? categoryInfo.data.image : undefined;
-const pagePath = `/${category}-nhap`;
+const pagePath = `/${category}`;
 const hasStock = stockRows.some((r) => r.danh_muc === category);
 // Cắt mô tả ở ranh giới từ, không cắt giữa chữ.
 const catGon = (t: string, n: number) => (t.length > n ? t.slice(0, t.lastIndexOf(' ', n) > 0 ? t.lastIndexOf(' ', n) : n) + '…' : t);
@@ -112,18 +111,18 @@ const productGrade = (p: (typeof products)[number]) => (capCua(p).length ? capCu
 
 // Tác giả: Ms. Hồng (tac_gia); duyệt nội dung: TS. Lập (reviewed_by). Giống trang sản phẩm.
 // 13/12/2026 (user duyệt): tác giả Vũ Minh Toàn (kinh nghiệm thực tế), duyệt TS. Nguyễn Thiết Lập. Khi xuất bản: tac_gia: vu-minh-toan trong danhmuc.
-const tacGia = timNhanSu('vu-minh-toan') ?? timNhanSu(tac_gia) ?? timNhanSu(DEFAULT_PRODUCT_AUTHOR_ID);
-const reviewer = timNhanSu('nguyen-thiet-lap') ?? timNhanSu(reviewed_by) ?? timNhanSu(DEFAULT_REVIEWER_ID);
+const tacGia = timNhanSu(tac_gia) ?? timNhanSu(DEFAULT_PRODUCT_AUTHOR_ID);
+const reviewer = timNhanSu(reviewed_by) ?? timNhanSu(DEFAULT_REVIEWER_ID);
 // Nguồn dẫn: TDS của các sản phẩm trong danh mục + liên kết ra ngoài site trong nội dung bài danh mục.
 const citation = [...new Set([
   ...products.map((p) => (p.data.tds_url ? (p.data.tds_url.startsWith('http') ? p.data.tds_url : absUrl(p.data.tds_url)) : undefined)),
-  ...((await import('../content-nhap/dau-thuy-luc.md?raw')).default.match(/https?:\/\/[^\s)"'<>]+/g) ?? []),
+  ...((categoryInfo.body ?? '').match(/https?:\/\/[^\s)"'<>]+/g) ?? []),
   ...BANG_TDS_THUY_LUC.map((d) => d.nguon?.url).filter((u) => u?.startsWith('http')),
 ].filter((u): u is string => Boolean(u) && !u!.includes('daucongnghiephp.com.vn')))];
 
 // 13/12/2026: chữ thuần của thân bài cho schema (text + wordCount) ngay trong thực thể trang, không tạo khối JSON-LD thứ hai.
 // Chỉ lấy phần văn xuôi (bỏ bảng, ảnh, khung HTML, link), cắt khoảng 1.500 từ đầu ở ranh giới câu để khối nhẹ.
-const raw = (await import('../content-nhap/dau-thuy-luc.md?raw')).default as string;
+const raw = categoryInfo.body ?? '';
 const vanXuoi = raw
   .replace(/^---[\s\S]*?---/, '')
   .replace(/<figure[\s\S]*?<\/figure>/g, ' ')
@@ -142,6 +141,13 @@ const GIOI_HAN_TU = 1500;
 let textSchema = tuVanXuoi.slice(0, GIOI_HAN_TU).join(' ');
 if (tuVanXuoi.length > GIOI_HAN_TU) textSchema = textSchema.slice(0, textSchema.lastIndexOf('.') + 1);
 const PAGE_ID = absUrl(pagePath) + '#webpage';
+const ITEMLIST_ID = absUrl(pagePath) + '#danh-sach-san-pham';
+// FAQPage lấy đúng câu hỏi, câu trả lời đang hiện ở mục "Câu hỏi thường gặp" (H3 + đoạn trả lời), bỏ cú pháp markdown.
+const boMd = (t: string) => t.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/<[^>]+>/g, '').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim();
+const phanHoiDap = raw.split(/^## Câu hỏi thường gặp.*$/m)[1]?.split(/^---\s*$/m)[0] ?? '';
+const hoiDap = [...phanHoiDap.matchAll(/^### (.+)\n+([\s\S]*?)(?=^### |$(?![\s\S]))/gm)]
+  .map((m) => ({ hoi: boMd(m[1]), dap: boMd(m[2]) }))
+  .filter((x) => x.hoi && x.dap);
 const PAGE_TYPE = ['CollectionPage', 'WebPage'];
 
 const schemaData = [
@@ -152,7 +158,8 @@ const schemaData = [
     '@id': PAGE_ID,
     name: title,
     description,
-    about: { '@type': 'Thing', name: nav_label ?? title },
+    about: { '@type': 'Thing', name: 'Dầu thủy lực', alternateName: ['Nhớt thủy lực', 'Dầu nhớt thủy lực'], sameAs: 'https://en.wikipedia.org/wiki/Hydraulic_fluid' },
+    ...(products.length ? { mainEntity: { '@id': ITEMLIST_ID } } : {}),
     url: absUrl(pagePath),
     ...(image ? { image: absUrl(image) } : {}),
     ...(ngay.published ? { datePublished: ngay.published } : {}),
@@ -167,14 +174,11 @@ const schemaData = [
     isPartOf: { '@id': absUrl('/') + '#website' },
     publisher: { '@id': ORG_ID },
   },
-  // 13/12/2026: chỉ ở trang nháp: tác giả kèm workExample = các bài tự viết trên site (thư viện nhan-su.ts giữ nguyên như bản public).
+  // Tác giả kèm workExample = các bài tự viết trên site (trangPhuTrach vai "Viết bài", đã gồm trang này).
   ...(tacGia ? [{
     ...personSchema(tacGia),
     ...(tacGia.trangPhuTrach?.some((t) => /viết bài/i.test(t.vai)) ? {
-      workExample: [
-        { '@type': 'CreativeWork', name: title, url: absUrl('/dau-thuy-luc') },
-        ...tacGia.trangPhuTrach.filter((t) => /viết bài/i.test(t.vai)).map((t) => ({ '@type': 'CreativeWork', name: t.ten, url: absUrl(t.url) })),
-      ],
+      workExample: tacGia.trangPhuTrach.filter((t) => /viết bài/i.test(t.vai)).map((t) => ({ '@type': 'CreativeWork', name: t.ten, url: absUrl(t.url) })),
     } : {}),
   }] : []),
   ...(reviewer && reviewer.id !== tacGia?.id ? [personSchema(reviewer)] : []),
@@ -183,6 +187,9 @@ const schemaData = [
     ? [{
         '@context': 'https://schema.org',
         '@type': 'ItemList',
+        '@id': ITEMLIST_ID,
+        name: 'Danh sách dầu thủy lực phổ biến',
+        numberOfItems: products.length,
         itemListElement: products.map((p, i) => ({
           '@type': 'ListItem',
           position: i + 1,
@@ -191,6 +198,14 @@ const schemaData = [
         })),
       }]
     : []),
+  ...(hoiDap.length ? [{
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': absUrl(pagePath) + '#cau-hoi-thuong-gap',
+    isPartOf: { '@id': PAGE_ID },
+    inLanguage: 'vi-VN',
+    mainEntity: hoiDap.map((x) => ({ '@type': 'Question', name: x.hoi, acceptedAnswer: { '@type': 'Answer', text: x.dap } })),
+  }] : [])
 ];
 ---
 
@@ -203,7 +218,6 @@ const schemaData = [
   modified={ngay.modified}
   author={tacGia?.name}
   {schemaData}
-  choIndexTam
 >
   <div class="container">
     <Breadcrumbs items={crumbs} />

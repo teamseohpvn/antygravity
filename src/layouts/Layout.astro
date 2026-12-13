@@ -15,8 +15,6 @@ interface Props {
   image?: string;
   type?: 'website' | 'article' | 'product';
   noindex?: boolean;
-  /** TẠM 13/12/2026, chỉ trang nháp /dau-thuy-luc-nhap: bỏ meta noindex để người dùng chấm điểm bằng công cụ bên thứ 3. Gỡ trước khi merge. */
-  choIndexTam?: boolean;
   schemaData?: object | object[];
   published?: string;
   modified?: string;
@@ -27,7 +25,7 @@ const { title, seoTitle, description, canonical, image, type, schemaData, publis
 // Bản nháp xem trước (nhánh khác main, hoặc chạy trên *.workers.dev) luôn noindex, kể cả khi header X-Robots-Tag bị thiếu.
 declare const __PREVIEW_BUILD__: boolean;
 const laBanXemTruoc = (typeof __PREVIEW_BUILD__ !== 'undefined' && __PREVIEW_BUILD__) || Astro.url.hostname.endsWith('.workers.dev');
-const noindex = Astro.props.choIndexTam ? false : Astro.props.noindex || laBanXemTruoc;
+const noindex = Astro.props.noindex || laBanXemTruoc;
 // Nút/menu "Báo giá" ở đầu trang, menu điện thoại, chân trang, thanh dưới cùng (17/11/2026):
 // trang thuộc danh mục có trang báo giá riêng (hoặc chính trang báo giá đó) thì dẫn tới form trên trang báo giá
 // của danh mục (#gui-yeu-cau); trang khác vẫn dùng /bao-gia chung. Danh sách ở src/lib/bao-gia-danh-muc.ts.
