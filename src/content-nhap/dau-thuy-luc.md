@@ -9,7 +9,7 @@ Dầu trong hệ thống thủy lực làm việc ở áp suất rất cao, ngo�
 <div class="tom-tat-bai">
 <p class="tom-tat-bai__tieu-de">Tóm tắt nội dung bài</p>
 <ul>
-<li><a href="#cong-dung"><strong>Công dụng và thành phần dầu thủy lực</strong></a>: dầu gốc khoáng nhóm I, nhóm II cộng gói phụ gia; truyền áp lực, bôi trơn, làm mát, chống mài mòn.</li>
+<li><a href="#cong-dung"><strong>Vai trò, nhiệm vụ của dầu thủy lực</strong></a>: dầu gốc khoáng nhóm I, nhóm II cộng gói phụ gia; truyền áp lực, bôi trơn, làm mát, chống mài mòn.</li>
 <li><a href="#phan-loai"><strong>Các loại dầu thủy lực</strong></a>: theo độ nhớt ISO VG 32, 46, 68; theo tiêu chuẩn HM (AW), HV; có kẽm, không kẽm.</li>
 <li><a href="#chon-dau"><strong>Chọn dầu theo máy</strong></a> và <a href="#bom"><strong>theo loại bơm</strong></a>: pít-tông, cánh gạt, bánh răng; theo điều kiện làm việc thực tế.</li>
 <li><a href="#so-sanh-tds"><strong>So sánh thông số theo TDS</strong></a> và <a href="#ma-tuong-duong"><strong>mã tương đương Shell, Mobil</strong></a>: đọc TDS, đối chiếu 2 mã dầu khác nhau.</li>
@@ -19,15 +19,23 @@ Dầu trong hệ thống thủy lực làm việc ở áp suất rất cao, ngo�
 
 <!-- phan-sau -->
 
-## Dầu thủy lực làm những việc gì trong máy? {#cong-dung}
+## Dầu thủy lực có vai trò, nhiệm vụ gì? {#cong-dung}
 
-Bơm đẩy dầu vào xi-lanh, dầu gần như không nén được nên đẩy pít-tông đi. Cùng dòng dầu ấy làm bốn việc: **truyền lực** từ bơm tới xi-lanh, mô-tơ; **bôi trơn** bơm và van; **làm mát**, mang nhiệt về thùng và két; **chống gỉ, giữ sạch**, cuốn cặn bẩn về lọc. Vì một dòng dầu gánh cả bốn việc, chọn sai dầu thường không hỏng ngay mà hỏng dần: bơm mòn nhanh hơn, dầu nóng hơn, phớt rò nhiều hơn.
+Hệ thống thủy lực hoạt động theo nguyên tắc chất lỏng truyền áp suất theo mọi hướng như nhau. Dầu thủy lực cũng là chất lỏng, gần như không nén được (khác với chất khí).
+
+Chính vì vậy, khi bơm thủy lực đẩy dầu với áp suất cao, dầu truyền gần như nguyên vẹn áp suất đó tới xi-lanh, đẩy pít-tông di chuyển. Lực đẩy bằng áp suất dầu nhân với diện tích pít-tông, nên chỉ với áp suất từ bơm, hệ thống thủy lực có thể sinh ra lực rất lớn khi pít-tông xi-lanh có diện tích lớn.
+
+Khi dầu di chuyển liên tục trong hệ thống, dầu cũng mang theo một lượng nhiệt nhất định về thùng, có tác dụng làm mát. Dầu có độ nhớt nên còn bôi trơn ở mức độ nhất định, đồng thời làm kín khe hở giữa pít-tông và xi-lanh.
 
 Phần lớn dầu thủy lực công nghiệp pha từ **dầu gốc khoáng nhóm I hoặc nhóm II** (theo [API 1509, Phụ lục E](https://www.api.org/-/media/files/certification/engine-oil-diesel/publications/api%201509-%2021st%20edition%20annex%20e.pdf)) cùng gói phụ gia chống mài mòn, chống oxy hóa, chống gỉ, chống bọt. Muốn hiểu kỹ nguyên lý và năm nhóm dầu gốc, bạn đọc thêm bài [dầu thủy lực là gì](/ho-tro-ky-thuat/dau-thuy-luc-la-gi).
 
 ## Có những loại dầu thủy lực nào? AW, HM là gì? {#phan-loai}
 
-Có ba cách phân loại hay gặp trên nhãn và trong hướng dẫn sử dụng của máy<sup><a href="#chu-thich-hdsd" aria-label="Chú thích: hướng dẫn sử dụng của máy">*</a></sup>: theo **độ nhớt**, theo **tính năng** (tiêu chuẩn) và theo **phụ gia kẽm**. Một mã dầu luôn có đủ cả ba thông tin này, ví dụ "HM 68 có kẽm".
+Trong thực tế có nhiều cách để phân loại dầu thủy lực, theo nhiều tham chiếu khác nhau. Tuy nhiên, thông thường có 3 cách chính phân loại dầu thủy lực như sau:
+
+- Phân loại theo tiêu chuẩn **độ nhớt** ISO VG 32, 46, 68
+- Theo **tính năng**, tiêu chuẩn
+- Theo **phụ gia** có kẽm hoặc không kẽm
 
 ### Theo độ nhớt: ISO VG 32, 46, 68
 
@@ -61,11 +69,13 @@ Dầu **có kẽm** (ZDDP) chống mài mòn tốt, dùng cho phần lớn hệ 
 
 ## Máy của bạn nên dùng loại dầu nào? {#chon-dau}
 
-Câu trả lời nằm trong hướng dẫn sử dụng của máy hoặc trên nhãn dán ở thùng dầu. Bạn chỉ cần tìm ba thông tin:
+Đầu tiên, chúng tôi luôn khuyến cáo bạn đọc kỹ và tuân thủ theo hướng dẫn sử dụng<sup><a href="#chu-thich-hdsd" aria-label="Chú thích: hướng dẫn sử dụng của máy">*</a></sup> của nhà sản xuất thiết bị, máy móc. Những loại dầu trong danh sách khuyên dùng này vốn đã được nhà sản xuất thử nghiệm và kiểm tra kỹ tính tương thích khi vận hành (cách 1). Trong trường hợp bạn không tìm được loại dầu có trong danh sách, hoặc nhà sản xuất chỉ đưa ra yêu cầu chung về độ nhớt, có hay không kẽm… mà không chỉ định cụ thể loại dầu, hãy dùng cách 2 và 3.
 
-1. **Cấp độ nhớt:** ISO VG 32, 46 hay 68. Có máy ghi nhiều cấp theo nhiệt độ môi trường.
-2. **Loại dầu:** HM, HLP, HV, AW hoặc tiêu chuẩn riêng của hãng máy.
-3. **Phê duyệt của hãng bơm** (nếu có): Parker Denison, Eaton, Bosch Rexroth.
+Tiếp theo, bạn hãy làm theo các nguyên tắc sau để chọn loại dầu được chính xác:
+
+1. **Danh sách dầu khuyên dùng:** dễ dàng nhất là đọc danh sách dầu được hãng máy, hãng bơm khuyến cáo sử dụng (Parker Denison, Eaton, Bosch Rexroth…).
+2. **Độ nhớt của dầu:** ISO VG 32, 46 hay 68. Có máy ghi nhiều mức độ nhớt theo nhiệt độ môi trường làm việc.
+3. **Loại dầu:** HM, HLP, HV, AW hoặc tiêu chuẩn riêng của hãng máy.
 
 Nếu chưa tìm được tài liệu, bảng dưới cho biết các loại máy thường ghi gì. Bảng này chỉ dùng để tham khảo nhanh, không thay thế hướng dẫn sử dụng của máy.
 
@@ -79,13 +89,22 @@ Nếu chưa tìm được tài liệu, bảng dưới cho biết các loại má
 | Bơm bê tông Putzmeister | HLP theo DIN 51524-2 | Không chấp nhận dầu không kẽm |
 | Cẩu cảng, tời neo, sà lan | VG 46 hoặc 68 | Gần nước biển, cần dầu tách nước tốt (chỉ tiêu ASTM D1401 trên TDS) |
 
-**Khi không còn hướng dẫn sử dụng của máy:** chụp nhãn phuy dầu đang dùng, hoặc ghi tên và đời máy, gửi qua Zalo **[0901 511 313](tel:0901511313)**. Chúng tôi đối chiếu với tài liệu của hãng máy rồi gợi ý mã phù hợp.
+**Không còn hướng dẫn sử dụng của máy?** Không sao! Hãy chụp ảnh máy, nhãn phuy dầu đang dùng hoặc gửi thông tin máy (tên máy, đời máy) cho chúng tôi qua Zalo **[0901 511 313](tel:0901511313)**. Chúng tôi sẽ giúp bạn tra cứu và chọn loại dầu phù hợp.
 
-### 46 hay 68 khi dầu trong thùng nóng? {#46-hay-68}
+### Nên chọn độ nhớt 68 hay 46 khi dầu trong thùng nóng? {#46-hay-68}
 
-Hãng bơm không ghi "dùng dầu 46" hay "dùng dầu 68", mà ghi **dải độ nhớt** bơm chạy tốt. Ví dụ bơm pít-tông Rexroth A10VSO chạy tốt nhất khi độ nhớt dầu trong khoảng 16–36 mm²/s. Chúng tôi tính từ TDS ENEOS Super Hyrando: dầu VG 46 nằm trong dải này khi dầu ở khoảng **46–68 °C**, dầu VG 68 ở khoảng **55–78 °C**. Dầu thường xuyên nóng trên khoảng 68 °C thì cấp 46 đã quá loãng cho bơm này, còn dầu ít khi lên tới 55 °C thì cấp 46 hợp hơn. Các bước tính được trình bày trong bài [các loại bơm thủy lực](/ho-tro-ky-thuat/cac-loai-bom-thuy-luc).
+Thông thường, các hãng sản xuất bơm không chỉ định độ nhớt cụ thể của dầu, mà chỉ ra **dải độ nhớt** bơm chạy ổn định. Ví dụ bơm pít-tông Rexroth A10VSO chạy tốt nhất khi độ nhớt dầu trong khoảng 16–36 mm²/s. Chúng tôi tính từ TDS ENEOS Super Hyrando: dầu VG 46 nằm trong dải này khi dầu ở khoảng **46–68 °C**, dầu VG 68 ở khoảng **55–78 °C**. Dầu thường xuyên nóng trên khoảng 68 °C thì cấp 46 đã quá loãng cho bơm này, còn dầu ít khi lên tới 55 °C thì cấp 46 hợp hơn. Các bước tính được trình bày trong bài [các loại bơm thủy lực](/ho-tro-ky-thuat/cac-loai-bom-thuy-luc).
 
-Dù vậy, không nên tự đổi cấp độ nhớt khi máy đang chạy bình thường. Máy ghi 46 mà đổi lên 68, bơm sẽ hút khó hơn lúc khởi động nguội.
+Chúng tôi cũng khuyến cáo bạn không tự ý đổi sang dầu có độ nhớt khác khi máy vẫn đang chạy bình thường. Đổi lên độ nhớt lớn hơn sẽ khiến bơm khó hút hơn khi khởi động nguội; ngược lại, chuyển từ độ nhớt cao xuống thấp hơn thường gây ra các rủi ro nghiêm trọng hơn:
+
+1. **Rò rỉ nội và tụt áp suất hệ thống:** dầu loãng rò rỉ nhiều hơn qua khe hở cực nhỏ của bơm, giữa xi-lanh và pít-tông. Máy bị yếu, chậm phản hồi điều khiển, áp suất không ổn định khi làm việc.
+2. **Mài mòn nhanh:** độ nhớt cao đồng nghĩa với bôi trơn tốt hơn; giảm độ nhớt thì màng dầu mỏng đi, rất dễ bị phá vỡ, chi tiết mòn nhanh.
+3. **Dầu nóng bất thường:** dầu rò qua các khe nhỏ ở áp suất cao tăng nhanh, gây ma sát lớn, nhiệt độ dầu tăng nhanh, kéo theo tốc độ oxy hóa dầu cũng tăng.
+4. **Bơm rung, ồn, máy giật:** bơm thủy lực có thể rung và kêu to khi làm việc; cơ cấu chấp hành (xi-lanh, mô-tơ) hoạt động giật cục, thiếu chính xác do dòng chảy không ổn định.
+
+Bạn chỉ nên cân nhắc hạ độ nhớt khi máy làm việc ở môi trường lạnh bất thường (vùng lạnh, kho hàng lạnh), và tăng độ nhớt khi máy làm việc ở các xưởng có nhiệt độ cao (đúc, luyện kim, gạch, lò nung…) hoặc ngoài trời mùa hè ở vùng khí hậu nhiệt đới nắng nóng.
+
+Đặc biệt, một số máy móc ở Việt Nam nhập khẩu bãi đã qua sử dụng từ Nhật Bản, Hàn Quốc… có tuổi đời cao. Khe hở trong bơm, giữa pít-tông và xi-lanh đã lớn, nên tăng độ nhớt dầu có thể cải thiện hiệu suất.
 
 ## Chọn dầu theo từng loại bơm: pít-tông, cánh gạt, bánh răng {#bom}
 
