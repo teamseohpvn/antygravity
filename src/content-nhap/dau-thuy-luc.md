@@ -69,7 +69,9 @@ Dầu **có kẽm** (ZDDP) chống mài mòn tốt, dùng cho phần lớn hệ 
 
 ## Máy của bạn nên dùng loại dầu nào? {#chon-dau}
 
-Trước tiên, hãy đối chiếu theo hướng dẫn sử dụng<sup><a href="#chu-thich-hdsd" aria-label="Chú thích: hướng dẫn sử dụng của máy">*</a></sup> của hãng máy. Những mã dầu ghi trong tài liệu này đã được nhà sản xuất thử nghiệm độ tương thích trực tiếp trên thiết bị (bước 1). Nếu không tìm mua được đúng mã gợi ý, hoặc tài liệu chỉ nêu yêu cầu chung về độ nhớt và phụ gia, bạn lần lượt đối chiếu theo bước 2 và 3:
+Đầu tiên, bạn hãy đọc và kiểm tra những loại dầu nào được chứng nhận bởi nhà sản xuất bơm, máy. Những loại dầu trong danh sách này đã được nhà sản xuất thử nghiệm độ tương thích trực tiếp trên thiết bị (bước 1).
+
+Nếu bạn không thể tìm mua được đúng loại yêu cầu, hoặc tài liệu<sup><a href="#chu-thich-hdsd" aria-label="Chú thích: hướng dẫn sử dụng của máy">*</a></sup> chỉ nêu yêu cầu chung về độ nhớt và phụ gia, bạn lần lượt thực hiện theo bước 2 và 3 dưới đây:
 
 1. **Danh sách dầu được chứng nhận:** dễ dàng nhất là đọc danh sách dầu được chứng nhận của hãng máy, hãng bơm (Parker Denison, Eaton, Bosch Rexroth…).
 2. **Độ nhớt của dầu:** ISO VG 32, 46 hay 68. Có máy ghi nhiều mức độ nhớt theo nhiệt độ môi trường làm việc.
@@ -122,7 +124,7 @@ Bảng dưới đặt 17 mã dầu thủy lực 68 cạnh nhau, lọc được t
 
 <!-- chen -->
 
-**Đọc bảng thế nào cho nhanh:**
+**Hướng dẫn đọc nhanh bảng thông số trên:**
 
 - **Chứng nhận hãng bơm (OEM approval) là chỗ khác nhau rõ nhất.** Castrol Hyspin AWS 68, Shell Tellus S2 MX 68, Mobil DTE 26 Ultra, TotalEnergies Azolla ZS 68 và Caltex Rando HD 68 đều đạt chứng nhận Denison, Eaton; Cosmo Hydro AW 68 được hãng công bố là tương đương. Máy không đòi hỏi chứng nhận riêng của hãng bơm thì các mã HM 68 còn lại đều dùng được.
 - **Độ nhớt và VI:** 12 trong 13 mã nằm trong khoảng 61,2–74,8 mm²/s của cấp VG 68; VI phần lớn 93–110, đúng mức dầu HM. Riêng X-One AW 68 ghi 75,1 mm²/s và VI 147, gần mức dầu HV.
