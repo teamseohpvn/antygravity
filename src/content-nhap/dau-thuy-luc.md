@@ -2,9 +2,9 @@
 title: "NHÁP 13/12/2026 (bản gọn): thân bài mới cho /dau-thuy-luc (bài kỹ thuật, bố cục theo câu hỏi người đọc)"
 ---
 
-Công dụng chính của **dầu thủy lực** là làm môi chất truyền áp lực giữa bơm, van và xi-lanh trong hệ thống thủy lực, đồng thời bôi trơn, làm mát và chống mài mòn cho toàn bộ hệ thống.
+**Dầu thủy lực** vừa truyền áp lực từ bơm tới van và xi-lanh, vừa bôi trơn, làm mát và bảo vệ các chi tiết chuyển động bên trong máy. Vì hệ thống thường xuyên vận hành ở áp suất và nhiệt độ cao, chọn lệch độ nhớt hoặc sai loại phụ gia rất dễ khiến máy yếu khi nóng dầu, nhanh xước bơm hoặc kẹt van.
 
-Hệ thống thủy lực luôn làm việc ở áp suất và nhiệt độ cao. Trong bài viết này, chúng tôi giúp bạn nắm cách phân loại, hiểu đúng các chỉ số cơ bản trên bảng TDS và chọn loại dầu phù hợp với từng dòng máy, tải trọng và cường độ vận hành — hạn chế tối đa các sự cố xước bơm, kẹt van hay nóng dầu do chọn sai. Ba cấp phổ biến nhất hiện nay: máy ép nhựa, máy ép trong xưởng hay dùng **dầu thủy lực 68**, máy xúc, máy đào hay dùng **dầu thủy lực 46**, còn máy CNC dùng cấp **32**.
+Trong bài này, chúng tôi đi thẳng vào những gì người vận hành và kỹ thuật xưởng cần: cách phân loại dầu, cách đọc bảng thông số TDS, chọn đúng mã theo từng loại máy, loại bơm và nhận biết dầu đã tới lúc phải thay. Xét nhanh theo từng nhóm máy: máy ép trong xưởng thường dùng **dầu thủy lực 68**, máy xúc, máy đào dùng **dầu thủy lực 46**, còn máy CNC dùng **dầu 32**.
 
 <div class="tom-tat-bai">
 <p class="tom-tat-bai__tieu-de">Tóm tắt nội dung bài</p>
