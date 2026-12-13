@@ -73,7 +73,7 @@ Dầu **có kẽm** (ZDDP) chống mài mòn tốt, dùng cho phần lớn hệ 
 
 Tiếp theo, bạn hãy làm theo các nguyên tắc sau để chọn loại dầu được chính xác:
 
-1. **Danh sách dầu khuyên dùng:** dễ dàng nhất là đọc danh sách dầu được hãng máy, hãng bơm khuyến cáo sử dụng (Parker Denison, Eaton, Bosch Rexroth…).
+1. **Danh sách dầu được chứng nhận:** dễ dàng nhất là đọc danh sách dầu được chứng nhận của hãng máy, hãng bơm (Parker Denison, Eaton, Bosch Rexroth…).
 2. **Độ nhớt của dầu:** ISO VG 32, 46 hay 68. Có máy ghi nhiều mức độ nhớt theo nhiệt độ môi trường làm việc.
 3. **Loại dầu:** HM, HLP, HV, AW hoặc tiêu chuẩn riêng của hãng máy.
 
@@ -102,7 +102,7 @@ Chúng tôi cũng khuyến cáo bạn không tự ý đổi sang dầu có độ
 3. **Dầu nóng bất thường:** dầu rò qua các khe nhỏ ở áp suất cao tăng nhanh, gây ma sát lớn, nhiệt độ dầu tăng nhanh, kéo theo tốc độ oxy hóa dầu cũng tăng.
 4. **Bơm rung, ồn, máy giật:** bơm thủy lực có thể rung và kêu to khi làm việc; cơ cấu chấp hành (xi-lanh, mô-tơ) hoạt động giật cục, thiếu chính xác do dòng chảy không ổn định.
 
-Bạn chỉ nên cân nhắc hạ độ nhớt khi máy làm việc ở môi trường lạnh bất thường (vùng lạnh, kho hàng lạnh), và tăng độ nhớt khi máy làm việc ở các xưởng có nhiệt độ cao (đúc, luyện kim, gạch, lò nung…) hoặc ngoài trời mùa hè ở vùng khí hậu nhiệt đới nắng nóng.
+Bạn chỉ nên cân nhắc hạ độ nhớt khi máy làm việc ở môi trường lạnh bất thường (vùng lạnh ôn đới; tuy nhiên ở Việt Nam điều kiện này không xảy ra, chỉ gặp trường hợp máy làm việc trong kho lạnh), và tăng độ nhớt khi máy làm việc ở các xưởng có nhiệt độ cao (đúc, luyện kim, gạch, lò nung…) hoặc ngoài trời mùa hè ở vùng khí hậu nhiệt đới nắng nóng.
 
 Đặc biệt, một số máy móc ở Việt Nam nhập khẩu bãi đã qua sử dụng từ Nhật Bản, Hàn Quốc… có tuổi đời cao. Khe hở trong bơm, giữa pít-tông và xi-lanh đã lớn, nên tăng độ nhớt dầu có thể cải thiện hiệu suất.
 
