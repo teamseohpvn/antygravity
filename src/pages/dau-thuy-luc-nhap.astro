@@ -45,9 +45,9 @@ const { nav_label, reviewed_by, tac_gia, updated, bang_gia } = categoryInfo.data
 const giaJson = bang_gia ? bangGiaTuJson(category!) : undefined;
 const thangGia = fmtNgay(giaJson?.cauHinh.ngay_ra_soat, 'thang');
 const coThang = (t: string) => t.replace('{thang}', thangGia).replace(/\s*\{thang\}/, '');
-// NHÁP 13/12/2026: title/H1/meta theo hướng tìm hiểu + chọn dầu + danh mục (chỉ ở bản nháp; khi duyệt thì chép vào src/content/danhmuc/dau-thuy-luc.md).
-const title = 'Dầu Thủy Lực 68, 46, 32: Phân Loại và Cách Chọn Theo Máy';
-const seo_title: string | undefined = 'Dầu Thủy Lực 32, 46, 68: Phân Loại, Cách Chọn, Mã Có Tại Kho';
+// 13/12/2026: user giữ nguyên title và H1 của bản live; chỉ meta description mới (khi duyệt thì chép vào src/content/danhmuc/dau-thuy-luc.md).
+const title = coThang(categoryInfo.data.title);
+const seo_title = categoryInfo.data.seo_title ? coThang(categoryInfo.data.seo_title) : undefined;
 const description = 'Dầu thủy lực (nhớt thủy lực) ISO VG 32, 46, 68: phân loại HM, HV, có kẽm, không kẽm; chọn theo máy, bơm; mã tương đương Shell, Mobil và các mã có sẵn tại kho.';
 const rowsGia: DongGiaCongKhai[] = giaJson ? [
   ...giaJson.rows.filter((r) => r.thap && r.cao),

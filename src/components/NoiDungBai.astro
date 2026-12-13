@@ -8,8 +8,10 @@ interface Props {
   type?: string | string[];
   /** articleBody cho Article, text cho WebPage/ItemPage/CollectionPage */
   field?: 'articleBody' | 'text';
+  /** Tắt khối JSON-LD toàn văn cho riêng trang này (13/12/2026: /dau-thuy-luc), vẫn hiển thị nội dung như cũ. */
+  khongSchema?: boolean;
 }
-const { articleId, type = 'Article', field = 'articleBody' } = Astro.props;
+const { articleId, type = 'Article', field = 'articleBody', khongSchema = false } = Astro.props;
 const html = await Astro.slots.render('default');
 const text = html
   .replace(/<(script|style|noscript|svg|form|aside|nav)[\s\S]*?<\/\1>/gi, ' ')
@@ -34,4 +36,4 @@ const schema = {
 ---
 
 <Fragment set:html={html} />
-<script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+{!khongSchema && <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}/>}
