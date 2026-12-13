@@ -69,7 +69,7 @@ const COT_SO = [
           <th scope="col">Mã dầu</th>
           <th scope="col">Cấp độ nhớt</th>
           <th scope="col">Các loại máy phù hợp</th>
-          <th scope="col">Tiêu chuẩn, phê duyệt hãng bơm</th>
+          <th scope="col">Tiêu chuẩn &amp; chứng nhận hãng bơm</th>
           {COT_SO.map((c) => <th scope="col" aria-sort="none"><button type="button" data-sap={c.key}>{c.nhan}</button></th>)}
           <th scope="col">Kẽm</th>
         </tr>
@@ -88,7 +88,7 @@ const COT_SO = [
             </th>
             <td data-cot="Cấp độ nhớt">{`VG ${d.cap.join(', ')}`}</td>
             <td data-cot="Các loại máy phù hợp">{d.may}</td>
-            <td data-cot="Tiêu chuẩn, phê duyệt hãng bơm">{d.chuan}{d.pheDuyet !== '–' && <><br /><strong>Phê duyệt:</strong> {d.pheDuyet}</>}</td>
+            <td data-cot="Tiêu chuẩn & chứng nhận hãng bơm">{d.chuan}{d.pheDuyet !== '–' && <><br /><strong>Chứng nhận:</strong> {d.pheDuyet}</>}</td>
             <td data-cot="Độ nhớt 40 °C (mm²/s)">{d.nhot}</td>
             <td data-cot="Chỉ số độ nhớt (VI)">{d.vi}</td>
             <td data-cot="Chớp cháy cốc hở (°C)">{d.chopChay}</td>
@@ -197,7 +197,7 @@ const COT_SO = [
   .bang-tds thead th:first-child, .bang-tds td[data-cot="Chọn"] { width: 52px; white-space: nowrap; text-align: center; }
   .bang-tds thead th { white-space: normal; min-width: 80px; }
   .bang-tds td[data-cot="Các loại máy phù hợp"] { min-width: 200px; }
-  .bang-tds td[data-cot="Tiêu chuẩn, phê duyệt hãng bơm"] { min-width: 190px; }
+  .bang-tds td[data-cot="Tiêu chuẩn & chứng nhận hãng bơm"] { min-width: 190px; }
   .bang-tds th, .bang-tds td { padding: 8px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
   .bang-tds thead th { background: var(--color-primary); color: #fff; position: sticky; top: 0; }
   .bang-tds thead th button { all: unset; cursor: pointer; text-decoration: underline dotted; }

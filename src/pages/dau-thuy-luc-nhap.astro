@@ -115,7 +115,7 @@ const tacGia = timNhanSu('vu-minh-toan') ?? timNhanSu(tac_gia) ?? timNhanSu(DEFA
 const reviewer = timNhanSu('nguyen-thiet-lap') ?? timNhanSu(reviewed_by) ?? timNhanSu(DEFAULT_REVIEWER_ID);
 // Nguồn dẫn: TDS của các sản phẩm trong danh mục + liên kết ra ngoài site trong nội dung bài danh mục.
 const citation = [...new Set([
-  ...products.map((p) => p.data.tds_url),
+  ...products.map((p) => (p.data.tds_url ? (p.data.tds_url.startsWith('http') ? p.data.tds_url : absUrl(p.data.tds_url)) : undefined)),
   ...((await import('../content-nhap/dau-thuy-luc.md?raw')).default.match(/https?:\/\/[^\s)"'<>]+/g) ?? []),
   ...BANG_TDS_THUY_LUC.map((d) => d.nguon?.url).filter((u) => u?.startsWith('http')),
 ].filter((u): u is string => Boolean(u) && !u!.includes('daucongnghiephp.com.vn')))];

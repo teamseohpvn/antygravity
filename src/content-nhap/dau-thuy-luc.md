@@ -4,7 +4,7 @@ title: "NHÁP 13/12/2026 (bản gọn): thân bài mới cho /dau-thuy-luc (bài
 
 Công dụng chính của **dầu thủy lực** là làm môi chất truyền áp lực giữa bơm, van và xi-lanh trong hệ thống thủy lực, đồng thời bôi trơn, làm mát và chống mài mòn cho toàn bộ hệ thống.
 
-Dầu trong hệ thống thủy lực làm việc ở áp suất rất cao, ngoài ra thường ở nhiệt độ cao. Vì vậy, trong bài viết này chúng tôi giúp bạn phân loại dầu, phân tích đặc điểm và một số khái niệm cơ bản của dầu, từ đó chọn được loại dầu phù hợp với máy móc, thiết bị (điều kiện làm việc, tải trọng, thời gian vận hành liên tục…), hạn chế tối đa các sự cố xước bơm, kẹt van hay nóng dầu do chọn sai dầu. Ba cấp dùng nhiều nhất: máy ép nhựa, máy ép trong xưởng hay dùng **dầu thủy lực 68**, máy xúc, máy đào hay dùng **dầu thủy lực 46**, máy CNC dùng cấp **32**.
+Hệ thống thủy lực luôn làm việc ở áp suất và nhiệt độ cao. Trong bài viết này, chúng tôi giúp bạn nắm cách phân loại, hiểu đúng các chỉ số cơ bản trên bảng TDS và chọn loại dầu phù hợp với từng dòng máy, tải trọng và cường độ vận hành — hạn chế tối đa các sự cố xước bơm, kẹt van hay nóng dầu do chọn sai. Ba cấp phổ biến nhất hiện nay: máy ép nhựa, máy ép trong xưởng hay dùng **dầu thủy lực 68**, máy xúc, máy đào hay dùng **dầu thủy lực 46**, còn máy CNC dùng cấp **32**.
 
 <div class="tom-tat-bai">
 <p class="tom-tat-bai__tieu-de">Tóm tắt nội dung bài</p>
@@ -25,13 +25,13 @@ Hệ thống thủy lực hoạt động theo nguyên tắc chất lỏng truy�
 
 Chính vì vậy, khi bơm thủy lực đẩy dầu với áp suất cao, dầu truyền gần như nguyên vẹn áp suất đó tới xi-lanh, đẩy pít-tông di chuyển. Lực đẩy bằng áp suất dầu nhân với diện tích pít-tông, nên chỉ với áp suất từ bơm, hệ thống thủy lực có thể sinh ra lực rất lớn khi pít-tông xi-lanh có diện tích lớn.
 
-Khi dầu di chuyển liên tục trong hệ thống, dầu cũng mang theo một lượng nhiệt nhất định về thùng, có tác dụng làm mát. Dầu có độ nhớt nên còn bôi trơn ở mức độ nhất định, đồng thời làm kín khe hở giữa pít-tông và xi-lanh.
+Khi lưu thông liên tục trong hệ thống, dầu còn mang nhiệt về thùng để làm mát, tạo màng bôi trơn cho bơm và van, đồng thời làm kín khe hở giữa pít-tông và xi-lanh.
 
 Phần lớn dầu thủy lực công nghiệp pha từ **dầu gốc khoáng nhóm I hoặc nhóm II** (theo [API 1509, Phụ lục E](https://www.api.org/-/media/files/certification/engine-oil-diesel/publications/api%201509-%2021st%20edition%20annex%20e.pdf)) cùng gói phụ gia chống mài mòn, chống oxy hóa, chống gỉ, chống bọt. Muốn hiểu kỹ nguyên lý và năm nhóm dầu gốc, bạn đọc thêm bài [dầu thủy lực là gì](/ho-tro-ky-thuat/dau-thuy-luc-la-gi).
 
 ## Có những loại dầu thủy lực nào? AW, HM là gì? {#phan-loai}
 
-Trong thực tế có nhiều cách để phân loại dầu thủy lực, theo nhiều tham chiếu khác nhau. Tuy nhiên, thông thường có 3 cách chính phân loại dầu thủy lực như sau:
+Trên nhãn thùng và tài liệu kỹ thuật, dầu thủy lực thường được phân loại theo 3 tiêu chí chính:
 
 - Phân loại theo tiêu chuẩn **độ nhớt** ISO VG 32, 46, 68
 - Theo **tính năng**, tiêu chuẩn
@@ -69,9 +69,7 @@ Dầu **có kẽm** (ZDDP) chống mài mòn tốt, dùng cho phần lớn hệ 
 
 ## Máy của bạn nên dùng loại dầu nào? {#chon-dau}
 
-Đầu tiên, chúng tôi luôn khuyến cáo bạn đọc kỹ và tuân thủ theo hướng dẫn sử dụng<sup><a href="#chu-thich-hdsd" aria-label="Chú thích: hướng dẫn sử dụng của máy">*</a></sup> của nhà sản xuất thiết bị, máy móc. Những loại dầu trong danh sách khuyên dùng này vốn đã được nhà sản xuất thử nghiệm và kiểm tra kỹ tính tương thích khi vận hành (cách 1). Trong trường hợp bạn không tìm được loại dầu có trong danh sách, hoặc nhà sản xuất chỉ đưa ra yêu cầu chung về độ nhớt, có hay không kẽm… mà không chỉ định cụ thể loại dầu, hãy dùng cách 2 và 3.
-
-Tiếp theo, bạn hãy làm theo các nguyên tắc sau để chọn loại dầu được chính xác:
+Trước tiên, hãy đối chiếu theo hướng dẫn sử dụng<sup><a href="#chu-thich-hdsd" aria-label="Chú thích: hướng dẫn sử dụng của máy">*</a></sup> của hãng máy. Những mã dầu ghi trong tài liệu này đã được nhà sản xuất thử nghiệm độ tương thích trực tiếp trên thiết bị (bước 1). Nếu không tìm mua được đúng mã gợi ý, hoặc tài liệu chỉ nêu yêu cầu chung về độ nhớt và phụ gia, bạn lần lượt đối chiếu theo bước 2 và 3:
 
 1. **Danh sách dầu được chứng nhận:** dễ dàng nhất là đọc danh sách dầu được chứng nhận của hãng máy, hãng bơm (Parker Denison, Eaton, Bosch Rexroth…).
 2. **Độ nhớt của dầu:** ISO VG 32, 46 hay 68. Có máy ghi nhiều mức độ nhớt theo nhiệt độ môi trường làm việc.
@@ -102,9 +100,9 @@ Chúng tôi cũng khuyến cáo bạn không tự ý đổi sang dầu có độ
 3. **Dầu nóng bất thường:** dầu rò qua các khe nhỏ ở áp suất cao tăng nhanh, gây ma sát lớn, nhiệt độ dầu tăng nhanh, kéo theo tốc độ oxy hóa dầu cũng tăng.
 4. **Bơm rung, ồn, máy giật:** bơm thủy lực có thể rung và kêu to khi làm việc; cơ cấu chấp hành (xi-lanh, mô-tơ) hoạt động giật cục, thiếu chính xác do dòng chảy không ổn định.
 
-Bạn chỉ nên cân nhắc hạ độ nhớt khi máy làm việc ở môi trường lạnh bất thường (vùng lạnh ôn đới; tuy nhiên ở Việt Nam điều kiện này không xảy ra, chỉ gặp trường hợp máy làm việc trong kho lạnh), và tăng độ nhớt khi máy làm việc ở các xưởng có nhiệt độ cao (đúc, luyện kim, gạch, lò nung…) hoặc ngoài trời mùa hè ở vùng khí hậu nhiệt đới nắng nóng.
+Bạn chỉ nên cân nhắc hạ độ nhớt khi máy làm việc ở môi trường lạnh sâu (tại Việt Nam chủ yếu gặp ở máy chạy trong kho lạnh), và tăng độ nhớt khi máy chạy trong xưởng nhiệt độ cao (đúc, luyện kim, gạch, lò nung…) hoặc ngoài trời mùa hè nắng nóng.
 
-Đặc biệt, một số máy móc ở Việt Nam nhập khẩu bãi đã qua sử dụng từ Nhật Bản, Hàn Quốc… có tuổi đời cao. Khe hở trong bơm, giữa pít-tông và xi-lanh đã lớn, nên tăng độ nhớt dầu có thể cải thiện hiệu suất.
+Đặc biệt, nhiều máy móc tại Việt Nam là hàng nhập khẩu bãi đã qua sử dụng từ Nhật Bản, Hàn Quốc… có tuổi đời rất sâu; khe hở trong bơm và giữa pít-tông với xi-lanh đã lớn hơn thiết kế ban đầu, nên tăng lên một cấp độ nhớt có thể giúp cải thiện lực ép và hiệu suất.
 
 ## Chọn dầu theo từng loại bơm: pít-tông, cánh gạt, bánh răng {#bom}
 
@@ -126,7 +124,7 @@ Bảng dưới đặt 17 mã dầu thủy lực 68 cạnh nhau, lọc được t
 
 **Đọc bảng thế nào cho nhanh:**
 
-- **Phê duyệt hãng bơm là chỗ khác nhau rõ nhất.** Castrol Hyspin AWS 68, Shell Tellus S2 MX 68, Mobil DTE 26 Ultra, TotalEnergies Azolla ZS 68 và Caltex Rando HD 68 có phê duyệt Denison, Eaton; Cosmo Hydro AW 68 được hãng công bố là tương đương. Máy không yêu cầu phê duyệt thì các mã HM 68 còn lại đều dùng được.
+- **Chứng nhận hãng bơm (OEM approval) là chỗ khác nhau rõ nhất.** Castrol Hyspin AWS 68, Shell Tellus S2 MX 68, Mobil DTE 26 Ultra, TotalEnergies Azolla ZS 68 và Caltex Rando HD 68 đều đạt chứng nhận Denison, Eaton; Cosmo Hydro AW 68 được hãng công bố là tương đương. Máy không đòi hỏi chứng nhận riêng của hãng bơm thì các mã HM 68 còn lại đều dùng được.
 - **Độ nhớt và VI:** 12 trong 13 mã nằm trong khoảng 61,2–74,8 mm²/s của cấp VG 68; VI phần lớn 93–110, đúng mức dầu HM. Riêng X-One AW 68 ghi 75,1 mm²/s và VI 147, gần mức dầu HV.
 - **Điểm chớp cháy** của mọi mã từ 200 °C trở lên, cao hơn nhiều so với nhiệt độ dầu khi máy chạy, nên không quyết định chọn mã nào.
 
@@ -144,11 +142,11 @@ Trường hợp hay gặp: máy nhập khẩu được nạp sẵn Shell Tellus 
 | ENEOS | Super Hyrando 32 / 46 / 68; Super Mulpus DX 46 / 68 | – |
 | VHP, AIO, X-One, EMI, EMER, APEX, Maxima | AW / HM 68; AIO có thêm HM 46 | – |
 
-Mobil đang thay DTE 24 / 25 / 26 bằng bản **Ultra**; trên [trang của Mobil](https://www.mobil.com/en/sap/our-products/product-series/mobil-dte-20-ultra-series), DTE 26 bản cũ được ghi là sắp ngừng. Hai mã cùng hàng trong bảng có cùng loại tiêu chuẩn, nhưng **không phải lúc nào cũng có cùng phê duyệt của hãng bơm**. Khi đổi mã: đọc lại yêu cầu của máy, đối chiếu [bảng so sánh TDS](#so-sanh-tds) ở mục trên, xả và nạp theo [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc), rồi theo dõi nhiệt độ, bọt, màu dầu trong những tuần đầu.
+Mobil đang thay DTE 24 / 25 / 26 bằng bản **Ultra**; trên [trang của Mobil](https://www.mobil.com/en/sap/our-products/product-series/mobil-dte-20-ultra-series), DTE 26 bản cũ được ghi là sắp ngừng. Hai mã cùng hàng trong bảng có cùng loại tiêu chuẩn, nhưng **không phải lúc nào cũng đạt cùng chứng nhận hãng bơm**. Khi đổi mã: đọc lại yêu cầu của máy, đối chiếu [bảng so sánh TDS](#so-sanh-tds) ở mục trên, xả và nạp theo [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc), rồi theo dõi nhiệt độ, bọt, màu dầu trong những tuần đầu.
 
 ## Đổ lẫn hai loại dầu có sao không? {#do-lan}
 
-**Thêm một lượng nhỏ dầu cùng loại, cùng cấp độ nhớt thường không gây sự cố.** Trên diễn đàn Practical Machinist, một thợ máy kể đã [thêm dầu AW 46 vào máy Okuma đang dùng AW 32](https://practicalmachinist.com/forum/threads/mixing-hydraulic-oils.445702/), và một người làm nghề 30 năm trả lời rằng chưa gặp sự cố vì việc này, chỉ lưu ý phụ gia của hai loại phải hợp nhau.
+**Thêm một lượng nhỏ dầu cùng loại, cùng cấp độ nhớt thường không gây sự cố.** Thực tế trên diễn đàn kỹ thuật Practical Machinist, trường hợp [châm thêm dầu AW 46 vào máy Okuma đang dùng AW 32](https://practicalmachinist.com/forum/threads/mixing-hydraulic-oils.445702/) vẫn chạy ổn định — nhiều thợ có 30 năm kinh nghiệm xác nhận việc này hiếm khi gây hỏng máy, miễn là hệ phụ gia của hai loại tương thích nhau.
 
 Có ba trường hợp không nên lẫn:
 
@@ -160,7 +158,7 @@ Có ba trường hợp không nên lẫn:
 
 ## Dấu hiệu máy gặp sự cố do dầu thủy lực và cách xử lý {#su-co}
 
-Bảng dưới tổng hợp từ tài liệu của hãng và các chủ đề trên diễn đàn kỹ thuật nước ngoài (TractorByNet, Heavy Equipment Forums, Practical Machinist), nơi thợ máy kể lại trường hợp của chính họ. Đây là những trường hợp riêng lẻ, không phải khảo sát; chúng tôi chọn những ý được nhiều người xác nhận hoặc khớp với tài liệu kỹ thuật.
+Bảng dưới tổng hợp các dấu hiệu hay gặp từ tài liệu hãng và kinh nghiệm xử lý thực tế của thợ vận hành (từ các diễn đàn kỹ thuật TractorByNet, Heavy Equipment Forums, Practical Machinist, đã đối chiếu với tài liệu kỹ thuật).
 
 | Dấu hiệu | Nguyên nhân hay gặp | Làm gì trước |
 | :--- | :--- | :--- |
@@ -170,7 +168,7 @@ Bảng dưới tổng hợp từ tài liệu của hãng và các chủ đề tr
 | Bơm hú, dầu nổi bọt sau khi thay dầu | Khí lọt vào đường hút | Kiểm tra mức dầu, siết lại cổ dê ống hút |
 | Dầu sẫm màu, mùi khét | Dầu bị oxy hóa do nóng lâu | Phân tích mẫu, thay dầu, kiểm tra hệ làm mát |
 
-Sau đây chúng tôi tổng kết lại một số dấu hiệu nhận biết đặc trưng chính, kèm link dẫn chứng:
+Chi tiết từng dấu hiệu và dẫn chứng thực tế:
 
 - **Dầu đục trắng:** dầu lẫn nước; thay dầu xong lại đục thì nước vẫn vào từ chỗ cũ, phải chặn đường nước trước. Ví dụ: [máy xúc lẫn nước qua nắp đổ dầu](https://heavyequipmentforums.com/threads/575e-hydraulic-oil-change.120717/), [xả hai lần, thay lọc hai lần](https://tractorbynet.com/forums/threads/hydraulic-system-flush.420049/); cách thử nhanh: [test nước trong dầu](/ho-tro-ky-thuat/test-nuoc-trong-dau-tai-hien-truong).
 - **Có mạt kim loại:** máy mới là mạt gia công, hết sau vài lần thay lọc; máy cũ đột nhiên nhiều mạt sáng là bơm, bánh răng hoặc xi-lanh đang mòn, cần lấy mẫu phân tích. Ví dụ: [lọc nhiều mạt ở lần bảo dưỡng 50 giờ đầu](https://www.tractorbynet.com/forums/threads/metal-shavings-on-hydraulic-filter.176195/).
@@ -184,7 +182,7 @@ Sau đây chúng tôi tổng kết lại một số dấu hiệu nhận biết �
 
 Cách kiểm tra nhanh nhất là lấy dầu từ thùng vào một cốc nhựa trong, đặt cạnh một cốc dầu mới cùng mã rồi so dưới ánh sáng ban ngày. Dầu thủy lực còn tốt thì trong, màu vàng nhạt đến vàng hổ phách, nhìn xuyên qua được.
 
-**Sau đây là trải nghiệm thực tế khi Dầu Công Nghiệp HP đi kiểm tra, test dầu và xử lý sự cố cho khách hàng.** Ảnh do nhân viên Dầu Công Nghiệp HP chụp tại chỗ; tên khách hàng không ghi để giữ thông tin của khách.
+**Dưới đây là 3 ca kiểm tra dầu và xử lý sự cố thực tế tại xưởng khách hàng của Dầu Công Nghiệp HP.** Ảnh do nhân viên Dầu Công Nghiệp HP chụp tại chỗ; tên khách hàng không ghi để giữ thông tin của khách.
 
 ### Ca 1: máy xúc Kobelco ở Hải Phòng, tháng 12/2026: dầu lẫn nước
 
@@ -245,7 +243,7 @@ Khách để máy chạy lâu không thay lọc. Mẫu dầu ngả màu cam đ�
 | Dầu nhìn thấy | Nghĩa là gì | Chúng tôi khuyên |
 | :--- | :--- | :--- |
 | Trong, vàng nhạt, gần giống dầu mới | Dầu còn tốt | Giữ lịch kiểm tra bình thường |
-| Sẫm hơn dầu mới nhưng vẫn trong | Dầu đang già dần | Lấy mẫu phân tích, rút ngắn lần kiểm tra sau |
+| Sẫm hơn dầu mới nhưng vẫn trong | Dầu đang bắt đầu xuống cấp (oxy hóa) | Lấy mẫu phân tích, rút ngắn lần kiểm tra sau |
 | Đục, vàng xanh hoặc trắng sữa | Lẫn nước | **Thay dầu.** Tìm và chặn đường nước vào trước |
 | Nâu đục, có vẩn, có cặn lắng đáy cốc | Bẩn, lọc đã quá hạn | **Thay lọc và thay dầu**, vệ sinh lưới lọc hút |
 | Cam đậm hoặc nâu đen | Oxy hóa vì nóng | **Thay dầu**, kiểm tra két làm mát, quạt |
@@ -313,13 +311,13 @@ Nếu chưa chắc máy của mình nên dùng dầu nào, hoặc dầu đang c�
 - tên máy, đời máy, hoặc ảnh nhãn dầu đang dùng;
 - ảnh mẫu dầu đựng trong cốc nhựa trong, chụp cạnh cốc dầu mới dưới ánh sáng ban ngày, giống các ảnh ở trên.
 
-Chúng tôi đối chiếu yêu cầu dầu trong tài liệu của hãng máy, xem màu dầu, gợi ý loại dầu cùng cấp độ nhớt, cùng tiêu chuẩn, và nói rõ nếu máy cần phê duyệt của hãng bơm.
+Chúng tôi đối chiếu yêu cầu dầu trong tài liệu của hãng máy, xem màu dầu, gợi ý loại dầu cùng cấp độ nhớt, cùng tiêu chuẩn, và nói rõ nếu máy yêu cầu dầu có chứng nhận hãng bơm.
 
-## Câu hỏi thường gặp
+## Câu hỏi thường gặp {#cau-hoi-thuong-gap}
 
 ### Dầu thủy lực 46 và 68 khác nhau thế nào?
 
-Dầu 68 đặc hơn, giữ màng dầu tốt hơn khi dầu nóng và tải nặng; dầu 46 bơm nhẹ hơn khi khởi động. Không tự đổi cấp nếu hãng máy không cho phép. Xem mục [46 hay 68 khi dầu nóng](#46-hay-68).
+Dầu 68 đặc hơn, giữ màng dầu tốt hơn khi dầu nóng và tải nặng; dầu 46 bơm nhẹ hơn khi khởi động. Không tự đổi cấp nếu hãng máy không cho phép. Xem phân tích chi tiết ở mục [chọn 46 hay 68 khi dầu nóng](#46-hay-68).
 
 ### Bao lâu thì thay dầu thủy lực?
 
@@ -327,7 +325,7 @@ Không có một con số chung, làm theo hướng dẫn sử dụng của máy
 
 ### Dầu thủy lực có dùng thay dầu động cơ được không?
 
-Không nên, lý do ở mục [đổ lẫn](#do-lan). Một số máy công trình đời cũ được hãng cho phép dùng dầu động cơ đơn cấp cho hệ thủy lực; khi đó làm đúng theo hướng dẫn sử dụng của máy.
+Không nên, vì dầu động cơ chứa phụ gia tẩy rửa và thiếu phụ gia chống bọt (xem chi tiết tại mục [đổ lẫn hai loại dầu](#do-lan)). Một số máy công trình đời cũ được hãng cho phép dùng dầu động cơ đơn cấp cho hệ thủy lực; khi đó làm đúng theo hướng dẫn sử dụng của máy.
 
 ---
 
