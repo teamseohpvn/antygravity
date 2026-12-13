@@ -251,7 +251,7 @@ Với các máy dưới đây, khi dầu đã đổi màu, lẫn nước hoặc 
 
 Lý do:
 
-1. **Màng lọc nào cũng để lọt hạt.** Hiệu quả lọc được ghi bằng hệ số beta theo ISO 16889. Theo bảng của [Donaldson](https://www.donaldson.com/en/resources/technical-articles/understanding-beta-ratings/), ngay ở đúng cỡ hạt danh định, lọc beta 10 vẫn để lọt 1 trong 10 hạt, beta 200 để lọt 1 trong 200 hạt; hạt càng nhỏ hơn cỡ đó thì lọt càng nhiều. Giống như tấm lưới chặn được viên sỏi nhưng không giữ nổi cát mịn. Khe hở trong bơm pít-tông và van servo chỉ vài micromet, đúng cỡ những hạt dễ lọt.
+1. **Lắp lọc không loại bỏ được toàn bộ cặn bẩn.** Không nên hiểu rằng cứ lắp lọc là giữ lại hết mọi tạp chất. Ngay cả lọc có cấp độ lọc tốt vẫn để lọt một lượng hạt mịn nhất định — theo phương pháp đo hệ số beta của tiêu chuẩn **ISO 16889** (xem [bảng giải thích của Donaldson](https://www.donaldson.com/en/resources/technical-articles/understanding-beta-ratings/)), ngay ở đúng cỡ hạt danh định thì lọc beta 10 vẫn để lọt 1 trong 10 hạt, lọc beta 200 vẫn để lọt 1 trong 200 hạt, và hạt càng nhỏ hơn cỡ đó thì lọt qua càng nhiều. Với bơm pít-tông và van servo có khe hở chỉ vài micromet, đây là vấn đề cần đặc biệt chú ý vì chính những hạt mịn lọt qua lọc sẽ trực tiếp làm xước và kẹt chi tiết.
 2. **Lọc chỉ giữ được hạt rắn.** Phụ gia đã cạn, sản phẩm oxy hóa tan trong dầu và nước đã nhũ hóa (dầu đục) không lọc ra được, dầu lọc xong vẫn là dầu đã xuống cấp, mất tính năng.
 3. **Tiền dầu nhỏ hơn nhiều so với tiền bơm.** Thay một bơm chính hoặc một cụm van servo tốn gấp nhiều lần tiền một lần thay dầu, chưa kể những ngày máy nằm chờ phụ tùng. Lọc lại dầu cũ cho nhóm máy này chẳng khác nào đánh đổi cả cụm bơm đắt tiền để tiết kiệm một khoản dầu nhỏ.
 
