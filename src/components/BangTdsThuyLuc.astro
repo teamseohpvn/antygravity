@@ -83,7 +83,7 @@ const COT_SO = [
               {d.href ? <a href={d.href}>{d.ten}</a> : d.ten}
               <small class="bang-tds__hang">{d.hang}</small>
               {d.tds
-                ? <><a class="tds-link" href={d.tds.url} target="_blank" rel="noopener" data-track="download_tds" title={`Nguồn: TDS ${d.tds.nhan}`}>Tải TDS</a><small class="bang-tds__nguon">Nguồn: {d.tds.nhan}</small></>
+                ? <><a class="tds-link" href={d.tds.url} target="_blank" rel="noopener" data-track="download_tds" title={`Nguồn: TDS ${d.tds.nhan}`}>Tải TDS</a><small class="bang-tds__nguon">Nguồn: {/\d/.test(d.tds.nhan) ? d.tds.nhan : d.hang}</small></>
                 : <small class="muted">Chưa có TDS đủ chỉ tiêu</small>}
             </th>
             <td data-cot="Cấp độ nhớt">{`VG ${d.cap.join(', ')}`}</td>
