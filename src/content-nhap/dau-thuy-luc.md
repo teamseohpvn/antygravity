@@ -120,9 +120,9 @@ Mọi con số lấy từ bảng thông số kỹ thuật (TDS) do hãng công b
 - **Độ nhớt và VI:** 12 trong 13 mã nằm trong khoảng 61,2–74,8 mm²/s của cấp VG 68; VI phần lớn 93–110, đúng mức dầu HM. Riêng X-One AW 68 ghi 75,1 mm²/s và VI 147, gần mức dầu HV.
 - **Điểm chớp cháy** của mọi mã từ 200 °C trở lên, cao hơn nhiều so với nhiệt độ dầu khi máy chạy, nên không quyết định chọn mã nào.
 
-## Có phải bất kỳ dầu nào cũng phù hợp với mọi loại bơm? {#bom}
+## Chọn dầu theo từng loại bơm: pít-tông, cánh gạt, bánh răng {#bom}
 
-Không. Ba loại bơm chính đòi dầu khác nhau ở ba điểm: **độ nhớt**, **độ sạch** và **khả năng chống mài mòn**.
+Không phải dầu nào cũng hợp với mọi loại bơm. Ba loại bơm chính đòi dầu khác nhau ở ba điểm: **độ nhớt**, **độ sạch** và **khả năng chống mài mòn**.
 
 | Loại bơm | Áp điển hình | Độ sạch hãng yêu cầu (ISO 4406) | Dầu cần lưu ý |
 | :--- | :--- | :--- | :--- |
@@ -132,7 +132,7 @@ Không. Ba loại bơm chính đòi dầu khác nhau ở ba điểm: **độ nh�
 
 Theo Brendan Casey, dầu mới lấy từ phuy thường có độ sạch khoảng [23/21/18](https://www.powermotiontech.com/hydraulics-at-work/article/21886633/how-to-add-hydraulic-oil-without-the-dirt), bẩn hơn nhiều so với mức bơm pít-tông cần, nên máy có bơm pít-tông nên bơm dầu mới qua lọc trước khi nạp. Nguồn từng dòng trong bảng có ở bài [các loại bơm thủy lực](/ho-tro-ky-thuat/cac-loai-bom-thuy-luc), cách đọc mã độ sạch ở bài [độ sạch dầu thủy lực ISO 4406](/ho-tro-ky-thuat/do-sach-dau-thuy-luc-iso-4406-nas-1638).
 
-## Dầu thủy lực hay gặp sự cố gì và xử lý thế nào? {#su-co}
+## Dấu hiệu máy gặp sự cố do dầu thủy lực và cách xử lý {#su-co}
 
 Bảng dưới tổng hợp từ tài liệu của hãng và các chủ đề trên diễn đàn kỹ thuật nước ngoài (TractorByNet, Heavy Equipment Forums, Practical Machinist), nơi thợ máy kể lại trường hợp của chính họ. Đây là những trường hợp riêng lẻ, không phải khảo sát; chúng tôi chọn những ý được nhiều người xác nhận hoặc khớp với tài liệu kỹ thuật.
 
@@ -243,7 +243,7 @@ Lý do:
 
 Với máy thông thường mà dầu còn trong, màu còn tốt, chỉ bẩn hạt rắn, lọc tuần hoàn để giữ dầu sạch vẫn có ích. Ranh giới là màu dầu và loại máy: dầu đã đổi màu, lẫn nước, hoặc máy thuộc nhóm trên thì thay.
 
-## Bao lâu thì kiểm tra dầu một lần? {#lich-kiem-tra}
+## Bao lâu thì kiểm tra và thay dầu? {#lich-kiem-tra}
 
 Chu kỳ **thay** dầu và lọc theo hướng dẫn sử dụng của máy. Ví dụ, sách hướng dẫn máy xúc [Komatsu PC88MR-10](https://www.gawest.com/assets/uploads/KOMATSU-PC88MR-10.pdf) ghi thay lọc dầu thủy lực mỗi 1.000 giờ, thay dầu thùng thủy lực mỗi 5.000 giờ; máy mới thay lọc lần đầu sau 100–150 giờ; máy lắp búa phá đá thì dầu xuống cấp nhanh hơn nên phải rút ngắn cả hai mốc theo tỷ lệ giờ dùng búa. Chu kỳ **kiểm tra** thì nên dày hơn nhiều, vì dầu hỏng sớm hơn lịch thay là chuyện thường gặp khi máy chạy nóng, bụi hoặc gần nước.
 
