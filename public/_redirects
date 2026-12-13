@@ -8,6 +8,8 @@
 # Tắt trang VHP Isonas AW (13/10/2026): chuyển về hub dầu thủy lực.
 /dau-thuy-luc/vhp-isonas-aw /dau-thuy-luc 301
 /dau-thuy-luc/vhp-isonas-aw.html /dau-thuy-luc 301
+# Bản nháp hub dầu thủy lực (13/12/2026) đã xuất bản thành /dau-thuy-luc.
+/dau-thuy-luc-nhap /dau-thuy-luc 301
 # Đổi hub hộp số tự động thành hub dầu cầu, dầu hộp số (02/10/2026).
 /dau-hop-so-tu-dong /dau-cau-hop-so 301
 /dau-hop-so-tu-dong.html /dau-cau-hop-so 301
@@ -41,6 +43,3 @@
 /bang-gia-dau-thuy-luc.html /bao-gia-dau-thuy-luc 301
 /bao-gia-dau-thuy-luc-68 /bao-gia-dau-thuy-luc 301
 /bao-gia-dau-thuy-luc-68.html /bao-gia-dau-thuy-luc 301
-
-# Bản nháp hub dầu thủy lực (13/12/2026) đã xuất bản thành /dau-thuy-luc.
-/dau-thuy-luc-nhap /dau-thuy-luc 301
