@@ -23,7 +23,7 @@ Dầu trong hệ thống thủy lực làm việc ở áp suất rất cao, ngo�
 
 Bơm đẩy dầu vào xi-lanh, dầu gần như không nén được nên đẩy pít-tông đi. Cùng dòng dầu ấy làm bốn việc: **truyền lực** từ bơm tới xi-lanh, mô-tơ; **bôi trơn** bơm và van; **làm mát**, mang nhiệt về thùng và két; **chống gỉ, giữ sạch**, cuốn cặn bẩn về lọc. Vì một dòng dầu gánh cả bốn việc, chọn sai dầu thường không hỏng ngay mà hỏng dần: bơm mòn nhanh hơn, dầu nóng hơn, phớt rò nhiều hơn.
 
-Phần lớn dầu thủy lực công nghiệp pha từ **dầu gốc khoáng nhóm I hoặc nhóm II** (theo [API 1509, Phụ lục E](https://www.api.org/-/media/files/certification/engine-oil-diesel/publications/api%201509-%2021st%20edition%20annex%20e.pdf)) cùng gói phụ gia chống mài mòn, chống oxy hóa, chống gỉ, chống bọt. Nguyên lý, thành phần và năm nhóm dầu gốc có ở bài [dầu thủy lực là gì](/ho-tro-ky-thuat/dau-thuy-luc-la-gi).
+Phần lớn dầu thủy lực công nghiệp pha từ **dầu gốc khoáng nhóm I hoặc nhóm II** (theo [API 1509, Phụ lục E](https://www.api.org/-/media/files/certification/engine-oil-diesel/publications/api%201509-%2021st%20edition%20annex%20e.pdf)) cùng gói phụ gia chống mài mòn, chống oxy hóa, chống gỉ, chống bọt. Muốn hiểu kỹ nguyên lý và năm nhóm dầu gốc, bạn đọc thêm bài [dầu thủy lực là gì](/ho-tro-ky-thuat/dau-thuy-luc-la-gi).
 
 ## Có những loại dầu thủy lực nào? AW, HM là gì? {#phan-loai}
 
@@ -39,7 +39,7 @@ Có ba cách phân loại hay gặp trên nhãn và trong hướng dẫn sử d�
 | **ISO VG 46** | 41,4 – 50,6 | Dầu thủy lực 46, AW 46 | Máy xúc, máy đào, xe nâng, máy dập, hệ thủy lực tải trung bình |
 | **ISO VG 68** | 61,2 – 74,8 | Dầu thủy lực 68, AW 68, nhớt thủy lực 68 | Máy ép nhựa, máy ép tải nặng, máy chấn tôn, tời và cẩu cảng |
 
-Dầu 68 đặc hơn dầu 46 khoảng 1,5 lần ở cùng nhiệt độ. So sánh chi tiết có ở bài [dầu thủy lực 32, 46, 68 khác nhau thế nào](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau).
+Dầu 68 đặc hơn dầu 46 khoảng 1,5 lần ở cùng nhiệt độ. Xem phân tích chi tiết tại bài [dầu thủy lực 32, 46, 68 khác nhau thế nào](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau).
 
 ### Theo tính năng: HL, HM, HV và các loại đặc biệt
 
@@ -53,11 +53,11 @@ Tiêu chuẩn ISO 6743-4 đặt mỗi loại một ký hiệu. Chữ **AW** (ant
 | **HG** | HM thêm phụ gia chống giật cho băng trượt | Máy công cụ dùng chung một loại dầu cho thủy lực và băng trượt |
 | **HF…, HE…** | Dầu chống cháy (gốc nước, nước-glycol, tổng hợp) và dầu phân hủy sinh học | Gần nguồn nhiệt, khuôn đúc, hầm mỏ; gần sông, biển |
 
-Phần lớn máy trong nhà xưởng dùng dầu **HM / HLP**. Khác nhau giữa HM, HV, HG có ở bài [dầu thủy lực HM, HV, HG, HS](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs), chỉ số độ nhớt của dầu HV ở bài [chỉ số độ nhớt VI](/ho-tro-ky-thuat/chi-so-do-nhot-vi-dau-thuy-luc).
+Phần lớn máy trong nhà xưởng dùng dầu **HM / HLP**. Điểm khác nhau giữa [dầu HM, HV, HG, HS](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs) và vì sao dầu HV giữ độ nhớt tốt hơn (qua [chỉ số độ nhớt VI](/ho-tro-ky-thuat/chi-so-do-nhot-vi-dau-thuy-luc)) được giải thích riêng ở hai bài kỹ thuật.
 
 ### Theo phụ gia kẽm: có kẽm hay không kẽm
 
-Dầu **có kẽm** (ZDDP) chống mài mòn tốt, dùng cho phần lớn hệ thủy lực công nghiệp. Dầu **không kẽm** (zinc-free, ashless) dùng khi bơm có chi tiết mạ bạc, hoặc khi nhà sản xuất bơm, máy yêu cầu. Chiều ngược lại cũng có: Putzmeister yêu cầu dầu HLP theo DIN 51524-2 cho bơm bê tông và [không chấp nhận dầu không kẽm](https://rallye.putzmeister.com/hydraulics). Cách nhận biết và chọn có ở bài [dầu thủy lực không kẽm](/ho-tro-ky-thuat/dau-thuy-luc-khong-kem-ashless-zddp).
+Dầu **có kẽm** (ZDDP) chống mài mòn tốt, dùng cho phần lớn hệ thủy lực công nghiệp. Dầu **không kẽm** (zinc-free, ashless) dùng khi bơm có chi tiết mạ bạc, hoặc khi nhà sản xuất bơm, máy yêu cầu. Chiều ngược lại cũng có: Putzmeister yêu cầu dầu HLP theo DIN 51524-2 cho bơm bê tông và [không chấp nhận dầu không kẽm](https://rallye.putzmeister.com/hydraulics). Bạn có thể đối chiếu thêm trong bài [dầu thủy lực không kẽm](/ho-tro-ky-thuat/dau-thuy-luc-khong-kem-ashless-zddp) để biết cách nhận biết trên nhãn và TDS.
 
 ## Máy của bạn nên dùng loại dầu nào? {#chon-dau}
 
@@ -83,7 +83,7 @@ Nếu chưa tìm được tài liệu, bảng dưới cho biết các loại má
 
 ### 46 hay 68 khi dầu trong thùng nóng? {#46-hay-68}
 
-Hãng bơm không ghi "dùng dầu 46" hay "dùng dầu 68", mà ghi **dải độ nhớt** bơm chạy tốt. Ví dụ bơm pít-tông Rexroth A10VSO chạy tốt nhất khi độ nhớt dầu trong khoảng 16–36 mm²/s. Chúng tôi tính từ TDS ENEOS Super Hyrando: dầu VG 46 nằm trong dải này khi dầu ở khoảng **46–68 °C**, dầu VG 68 ở khoảng **55–78 °C**. Dầu thường xuyên nóng trên khoảng 68 °C thì cấp 46 đã quá loãng cho bơm này, còn dầu ít khi lên tới 55 °C thì cấp 46 hợp hơn. Cách tính có ở bài [các loại bơm thủy lực](/ho-tro-ky-thuat/cac-loai-bom-thuy-luc).
+Hãng bơm không ghi "dùng dầu 46" hay "dùng dầu 68", mà ghi **dải độ nhớt** bơm chạy tốt. Ví dụ bơm pít-tông Rexroth A10VSO chạy tốt nhất khi độ nhớt dầu trong khoảng 16–36 mm²/s. Chúng tôi tính từ TDS ENEOS Super Hyrando: dầu VG 46 nằm trong dải này khi dầu ở khoảng **46–68 °C**, dầu VG 68 ở khoảng **55–78 °C**. Dầu thường xuyên nóng trên khoảng 68 °C thì cấp 46 đã quá loãng cho bơm này, còn dầu ít khi lên tới 55 °C thì cấp 46 hợp hơn. Các bước tính được trình bày trong bài [các loại bơm thủy lực](/ho-tro-ky-thuat/cac-loai-bom-thuy-luc).
 
 Dù vậy, không nên tự đổi cấp độ nhớt khi máy đang chạy bình thường. Máy ghi 46 mà đổi lên 68, bơm sẽ hút khó hơn lúc khởi động nguội.
 
@@ -97,7 +97,7 @@ Không phải dầu nào cũng hợp với mọi loại bơm. Ba loại bơm ch�
 | **Bơm cánh gạt** | 20–175 bar | 20/18/15 đến 18/16/13 tùy mức áp | Cánh gạt cọ sát liên tục với vỏ nên cần dầu chống mài mòn tốt (HM) |
 | **Bơm pít-tông** | 70–350 bar | Tới 16/14/12 khi chạy trên 210 bar (Vickers) | Khe hở chỉ vài micromet, đòi dầu sạch nhất |
 
-Theo Brendan Casey, dầu mới lấy từ phuy thường có độ sạch khoảng [23/21/18](https://www.powermotiontech.com/hydraulics-at-work/article/21886633/how-to-add-hydraulic-oil-without-the-dirt), bẩn hơn nhiều so với mức bơm pít-tông cần, nên máy có bơm pít-tông nên bơm dầu mới qua lọc trước khi nạp. Nguồn từng dòng trong bảng có ở bài [các loại bơm thủy lực](/ho-tro-ky-thuat/cac-loai-bom-thuy-luc), cách đọc mã độ sạch ở bài [độ sạch dầu thủy lực ISO 4406](/ho-tro-ky-thuat/do-sach-dau-thuy-luc-iso-4406-nas-1638).
+Theo Brendan Casey, dầu mới lấy từ phuy thường có độ sạch khoảng [23/21/18](https://www.powermotiontech.com/hydraulics-at-work/article/21886633/how-to-add-hydraulic-oil-without-the-dirt), bẩn hơn nhiều so với mức bơm pít-tông cần, nên máy có bơm pít-tông nên bơm dầu mới qua lọc trước khi nạp. Mỗi dòng trong bảng đều ghi nguồn ở bài [các loại bơm thủy lực](/ho-tro-ky-thuat/cac-loai-bom-thuy-luc); còn mã 23/21/18 đọc thế nào thì xem [độ sạch dầu thủy lực ISO 4406](/ho-tro-ky-thuat/do-sach-dau-thuy-luc-iso-4406-nas-1638).
 
 ## So sánh thông số các mã dầu 68 theo TDS {#so-sanh-tds}
 
@@ -159,7 +159,7 @@ Sau đây chúng tôi tổng kết lại một số dấu hiệu nhận biết �
 - **Bơm hú, dầu nổi bọt:** bơm hút lẫn khí; kiểm tra mức dầu, siết lại cổ dê ống hút, hú kéo dài thì dừng máy. Ví dụ: [bơm hú khoảng 20 giây mỗi lần khởi động](https://www.tractorbynet.com/forums/threads/nh-tn75-hydraulic-pump-whining.249621).
 - **Dầu sẫm màu, mùi khét:** dầu bị oxy hóa do nóng lâu; thay dầu và kiểm tra hệ làm mát. Ví dụ có ảnh: [ca 3, lưới lọc phủ kín cặn](#dau-can-thay).
 
-Khi nào cần thay dầu và cách kiểm tra màu, mùi, nước, độ nhớt tại xưởng có ở bài [hướng dẫn test chất lượng dầu](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau).
+Để tự kiểm tra màu, mùi, nước và độ nhớt ngay tại xưởng, hãy làm theo [hướng dẫn test chất lượng dầu](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau).
 
 ## Nhìn dầu thế nào thì biết phải thay dầu hay thay lọc? {#dau-can-thay}
 
@@ -232,7 +232,7 @@ Khách để máy chạy lâu không thay lọc. Mẫu dầu ngả màu cam đ�
 | Cam đậm hoặc nâu đen | Oxy hóa vì nóng | **Thay dầu**, kiểm tra két làm mát, quạt |
 | Lưới lọc hút, nam châm phủ cặn đen, mạt sáng | Cặn và mạt đã chạy vòng trong hệ | **Thay dầu, thay lọc, súc thùng**; máy cũ nên kiểm tra bơm |
 
-Cách thử nước, thử độ nhớt bằng dụng cụ đơn giản tại xưởng có ở bài [hướng dẫn test chất lượng dầu](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau) và [test nước trong dầu](/ho-tro-ky-thuat/test-nuoc-trong-dau-tai-hien-truong).
+Chỉ cần vài dụng cụ đơn giản là thử được [nước trong dầu](/ho-tro-ky-thuat/test-nuoc-trong-dau-tai-hien-truong) và [độ nhớt của dầu](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau) ngay tại xưởng.
 
 ### Máy đắt tiền, bơm nhạy với mạt: thay dầu, đừng lọc dầu để dùng tiếp {#thay-khong-loc}
 
@@ -275,7 +275,7 @@ Gặp một trong các dấu hiệu ở [bảng màu dầu](#dau-can-thay) thì 
 
 Lượng dầu cần chuẩn bị gồm dầu để **thay định kỳ** (dầu trong thùng cộng dầu trong ống, xi-lanh) và dầu để **thêm bù hằng tháng**. Ví dụ minh họa: xưởng có 3 máy ép, mỗi máy thùng 200 L và khoảng 40 L trong ống, xi-lanh, thêm bù trung bình 36 L mỗi tháng. Tháng thay dầu một máy cần khoảng 240 + 36 = 276 L, tức **2 phuy 200 L**; phuy thứ hai còn niêm để dùng thêm bù những tháng sau. Xưởng chỉ 1–2 máy thì để sẵn một xô 18 L để thêm bù, đến kỳ thay dầu mới chuẩn bị phuy.
 
-Cất giữ: để phuy trong nhà, khô, tránh nắng mưa; nhập trước dùng trước; phuy đã mở thì đậy kín và dùng bơm, phễu riêng cho dầu thủy lực. Phuy còn niêm, bảo quản đúng cách thường dùng tốt khoảng 5 năm theo [khuyến cáo của ExxonMobil](https://www.mobil.com/lubricants/-/media/project/wep/mobil/mobil-row-us-1/new-pdf/shelf-life-recommendations.pdf); hạn ghi trên nhãn từng phuy là con số chính thức. Các bước xả, súc, nạp dầu có ở bài [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc).
+Cất giữ: để phuy trong nhà, khô, tránh nắng mưa; nhập trước dùng trước; phuy đã mở thì đậy kín và dùng bơm, phễu riêng cho dầu thủy lực. Phuy còn niêm, bảo quản đúng cách thường dùng tốt khoảng 5 năm theo [khuyến cáo của ExxonMobil](https://www.mobil.com/lubricants/-/media/project/wep/mobil/mobil-row-us-1/new-pdf/shelf-life-recommendations.pdf); hạn ghi trên nhãn từng phuy là con số chính thức. Khi đến lúc thay, làm theo các bước xả, súc, nạp trong [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc).
 
 ## Cần tư vấn chọn dầu thì hỏi ai? {#tu-van}
 
@@ -283,7 +283,7 @@ Cất giữ: để phuy trong nhà, khô, tránh nắng mưa; nhập trước d�
 
 ### Giới thiệu tác giả và Dầu Công Nghiệp HP {#gioi-thieu-tac-gia}
 
-Bài viết này do **[Vũ Minh Toàn](/author/vu-minh-toan)**, Giám đốc Công ty Cổ phần Thương mại Dịch vụ HT VINA, biên soạn. Vũ Minh Toàn là kỹ sư Công nghệ ô tô, Trường Đại học Công nghiệp Hà Nội; từ năm 2009 phụ trách dầu làm mát và bôi trơn tại một nhà máy chế tạo thiết bị làm mát, rồi thành lập HT VINA năm 2015. Đến nay là **11 năm** làm trong lĩnh vực dầu thủy lực và dầu mỡ bôi trơn: đi kiểm tra dầu, xử lý sự cố và tư vấn chọn dầu cho nhà máy, công trường ở miền Bắc, như ba ca thực tế ở [mục màu dầu](#dau-can-thay).
+Bài viết này do **[Vũ Minh Toàn](/author/vu-minh-toan)**, Giám đốc Công ty Cổ phần Thương mại Dịch vụ HT VINA, biên soạn. Vũ Minh Toàn là kỹ sư Công nghệ ô tô, Trường Đại học Công nghiệp Hà Nội; từ năm 2009 phụ trách dầu làm mát và bôi trơn tại một nhà máy chế tạo thiết bị làm mát, rồi thành lập HT VINA năm 2015. Đến nay là **11 năm** làm trong lĩnh vực dầu thủy lực và dầu mỡ bôi trơn: đi kiểm tra dầu, xử lý sự cố và tư vấn chọn dầu cho nhà máy, công trường ở miền Bắc, trong đó có [3 ca kiểm tra dầu thực tế](#dau-can-thay) nêu ở phần trên.
 
 **Dầu Công Nghiệp HP** là thương hiệu của HT VINA, chuyên về dầu thủy lực và dầu mỡ bôi trơn công nghiệp. Nội dung kỹ thuật trên trang được TS. Nguyễn Thiết Lập, giảng viên chính Khoa Cơ khí, Trường Đại học Giao thông vận tải, đối chiếu với TDS của hãng.
 
@@ -314,5 +314,5 @@ Không nên, lý do ở mục [đổ lẫn](#do-lan). Một số máy công trì
 
 **Xem thêm:** [Dầu thủy lực là gì](/ho-tro-ky-thuat/dau-thuy-luc-la-gi) · [Các loại bơm thủy lực](/ho-tro-ky-thuat/cac-loai-bom-thuy-luc) · [Top 6 hãng dầu thủy lực](/top-6-dau-thuy-luc-2026) · [Dầu thủy lực sản xuất tại Việt Nam](/dau-thuy-luc-viet-nam) · [Dầu bánh răng](/dau-banh-rang) · [Dầu rãnh trượt](/dau-ranh-truot)
 
-<p id="chu-thich-hdsd"><small>* Hướng dẫn sử dụng của máy là gì? Là tài liệu hãng máy giao kèm theo máy, thường ở dạng sách, bìa, giấy, đôi khi kèm theo cả file PDF. Bạn có thể tìm tài liệu này trên trang chủ của mỗi hãng máy, hoặc liên hệ đại lý của hãng máy đang sử dụng để xin lại nếu bị mất.</small></p>
+<p id="chu-thich-hdsd"><small>* Hướng dẫn sử dụng của máy là gì? Là tài liệu hãng máy giao kèm theo máy, thường ở dạng sách giấy đi kèm máy hoặc file PDF. Bạn có thể tìm tài liệu này trên trang chủ của mỗi hãng máy, hoặc liên hệ đại lý của hãng máy đang sử dụng để xin lại nếu bị mất.</small></p>
 
