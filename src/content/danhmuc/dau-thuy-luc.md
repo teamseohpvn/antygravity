@@ -320,6 +320,28 @@ Nếu chưa chắc máy của mình nên dùng dầu nào, hoặc dầu đang c�
 
 Chúng tôi đối chiếu yêu cầu dầu trong tài liệu của hãng máy, xem màu dầu, gợi ý loại dầu cùng cấp độ nhớt, cùng tiêu chuẩn, và nói rõ nếu máy yêu cầu dầu có chứng nhận hãng bơm.
 
+<div class="anh-kho-nho">
+<p class="anh-kho-nho__tieu-de">Dầu thủy lực có sẵn tại kho Dầu Công Nghiệp HP (ảnh cập nhật tháng 12/2026)</p>
+<div class="anh-kho-nho__luoi">
+<figure>
+<a href="/images/san-pham/eneos-super-hyrando-68-phuy-200l-kho-t12-2026.webp" target="_blank" rel="noopener"><img src="/images/san-pham/eneos-super-hyrando-68-phuy-200l-kho-t12-2026-600.webp" alt="Phuy 200 lít dầu thủy lực ENEOS màu đỏ trắng trong kho Dầu Công Nghiệp HP, tháng 12/2026" width="600" height="450" loading="lazy" decoding="async" /></a>
+<figcaption>Phuy 200 L dầu thủy lực ENEOS</figcaption>
+</figure>
+<figure>
+<a href="/images/san-pham/emi-aw-68-phuy-200l-kho-t12-2026.webp" target="_blank" rel="noopener"><img src="/images/san-pham/emi-aw-68-phuy-200l-kho-t12-2026-600.webp" alt="Phuy 200 lít dầu Emi Oil bọc màng co trong kho Dầu Công Nghiệp HP, tháng 12/2026" width="600" height="450" loading="lazy" decoding="async" /></a>
+<figcaption>Phuy 200 L Emi Oil</figcaption>
+</figure>
+<figure>
+<a href="/images/blog/kho-ht-vina-t12-2026-xo-emi-hydra-aw-68.webp" target="_blank" rel="noopener"><img src="/images/blog/kho-ht-vina-t12-2026-xo-emi-hydra-aw-68-600.webp" alt="Xô 18 lít dầu thủy lực Emi Oil Hydra AW xếp chồng trong kho Dầu Công Nghiệp HP, tháng 12/2026" width="600" height="450" loading="lazy" decoding="async" /></a>
+<figcaption>Xô 18 L Emi Oil Hydra AW</figcaption>
+</figure>
+<figure>
+<a href="/images/san-pham/emi-aw-68-xo-18l-can-t12-2026.webp" target="_blank" rel="noopener"><img src="/images/san-pham/emi-aw-68-xo-18l-can-t12-2026-600.webp" alt="Cận cảnh xô 18 lít dầu thủy lực chống mài mòn Emi Oil Hydra AW tại kho Dầu Công Nghiệp HP, tháng 12/2026" width="450" height="600" loading="lazy" decoding="async" /></a>
+<figcaption>Cận cảnh nhãn xô Hydra AW</figcaption>
+</figure>
+</div>
+</div>
+
 ## Câu hỏi thường gặp {#cau-hoi-thuong-gap}
 
 ### Dầu thủy lực 46 và 68 khác nhau thế nào?
