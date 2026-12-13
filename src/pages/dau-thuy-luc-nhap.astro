@@ -308,6 +308,11 @@ const schemaData = [
 </script>
 
 <style>
+  /* 13/12/2026: khung giới thiệu tác giả, chữ nghiêng để tách khỏi nội dung kỹ thuật. */
+  .seo-content :global(.khung-tac-gia) { margin: 18px 0 22px; padding: 16px 20px; border: 1px solid #fdba74; border-left: 5px solid #c2410c; border-radius: 8px; background: #fff7ed; }
+  .seo-content :global(.khung-tac-gia h3) { margin: 0 0 10px; font-style: normal; color: #c2410c; }
+  .seo-content :global(.khung-tac-gia p) { font-style: italic; margin: 0 0 10px; }
+  .seo-content :global(.khung-tac-gia p:last-child) { margin-bottom: 0; }
   /* 13/12/2026: lưới ảnh mẫu dầu (mục #dau-can-thay), 2 cột trên máy tính, 1 cột trên điện thoại. */
   .seo-content :global(.luoi-anh-dau) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
   .seo-content :global(.luoi-anh-dau figure) { margin: 0; }

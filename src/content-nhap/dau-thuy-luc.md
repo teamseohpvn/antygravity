@@ -272,7 +272,15 @@ Cất giữ: để phuy trong nhà, khô, tránh nắng mưa; nhập trước d�
 
 ## Cần tư vấn chọn dầu thì hỏi ai? {#tu-van}
 
-Bài viết này do **[Vũ Minh Toàn](/author/vu-minh-toan)**, Giám đốc Công ty Cổ phần Thương mại Dịch vụ HT VINA, biên soạn. Vũ Minh Toàn là kỹ sư Công nghệ ô tô, Trường Đại học Công nghiệp Hà Nội; từ năm 2009 phụ trách dầu làm mát và bôi trơn tại một nhà máy chế tạo thiết bị làm mát, rồi thành lập HT VINA năm 2015. Đến nay là **11 năm** làm trong lĩnh vực dầu thủy lực và dầu mỡ bôi trơn: đi kiểm tra dầu, xử lý sự cố và tư vấn chọn dầu cho nhà máy, công trường ở miền Bắc, như ba ca thực tế ở [mục màu dầu](#dau-can-thay). Nội dung kỹ thuật được TS. Nguyễn Thiết Lập, giảng viên chính Khoa Cơ khí, Trường Đại học Giao thông vận tải, đối chiếu với TDS của hãng.
+<div class="khung-tac-gia">
+
+### Giới thiệu tác giả và Dầu Công Nghiệp HP {#gioi-thieu-tac-gia}
+
+Bài viết này do **[Vũ Minh Toàn](/author/vu-minh-toan)**, Giám đốc Công ty Cổ phần Thương mại Dịch vụ HT VINA, biên soạn. Vũ Minh Toàn là kỹ sư Công nghệ ô tô, Trường Đại học Công nghiệp Hà Nội; từ năm 2009 phụ trách dầu làm mát và bôi trơn tại một nhà máy chế tạo thiết bị làm mát, rồi thành lập HT VINA năm 2015. Đến nay là **11 năm** làm trong lĩnh vực dầu thủy lực và dầu mỡ bôi trơn: đi kiểm tra dầu, xử lý sự cố và tư vấn chọn dầu cho nhà máy, công trường ở miền Bắc, như ba ca thực tế ở [mục màu dầu](#dau-can-thay).
+
+**Dầu Công Nghiệp HP** là thương hiệu của HT VINA, chuyên về dầu thủy lực và dầu mỡ bôi trơn công nghiệp. Nội dung kỹ thuật trên trang được TS. Nguyễn Thiết Lập, giảng viên chính Khoa Cơ khí, Trường Đại học Giao thông vận tải, đối chiếu với TDS của hãng.
+
+</div>
 
 Nếu chưa chắc máy của mình nên dùng dầu nào, hoặc dầu đang có dấu hiệu lạ, bạn có thể gửi cho Dầu Công Nghiệp HP qua Zalo **[0901 511 313](tel:0901511313)**:
 
