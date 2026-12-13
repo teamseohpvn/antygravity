@@ -158,35 +158,36 @@ Có ba trường hợp không nên lẫn:
 
 **Khi đổi hẳn sang hãng khác, xả một lần chưa đủ.** Theo [bảng bảo dưỡng của Yanmar](https://www.yanmar.com/jp/construction/service_support/oil/cycle.html), máy xúc ViO80-1B có 60 L dầu trong thùng và 56 L ngoài thùng, nên xả thùng một lần, dầu cũ vẫn còn lại gần một nửa. Theo chuyên gia thủy lực Brendan Casey, cần [xả, nạp thùng ít nhất 4 lần](https://www.powermotiontech.com/hydraulics-at-work/article/21886607/one-thing-you-must-do-before-you-change-your-hydraulic-oil) (nạp dầu mới, chạy 10–15 phút, xả lại) thì dầu cũ mới còn dưới 5%. Trước khi đổi, ông gợi ý trộn thử hai loại dầu trong lọ, lắc đều, để yên rồi xem có vẩn đục hay tách lớp không.
 
-## Dấu hiệu máy gặp sự cố do dầu thủy lực và cách xử lý {#su-co}
+## Dấu hiệu sự cố do dầu thủy lực: nhìn dầu thế nào thì phải thay? {#su-co}
 
-Bảng dưới tổng hợp các dấu hiệu hay gặp từ tài liệu hãng và kinh nghiệm xử lý thực tế của thợ vận hành (từ các diễn đàn kỹ thuật TractorByNet, Heavy Equipment Forums, Practical Machinist, đã đối chiếu với tài liệu kỹ thuật).
+Cách kiểm tra nhanh nhất tại xưởng là lấy mẫu dầu từ thùng vào cốc nhựa trong, đặt cạnh một cốc dầu mới cùng mã rồi so dưới ánh sáng ban ngày. Dầu còn tốt thì trong, màu vàng nhạt đến vàng hổ phách, nhìn xuyên qua được.
 
-| Dấu hiệu | Nguyên nhân hay gặp | Làm gì trước |
+### Bảng tra nhanh dấu hiệu máy và màu dầu
+
+Bảng dưới tổng hợp các dấu hiệu hay gặp từ tài liệu hãng và kinh nghiệm xử lý thực tế của thợ vận hành (đã đối chiếu từ TractorByNet, Heavy Equipment Forums, Practical Machinist):
+
+| Dấu hiệu máy / Màu dầu nhìn thấy | Nguyên nhân hay gặp | Cách xử lý trước tiên |
 | :--- | :--- | :--- |
-| Dầu đục trắng như sữa | Lẫn nước | Tìm đường nước vào, rồi mới xả và thay dầu |
-| Có mạt kim loại ở lọc, nam châm | Máy mới: mạt gia công. Máy cũ: chi tiết đang mòn | Máy cũ thì lấy mẫu dầu phân tích |
-| Máy yếu, chậm khi dầu nóng | Bơm, xi-lanh mòn làm dầu lọt qua | Kiểm tra bơm, xi-lanh, két làm mát trước khi đổi dầu |
-| Bơm hú, dầu nổi bọt sau khi thay dầu | Khí lọt vào đường hút | Kiểm tra mức dầu, siết lại cổ dê ống hút |
-| Dầu sẫm màu, mùi khét | Dầu bị oxy hóa do nóng lâu | Phân tích mẫu, thay dầu, kiểm tra hệ làm mát |
+| Trong, vàng nhạt, gần giống dầu mới | Dầu còn tốt | Giữ lịch kiểm tra bình thường |
+| Sẫm hơn dầu mới nhưng vẫn trong | Dầu đang bắt đầu xuống cấp (oxy hóa) | Lấy mẫu phân tích, rút ngắn chu kỳ kiểm tra sau |
+| Đục trắng như sữa hoặc vàng xanh | Lẫn nước (qua nắp thùng, ống thở, rửa máy) | Chặn đường nước vào trước, rồi **xả bỏ và thay dầu mới** |
+| Nâu đục, có vẩn, cặn lắng đáy cốc | Dầu bẩn, bộ lọc đã quá hạn thay | **Thay lọc và thay dầu**, vệ sinh lưới lọc hút |
+| Cam đậm hoặc nâu đen, có mùi khét | Dầu bị oxy hóa do nhiệt độ cao kéo dài | **Thay dầu**, kiểm tra két làm mát và quạt |
+| Lưới lọc hút, nam châm nhiều cặn đen hoặc mạt sáng | Máy mới: mạt gia công. Máy cũ: bơm, xi-lanh đang mòn | **Thay dầu, thay lọc, súc thùng**; máy cũ cần lấy mẫu phân tích và kiểm tra bơm |
+| Máy yếu, chậm phản hồi khi dầu nóng | Dầu nóng loãng đi, lọt qua bơm, xi-lanh, phớt đã mòn | Đo nhiệt thùng (trên 60 °C kiểm tra két làm mát, lọc tắc); không tự tăng cấp dầu để che bệnh |
+| Bơm hú, dầu nổi bọt sau khi thay dầu | Khí lọt vào đường hút | Kiểm tra mức dầu, siết lại cổ dê ống hút; hú kéo dài phải dừng máy ngay |
 
-Chi tiết từng dấu hiệu và dẫn chứng thực tế:
+Một số lưu ý thực tế kèm dẫn chứng từ thợ vận hành:
 
-- **Dầu đục trắng:** dầu lẫn nước; thay dầu xong lại đục thì nước vẫn vào từ chỗ cũ, phải chặn đường nước trước. Ví dụ: [máy xúc lẫn nước qua nắp đổ dầu](https://heavyequipmentforums.com/threads/575e-hydraulic-oil-change.120717/), [xả hai lần, thay lọc hai lần](https://tractorbynet.com/forums/threads/hydraulic-system-flush.420049/); cách thử nhanh: [test nước trong dầu](/ho-tro-ky-thuat/test-nuoc-trong-dau-tai-hien-truong).
-- **Có mạt kim loại:** máy mới là mạt gia công, hết sau vài lần thay lọc; máy cũ đột nhiên nhiều mạt sáng là bơm, bánh răng hoặc xi-lanh đang mòn, cần lấy mẫu phân tích. Ví dụ: [lọc nhiều mạt ở lần bảo dưỡng 50 giờ đầu](https://www.tractorbynet.com/forums/threads/metal-shavings-on-hydraulic-filter.176195/).
-- **Máy yếu khi dầu nóng:** dầu nóng loãng hơn, lọt qua bơm, xi-lanh, phớt đã mòn; đổi sang dầu đặc hơn chỉ che bệnh tạm thời. Dầu trong thùng thường xuyên trên 60 °C thì kiểm tra két làm mát, quạt, lọc tắc trước. Ví dụ: [máy chạy tốt khi xưởng mát, nóng lên thì không đủ áp](https://www.practicalmachinist.com/forum/threads/will-more-dense-hydraulic-fluid-raise-the-pressure.91749/).
-- **Bơm hú, dầu nổi bọt:** bơm hút lẫn khí; kiểm tra mức dầu, siết lại cổ dê ống hút, hú kéo dài thì dừng máy. Ví dụ: [bơm hú khoảng 20 giây mỗi lần khởi động](https://www.tractorbynet.com/forums/threads/nh-tn75-hydraulic-pump-whining.249621).
-- **Dầu sẫm màu, mùi khét:** dầu bị oxy hóa do nóng lâu; thay dầu và kiểm tra hệ làm mát. Ví dụ có ảnh: [ca 3, lưới lọc phủ kín cặn](#dau-can-thay).
+- **Lẫn nước:** nếu thay dầu xong lại đục thì nước vẫn lọt từ chỗ cũ ([máy xúc lẫn nước qua nắp đổ dầu](https://heavyequipmentforums.com/threads/575e-hydraulic-oil-change.120717/)); sau khi chặn đường nước nên [xả hai lần, thay lọc hai lần](https://tractorbynet.com/forums/threads/hydraulic-system-flush.420049/).
+- **Mạt kim loại & tiếng hú bơm:** máy mới có thể ra mạt ở mốc [50 giờ đầu](https://www.tractorbynet.com/forums/threads/metal-shavings-on-hydraulic-filter.176195/) rồi hết, còn máy chạy lâu năm mà nhiều mạt sáng là bơm đang mòn; bơm [hú khoảng 20 giây lúc khởi động](https://www.tractorbynet.com/forums/threads/nh-tn75-hydraulic-pump-whining.249621) là dấu hiệu hút lẫn khí.
+- **Máy yếu khi nóng:** đổi dầu đặc hơn chỉ che tạm triệu chứng ([máy chạy tốt khi xưởng mát, nóng lên không đủ áp](https://www.practicalmachinist.com/forum/threads/will-more-dense-hydraulic-fluid-raise-the-pressure.91749/)). Để tự kiểm tra tại xưởng, xem thêm bài [test nước trong dầu](/ho-tro-ky-thuat/test-nuoc-trong-dau-tai-hien-truong) và [hướng dẫn test chất lượng dầu](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau).
 
-Để tự kiểm tra màu, mùi, nước và độ nhớt ngay tại xưởng, hãy làm theo [hướng dẫn test chất lượng dầu](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau).
-
-## Nhìn dầu thế nào thì biết phải thay dầu hay thay lọc? {#dau-can-thay}
-
-Cách kiểm tra nhanh nhất là lấy dầu từ thùng vào một cốc nhựa trong, đặt cạnh một cốc dầu mới cùng mã rồi so dưới ánh sáng ban ngày. Dầu thủy lực còn tốt thì trong, màu vàng nhạt đến vàng hổ phách, nhìn xuyên qua được.
+### 3 ca kiểm tra dầu thực tế có ảnh {#dau-can-thay}
 
 **Dưới đây là 3 ca kiểm tra dầu và xử lý sự cố thực tế tại xưởng khách hàng của Dầu Công Nghiệp HP.** Ảnh do nhân viên Dầu Công Nghiệp HP chụp tại chỗ; tên khách hàng không ghi để giữ thông tin của khách.
 
-### Ca 1: máy xúc Kobelco ở Hải Phòng, tháng 12/2026: dầu lẫn nước
+#### Ca 1: máy xúc Kobelco ở Hải Phòng, tháng 12/2026: dầu lẫn nước
 
 Chúng tôi mở nắp thùng dầu thủy lực, lấy mẫu bằng ống hút sạch và đặt cạnh cốc dầu mới để so. Dầu trong máy đục, màu vàng xanh, không nhìn xuyên qua được, trong khi dầu mới trong và vàng nhạt. Đây là dấu hiệu dầu đã lẫn nước. Dầu lẫn nước đến mức đục như vậy thì lọc không tách được, nên khuyến cáo của chúng tôi là **xả bỏ, thay dầu mới**, và trước đó phải tìm ra đường nước vào (nắp thùng, ống thở, rửa máy bằng vòi), nếu không dầu mới sẽ lại đục.
 
@@ -204,7 +205,7 @@ Chúng tôi mở nắp thùng dầu thủy lực, lấy mẫu bằng ống hút 
 
 </div>
 
-### Ca 2: máy ép trong nhà máy cám ở Hải Dương, tháng 11/2026: dầu bẩn vì lọc quá hạn
+#### Ca 2: máy ép trong nhà máy cám ở Hải Dương, tháng 11/2026: dầu bẩn vì lọc quá hạn
 
 Mẫu dầu lấy từ máy ép trong nhà máy cám đã ngả nâu sẫm khi đặt cạnh dầu mới, cốc thứ hai đục và có vẩn. Bộ lọc dầu của máy đã dùng quá hạn thay, nên cặn bẩn không còn được giữ lại mà chạy vòng trong hệ. Chúng tôi đã **thay dầu mới cho máy** và khuyên khách thay lọc đúng lịch; máy chạy trong môi trường bụi cám thì lọc càng nhanh đầy.
 
@@ -222,7 +223,7 @@ Mẫu dầu lấy từ máy ép trong nhà máy cám đã ngả nâu sẫm khi �
 
 </div>
 
-### Ca 3: máy công trình, tháng 12/2026: dầu oxy hóa, lưới lọc phủ kín cặn
+#### Ca 3: máy công trình, tháng 12/2026: dầu oxy hóa, lưới lọc phủ kín cặn
 
 Khách để máy chạy lâu không thay lọc. Mẫu dầu ngả màu cam đậm, dấu hiệu dầu đã bị oxy hóa vì nóng. Khi tháo ra, lưới lọc hút phủ kín một lớp cặn đen dạng bùn: lượng cặn này đã đi qua bơm nhiều vòng trước khi bị giữ lại. Chúng tôi đã **thay dầu và thay lọc dầu** cho máy, đồng thời khuyên khách theo dõi nhiệt độ dầu và kiểm tra két làm mát.
 
@@ -239,19 +240,6 @@ Khách để máy chạy lâu không thay lọc. Mẫu dầu ngả màu cam đ�
 </figure>
 
 </div>
-
-### Bảng tra nhanh: dầu nhìn thấy thế nào thì làm gì
-
-| Dầu nhìn thấy | Nghĩa là gì | Chúng tôi khuyên |
-| :--- | :--- | :--- |
-| Trong, vàng nhạt, gần giống dầu mới | Dầu còn tốt | Giữ lịch kiểm tra bình thường |
-| Sẫm hơn dầu mới nhưng vẫn trong | Dầu đang bắt đầu xuống cấp (oxy hóa) | Lấy mẫu phân tích, rút ngắn lần kiểm tra sau |
-| Đục, vàng xanh hoặc trắng sữa | Lẫn nước | **Thay dầu.** Tìm và chặn đường nước vào trước |
-| Nâu đục, có vẩn, có cặn lắng đáy cốc | Bẩn, lọc đã quá hạn | **Thay lọc và thay dầu**, vệ sinh lưới lọc hút |
-| Cam đậm hoặc nâu đen | Oxy hóa vì nóng | **Thay dầu**, kiểm tra két làm mát, quạt |
-| Lưới lọc hút, nam châm phủ cặn đen, mạt sáng | Cặn và mạt đã chạy vòng trong hệ | **Thay dầu, thay lọc, súc thùng**; máy cũ nên kiểm tra bơm |
-
-Chỉ cần vài dụng cụ đơn giản là thử được [nước trong dầu](/ho-tro-ky-thuat/test-nuoc-trong-dau-tai-hien-truong) và [độ nhớt của dầu](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau) ngay tại xưởng.
 
 ### Máy đắt tiền, bơm nhạy với mạt: thay dầu, đừng lọc dầu để dùng tiếp {#thay-khong-loc}
 
