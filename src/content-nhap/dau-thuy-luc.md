@@ -6,13 +6,16 @@ Công dụng chính của **dầu thủy lực** là làm môi chất truyền �
 
 Dầu trong hệ thống thủy lực làm việc ở áp suất rất cao, ngoài ra thường ở nhiệt độ cao. Vì vậy, trong bài viết này chúng tôi giúp bạn phân loại dầu, phân tích đặc điểm và một số khái niệm cơ bản của dầu, từ đó chọn được loại dầu phù hợp với máy móc, thiết bị (điều kiện làm việc, tải trọng, thời gian vận hành liên tục…), hạn chế tối đa các sự cố xước bơm, kẹt van hay nóng dầu do chọn sai dầu. Ba cấp dùng nhiều nhất: máy ép nhựa, máy ép trong xưởng hay dùng **dầu thủy lực 68**, máy xúc, máy đào hay dùng **dầu thủy lực 46**, máy CNC dùng cấp **32**; cấp đúng cho máy của bạn là cấp ghi trong hướng dẫn sử dụng của máy<sup><a href="#chu-thich-hdsd" aria-label="Chú thích: hướng dẫn sử dụng của máy">*</a></sup>.
 
-**Tóm tắt nội dung bài:**
-
-- **Cấu tạo:** dầu gốc khoáng nhóm I, nhóm II cộng gói phụ gia → [công dụng và thành phần](#cong-dung)
-- **Phân loại:** theo độ nhớt ISO VG 32, 46, 68; theo tiêu chuẩn HM (AW), HV; có kẽm, không kẽm → [các loại dầu thủy lực](#phan-loai)
-- **Chọn dầu:** theo máy móc, loại bơm và điều kiện làm việc thực tế → [chọn dầu theo máy](#chon-dau), [theo loại bơm](#bom)
-- **Đọc TDS:** đối chiếu thông số, so sánh 2 mã dầu khác nhau → [bảng so sánh TDS](#so-sanh-tds), [mã tương đương Shell, Mobil](#ma-tuong-duong)
-- **Kiểm tra dầu và phân tích sự cố:** dấu hiệu hỏng, 3 ca thực tế có ảnh, lịch thay → [sự cố](#su-co), [3 ca kiểm tra dầu](#dau-can-thay), [lịch kiểm tra](#lich-kiem-tra)
+<div class="tom-tat-bai">
+<p class="tom-tat-bai__tieu-de">Tóm tắt nội dung bài</p>
+<ul>
+<li><a href="#cong-dung"><strong>Công dụng và thành phần dầu thủy lực</strong></a>: dầu gốc khoáng nhóm I, nhóm II cộng gói phụ gia; truyền áp lực, bôi trơn, làm mát, chống mài mòn.</li>
+<li><a href="#phan-loai"><strong>Các loại dầu thủy lực</strong></a>: theo độ nhớt ISO VG 32, 46, 68; theo tiêu chuẩn HM (AW), HV; có kẽm, không kẽm.</li>
+<li><a href="#chon-dau"><strong>Chọn dầu theo máy</strong></a> và <a href="#bom"><strong>theo loại bơm</strong></a>: pít-tông, cánh gạt, bánh răng; theo điều kiện làm việc thực tế.</li>
+<li><a href="#so-sanh-tds"><strong>So sánh thông số theo TDS</strong></a> và <a href="#ma-tuong-duong"><strong>mã tương đương Shell, Mobil</strong></a>: đọc TDS, đối chiếu 2 mã dầu khác nhau.</li>
+<li><a href="#su-co"><strong>Sự cố do dầu thủy lực</strong></a>, <a href="#dau-can-thay"><strong>dầu thế nào thì phải thay</strong></a> (3 ca thực tế có ảnh) và <a href="#lich-kiem-tra"><strong>lịch kiểm tra, thay dầu</strong></a>.</li>
+</ul>
+</div>
 
 <!-- phan-sau -->
 
