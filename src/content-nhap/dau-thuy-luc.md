@@ -4,7 +4,7 @@ title: "NHÁP 13/12/2026 (bản gọn): thân bài mới cho /dau-thuy-luc (bài
 
 Công dụng chính của **dầu thủy lực** là làm môi chất truyền áp lực giữa bơm, van và xi-lanh trong hệ thống thủy lực, đồng thời bôi trơn, làm mát và chống mài mòn cho toàn bộ hệ thống.
 
-Dầu trong hệ thống thủy lực làm việc ở áp suất rất cao, ngoài ra thường ở nhiệt độ cao. Vì vậy, trong bài viết này chúng tôi giúp bạn phân loại dầu, phân tích đặc điểm và một số khái niệm cơ bản của dầu, từ đó chọn được loại dầu phù hợp với máy móc, thiết bị (điều kiện làm việc, tải trọng, thời gian vận hành liên tục…), hạn chế tối đa các sự cố xước bơm, kẹt van hay nóng dầu do chọn sai dầu. Ba cấp dùng nhiều nhất: máy ép nhựa, máy ép trong xưởng hay dùng **dầu thủy lực 68**, máy xúc, máy đào hay dùng **dầu thủy lực 46**, máy CNC dùng cấp **32**; cấp đúng cho máy của bạn là cấp ghi trong hướng dẫn sử dụng của máy<sup><a href="#chu-thich-hdsd" aria-label="Chú thích: hướng dẫn sử dụng của máy">*</a></sup>.
+Dầu trong hệ thống thủy lực làm việc ở áp suất rất cao, ngoài ra thường ở nhiệt độ cao. Vì vậy, trong bài viết này chúng tôi giúp bạn phân loại dầu, phân tích đặc điểm và một số khái niệm cơ bản của dầu, từ đó chọn được loại dầu phù hợp với máy móc, thiết bị (điều kiện làm việc, tải trọng, thời gian vận hành liên tục…), hạn chế tối đa các sự cố xước bơm, kẹt van hay nóng dầu do chọn sai dầu. Ba cấp dùng nhiều nhất: máy ép nhựa, máy ép trong xưởng hay dùng **dầu thủy lực 68**, máy xúc, máy đào hay dùng **dầu thủy lực 46**, máy CNC dùng cấp **32**.
 
 <div class="tom-tat-bai">
 <p class="tom-tat-bai__tieu-de">Tóm tắt nội dung bài</p>
@@ -27,7 +27,7 @@ Phần lớn dầu thủy lực công nghiệp pha từ **dầu gốc khoáng nh
 
 ## Có những loại dầu thủy lực nào? AW, HM là gì? {#phan-loai}
 
-Có ba cách phân loại hay gặp trên nhãn và trong hướng dẫn sử dụng của máy: theo **độ nhớt**, theo **tính năng** (tiêu chuẩn) và theo **phụ gia kẽm**. Một mã dầu luôn có đủ cả ba thông tin này, ví dụ "HM 68 có kẽm".
+Có ba cách phân loại hay gặp trên nhãn và trong hướng dẫn sử dụng của máy<sup><a href="#chu-thich-hdsd" aria-label="Chú thích: hướng dẫn sử dụng của máy">*</a></sup>: theo **độ nhớt**, theo **tính năng** (tiêu chuẩn) và theo **phụ gia kẽm**. Một mã dầu luôn có đủ cả ba thông tin này, ví dụ "HM 68 có kẽm".
 
 ### Theo độ nhớt: ISO VG 32, 46, 68
 
