@@ -108,7 +108,7 @@ Bạn chỉ nên cân nhắc hạ độ nhớt khi máy làm việc ở môi tr�
 
 ## Chọn dầu theo từng loại bơm: pít-tông, cánh gạt, bánh răng {#bom}
 
-Không phải dầu nào cũng hợp với mọi loại bơm. Ba loại bơm chính đòi dầu khác nhau ở ba điểm: **độ nhớt**, **độ sạch** và **khả năng chống mài mòn**.
+Dưới góc độ chuyên môn kỹ thuật và thực tế sử dụng, có thể đưa ra kết luận: một loại dầu cụ thể sẽ không thể đáp ứng cho các loại bơm khác nhau hoạt động hoàn hảo. Ba loại bơm chính đòi dầu khác nhau ở ba điểm: **độ nhớt**, **độ sạch** và **khả năng chống mài mòn**.
 
 | Loại bơm | Áp điển hình | Độ sạch hãng yêu cầu (ISO 4406) | Dầu cần lưu ý |
 | :--- | :--- | :--- | :--- |
