@@ -8,7 +8,9 @@ title: "NHÁP 13/12/2026 (bản gọn): thân bài mới cho /dau-thuy-luc (bài
 
 - Máy đang dùng dầu gì, chọn loại nào cho đúng → [chọn dầu theo máy](#chon-dau)
 - Máy nạp sẵn Shell, Mobil, muốn đổi sang mã khác → [bảng mã tương đương](#ma-tuong-duong)
-- Dầu đục, có mạt, máy yếu khi nóng → [xử lý sự cố](#su-co) và [dầu thế nào thì phải thay](#dau-can-thay)
+- So sánh thông số 2 mã dầu bất kỳ theo TDS → [bảng so sánh có bộ lọc](#so-sanh-tds)
+- Dầu đục, có mạt, máy yếu khi nóng → [xử lý sự cố](#su-co)
+- Xem 3 ca kiểm tra dầu thực tế có ảnh → [dầu thế nào thì phải thay](#dau-can-thay)
 
 <!-- phan-sau -->
 
@@ -80,17 +82,29 @@ Hãng bơm không ghi "dùng dầu 46" hay "dùng dầu 68", mà ghi **dải đ�
 
 Dù vậy, không nên tự đổi cấp độ nhớt khi máy đang chạy bình thường. Máy ghi 46 mà đổi lên 68, bơm sẽ hút khó hơn lúc khởi động nguội.
 
-## Đổ lẫn hai loại dầu có sao không? {#do-lan}
+## Chọn dầu theo từng loại bơm: pít-tông, cánh gạt, bánh răng {#bom}
 
-**Thêm một lượng nhỏ dầu cùng loại, cùng cấp độ nhớt thường không gây sự cố.** Trên diễn đàn Practical Machinist, một thợ máy kể đã [thêm dầu AW 46 vào máy Okuma đang dùng AW 32](https://practicalmachinist.com/forum/threads/mixing-hydraulic-oils.445702/), và một người làm nghề 30 năm trả lời rằng chưa gặp sự cố vì việc này, chỉ lưu ý phụ gia của hai loại phải hợp nhau.
+Không phải dầu nào cũng hợp với mọi loại bơm. Ba loại bơm chính đòi dầu khác nhau ở ba điểm: **độ nhớt**, **độ sạch** và **khả năng chống mài mòn**.
 
-Có ba trường hợp không nên lẫn:
+| Loại bơm | Áp điển hình | Độ sạch hãng yêu cầu (ISO 4406) | Dầu cần lưu ý |
+| :--- | :--- | :--- | :--- |
+| **Bơm bánh răng** | 20–175 bar; Rexroth AZPF tới 250 bar | 20/18/15 | Chịu dầu đặc và dầu kém sạch khá hơn |
+| **Bơm cánh gạt** | 20–175 bar | 20/18/15 đến 18/16/13 tùy mức áp | Cánh gạt cọ sát liên tục với vỏ nên cần dầu chống mài mòn tốt (HM) |
+| **Bơm pít-tông** | 70–350 bar | Tới 16/14/12 khi chạy trên 210 bar (Vickers) | Khe hở chỉ vài micromet, đòi dầu sạch nhất |
 
-- **Dầu động cơ vào thùng thủy lực:** dầu động cơ có phụ gia tẩy rửa, phân tán và [thiếu phụ gia chống bọt của dầu thủy lực](https://www.practicalmachinist.com/forum/threads/will-more-dense-hydraulic-fluid-raise-the-pressure.91749/).
-- **Dầu có kẽm vào hệ yêu cầu không kẽm**, hoặc ngược lại.
-- **Dầu gốc khoáng với dầu chống cháy** gốc nước-glycol (HFC) hoặc gốc ester.
+Theo Brendan Casey, dầu mới lấy từ phuy thường có độ sạch khoảng [23/21/18](https://www.powermotiontech.com/hydraulics-at-work/article/21886633/how-to-add-hydraulic-oil-without-the-dirt), bẩn hơn nhiều so với mức bơm pít-tông cần, nên máy có bơm pít-tông nên bơm dầu mới qua lọc trước khi nạp. Nguồn từng dòng trong bảng có ở bài [các loại bơm thủy lực](/ho-tro-ky-thuat/cac-loai-bom-thuy-luc), cách đọc mã độ sạch ở bài [độ sạch dầu thủy lực ISO 4406](/ho-tro-ky-thuat/do-sach-dau-thuy-luc-iso-4406-nas-1638).
 
-**Khi đổi hẳn sang hãng khác, xả một lần chưa đủ.** Theo [bảng bảo dưỡng của Yanmar](https://www.yanmar.com/jp/construction/service_support/oil/cycle.html), máy xúc ViO80-1B có 60 L dầu trong thùng và 56 L ngoài thùng, nên xả thùng một lần, dầu cũ vẫn còn lại gần một nửa. Chuyên gia thủy lực Brendan Casey phải [thay thùng ít nhất 4 lần](https://www.powermotiontech.com/hydraulics-at-work/article/21886607/one-thing-you-must-do-before-you-change-your-hydraulic-oil) (nạp dầu mới, chạy 10–15 phút, xả lại) thì dầu cũ mới còn dưới 5%. Trước khi đổi, ông gợi ý trộn thử hai loại dầu trong lọ, lắc đều, để yên rồi xem có vẩn đục hay tách lớp không.
+## So sánh thông số các mã dầu 68 theo TDS {#so-sanh-tds}
+
+Bảng dưới đặt 17 mã dầu thủy lực 68 cạnh nhau, lọc được theo cấp độ nhớt, loại máy, thương hiệu, và so sánh nhanh 2 mã bất kỳ. Mọi con số lấy từ bảng thông số kỹ thuật (TDS) do hãng công bố; nút **Tải TDS** dưới tên mã mở đúng tài liệu gốc, kèm tên hãng và ngày phát hành. Ô "–" nghĩa là TDS không ghi. Số điển hình đo trên mẫu đại diện, từng lô có thể lệch một chút. Thông số trong bảng là của cấp 68; cột "Cấp độ nhớt" cho biết dòng dầu đó có những cấp nào. Cột "Các loại máy phù hợp" lấy theo ứng dụng hãng ghi trên TDS. EMI AW 68, EMER LAW 68, APEX TL 68 và Maxima 68 chưa có TDS công bố đủ chỉ tiêu.
+
+<!-- chen -->
+
+**Đọc bảng thế nào cho nhanh:**
+
+- **Phê duyệt hãng bơm là chỗ khác nhau rõ nhất.** Castrol Hyspin AWS 68, Shell Tellus S2 MX 68, Mobil DTE 26 Ultra, TotalEnergies Azolla ZS 68 và Caltex Rando HD 68 có phê duyệt Denison, Eaton; Cosmo Hydro AW 68 được hãng công bố là tương đương. Máy không yêu cầu phê duyệt thì các mã HM 68 còn lại đều dùng được.
+- **Độ nhớt và VI:** 12 trong 13 mã nằm trong khoảng 61,2–74,8 mm²/s của cấp VG 68; VI phần lớn 93–110, đúng mức dầu HM. Riêng X-One AW 68 ghi 75,1 mm²/s và VI 147, gần mức dầu HV.
+- **Điểm chớp cháy** của mọi mã từ 200 °C trở lên, cao hơn nhiều so với nhiệt độ dầu khi máy chạy, nên không quyết định chọn mã nào.
 
 ## Đổi từ Shell, Mobil sang mã khác: mã nào thay được mã nào? {#ma-tuong-duong}
 
@@ -106,31 +120,19 @@ Trường hợp hay gặp: máy nhập khẩu được nạp sẵn Shell Tellus 
 | ENEOS | Super Hyrando 32 / 46 / 68; Super Mulpus DX 46 / 68 | – |
 | VHP, AIO, X-One, EMI, EMER, APEX, Maxima | AW / HM 68; AIO có thêm HM 46 | – |
 
-Mobil đang thay DTE 24 / 25 / 26 bằng bản **Ultra**; trên [trang của Mobil](https://www.mobil.com/en/sap/our-products/product-series/mobil-dte-20-ultra-series), DTE 26 bản cũ được ghi là sắp ngừng. Hai mã cùng hàng trong bảng có cùng loại tiêu chuẩn, nhưng **không phải lúc nào cũng có cùng phê duyệt của hãng bơm**. Khi đổi mã: đọc lại yêu cầu của máy, đối chiếu bảng TDS bên dưới, xả và nạp theo [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc), rồi theo dõi nhiệt độ, bọt, màu dầu trong những tuần đầu.
+Mobil đang thay DTE 24 / 25 / 26 bằng bản **Ultra**; trên [trang của Mobil](https://www.mobil.com/en/sap/our-products/product-series/mobil-dte-20-ultra-series), DTE 26 bản cũ được ghi là sắp ngừng. Hai mã cùng hàng trong bảng có cùng loại tiêu chuẩn, nhưng **không phải lúc nào cũng có cùng phê duyệt của hãng bơm**. Khi đổi mã: đọc lại yêu cầu của máy, đối chiếu [bảng so sánh TDS](#so-sanh-tds) ở mục trên, xả và nạp theo [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc), rồi theo dõi nhiệt độ, bọt, màu dầu trong những tuần đầu.
 
-### So sánh dầu thủy lực 68 các hãng theo TDS {#so-sanh-tds}
+## Đổ lẫn hai loại dầu có sao không? {#do-lan}
 
-Mọi con số lấy từ bảng thông số kỹ thuật (TDS) do hãng công bố; nút **Tải TDS** dưới tên mã mở đúng tài liệu gốc, kèm tên hãng và ngày phát hành. Ô "–" nghĩa là TDS không ghi. Số điển hình đo trên mẫu đại diện, từng lô có thể lệch một chút. Thông số trong bảng là của cấp 68; cột "Cấp độ nhớt" cho biết dòng dầu đó có những cấp nào. Cột "Các loại máy phù hợp" lấy theo ứng dụng hãng ghi trên TDS. EMI AW 68, EMER LAW 68, APEX TL 68 và Maxima 68 chưa có TDS công bố đủ chỉ tiêu.
+**Thêm một lượng nhỏ dầu cùng loại, cùng cấp độ nhớt thường không gây sự cố.** Trên diễn đàn Practical Machinist, một thợ máy kể đã [thêm dầu AW 46 vào máy Okuma đang dùng AW 32](https://practicalmachinist.com/forum/threads/mixing-hydraulic-oils.445702/), và một người làm nghề 30 năm trả lời rằng chưa gặp sự cố vì việc này, chỉ lưu ý phụ gia của hai loại phải hợp nhau.
 
-<!-- chen -->
+Có ba trường hợp không nên lẫn:
 
-**Đọc bảng thế nào cho nhanh:**
+- **Dầu động cơ vào thùng thủy lực:** dầu động cơ có phụ gia tẩy rửa, phân tán và [thiếu phụ gia chống bọt của dầu thủy lực](https://www.practicalmachinist.com/forum/threads/will-more-dense-hydraulic-fluid-raise-the-pressure.91749/).
+- **Dầu có kẽm vào hệ yêu cầu không kẽm**, hoặc ngược lại.
+- **Dầu gốc khoáng với dầu chống cháy** gốc nước-glycol (HFC) hoặc gốc ester.
 
-- **Phê duyệt hãng bơm là chỗ khác nhau rõ nhất.** Castrol Hyspin AWS 68, Shell Tellus S2 MX 68, Mobil DTE 26 Ultra, TotalEnergies Azolla ZS 68 và Caltex Rando HD 68 có phê duyệt Denison, Eaton; Cosmo Hydro AW 68 được hãng công bố là tương đương. Máy không yêu cầu phê duyệt thì các mã HM 68 còn lại đều dùng được.
-- **Độ nhớt và VI:** 12 trong 13 mã nằm trong khoảng 61,2–74,8 mm²/s của cấp VG 68; VI phần lớn 93–110, đúng mức dầu HM. Riêng X-One AW 68 ghi 75,1 mm²/s và VI 147, gần mức dầu HV.
-- **Điểm chớp cháy** của mọi mã từ 200 °C trở lên, cao hơn nhiều so với nhiệt độ dầu khi máy chạy, nên không quyết định chọn mã nào.
-
-## Chọn dầu theo từng loại bơm: pít-tông, cánh gạt, bánh răng {#bom}
-
-Không phải dầu nào cũng hợp với mọi loại bơm. Ba loại bơm chính đòi dầu khác nhau ở ba điểm: **độ nhớt**, **độ sạch** và **khả năng chống mài mòn**.
-
-| Loại bơm | Áp điển hình | Độ sạch hãng yêu cầu (ISO 4406) | Dầu cần lưu ý |
-| :--- | :--- | :--- | :--- |
-| **Bơm bánh răng** | 20–175 bar; Rexroth AZPF tới 250 bar | 20/18/15 | Chịu dầu đặc và dầu kém sạch khá hơn |
-| **Bơm cánh gạt** | 20–175 bar | 20/18/15 đến 18/16/13 tùy mức áp | Cánh gạt cọ sát liên tục với vỏ nên cần dầu chống mài mòn tốt (HM) |
-| **Bơm pít-tông** | 70–350 bar | Tới 16/14/12 khi chạy trên 210 bar (Vickers) | Khe hở chỉ vài micromet, đòi dầu sạch nhất |
-
-Theo Brendan Casey, dầu mới lấy từ phuy thường có độ sạch khoảng [23/21/18](https://www.powermotiontech.com/hydraulics-at-work/article/21886633/how-to-add-hydraulic-oil-without-the-dirt), bẩn hơn nhiều so với mức bơm pít-tông cần, nên máy có bơm pít-tông nên bơm dầu mới qua lọc trước khi nạp. Nguồn từng dòng trong bảng có ở bài [các loại bơm thủy lực](/ho-tro-ky-thuat/cac-loai-bom-thuy-luc), cách đọc mã độ sạch ở bài [độ sạch dầu thủy lực ISO 4406](/ho-tro-ky-thuat/do-sach-dau-thuy-luc-iso-4406-nas-1638).
+**Khi đổi hẳn sang hãng khác, xả một lần chưa đủ.** Theo [bảng bảo dưỡng của Yanmar](https://www.yanmar.com/jp/construction/service_support/oil/cycle.html), máy xúc ViO80-1B có 60 L dầu trong thùng và 56 L ngoài thùng, nên xả thùng một lần, dầu cũ vẫn còn lại gần một nửa. Chuyên gia thủy lực Brendan Casey phải [thay thùng ít nhất 4 lần](https://www.powermotiontech.com/hydraulics-at-work/article/21886607/one-thing-you-must-do-before-you-change-your-hydraulic-oil) (nạp dầu mới, chạy 10–15 phút, xả lại) thì dầu cũ mới còn dưới 5%. Trước khi đổi, ông gợi ý trộn thử hai loại dầu trong lọ, lắc đều, để yên rồi xem có vẩn đục hay tách lớp không.
 
 ## Dấu hiệu máy gặp sự cố do dầu thủy lực và cách xử lý {#su-co}
 
@@ -308,3 +310,4 @@ Không nên, lý do ở mục [đổ lẫn](#do-lan). Một số máy công trì
 **Xem thêm:** [Dầu thủy lực là gì](/ho-tro-ky-thuat/dau-thuy-luc-la-gi) · [Các loại bơm thủy lực](/ho-tro-ky-thuat/cac-loai-bom-thuy-luc) · [Top 6 hãng dầu thủy lực](/top-6-dau-thuy-luc-2026) · [Dầu thủy lực sản xuất tại Việt Nam](/dau-thuy-luc-viet-nam) · [Dầu bánh răng](/dau-banh-rang) · [Dầu rãnh trượt](/dau-ranh-truot)
 
 <p id="chu-thich-hdsd"><small>* Hướng dẫn sử dụng của máy là gì? Là tài liệu hãng máy giao kèm theo máy, thường ở dạng sách, bìa, giấy, đôi khi kèm theo cả file PDF. Bạn có thể tìm tài liệu này trên trang chủ của mỗi hãng máy, hoặc liên hệ đại lý của hãng máy đang sử dụng để xin lại nếu bị mất.</small></p>
+
