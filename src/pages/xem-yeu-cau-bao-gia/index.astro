@@ -13,6 +13,15 @@ Astro.response.headers.set('Cache-Control', 'no-store');
 // same-origin (KHÔNG dùng no-referrer: trình duyệt sẽ gửi Origin: null khi submit form → Astro chặn "Cross-site POST").
 Astro.response.headers.set('Referrer-Policy', 'same-origin');
 
+// Trang nội bộ: bot/crawler (Googlebot, Bingbot, bot AI…) nhận 403 ngay, không thấy cả form đăng nhập.
+const BOT_UA = /bot|crawl|spider|slurp|mediapartners|adsbot|google-|googleother|facebookexternalhit|bingpreview|headless|python-requests|curl|wget|httpclient|scrapy/i;
+if (BOT_UA.test(Astro.request.headers.get('user-agent') ?? '')) {
+  return new Response('403 Forbidden', {
+    status: 403,
+    headers: { 'content-type': 'text/plain; charset=utf-8', 'x-robots-tag': 'noindex, nofollow, noarchive', 'cache-control': 'no-store' },
+  });
+}
+
 const d = db();
 if (!d) return new Response('Chưa gắn D1 (binding DB).', { status: 503 });
 try {
@@ -45,6 +54,13 @@ if (Astro.request.method === 'POST') {
 
 const daDangNhap = await phienHopLe(d, token);
 const cho = daDangNhap || loi ? 0 : await thoiGianCho(d, ip);
+
+// Chưa đăng nhập: trả 401 Unauthorized (Google không lập chỉ mục trang 4xx).
+// Dùng scheme "Form" thay vì "Basic" để trình duyệt hiện form đăng nhập của trang, không bật hộp thoại Basic Auth.
+if (!daDangNhap) {
+  Astro.response.status = 401;
+  Astro.response.headers.set('WWW-Authenticate', 'Form realm="Noi bo HP"');
+}
 
 type Dong = {
   id: number; gui_luc: string; ho_ten: string; dien_thoai: string; cong_ty: string; mst: string | null;
