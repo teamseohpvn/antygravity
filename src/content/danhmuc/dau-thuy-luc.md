@@ -1,6 +1,6 @@
 ---
 active: true
-title: "Dầu Thủy Lực 68, 46, 32: Phân Loại & Cách Chọn"
+title: "Dầu Thủy Lực: Phân Loại, Cách Chọn & Kinh Nghiệm Thực Tế"
 nav_label: "Dầu thủy lực"
 order: 1
 summary: "Máy ép nhựa, máy công trình, hệ thống thủy lực"
