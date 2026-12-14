@@ -18,6 +18,7 @@ export const GET: APIRoute = () =>
       'Disallow: /api/',
       'Disallow: /bao-gia-thanh-cong',
       'Disallow: /quan-tri',
+      'Disallow: /xem-yeu-cau-bao-gia',
       '',
       `Sitemap: ${SITE_URL}/sitemap-index.xml`,
       '',
