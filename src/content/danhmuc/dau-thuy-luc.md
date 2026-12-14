@@ -12,12 +12,12 @@ tags: ["dau-thuy-luc", "shell-tellus", "castrol-hyspin", "iso-vg-68", "iso-vg-46
 image: "/images/danh-muc/dau-thuy-luc-kho.webp"
 image_alt: "Phuy 200 lít dầu thủy lực ENEOS Super Hyrando 68 bọc màng co, xếp trong kho HT VINA tại Hải Phòng"
 date: "2026-09-21"
-updated: "2026-12-13"
+updated: "2026-12-14"
 tac_gia: "vu-minh-toan"
 reviewed_by: "nguyen-thiet-lap"
 ---
 
-**Dầu thủy lực** vừa truyền áp lực từ bơm tới van và xi-lanh, vừa bôi trơn, làm mát và bảo vệ các chi tiết chuyển động bên trong máy. Vì hệ thống thường xuyên vận hành ở áp suất và nhiệt độ cao, chọn lệch độ nhớt hoặc sai loại phụ gia rất dễ khiến máy yếu khi nóng dầu, nhanh xước bơm hoặc kẹt van.
+**Dầu thủy lực** hay **dầu nhớt thủy lực** vừa truyền áp lực từ bơm tới van và xi-lanh, vừa bôi trơn, làm mát và bảo vệ các chi tiết chuyển động bên trong máy. Vì hệ thống thường xuyên vận hành ở áp suất và nhiệt độ cao, chọn lệch độ nhớt hoặc sai loại phụ gia rất dễ khiến máy yếu khi nóng dầu, nhanh xước bơm hoặc kẹt van.
 
 Trong bài này, chúng tôi đi thẳng vào những gì người vận hành và kỹ thuật xưởng cần: cách phân loại dầu, cách đọc bảng thông số TDS, chọn đúng mã theo từng loại máy, loại bơm và nhận biết dầu đã tới lúc phải thay. Xét nhanh theo từng nhóm máy: máy ép trong xưởng thường dùng **dầu thủy lực 68**, máy xúc, máy đào dùng **dầu thủy lực 46**, còn máy CNC dùng **dầu 32**.
 
@@ -60,7 +60,7 @@ Người ta có nhiều cách phân loại dầu thủy lực tùy theo độ nh
 | :--- | :--- | :--- | :--- |
 | **ISO VG 32** | 28,8 – 35,2 | Dầu thủy lực 32, nhớt thủy lực số 32 | Máy công cụ CNC, hệ điều khiển chính xác, máy khởi động lạnh |
 | **ISO VG 46** | 41,4 – 50,6 | Dầu thủy lực 46, AW 46 | Máy xúc, máy đào, xe nâng, máy dập, hệ thủy lực tải trung bình |
-| **ISO VG 68** | 61,2 – 74,8 | Dầu thủy lực 68, AW 68, nhớt thủy lực 68 | Máy ép nhựa, máy ép tải nặng, máy chấn tôn, tời và cẩu cảng |
+| **ISO VG 68** | 61,2 – 74,8 | Dầu thủy lực 68, AW 68, nhớt thủy lực 68, dầu nhớt thủy lực 68 | Máy ép nhựa, máy ép tải nặng, máy chấn tôn, tời và cẩu cảng |
 
 Dầu 68 đặc hơn dầu 46 khoảng 1,5 lần ở cùng nhiệt độ. Xem phân tích chi tiết tại bài [dầu thủy lực 32, 46, 68 khác nhau thế nào](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau).
 
@@ -355,6 +355,10 @@ Không có một con số chung, làm theo hướng dẫn sử dụng của máy
 ### Dầu thủy lực có dùng thay dầu động cơ được không?
 
 Không nên, vì dầu động cơ chứa phụ gia tẩy rửa và thiếu phụ gia chống bọt (xem chi tiết tại mục [đổ lẫn hai loại dầu](#do-lan)). Một số máy công trình đời cũ được hãng cho phép dùng dầu động cơ đơn cấp cho hệ thủy lực; khi đó làm đúng theo hướng dẫn sử dụng của máy.
+
+### Dầu nhớt thủy lực và dầu thủy lực có khác nhau không?
+
+Không khác, đây là hai cách gọi của cùng một loại dầu. Miền Nam quen gọi "dầu nhớt thủy lực" hoặc "nhớt thủy lực", miền Bắc thường gọi gọn là dầu thủy lực; trên nhãn phuy và bảng TDS, các hãng đều ghi hydraulic oil kèm độ nhớt ISO VG 32, 46 hoặc 68. Chữ "nhớt" ở đây không có nghĩa là dầu động cơ: nhớt xe tải, nhớt máy dầu có phụ gia tẩy rửa, không đổ thay dầu thủy lực được (xem câu hỏi ngay phía trên).
 
 ### Dầu thủy lực AW 68 và HM 68 có giống nhau không?
 
