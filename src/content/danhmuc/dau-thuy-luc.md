@@ -5,7 +5,7 @@ nav_label: "Dầu thủy lực"
 order: 1
 summary: "Máy ép nhựa, máy công trình, hệ thống thủy lực"
 mo_ta_the: "Dầu thủy lực ISO VG 32, 46, 68 cho máy ép nhựa, máy công trình và hệ thống thủy lực nhà máy. Castrol, ENEOS, Caltex, VHP, có CO/CQ."
-seo_title: "Dầu Thủy Lực 68, 46, 32: Các Hãng Phổ Biến & Cách Chọn"
+seo_title: "Tổng quan về dầu thủy lực 68, 46, 32: Phân loại & cách chọn"
 description: "Danh mục dầu thủy lực 68, 46, 32 phổ biến. So sánh dầu theo thông số TDS, hướng dẫn chọn mã tương đương theo máy, bơm và cách kiểm tra, nhận biết dầu cần thay."
 keywords: ["dầu thủy lực", "dầu nhớt thủy lực", "nhớt thủy lực", "dầu thủy lực 68", "dầu thủy lực 46", "dầu thủy lực 32", "dầu thủy lực AW 68", "nhớt thủy lực 68", "dầu thủy lực vg 68", "dầu thủy lực shell", "dầu thủy lực castrol", "shell tellus s2 mx 68", "shell tellus s2 mx 46", "castrol hyspin aws 68"]
 tags: ["dau-thuy-luc", "shell-tellus", "castrol-hyspin", "iso-vg-68", "iso-vg-46", "iso-vg-32"]
