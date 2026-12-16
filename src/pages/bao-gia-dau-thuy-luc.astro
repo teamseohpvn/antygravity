@@ -383,8 +383,19 @@ const xoCao = xo.length ? maxOf(xo.map((r) => r.cao)) : null;
 const tien = (n: number) => n >= 1_000_000 ? `${(Math.round(n / 100_000) / 10).toString().replace('.', ',')} triệu` : `${Math.round(n / 1000)} nghìn`;
 const khoang = (a: number, b: number) => a >= 1_000_000 && b >= 1_000_000 ? `${tien(a).replace(' triệu', '')} – ${tien(b)}` : `${tien(a)} – ${tien(b)}`;
 // Bản 8: mô tả kiểu bản 2 (giá phuy thấp nhất, số mã, hãng, kho, giữ giá đầu tháng).
+// 16/12/2026 (người dùng chốt): thay cụm "12 mã + hãng" bằng khoảng giá xô và giá quy đổi theo lít.
+// 16/12/2026 (người dùng chốt): đuôi mô tả "Có sẵn kho Hải Phòng, Hưng Yên. Vận chuyển miễn phí." thay "Sẵn kho…, giữ giá đầu tháng".
+// Giá lít: thấp nhất và cao nhất của cả phuy lẫn xô (68 và 46), tự tính từ bảng giá.
+const xoMeta = [...xo, ...xo46];
+const xoMetaThap = xoMeta.length ? minOf(xoMeta.map((r) => r.thap)) : null;
+const xoMetaCao = xoMeta.length ? maxOf(xoMeta.map((r) => r.cao)) : null;
+const litMetaDs = [...coSo, ...phuy46, ...xo46];
+const litMetaThap = litMetaDs.some((r) => r.thap_don_vi) ? minOf(litMetaDs.map((r) => r.thap_don_vi)) : null;
+const litMetaCao = litMetaDs.some((r) => r.cao_don_vi) ? maxOf(litMetaDs.map((r) => r.cao_don_vi)) : null;
+const xoMetaCum = xoMetaThap && xoMetaCao ? `, xô từ ${fmtVnd(xoMetaThap)} – ${fmtVnd(xoMetaCao)} đ/xô` : '';
+const litMetaCum = litMetaThap && litMetaCao ? `, giá theo lít ${fmtVnd(litMetaThap)} – ${fmtVnd(litMetaCao)} đ/lít` : '';
 const description = coGia && phuyThap
-  ? `Báo giá dầu thủy lực 68, 46${thang ? ` tháng ${thang}` : ''}: phuy từ ${fmtVnd(phuyThap)} đ (${vat}), ${soMa} mã ${hangs.slice(0, 3).join(', ')}… sẵn kho TP Hải Phòng (Hải Dương cũ). Giữ giá đầu tháng.`
+  ? `Báo giá dầu thủy lực 68, 46${thang ? ` tháng ${thang}` : ''}: phuy từ ${fmtVnd(phuyThap)} đ (${vat})${xoMetaCum}${litMetaCum}. Có sẵn kho Hải Phòng, Hưng Yên. Vận chuyển miễn phí.`
   : `Báo giá dầu thủy lực 68, 46 phuy 200 L, xô 18 L sẵn kho TP Hải Phòng (Hải Dương cũ). Giữ giá đầu tháng.`;
 
 // FAQ: một mảng dùng chung cho phần hiển thị và schema FAQPage, nên chữ trên trang và trong schema luôn khớp nhau.
