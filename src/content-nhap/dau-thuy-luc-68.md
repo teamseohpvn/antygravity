@@ -45,6 +45,8 @@ Với máy cũ hay rò, bạn nên ghi lại số lít phải thêm mỗi tháng
 
 ### Thông số các mã dầu 68 có sẵn {#thong-so}
 
+<div class="bang-rong">
+
 | Mã dầu | Tiêu chuẩn | Hãng bơm chấp thuận | Phụ gia kẽm | Độ nhớt ở 40 °C / chỉ số độ nhớt | Quy cách | Nguồn số liệu |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68) | DIN 51524-2, ISO 11158 HM | Denison, Eaton | Có | 68 / trên 95 | Phuy 209 L | [TDS Castrol](https://www.castrol.com/content/dam/castrol/country-sites-new/en_us/united-states/home/documents/product/castrol-hyspin-aws-range-pds.pdf) |
@@ -57,9 +59,43 @@ Với máy cũ hay rò, bạn nên ghi lại số lít phải thêm mỗi tháng
 | [X-One AW 68](/dau-thuy-luc/x-one-aw-68) | HM | Không công bố | Có, 148 ppm | 75,1 / 147 | Phuy 200 L, xô 18 L | [TDS X-One](/tai-lieu/tds/x-one-aw-68.pdf) |
 | [EMI AW 68](/dau-thuy-luc/emi-aw-68) | Không ghi | Không công bố | Có, theo nhà cung cấp | 68,1 / 101 | Phuy 200 L, xô 18 L | Nhãn phuy, chưa có TDS |
 
+</div>
+
 Hai mã còn lại chưa có TDS nên không đưa vào bảng: [EMER LAW 68](/dau-thuy-luc/emer-law-68) (phuy 200 L, xô 18 L) và [APEX TL 68](/dau-thuy-luc/apex-tl-68) (phuy 200 L).
 
 Độ nhớt tính bằng mm²/s. Cấp 68 cho phép từ 61,2 đến 74,8 mm²/s, nên X-One 75,1 hơi cao hơn mức trên. AIO là thương hiệu của chính HT VINA, chúng tôi ghi rõ để bạn tự cân nhắc khi so sánh.
+
+## ISO VG, AW, HM, HV trên nhãn dầu 68 nghĩa là gì? {#tieu-chuan}
+
+Con số 68 cho biết dầu đặc hay loãng, còn phần chữ AW, HM, HLP hay HV cho biết dầu có những tính năng gì. Hai phuy cùng ghi 68 mà khác phần chữ thì chưa chắc thay được cho nhau.
+
+| Ký hiệu trên nhãn | Nghĩa là gì | Khi mua cần hiểu |
+| :--- | :--- | :--- |
+| ISO VG 68 | Cấp độ nhớt: 61,2–74,8 mm²/s ở 40 °C | Chỉ nói độ đặc, chưa nói dầu có phụ gia gì |
+| AW 68 | Viết tắt của *anti-wear*, chống mài mòn | Cách gọi trên thị trường, không phải một tiêu chuẩn. Cần xem thêm TDS |
+| HM 68 | Dầu khoáng chống gỉ, chống oxy hóa, thêm chống mài mòn (ISO) | Loại dùng cho phần lớn máy ép, máy dập |
+| HLP 68 | Tên gọi của Đức, tương ứng với HM | Máy châu Âu hay ghi ký hiệu này |
+| HV 68, HVLP 68 | Dầu HM có thêm tính ít loãng khi nóng, ít đặc khi lạnh | Không thay bằng HM khi máy yêu cầu HV |
+
+### Tiêu chuẩn quốc tế và TCVN tương ứng {#tcvn}
+
+Phần lớn tiêu chuẩn ISO và ASTM dùng cho dầu thủy lực đã có bản TCVN. Khi làm hồ sơ mua hàng hoặc hồ sơ thầu, bạn có thể ghi cả hai số hiệu. Cột đầu dẫn tới trang của tổ chức phát hành, cột cuối dẫn tới cổng tra cứu của Viện Tiêu chuẩn Chất lượng Việt Nam (vsqi.gov.vn), chúng tôi tra ngày 19/12/2026.
+
+| Tiêu chuẩn | Quy định điều gì | TCVN tương ứng |
+| :--- | :--- | :--- |
+| [ISO 3448](https://www.iso.org/obp/ui/#iso:std:iso:3448:en) | Chia cấp độ nhớt ISO VG 32, 46, 68… | [TCVN 10507:2014](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+10507%3A2014) |
+| [ISO 6743-4](https://www.iso.org/standard/60483.html) | Đặt tên loại dầu: HH, HL, HM, HV, HG | [TCVN 8939-4:2019](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+8939-4%3A2019) |
+| [ISO 11158](https://www.iso.org/standard/84812.html) | Chỉ tiêu tối thiểu cho HH, HL, HM, HV, HG | [TCVN 12416:2019](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+12416%3A2019) |
+| [DIN 51524-2](https://www.dinmedia.de/de/norm/din-51524-2/272262662) | Chỉ tiêu của Đức cho dầu HLP | Chưa có |
+| [ASTM D6158](https://www.astm.org/Standards/D6158.htm) | Chỉ tiêu của Mỹ cho dầu thủy lực khoáng | Chưa có |
+| [ASTM D445](https://www.astm.org/Standards/D445.htm) | Cách đo độ nhớt ở 40 °C và 100 °C | [TCVN 3171:2011](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+3171%3A2011) |
+| [ASTM D2270](https://www.astm.org/Standards/D2270.htm) | Cách tính chỉ số độ nhớt | [TCVN 6019:2010](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+6019%3A2010) |
+| [ASTM D92](https://www.astm.org/Standards/D92.htm) | Cách đo nhiệt độ chớp cháy cốc hở | [TCVN 7498:2005](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+7498%3A2005) |
+| [ASTM D97](https://www.astm.org/Standards/D97.htm) | Cách đo điểm đông đặc | [TCVN 3753:2011](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+3753%3A2011) |
+
+Hai điểm nên biết khi dùng bảng này. TCVN 12416:2019 chuyển từ bản ISO 11158:2009, trong khi ISO đã ra bản mới năm 2023, nên TDS ghi "ISO 11158:2023" là theo bản mới hơn TCVN. TCVN 7498 có tên dành cho bitum nhưng cùng phương pháp cốc hở với ASTM D92.
+
+Một TDS chỉ ghi "ISO 6743-4 HM" mới cho biết dầu được xếp vào loại nào. TDS ghi ISO 11158 HM hoặc DIN 51524-2 thì dầu mới được công bố đạt một bộ chỉ tiêu cụ thể. Muốn tìm hiểu sâu hơn, bạn đọc bài [phân loại HM, HV, HG](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs).
 
 ## Đổi từ Petrolimex, Shell, Total, Mobil sang mã khác {#doi-ma}
 
@@ -131,8 +167,20 @@ Hai ca chúng tôi trực tiếp xử lý cuối năm 2026 đều liên quan đ�
 
 ## Câu hỏi thường gặp về dầu thủy lực 68 {#hoi-dap}
 
+### Dầu thủy lực 68 là gì?
+Dầu thủy lực 68 là dầu truyền lực cho máy thủy lực có độ nhớt 61,2–74,8 mm²/s ở 40 °C, tức cấp ISO VG 68 theo ISO 3448 (TCVN 10507:2014). Dầu vừa truyền áp từ bơm tới xi lanh, vừa bôi trơn bơm và van. Loại thường gặp là dầu khoáng có phụ gia chống mài mòn, ký hiệu HM, HLP hoặc AW, dùng cho máy ép nhựa, máy ép, máy dập và máy chấn.
+
+### Dầu thủy lực 68 và 46 khác nhau thế nào?
+Dầu 68 đặc hơn dầu 46 khoảng 1,5 lần ở 40 °C, nên giữ được màng dầu ở nhiệt độ cao hơn. Chúng tôi tính với ENEOS Super Hyrando: dầu 46 loãng xuống 16 mm²/s ở khoảng 68 °C, dầu 68 ở khoảng 78 °C. Đổi lại, dầu 68 làm bơm nặng hơn lúc máy nguội. Chọn cấp nào phải theo hướng dẫn sử dụng của máy, không theo cấp nào "tốt hơn".
+
 ### AW 68, HM 68 và HLP 68 khác gì nhau?
-Cả ba đều là dầu chống mài mòn cấp 68. HM là ký hiệu theo ISO, HLP theo DIN của Đức, AW là cách gọi quen trên nhãn. Nhãn chỉ ghi AW thì nên xem thêm TDS có nêu ISO 11158 hay DIN 51524-2 không. Bài [phân loại HM, HV, HG](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs) giải thích kỹ hơn từng ký hiệu.
+Cả ba đều chỉ dầu thủy lực chống mài mòn cấp 68, khác nhau ở hệ ký hiệu. HM là tên theo ISO 6743-4, HLP là tên theo DIN 51524-2 của Đức, còn AW là cách gọi trên thị trường. Vì AW không phải tiêu chuẩn, nhãn chỉ ghi AW 68 thì bạn nên xem TDS có nêu ISO 11158 HM hay DIN 51524-2 không.
+
+### Dầu thủy lực 68 theo tiêu chuẩn Việt Nam nào?
+Có ba TCVN liên quan trực tiếp. TCVN 10507:2014 quy định cấp độ nhớt 68, TCVN 8939-4:2019 đặt tên loại dầu như HM, HV, và TCVN 12416:2019 quy định chỉ tiêu tối thiểu của từng loại. Ba tiêu chuẩn này lần lượt tương ứng ISO 3448, ISO 6743-4 và ISO 11158. DIN 51524 của Đức chưa có bản TCVN. Link tra cứu nằm ở [bảng TCVN tương ứng](#tcvn).
+
+### Dầu thủy lực 68 loại nào tốt?
+Không có một mã tốt nhất cho mọi máy. Máy đòi Denison hoặc Eaton chấp thuận thì Castrol Hyspin AWS 68 là mã phù hợp trong kho. Máy ép chạy nhiều ca, chỉ cần DIN 51524-2 thì ENEOS Super Hyrando 68 có cả phuy lẫn xô. Máy cũ chỉ ghi cấp 68 có thể chọn mã rẻ hơn. Dầu đắt mà sai yêu cầu của máy vẫn là chọn sai.
 
 ### Máy ghi 46, mùa hè đổi sang 68 có được không?
 Chỉ đổi khi bảng dầu của hãng máy có cả cấp 68. Nếu hãng chỉ ghi 46 mà dầu vẫn quá nóng, hãy vệ sinh két làm mát và đo áp bơm trước. Dầu đặc hơn làm bơm hút nặng lúc khởi động và có thể che mất dấu hiệu bơm mòn. Trang dầu 46 có [biểu đồ độ nhớt của hai cấp theo nhiệt độ](/dau-thuy-luc-46#46-hay-68) để bạn tự so.
@@ -140,8 +188,17 @@ Chỉ đổi khi bảng dầu của hãng máy có cả cấp 68. Nếu hãng ch
 ### Hết dầu 68, thêm tạm dầu 46 được không?
 Được một lượng nhỏ, nếu cùng hãng và cùng dòng. Chúng tôi tính với ENEOS Super Hyrando (TDS ghi 69,5 và 46,5 mm²/s): pha 10% dầu 46 thì hỗn hợp còn khoảng 66,6 mm²/s, vẫn thuộc cấp 68. Pha tới khoảng 30% là chạm mức thấp nhất 61,2 mm²/s. Đây là số ước tính theo công thức Refutas, và lần thay sau bạn nên đưa về đúng một cấp.
 
+### Mùa đông dầu 68 đặc lại, máy chạy ì có sao không?
+Dầu đặc lại khi lạnh là bình thường, nhưng bạn nên chạy không tải cho dầu ấm rồi mới ép. Chúng tôi tính với ENEOS Super Hyrando 68: ở 10 °C dầu khoảng 440 mm²/s, đặc gấp hơn 6 lần so với lúc 40 °C. Máy ấm lên mà bơm vẫn kêu thì kiểm tra lưới lọc hút và mức dầu. Đừng tự hạ xuống 46 nếu hãng máy không cho phép.
+
+### Dùng dầu thủy lực 68 cho máy nén khí trục vít được không?
+Không nên, trừ khi hướng dẫn sử dụng của máy nén khí cho phép. Trong máy trục vít, dầu bị phun thành sương và trộn liên tục với khí nén nóng, nên cần loại pha riêng thuộc họ D theo ISO 6743-3. Dầu thủy lực thuộc họ H, được pha cho hệ kín. Cùng số 68 chỉ là cùng độ đặc. Bạn xem loại phù hợp ở trang [dầu máy nén khí](/dau-may-nen-khi).
+
+### Một phuy dầu thủy lực 68 bao nhiêu lít, nặng bao nhiêu kg?
+Phuy dầu 68 có dung tích 200, 208 hoặc 209 lít tùy hãng, riêng phần dầu nặng khoảng 170–185 kg. Ví dụ, phuy Castrol Hyspin AWS 68 chứa 209 lít, tỷ trọng 0,880 nên dầu nặng khoảng 184 kg. Phuy ENEOS Super Mulpus DX 68 chứa 200 lít, tỷ trọng 0,882, khoảng 176 kg. Bạn cộng thêm vỏ phuy khi chọn xe nâng hoặc thiết bị hạ hàng.
+
 ### Bao lâu phải thay dầu thủy lực 68?
-Theo số giờ trong hướng dẫn sử dụng của máy, vì mỗi hãng ghi một khác. Dầu phải thay sớm hơn khi bị đục, có cặn, mùi khét hoặc độ nhớt lệch quá 10% so với dầu mới. Bạn có thể tự thử tại xưởng theo bài [kiểm tra chất lượng dầu](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau).
+Thay theo số giờ trong hướng dẫn sử dụng của máy, vì mỗi hãng ghi một khác. Dầu phải thay sớm hơn khi bị đục, có cặn, mùi khét hoặc độ nhớt lệch quá 10% so với dầu mới. Lần thay nào cũng nên thay cả lõi lọc. Bạn có thể tự thử tại xưởng theo bài [kiểm tra chất lượng dầu](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau).
 
 ### Có bán dầu thủy lực 68 loại 18 lít hoặc 1 lít không?
 Có xô 18 L và 20 L, không có chai 1 L. Xô 18 L hiện có ENEOS Super Hyrando 68, X-One AW 68, EMI AW 68 và EMER LAW 68, còn Castrol Hyspin HLP-Z 68 đóng xô 20 L. Chỉ cần thêm vài lít thì bạn vẫn nên lấy đúng mã đang dùng, phần còn lại đậy kín để dành cho lần sau.

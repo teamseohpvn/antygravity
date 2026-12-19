@@ -61,12 +61,16 @@ Nếu máy đòi dầu đạt DIN 51524-2, bạn chỉ cần so hai mã: Castrol
 
 ### Thông số các mã dầu 46 {#thong-so}
 
+<div class="bang-rong">
+
 | Mã dầu | Tiêu chuẩn | Độ nhớt ở 40 °C / chỉ số độ nhớt | Chớp cháy | Đông đặc | Quy cách | Nguồn số liệu |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Castrol Hyspin AWS 46](/dau-thuy-luc/castrol-hyspin-aws-68) | DIN 51524-2, ISO 11158 HM | 46 / – | 215 °C | −24 °C | Phuy 209 L | [TDS Castrol](https://www.castrol.com/content/dam/castrol/country-sites-new/en_us/united-states/home/documents/product/castrol-hyspin-aws-range-pds.pdf) |
 | [ENEOS Super Hyrando 46](/dau-thuy-luc/eneos-super-hyrando-68) | DIN 51524-2 | 46,5 / 103 | 242 °C | −27,5 °C | Phuy 200 L, xô 18 L | [ENEOS Việt Nam](https://www.eneos.com.vn/en/product/super-hyrando/) |
 | [ENEOS Super Mulpus DX 46](/dau-thuy-luc/eneos-super-mulpus-dx) | Dầu đa dụng | 46,5 / 104 | 238 °C | −32,5 °C | Phuy 200 L | [TDS ENEOS](https://www.eneos.co.jp/english/products/lubricants/pdf/ind-2506-2405e.pdf) |
 | [AIO HM 46](/dau-thuy-luc/aio-hm-68) | HM | 45,8 / 105 | 232 °C | −19 °C | Phuy 200 L | [TDS AIO](https://aioil.vn/tai-lieu/tds-aio-hm-46-hm-68.pdf) |
+
+</div>
 
 Ba mã chưa có TDS cho cấp 46 nên không đưa vào bảng: [X-One AW 46](/dau-thuy-luc/x-one-aw-68) và [EMI AW 46](/dau-thuy-luc/emi-aw-68) (phuy 200 L, xô 18 L), [VHP Spinax AW 46](/dau-thuy-luc/vhp-spinax-aw) (phuy 200 L, hỏi tồn kho trước khi đặt).
 
@@ -81,6 +85,24 @@ Kho chúng tôi không bán bốn hãng này. Bảng dưới giúp bạn tìm m�
 | Shell Tellus S2 MX 46, Total Azolla ZS 46, Mobil DTE 25 | HM | Castrol Hyspin AWS 46, ENEOS Super Hyrando 46 | Máy có đòi phê duyệt Bosch Rexroth không |
 | Petrolimex PLC AW Hydroil 46 | HM | ENEOS Super Hyrando 46 | Xin đại lý TDS để so, chúng tôi chưa tìm thấy bản công khai |
 | Shell Tellus S2 **VX** 46 | HV | Chưa có mã tương đương tại kho | Không thay bằng dầu HM khi máy yêu cầu HV |
+
+## Tiêu chuẩn của dầu 46: HM, HV, JCMAS HK và TCVN tương ứng {#tieu-chuan}
+
+Với dầu 46, điểm dễ nhầm nhất là ba loại HM, HV và HK. Cả ba đều có thể ghi số 46 trên nhãn, nhưng được xây dựng cho ba nhu cầu khác nhau:
+
+- **HM 46** (Đức gọi là HLP 46, thị trường hay gọi là AW 46) là dầu chống mài mòn thông dụng, dùng cho máy trong xưởng và nhiều máy công trình.
+- **HV 46** (HVLP 46) là dầu HM được cải thiện để ít đổi độ đặc theo nhiệt độ. DIN 51524-3 đòi chỉ số độ nhớt từ 140 trở lên, trong khi các mã HM 46 có ghi chỉ số này ở bảng trên chỉ đạt 103–105.
+- **HK 46** theo JCMAS là dầu dành riêng cho máy xây dựng Nhật. Một mã HM 46 thông thường chưa chắc đạt bộ phép thử này, kể cả khi cùng độ nhớt.
+
+| Tiêu chuẩn | Áp dụng cho dầu 46 thế nào | TCVN tương ứng |
+| :--- | :--- | :--- |
+| [ISO 3448](https://www.iso.org/obp/ui/#iso:std:iso:3448:en) | Cấp VG 46 là 41,4–50,6 mm²/s ở 40 °C | [TCVN 10507:2014](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+10507%3A2014) |
+| [ISO 6743-4](https://www.iso.org/standard/60483.html) | Đặt tên loại dầu HM, HV | [TCVN 8939-4:2019](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+8939-4%3A2019) |
+| [ISO 11158](https://www.iso.org/standard/84812.html) | Chỉ tiêu tối thiểu cho HM, HV | [TCVN 12416:2019](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+12416%3A2019) |
+| [DIN 51524-2](https://www.dinmedia.de/de/norm/din-51524-2/272262662), [DIN 51524-3](https://www.dinmedia.de/en/standard/din-51524-3/272262707) | Chỉ tiêu của Đức cho HLP 46, HVLP 46 | Chưa có |
+| [JCMAS P 041](https://jcmanet.or.jp/jcmas/pdf/p041e_260907.pdf) | Dầu HK cho máy xây dựng Nhật, hai cấp 32 và 46 | Chúng tôi chưa tìm thấy |
+
+Cột đầu dẫn tới trang của tổ chức phát hành, cột cuối dẫn tới cổng tra cứu của Viện Tiêu chuẩn Chất lượng Việt Nam (vsqi.gov.vn), tra ngày 19/12/2026. Các phương pháp thử như độ nhớt, chớp cháy, đông đặc và số TCVN của chúng có ở [bảng tiêu chuẩn trang dầu 68](/dau-thuy-luc-68#tcvn).
 
 ## Máy xúc yếu, tay cần chậm khi nóng: chưa chắc do dầu {#su-co}
 
@@ -116,17 +138,38 @@ Khi hỏi giá, bạn gửi tên máy, đời máy, ảnh dòng ghi loại dầu
 
 ## Câu hỏi thường gặp về dầu thủy lực 46 {#hoi-dap}
 
+### Dầu thủy lực 46 là gì?
+Dầu thủy lực 46 là dầu dùng cho hệ thủy lực có độ nhớt 41,4–50,6 mm²/s ở 40 °C, tức cấp ISO VG 46 theo ISO 3448 (TCVN 10507:2014). Dầu này loãng hơn dầu 68 và đặc hơn dầu 32. Trên máy có thể ghi HM 46, HLP 46, AW 46 hoặc mã riêng của hãng. Dầu 46 hay gặp trên máy xúc, máy CNC, máy ép nhỏ và một phần xe nâng.
+
+### Máy xúc nên dùng dầu thủy lực 46 hay 68?
+Dùng đúng cấp hãng máy ghi, và nhiều máy xúc ghi 46. Một số hãng cho chọn theo thời tiết: bảng dầu của Hyundai R140LC-9 có cả VG 46 và VG 68. Với máy như vậy, làm nặng giữa mùa hè thì chọn 68 được. Máy chỉ ghi 46 mà nóng lên thì yếu, hãy kiểm tra két làm mát và áp bơm trước khi nghĩ tới dầu đặc hơn.
+
+### HM 46 và HV 46 khác nhau thế nào, có thay cho nhau được không?
+HV 46 là dầu HM 46 được cải thiện để ít đổi độ đặc khi nhiệt độ thay đổi. Theo DIN 51524-3, dầu loại này phải có chỉ số độ nhớt từ 140. Máy yêu cầu HV, thường là máy làm ngoài trời, thì không thay bằng HM. Chiều ngược lại, máy chỉ cần HM có thể dùng HV nếu đúng cấp 46 và đủ phê duyệt, nhưng thường không cần trả thêm tiền.
+
+### ISO VG 46 tương đương nhớt SAE bao nhiêu?
+Không có quy đổi chính thức, vì ISO VG đo ở 40 °C còn thang SAE của dầu động cơ dựa trên độ nhớt lúc khởi động lạnh và ở 100 °C. Trên thực tế, Hyundai ghi dầu thủy lực của máy R140LC-9 là "ISO VG 46 (SAE 10W)". Dù vậy, đừng lấy dầu động cơ 10W đổ thay dầu 46, vì hai loại dùng phụ gia khác nhau.
+
+### Dầu thủy lực 46 chịu được nhiệt độ bao nhiêu?
+Nên giữ dầu trong thùng dưới khoảng 68 °C. Quá mức đó, dầu 46 loãng dưới 16 mm²/s, thấp hơn vùng làm việc tốt nhất của bơm Bosch Rexroth A10VSO (chúng tôi tính từ TDS ENEOS Super Hyrando 46). Con số chớp cháy 242 °C trên TDS là mức dầu bốc cháy khi gặp lửa, không phải nhiệt độ cho phép dầu làm việc.
+
 ### Hết dầu 46, thêm tạm dầu 68 được không?
 Được một lượng nhỏ, nếu cùng hãng và cùng dòng. Chúng tôi tính với ENEOS Super Hyrando (TDS ghi 46,5 và 69,5 mm²/s): thêm 10% dầu 68 thì hỗn hợp khoảng 48,3 mm²/s, vẫn thuộc cấp 46. Tới khoảng 20% là gần chạm mức cao nhất 50,6 mm²/s. Với thùng 100 L, như vậy chỉ nên thêm dưới 20 L. Đây là số ước tính theo công thức Refutas.
 
 ### Máy cũ ghi 46, đổi sang 68 cho đỡ rò được không?
-Dầu đặc hơn có thể rò chậm lại một thời gian, nhưng phớt và bơm đã mòn vẫn mòn tiếp, còn buổi sáng bơm phải hút nặng hơn. Bạn nên thay phớt trước. Chỉ dùng 68 khi bảng dầu của hãng máy có cấp này.
+Dầu đặc hơn có thể rò chậm lại một thời gian, nhưng không chữa được chỗ rò. Phớt và bơm đã mòn vẫn mòn tiếp, còn buổi sáng bơm phải hút nặng hơn. Bạn nên thay phớt trước, đồng thời ghi lại số lít phải thêm mỗi tháng để biết chỗ rò có nặng lên không. Chỉ dùng 68 khi bảng dầu của hãng máy có cấp này.
 
 ### Hai hãng dầu 46 có trộn với nhau được không?
 Không nên trộn để dùng lâu dài, vì mỗi hãng có một gói phụ gia riêng dù cùng độ nhớt. Dầu cũ còn sạch và cùng loại HM thì xả khi còn ấm, thay lọc rồi nạp dầu mới. Dầu cũ bẩn, lẫn nước hoặc khác loại phụ gia thì phải súc thêm, như trong [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc).
 
 ### Dầu 46 có thay được dầu 32 không?
-Không nên tự đổi. Dầu 46 đặc hơn dầu 32 khoảng 1,4 lần ở 40 °C, dễ làm máy CNC và xe nâng chậm lại khi trời lạnh. Chỉ đổi khi bảng dầu của hãng máy có ghi cấp 46.
+Không nên tự đổi. Dầu 46 đặc hơn dầu 32 khoảng 1,4 lần ở 40 °C, dễ làm máy CNC và xe nâng chậm lại khi trời lạnh. Xe hoặc máy còn bảo hành thì đổi cấp dầu có thể làm mất quyền bảo hành. Chỉ đổi khi bảng dầu của hãng máy có ghi cấp 46.
+
+### Mùa đông miền Bắc có cần đổi dầu 46 xuống 32 không?
+Thường là không, nếu hãng máy chỉ ghi 46. ENEOS Super Hyrando 46 có điểm đông đặc −27,5 °C, thấp hơn nhiều so với mùa đông miền Bắc. Dầu vẫn đặc lên khi lạnh: chúng tôi tính ở 10 °C khoảng 260 mm²/s, so với 46,5 ở 40 °C. Vì vậy buổi sáng nên chạy không tải cho dầu ấm rồi mới làm nặng.
+
+### Dầu 46 bị đục hoặc chuyển nâu còn dùng được không?
+Dầu đục như sữa là đã lẫn nước, phải tìm đường nước vào rồi thay dầu. Dầu nâu sẫm kèm mùi khét là đã oxy hóa vì nóng, nên thay cả dầu lẫn lọc. Nếu chỉ hơi sẫm màu mà vẫn trong, hãy so với mẫu dầu mới cùng mã trước khi quyết định. Dầu để yên một lúc mà trong lại thì có thể chỉ là lẫn bọt khí.
 
 ### Bao lâu phải thay dầu thủy lực 46 cho máy xúc?
-Theo số giờ của hãng máy và loại dầu đang dùng. Ví dụ, Hitachi ghi dầu chính hãng Super EX 46HN dùng được tới 5.000 giờ. Dầu HM thông dụng thì chúng tôi thường khuyên khách thay ở 1.500–2.000 giờ nếu không đo dầu định kỳ, và thay sớm hơn khi dầu đục hoặc có mùi khét. Nguồn số liệu nằm trong bài [dầu thủy lực cho máy xúc](/ho-tro-ky-thuat/dau-thuy-luc-may-xuc#hoi-dap).
+Thay theo số giờ của hãng máy và loại dầu đang dùng. Ví dụ, Hitachi ghi dầu chính hãng Super EX 46HN dùng được tới 5.000 giờ. Dầu HM thông dụng thì chúng tôi thường khuyên khách thay ở 1.500–2.000 giờ nếu không đo dầu định kỳ, và thay sớm hơn khi dầu đục hoặc có mùi khét. Nguồn số liệu nằm trong bài [dầu thủy lực cho máy xúc](/ho-tro-ky-thuat/dau-thuy-luc-may-xuc#hoi-dap).

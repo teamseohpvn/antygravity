@@ -29,6 +29,11 @@ const crumbs = [
   { name: 'Dầu thủy lực', href: '/dau-thuy-luc' },
   { name: `Dầu thủy lực ${cap}`, href: pagePath },
 ];
+// FAQPage lấy thẳng từ mục #hoi-dap đã hiển thị (mỗi ### là một câu hỏi), để schema luôn khớp chữ trên trang.
+const than = await Astro.slots.render('default');
+const chu = (h: string) => h.replace(/<[^>]+>/g, '').replace(/&quot;|&#34;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const faq = [...(than.split(/<h2[^>]*id="hoi-dap"/)[1] ?? '').matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h[23]|$)/g)]
+  .map((m) => ({ q: chu(m[1]), a: chu(m[2]) }));
 const schemaData = [
   {
     '@context': 'https://schema.org', '@type': ['CollectionPage', 'WebPage'], '@id': absUrl(pagePath) + '#webpage',
@@ -38,6 +43,10 @@ const schemaData = [
     dateModified: NGAY, author: personRef(tacGia),
   },
   personSchema(tacGia),
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage', '@id': absUrl(pagePath) + '#hoi-dap', inLanguage: 'vi-VN',
+    mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
   breadcrumbSchema(crumbs),
   {
     '@context': 'https://schema.org', '@type': 'ItemList', name: `Các mã dầu thủy lực ${cap}`, numberOfItems: maDau.length,
@@ -62,7 +71,7 @@ const schemaData = [
       <ul>{muc.map(([id, chu]) => <li><a href={`#${id}`}>{chu}</a></li>)}</ul>
     </nav>
     <div class="than seo-content markdown-body">
-      <slot />
+      <Fragment set:html={than} />
       <QuoteCta bangGia={{ href: '/bao-gia-dau-thuy-luc', label: 'Xem bảng giá dầu thủy lực' }} heading={`Chưa chắc máy hợp dầu ${cap}? Gửi ảnh nhãn máy để được tư vấn`} />
       <p id="chu-thich-hdsd"><small>* Hướng dẫn sử dụng của máy là tài liệu hãng máy giao kèm, thường ở dạng sách giấy hoặc file PDF. Nếu bị mất, bạn có thể tìm trên trang chủ của hãng hoặc xin lại đại lý.</small></p>
     </div>
@@ -110,7 +119,7 @@ const schemaData = [
     .dau { grid-template-columns: 1fr; }
     .dau dl div { grid-template-columns: 120px minmax(0, 1fr); }
   }
-  /* Điện thoại: mỗi dòng bảng thành một thẻ "Tên cột: giá trị", cùng cách với bài viết (BaiViet.astro). */
+  /* Điện thoại: bảng 4 cột chữ thành thẻ; bảng tới 3 cột giữ dạng bảng; bảng thông số (.bang-rong) cuộn ngang, cột tên mã đứng yên. */
   @media (max-width: 640px) {
     .than { font-size: 1rem; }
     .than :global(h2) { font-size: 1.3rem; }
@@ -120,5 +129,22 @@ const schemaData = [
     .than :global(.match td) { border: 0; padding: 3px 0; }
     .than :global(.match td:first-child) { font-weight: 700; }
     .than :global(.match td:not(:first-child))::before { content: attr(data-label) ": "; color: var(--color-text-light); }
+    .than :global(.match tr) { padding: 7px 11px; margin-bottom: 8px; }
+    .than :global(.match td) { padding: 1px 0; line-height: 1.45; font-size: 0.93rem; }
+
+    .than :global(:is(.bang-rong, .bang-gia) table.match), .than :global(table.match:not(:has(th:nth-child(4)))) { display: table; font-size: 0.86rem; line-height: 1.45; }
+    .than :global(:is(.bang-rong, .bang-gia) .match thead), .than :global(table.match:not(:has(th:nth-child(4))) thead) { display: table-header-group; }
+    .than :global(:is(.bang-rong, .bang-gia) .match tbody), .than :global(table.match:not(:has(th:nth-child(4))) tbody) { display: table-row-group; }
+    .than :global(:is(.bang-rong, .bang-gia) .match tr), .than :global(table.match:not(:has(th:nth-child(4))) tr) { display: table-row; }
+    .than :global(:is(.bang-rong, .bang-gia) .match :is(th, td)), .than :global(table.match:not(:has(th:nth-child(4))) :is(th, td)) { display: table-cell; border: 1px solid var(--border-color); padding: 7px 6px; font-size: inherit; overflow-wrap: normal; word-break: normal; }
+    .than :global(:is(.bang-rong, .bang-gia) .match td:not(:first-child))::before, .than :global(table.match:not(:has(th:nth-child(4))) td:not(:first-child))::before { content: none; }
+    .than :global(.bang-gia .match :is(th, td):nth-child(4)) { display: none; }
+
+    .than :global(.bang-rong)::before { content: "Vuốt ngang để xem đủ các cột →"; display: block; font-size: 0.85rem; color: var(--color-text-light); }
+    .than :global(.bang-rong table.match) { width: max-content; border-collapse: separate; border-spacing: 0; }
+    .than :global(.bang-rong .match :is(th, td)) { max-width: 128px; overflow-wrap: normal; border-width: 0 1px 1px 0; }
+    .than :global(.bang-rong .match tr:first-child th) { border-top-width: 1px; }
+    .than :global(.bang-rong .match :is(th, td):first-child) { position: sticky; left: 0; z-index: 1; width: 112px; max-width: 112px; border-left-width: 1px; background: white; }
+    .than :global(.bang-rong .match th:first-child) { background: #f1f5f9; }
   }
 </style>

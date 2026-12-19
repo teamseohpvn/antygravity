@@ -5,7 +5,7 @@ const { cap } = Astro.props as { cap: '68' | '46' };
 const g = giaTheoCap(cap);
 ---
 <p><strong>Dầu thủy lực {cap} hiện khoảng {g.phuy.moiLit}/lít khi mua phuy và {g.xo.moiLit}/lít khi mua xô</strong> ({g.vat}, theo bảng giá rà soát ngày {g.ngay}).</p>
-<div class="table-wrap">
+<div class="table-wrap bang-gia">
   <table class="match">
     <thead><tr><th>Quy cách</th><th>Khoảng giá ({g.vat})</th><th>Tính ra mỗi lít</th><th>Số mã</th></tr></thead>
     <tbody>
