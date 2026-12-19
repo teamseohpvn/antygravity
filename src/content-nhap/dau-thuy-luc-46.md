@@ -106,6 +106,23 @@ Nếu máy đòi dầu đạt DIN 51524-2, bạn chỉ cần so hai mã: Castrol
 | Máy ép nhỏ, máy dập không đòi phê duyệt | [AIO HM 46](/dau-thuy-luc/aio-hm-68) | Có phiếu kiểm nghiệm theo từng lô | Thương hiệu của chính HT VINA, bạn nên so TDS với mã khác |
 | Máy nhỏ, chỉ cần một hai xô | [ENEOS Super Hyrando 46](/dau-thuy-luc/eneos-super-hyrando-68), [X-One AW 46](/dau-thuy-luc/x-one-aw-68) | Có xô 18 L | X-One chưa có TDS cho cấp 46 |
 
+Ảnh thật một số hãng có dầu 46 trong bảng trên. Phuy các cấp của cùng một hãng thường giống nhau bên ngoài, nên khi nhận hàng bạn hãy đọc số 46 trên nhãn:
+
+<div class="luoi-anh">
+<figure>
+<a href="/images/blog/kho-ht-vina-15-11-phuy-eneos-1.webp" target="_blank" rel="noopener"><img src="/images/blog/kho-ht-vina-15-11-phuy-eneos-1-600.webp" alt="Phuy dầu ENEOS 200 lít màu đỏ trắng xếp trong kho HT VINA ngày 15/11/2026" width="600" height="450" loading="lazy" decoding="async" /></a>
+<figcaption><strong>15/11/2026:</strong> phuy ENEOS 200 L trong kho.</figcaption>
+</figure>
+<figure>
+<a href="/images/san-pham/emi-aw-68-phuy-200l-kho-t12-2026.webp" target="_blank" rel="noopener"><img src="/images/san-pham/emi-aw-68-phuy-200l-kho-t12-2026-600.webp" alt="Phuy 200 lít dầu Emi Oil màu cam trắng bọc màng co trong kho HT VINA, tháng 12/2026" width="600" height="450" loading="lazy" decoding="async" /></a>
+<figcaption><strong>Tháng 12/2026:</strong> phuy EMI 200 L trong kho.</figcaption>
+</figure>
+<figure>
+<a href="/images/san-pham/aio-hm-68-phuy-200l-giao-01-12-2026.webp" target="_blank" rel="noopener"><img src="/images/san-pham/aio-hm-68-phuy-200l-giao-01-12-2026-600.webp" alt="Hai phuy 200 lít dầu thủy lực AIO giao tới xưởng khách hàng ngày 01/12/2026, cạnh phuy Emi Oil" width="571" height="430" loading="lazy" decoding="async" /></a>
+<figcaption><strong>01/12/2026:</strong> phuy AIO 200 L giao tới xưởng khách hàng.</figcaption>
+</figure>
+</div>
+
 ### Thông số các mã dầu 46 {#thong-so}
 
 <div class="bang-rong">
@@ -180,6 +197,17 @@ Máy xúc mini có thể chỉ cần một xô cho mỗi lần thay, còn máy l
 | Yanmar ViO80-1B | 60 L | 4 xô |
 
 Phần dầu nằm trong ống và xi lanh không xả ra được, nên khi đổi hãng bạn phải tính thêm ít nhất một lượt súc. Cần gần 180 L trở lên thì phuy thường rẻ hơn tính theo lít. Công trường không có xe nâng hạ phuy thì xô dễ xoay xở hơn và ít phải mở nắp phuy giữa chỗ bụi.
+
+<div class="luoi-anh">
+<figure>
+<a href="/images/san-pham/emi-aw-68-xo-18l-kho-t12-2026.webp" target="_blank" rel="noopener"><img src="/images/san-pham/emi-aw-68-xo-18l-kho-t12-2026-600.webp" alt="Xô 18 lít dầu thủy lực Emi Oil Hydra AW xếp chồng trong kho HT VINA, tháng 12/2026" width="600" height="450" loading="lazy" decoding="async" /></a>
+<figcaption><strong>Tháng 12/2026:</strong> xô 18 L dầu EMI Hydra AW trong kho, hợp với máy cần ít dầu.</figcaption>
+</figure>
+<figure>
+<a href="/images/blog/kho-ht-vina-15-11-toan-canh.webp" target="_blank" rel="noopener"><img src="/images/blog/kho-ht-vina-15-11-toan-canh-600.webp" alt="Một góc kho HT VINA ngày 15/11/2026: phuy ENEOS bên trái, các xô dầu xếp chồng bên phải" width="600" height="450" loading="lazy" decoding="async" /></a>
+<figcaption><strong>15/11/2026:</strong> một góc kho, phuy 200 L bên trái, xô 18 L bên phải.</figcaption>
+</figure>
+</div>
 
 Khi hỏi giá, bạn gửi tên máy, đời máy, ảnh dòng ghi loại dầu, số lít cần và nơi giao. Khi nhận hàng, hãy đối chiếu tên dầu, số 46, nắp niêm và số lô trước khi mở, theo [các bước kiểm tra phuy dầu](/dau-thuy-luc-68#kiem-phuy). Mọi đơn đều có hóa đơn VAT và được giao miễn phí trong 80 km từ kho.
 

@@ -86,6 +86,27 @@ Kho có sẵn 11 dòng dầu 68, nhưng phần lớn xưởng chỉ cần cân n
 
 Với máy cũ hay rò, bạn nên ghi lại số lít phải thêm mỗi tháng rồi so với tiền thay phớt. Dầu rẻ giúp giảm chi phí trước mắt, nhưng chỗ rò thường không tự nhỏ lại.
 
+Một số dầu 68 trong bảng trên, ảnh chụp thật (bấm vào ảnh để xem lớn):
+
+<div class="luoi-anh">
+<figure>
+<a href="/images/san-pham/castrol-hyspin-aws-68-phuy-209l.webp" target="_blank" rel="noopener"><img src="/images/san-pham/castrol-hyspin-aws-68-phuy-209l-600.webp" alt="Phuy 209 lít dầu thủy lực Castrol Hyspin AWS 68 màu xanh lá tại kho HT VINA" width="600" height="600" loading="lazy" decoding="async" /></a>
+<figcaption><strong>Castrol Hyspin AWS 68</strong>, phuy 209 L. Ảnh đăng tháng 10/2026.</figcaption>
+</figure>
+<figure>
+<a href="/images/san-pham/eneos-super-hyrando-68-phuy-200l.webp" target="_blank" rel="noopener"><img src="/images/san-pham/eneos-super-hyrando-68-phuy-200l-600.webp" alt="Các phuy 200 lít dầu thủy lực ENEOS Super Hyrando 68 bọc màng co trong kho HT VINA" width="600" height="450" loading="lazy" decoding="async" /></a>
+<figcaption><strong>ENEOS Super Hyrando 68</strong>, phuy 200 L. Ảnh đăng tháng 10/2026.</figcaption>
+</figure>
+<figure>
+<a href="/images/san-pham/x-one-aw-68-xo-18l-kho.webp" target="_blank" rel="noopener"><img src="/images/san-pham/x-one-aw-68-xo-18l-kho-600.webp" alt="Xô 18 lít dầu thủy lực X-One AW 68 cạnh thẻ thông tin Dầu Công Nghiệp Hải Dương – Hải Phòng" width="600" height="450" loading="lazy" decoding="async" /></a>
+<figcaption><strong>X-One AW 68</strong>, xô 18 L. Ảnh đăng tháng 10/2026.</figcaption>
+</figure>
+<figure>
+<a href="/images/san-pham/emi-aw-68-xo-18l-can-t12-2026.webp" target="_blank" rel="noopener"><img src="/images/san-pham/emi-aw-68-xo-18l-can-t12-2026-600.webp" alt="Cận cảnh xô 18 lít dầu thủy lực chống mài mòn Emi Oil Hydra AW trong kho HT VINA, tháng 12/2026" width="450" height="600" loading="lazy" decoding="async" /></a>
+<figcaption><strong>EMI Hydra AW</strong>, xô 18 L. Ảnh chụp tháng 12/2026.</figcaption>
+</figure>
+</div>
+
 Đã chọn được một hai loại, bạn xem giá phuy và xô của từng loại trong [báo giá dầu thủy lực](/bao-gia-dau-thuy-luc).
 
 ### Thông số các mã dầu 68 có sẵn {#thong-so}
@@ -176,6 +197,19 @@ Hãy đối chiếu nhãn, nắp niêm và số lô khi phuy còn nguyên. Theo 
 <img src="/images/san-pham/eneos-super-hyrando-68-nhan.webp" alt="Mặt trên phuy ENEOS Super Hyrando 68: hai nắp niêm in chữ ENEOS còn nguyên, nhãn ghi lô sản xuất, ngày sản xuất và thể tích 200 lít" width="1200" height="900" loading="lazy" decoding="async" />
 <figcaption>Phuy ENEOS Super Hyrando 68 trong kho: hai nắp niêm còn nguyên, số lô và ngày sản xuất nằm ở cột bên phải của nhãn.</figcaption>
 </figure>
+
+Hai lần giao dầu thủy lực gần đây của chúng tôi:
+
+<div class="luoi-anh">
+<figure>
+<a href="/images/blog/giao-dau-nhom-dong-a-4.webp" target="_blank" rel="noopener"><img src="/images/blog/giao-dau-nhom-dong-a-4-600.webp" alt="Các phuy dầu thủy lực X-One màu đỏ cam xếp trong nhà máy nhôm, phía trước có thẻ thông tin HT VINA" width="600" height="800" loading="lazy" decoding="async" /></a>
+<figcaption><strong>31/10/2026:</strong> giao 25 phuy dầu thủy lực X-One cho nhà máy Nhôm Đông Á.</figcaption>
+</figure>
+<figure>
+<a href="/images/blog/giao-hang-01-12-2026-phuy-castrol-emi-aio.webp" target="_blank" rel="noopener"><img src="/images/blog/giao-hang-01-12-2026-phuy-castrol-emi-aio-600.webp" alt="Phuy dầu Castrol, Emi Oil và hai phuy dầu thủy lực AIO giao tới xưởng khách hàng ngày 01/12/2026" width="600" height="450" loading="lazy" decoding="async" /></a>
+<figcaption><strong>01/12/2026:</strong> giao phuy Castrol, EMI và AIO tới xưởng khách hàng.</figcaption>
+</figure>
+</div>
 
 Nếu bạn được giao đi mua mà không rành kỹ thuật, hãy gửi nguyên đoạn này cho người phụ trách máy rồi chuyển câu trả lời cho nơi bán:
 
