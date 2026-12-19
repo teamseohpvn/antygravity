@@ -25,7 +25,6 @@ export function giaTheoCap(cap: '68' | '46') {
       soMa: new Set(n.map((r) => r.ten)).size,
       dungTich: l.length > 1 ? `${l[0]}–${l.at(-1)} L` : `${l[0]} L`,
       gia: `${fmtKhoang(min('thap'), max('cao'))} đ`,
-      moiLit: `${fmtKhoang(min('thap_don_vi'), max('cao_don_vi'))} đ`,
       reNhat: n.reduce((a, b) => (b.thap_don_vi! < a.thap_don_vi! ? b : a)).ten,
     };
   };
