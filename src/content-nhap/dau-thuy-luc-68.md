@@ -1,4 +1,6 @@
-## Giá dầu thủy lực 68 khoảng bao nhiêu? {#gia}
+## Dầu thủy lực 68 mua ở đâu, giá bao nhiêu? {#gia}
+
+**Bạn nên mua dầu thủy lực 68 ở nơi ghi rõ tên dầu trong hợp đồng, xuất hóa đơn VAT và cho kiểm tra niêm phong trước khi nhận.** Dầu Công Nghiệp HP – HT VINA bán phuy và xô tại ba kho: 108 Đường Thanh Bình (Hải Dương cũ), 145 Quán Trữ, Kiến An (Hải Phòng) và Như Quỳnh (Hưng Yên).
 
 <!-- chen -->
 
@@ -6,7 +8,15 @@ Hai phuy cùng ghi "68" có thể chênh nhau gần gấp đôi, vì con số 68
 
 **Khi nào đáng trả thêm tiền?** Máy cũ, hướng dẫn sử dụng chỉ ghi cấp 68 thì chưa cần mua dầu có phê duyệt của hãng bơm. Ngược lại, với máy ép áp cao chạy ba ca hoặc máy còn bảo hành, chúng tôi khuyên chọn mã có tiêu chuẩn rõ trên TDS, vì tiền tiết kiệm trên mỗi phuy khó bù được một lần hỏng bơm hay van.
 
-Khi so hai báo giá, bạn nên làm ba việc:
+### Giá rẻ bất thường: coi chừng dầu giả {#dau-gia}
+
+Theo thực tế chúng tôi thấy trong nghề, dầu giả ở Việt Nam phần lớn được làm lại từ **dầu tái chế**, vì dầu gốc mới đắt, hiếm ai mua về để làm giả. Dầu đã qua sử dụng thì đã bị oxy hóa, biến chất và mất dần đặc tính ban đầu. Chất lượng mỗi lô một khác, nên bơm và cả hệ thống thủy lực đều gặp rủi ro: nhanh mòn, đóng cặn, kẹt van.
+
+Hàng chính hãng được chúng tôi ghi thành điều khoản trong hợp đồng: [xem cam kết của Dầu Công Nghiệp HP](#cam-ket). Khi nhận hàng, bạn làm theo [các bước kiểm tra phuy dầu](#kiem-phuy).
+
+### So hai báo giá thế nào cho đúng?
+
+Bạn nên làm ba việc:
 
 - **Quy về giá mỗi lít.** Có hãng đóng phuy 200 L, có hãng đóng 208 hoặc 209 L, nên giá cả phuy chưa nói được bên nào rẻ hơn.
 - **Hỏi giá đã gồm VAT và phí giao chưa.** Giá ở bảng trên chưa có VAT. Chúng tôi xuất hóa đơn cho mọi đơn và giao miễn phí trong 80 km từ kho.
