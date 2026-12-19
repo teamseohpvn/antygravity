@@ -2,11 +2,17 @@
 
 <!-- chen -->
 
-Hai phuy cùng ghi "68" có thể chênh nhau gần gấp đôi, vì con số 68 chỉ nói độ đặc của dầu. Phần chênh còn lại nằm ở thương hiệu, loại phụ gia, phê duyệt của hãng bơm và việc có bảng thông số kỹ thuật (TDS) hay không. Khi so hai báo giá, bạn nên làm ba việc:
+Hai phuy cùng ghi "68" có thể chênh nhau gần gấp đôi, vì con số 68 chỉ nói độ đặc của dầu. Phần chênh còn lại nằm ở thương hiệu, loại phụ gia, phê duyệt của hãng bơm và việc có bảng thông số kỹ thuật (TDS) hay không.
+
+**Khi nào đáng trả thêm tiền?** Máy cũ, hướng dẫn sử dụng chỉ ghi cấp 68 thì chưa cần mua dầu có phê duyệt của hãng bơm. Ngược lại, với máy ép áp cao chạy ba ca hoặc máy còn bảo hành, chúng tôi khuyên chọn mã có tiêu chuẩn rõ trên TDS, vì tiền tiết kiệm trên mỗi phuy khó bù được một lần hỏng bơm hay van.
+
+Khi so hai báo giá, bạn nên làm ba việc:
 
 - **Quy về giá mỗi lít.** Có hãng đóng phuy 200 L, có hãng đóng 208 hoặc 209 L, nên giá cả phuy chưa nói được bên nào rẻ hơn.
 - **Hỏi giá đã gồm VAT và phí giao chưa.** Giá ở bảng trên chưa có VAT. Chúng tôi xuất hóa đơn cho mọi đơn và giao miễn phí trong 80 km từ kho.
 - **Tính trước nên lấy xô hay phuy.** Với X-One AW 68 trong bảng giá tháng 12/2026, tiền mua 10 xô 18 L bằng tiền một phuy 200 L, trong khi 10 xô chỉ được 180 L. Cần dưới khoảng 100 L thì mua xô cho gọn, còn gần 180 L trở lên thì nên lấy phuy.
+
+**Cần bao nhiêu lít?** Lấy dung tích thùng ghi trong hướng dẫn sử dụng, cộng phần dầu nằm trong ống và xi lanh, cộng thêm một lượt súc nếu đổi hãng. [Công cụ tính lượng dầu](/bao-gia-dau-thuy-luc#dat-bao-nhieu) ở trang báo giá sẽ đổi giúp bạn ra số phuy và số xô.
 
 ## Máy nào nên dùng dầu thủy lực 68, máy nào không? {#may-nao}
 
@@ -50,8 +56,8 @@ Với máy cũ hay rò, bạn nên ghi lại số lít phải thêm mỗi tháng
 | [AIO HM 68](/dau-thuy-luc/aio-hm-68) | HM | Chưa có | Không công bố | 67,8 / 100 | Phuy 200 L | [TDS AIO](/tai-lieu/tds/aio-hm-68.pdf) |
 | [X-One AW 68](/dau-thuy-luc/x-one-aw-68) | HM | Không công bố | Có, 148 ppm | 75,1 / 147 | Phuy 200 L, xô 18 L | [TDS X-One](/tai-lieu/tds/x-one-aw-68.pdf) |
 | [EMI AW 68](/dau-thuy-luc/emi-aw-68) | Không ghi | Không công bố | Có, theo nhà cung cấp | 68,1 / 101 | Phuy 200 L, xô 18 L | Nhãn phuy, chưa có TDS |
-| [EMER LAW 68](/dau-thuy-luc/emer-law-68) | Chưa có TDS | – | – | – | Phuy 200 L, xô 18 L | – |
-| [APEX TL 68](/dau-thuy-luc/apex-tl-68) | Chưa có TDS | – | – | – | Phuy 200 L | – |
+
+Hai mã còn lại chưa có TDS nên không đưa vào bảng: [EMER LAW 68](/dau-thuy-luc/emer-law-68) (phuy 200 L, xô 18 L) và [APEX TL 68](/dau-thuy-luc/apex-tl-68) (phuy 200 L).
 
 Độ nhớt tính bằng mm²/s. Cấp 68 cho phép từ 61,2 đến 74,8 mm²/s, nên X-One 75,1 hơi cao hơn mức trên. AIO là thương hiệu của chính HT VINA, chúng tôi ghi rõ để bạn tự cân nhắc khi so sánh.
 
@@ -127,6 +133,9 @@ Hai ca chúng tôi trực tiếp xử lý cuối năm 2026 đều liên quan đ�
 
 ### AW 68, HM 68 và HLP 68 khác gì nhau?
 Cả ba đều là dầu chống mài mòn cấp 68. HM là ký hiệu theo ISO, HLP theo DIN của Đức, AW là cách gọi quen trên nhãn. Nhãn chỉ ghi AW thì nên xem thêm TDS có nêu ISO 11158 hay DIN 51524-2 không. Bài [phân loại HM, HV, HG](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs) giải thích kỹ hơn từng ký hiệu.
+
+### Máy ghi 46, mùa hè đổi sang 68 có được không?
+Chỉ đổi khi bảng dầu của hãng máy có cả cấp 68. Nếu hãng chỉ ghi 46 mà dầu vẫn quá nóng, hãy vệ sinh két làm mát và đo áp bơm trước. Dầu đặc hơn làm bơm hút nặng lúc khởi động và có thể che mất dấu hiệu bơm mòn. Trang dầu 46 có [biểu đồ độ nhớt của hai cấp theo nhiệt độ](/dau-thuy-luc-46#46-hay-68) để bạn tự so.
 
 ### Hết dầu 68, thêm tạm dầu 46 được không?
 Được một lượng nhỏ, nếu cùng hãng và cùng dòng. Chúng tôi tính với ENEOS Super Hyrando (TDS ghi 69,5 và 46,5 mm²/s): pha 10% dầu 46 thì hỗn hợp còn khoảng 66,6 mm²/s, vẫn thuộc cấp 68. Pha tới khoảng 30% là chạm mức thấp nhất 61,2 mm²/s. Đây là số ước tính theo công thức Refutas, và lần thay sau bạn nên đưa về đúng một cấp.
