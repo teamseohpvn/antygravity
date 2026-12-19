@@ -1,0 +1,16 @@
+---
+// Bảng khoảng giá chung của một cấp (68 hoặc 46). Không ghi giá từng mã: giá từng mã ở /bao-gia-dau-thuy-luc.
+import { giaTheoCap } from '../lib/gia-cap';
+const { cap } = Astro.props as { cap: '68' | '46' };
+const g = giaTheoCap(cap);
+---
+<div class="table-wrap">
+  <table class="match">
+    <thead><tr><th>Quy cách</th><th>Khoảng giá ({g.vat})</th><th>Tính ra mỗi lít</th><th>Số mã</th></tr></thead>
+    <tbody>
+      <tr><td>Phuy {g.phuy.dungTich}</td><td data-label="Khoảng giá">{g.phuy.gia}</td><td data-label="Mỗi lít">{g.phuy.moiLit}</td><td data-label="Số mã">{g.phuy.soMa}</td></tr>
+      <tr><td>Xô {g.xo.dungTich}</td><td data-label="Khoảng giá">{g.xo.gia}</td><td data-label="Mỗi lít">{g.xo.moiLit}</td><td data-label="Số mã">{g.xo.soMa}</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Khoảng giá lấy từ bảng giá rà soát ngày {g.ngay}.{cap === "68" && ` Mua theo phuy, mã có giá mỗi lít thấp nhất là ${g.phuy.reNhat}.`} Giá từng mã xem ở <a href="/bao-gia-dau-thuy-luc">bảng giá dầu thủy lực</a>.</p>

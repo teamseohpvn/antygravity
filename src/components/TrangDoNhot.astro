@@ -1,6 +1,7 @@
 ---
 // NHÁP 19/12/2026: khung trang ngắn cho một cấp độ nhớt dầu thủy lực (/dau-thuy-luc-68, /dau-thuy-luc-46).
-// Trang chỉ lo chọn mã và chọn máy. Giá nằm ở /bao-gia-dau-thuy-luc, so sánh 32–46–68 nằm ở bài kỹ thuật: không chép sang đây.
+// Viết lại 19/12/2026 (bản 2) theo 4 nhóm người tìm: thợ máy công trình, bảo trì xưởng, nhân viên mua hàng, người mua ít.
+// Trang chỉ ghi khoảng giá chung của cấp (component KhoangGiaCap, tính từ bảng giá); giá từng mã nằm ở /bao-gia-dau-thuy-luc.
 // Đang noindex và bị lọc khỏi sitemap (astro.config.mjs). Khi duyệt đăng: bỏ noindex, bỏ lọc sitemap, thêm tác giả/ngày, thêm link từ hub và trang sản phẩm.
 import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
@@ -14,8 +15,10 @@ interface Props {
   anh: { src: string; alt: string; width: number; height: number };
   thongSo: [string, string][];
   maDau: { ten: string; trang: string }[];
+  /** Mục lục nhanh: [id, chữ hiển thị]. */
+  muc: [string, string][];
 }
-const { cap, title, description, anh, thongSo, maDau } = Astro.props;
+const { cap, title, description, anh, thongSo, maDau, muc } = Astro.props;
 const pagePath = `/dau-thuy-luc-${cap}`;
 const crumbs = [
   { name: 'Trang chủ', href: '/' },
@@ -47,6 +50,10 @@ const schemaData = [
       </div>
       <img src={anh.src} srcset={webpSrcset(anh.src)} sizes="(max-width: 860px) 100vw, 380px" alt={anh.alt} width={anh.width} height={anh.height} fetchpriority="high" />
     </header>
+    <nav class="muc" aria-label="Nội dung trang">
+      <strong>Bạn đang cần:</strong>
+      <ul>{muc.map(([id, chu]) => <li><a href={`#${id}`}>{chu}</a></li>)}</ul>
+    </nav>
     <div class="than seo-content markdown-body">
       <slot />
       <QuoteCta bangGia={{ href: '/bao-gia-dau-thuy-luc', label: 'Xem bảng giá dầu thủy lực' }} heading={`Chưa chắc máy hợp dầu ${cap}? Gửi ảnh nhãn máy để được tư vấn`} />
@@ -64,6 +71,16 @@ const schemaData = [
   .dau dl div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border-color); }
   .dau dt { color: var(--color-text-light); }
   .dau dd { margin: 0; font-weight: 600; }
+  .muc { background: white; border: 1px solid var(--border-color); border-radius: 8px; padding: 16px clamp(18px, 4vw, 30px); margin-bottom: 22px; }
+  .muc ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 4px 24px; }
+  .muc a { display: block; padding: 6px 0; color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+  .than :global(figure) { margin: 18px 0; max-width: 420px; }
+  .than :global(figure img) { width: 100%; height: auto; border-radius: 8px; }
+  .than :global(figcaption) { font-size: 0.92rem; color: var(--color-text-light); margin-top: 6px; }
+  .than :global(blockquote) { margin: 12px 0 18px; padding: 12px 18px; border-left: 4px solid var(--color-primary); background: #f8fafc; }
+  .than > :global(ol) { margin: 0 0 16px 22px; }
+  .than > :global(ol li) { margin-bottom: 8px; }
+  .than :global(h2[id]) { scroll-margin-top: 90px; }
   .than { background: white; border: 1px solid var(--border-color); border-radius: 8px; padding: clamp(18px, 4vw, 30px); margin-bottom: 30px; }
   .than { font-size: 1.05rem; line-height: 1.75; }
   .than :global(h2) { color: var(--color-primary); font-size: 1.5rem; line-height: 1.35; margin: 32px 0 12px; }
