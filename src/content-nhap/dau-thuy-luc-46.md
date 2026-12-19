@@ -1,3 +1,25 @@
+## Dầu thủy lực 46 mua ở đâu, giá bao nhiêu? {#gia}
+
+**Dầu thủy lực 46 có bán tại ba kho của Dầu Công Nghiệp HP – HT VINA:** 108 Đường Thanh Bình (Hải Dương cũ), 145 Quán Trữ, Kiến An (Hải Phòng) và Như Quỳnh (Hưng Yên). Dù mua ở đâu, bạn cũng nên yêu cầu ghi rõ tên dầu trong hợp đồng, có hóa đơn VAT và được xem niêm phong trước khi nhận.
+
+<!-- chen -->
+
+Dầu 46 và 68 cùng một dòng thường có giá gần nhau, nên đừng chọn cấp theo giá. Bạn so từng loại trong [báo giá dầu thủy lực](/bao-gia-dau-thuy-luc#bang-gia-46). Giá chênh nhiều là do thương hiệu, tiêu chuẩn ghi trên bảng thông số kỹ thuật (TDS) và phê duyệt của hãng bơm.
+
+### Rủi ro khi mua phải dầu 46 giả {#dau-gia}
+
+Dầu giả ở Việt Nam phần lớn được sản xuất lại từ **dầu tái chế**. Đây là thực tế chúng tôi thấy trong nghề: dầu gốc mới đắt, hiếm ai mua về để làm giả. Dầu cũ đã bị oxy hóa và biến chất, không còn giữ được đặc tính như dầu mới, chất lượng lại không ổn định giữa các lô. Đổ vào máy xúc hay máy CNC, rủi ro kỹ thuật rơi vào bơm, van và cả hệ thống thủy lực.
+
+Giá thấp hơn hẳn mặt bằng thì bạn nên hỏi kỹ nguồn hàng. Chúng tôi ghi hàng chính hãng thành điều khoản trong hợp đồng: [xem cam kết của Dầu Công Nghiệp HP](#cam-ket). Khi nhận hàng, bạn làm theo [các bước kiểm tra phuy dầu](/dau-thuy-luc-68#kiem-phuy).
+
+### So báo giá dầu 46 giữa hai nơi bán
+
+- **Cùng đơn vị lít:** có hãng đóng phuy 200 L, có hãng đóng 209 L, nên hãy chia ra giá mỗi lít rồi mới so.
+- **Cùng điều kiện giao:** hỏi rõ giá đã có VAT và phí giao chưa. Giá trong bảng trên chưa có VAT.
+- **Đúng cấp 46:** báo giá phải ghi rõ số 46 sau tên dầu, vì nhiều dòng có cả 46 và 68 với vỏ phuy giống nhau.
+
+Chưa biết cần bao nhiêu, bạn xem [cách tính số lít, chọn xô hay phuy](#mua-hang).
+
 ## Dầu thủy lực 46 dùng cho máy nào? {#may-nao}
 
 Dầu thủy lực 46 hay gặp trên máy xúc, máy CNC, máy ép nhỏ và một phần xe nâng. Cách chắc nhất vẫn là xem hướng dẫn sử dụng của máy<sup><a href="#chu-thich-hdsd" aria-label="Chú thích: hướng dẫn sử dụng của máy">*</a></sup>, vì cùng một loại máy mà mỗi hãng có thể ghi một cấp khác nhau:
@@ -28,20 +50,6 @@ Bài [dầu thủy lực cho máy xúc, máy công trình](/ho-tro-ky-thuat/dau-
 **Mất hướng dẫn sử dụng của máy?** Bạn gửi tên máy và đời máy tới Dầu Công Nghiệp HP – HT VINA qua <a href="https://zalo.me/0901511313" target="_blank" rel="noopener" data-track="click_zalo">Zalo</a> hoặc gọi <a href="tel:0901511313" data-track="click_tel">0901 511 313</a>. Chúng tôi hỗ trợ tìm lại hướng dẫn sử dụng, tra loại dầu hãng khuyên dùng và tìm dầu thay thế phù hợp. Với máy xúc, bạn gửi thêm ảnh tem máy và số giờ đã chạy.
 
 </div>
-
-## Dầu thủy lực 46 mua ở đâu, giá bao nhiêu? {#gia}
-
-**Dầu thủy lực 46 có bán tại ba kho của Dầu Công Nghiệp HP – HT VINA:** 108 Đường Thanh Bình (Hải Dương cũ), 145 Quán Trữ, Kiến An (Hải Phòng) và Như Quỳnh (Hưng Yên). Dù mua ở đâu, bạn cũng nên yêu cầu ghi rõ tên dầu trong hợp đồng, có hóa đơn VAT và được xem niêm phong trước khi nhận.
-
-<!-- chen -->
-
-Dầu 46 và 68 cùng một dòng thường có giá gần nhau, nên đừng chọn cấp theo giá. Bạn so từng loại trong [báo giá dầu thủy lực](/bao-gia-dau-thuy-luc#bang-gia-46). Giá chênh nhiều là do thương hiệu, tiêu chuẩn ghi trên bảng thông số kỹ thuật (TDS) và phê duyệt của hãng bơm. Khi so hai báo giá, hãy quy về mỗi lít, vì có hãng đóng phuy 200 L, có hãng đóng 209 L.
-
-### Rủi ro khi mua phải dầu 46 giả {#dau-gia}
-
-Dầu giả ở Việt Nam phần lớn được sản xuất lại từ **dầu tái chế**. Đây là thực tế chúng tôi thấy trong nghề: dầu gốc mới đắt, hiếm ai mua về để làm giả. Dầu cũ đã bị oxy hóa và biến chất, không còn giữ được đặc tính như dầu mới, chất lượng lại không ổn định giữa các lô. Đổ vào máy xúc hay máy CNC, rủi ro kỹ thuật rơi vào bơm, van và cả hệ thống thủy lực.
-
-Giá thấp hơn hẳn mặt bằng thì bạn nên hỏi kỹ nguồn hàng. Chúng tôi ghi hàng chính hãng thành điều khoản trong hợp đồng: [xem cam kết của Dầu Công Nghiệp HP](#cam-ket).
 
 ## Dùng 46 hay 68? Đo nhiệt độ dầu trước khi đổi {#46-hay-68}
 
