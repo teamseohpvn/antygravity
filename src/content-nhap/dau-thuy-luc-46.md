@@ -21,13 +21,19 @@ Hướng dẫn sử dụng hiếm khi ghi gọn "dầu thủy lực 46". Bạn t
 | HV 46, HVLP 46 | Dầu ít thay đổi độ đặc theo nhiệt độ | Không thay bằng dầu HM 46 thông thường |
 | ISO VG 32, AW 32 | Dầu loãng hơn một cấp | Không, trừ khi hãng máy cho phép |
 
-Bài [dầu thủy lực cho máy xúc, máy công trình](/ho-tro-ky-thuat/dau-thuy-luc-may-xuc#ky-hieu) có dẫn tài liệu gốc của từng hãng máy. Nếu mất hướng dẫn sử dụng, bạn chụp nhãn máy và nắp thùng dầu gửi qua Zalo để chúng tôi tra giúp.
+Bài [dầu thủy lực cho máy xúc, máy công trình](/ho-tro-ky-thuat/dau-thuy-luc-may-xuc#ky-hieu) có dẫn tài liệu gốc của từng hãng máy.
+
+<div class="khung-ho-tro">
+
+**Mất hướng dẫn sử dụng của máy?** Bạn gửi tên máy và đời máy tới Dầu Công Nghiệp HP – HT VINA qua <a href="https://zalo.me/0901511313" target="_blank" rel="noopener" data-track="click_zalo">Zalo</a> hoặc gọi <a href="tel:0901511313" data-track="click_tel">0901 511 313</a>. Chúng tôi hỗ trợ tìm lại hướng dẫn sử dụng, tra loại dầu hãng khuyên dùng và tìm dầu thay thế phù hợp. Với máy xúc, bạn gửi thêm ảnh tem máy và số giờ đã chạy.
+
+</div>
 
 ## Giá dầu thủy lực 46 khoảng bao nhiêu? {#gia}
 
 <!-- chen -->
 
-Dầu 46 và 68 cùng một dòng thường có giá gần nhau, nên đừng chọn cấp theo giá. Giá chênh nhiều là do thương hiệu, tiêu chuẩn ghi trên bảng thông số kỹ thuật (TDS) và phê duyệt của hãng bơm. Khi so hai báo giá, hãy quy về mỗi lít, vì có hãng đóng phuy 200 L, có hãng đóng 209 L.
+Dầu 46 và 68 cùng một dòng thường có giá gần nhau, nên đừng chọn cấp theo giá. Bạn so từng loại trong [báo giá dầu thủy lực](/bao-gia-dau-thuy-luc#bang-gia-46). Giá chênh nhiều là do thương hiệu, tiêu chuẩn ghi trên bảng thông số kỹ thuật (TDS) và phê duyệt của hãng bơm. Khi so hai báo giá, hãy quy về mỗi lít, vì có hãng đóng phuy 200 L, có hãng đóng 209 L.
 
 ## Dùng 46 hay 68? Đo nhiệt độ dầu trước khi đổi {#46-hay-68}
 
@@ -46,11 +52,52 @@ Vùng 16–36 mm²/s lấy từ [tài liệu bơm A10VSO của Bosch Rexroth](ht
 
 Muốn xem thêm cả cấp 32, bạn đọc bài [so sánh dầu 32, 46 và 68](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau).
 
+## Đổ nhầm dầu 32 hoặc 68 vào máy ghi 46: hậu quả gì? {#dung-sai-dau}
+
+**Dầu 32 quá loãng khi máy nóng, làm máy yếu và bơm mòn nhanh. Dầu 68 quá đặc khi máy nguội, làm bơm hút nặng và máy chậm vào buổi sáng.** Hai lỗi này có dấu hiệu ngược nhau, nên bạn có thể nhận ra qua thời điểm máy yếu.
+
+Nhiều máy xúc dùng bơm pít-tông hướng trục. Theo [bảng của Machinery Lubrication](https://www.machinerylubrication.com/Read/702/how-to-choose-right-hydraulic-fluid-oil), loại bơm này nên có dầu từ 16 mm²/s trở lên và không nên xuống dưới 10 mm²/s. Chúng tôi tính thử:
+
+| Dầu trong máy | Sáng lạnh 10 °C | Loãng dưới 16 mm²/s khi dầu quá |
+| :--- | :--- | :--- |
+| Dầu 46 (đúng cấp) | khoảng 260 mm²/s | khoảng 68 °C |
+| Dầu 32 | khoảng 150 mm²/s | khoảng 58 °C |
+| Dầu 68 | khoảng 440 mm²/s | khoảng 78 °C |
+
+**Nếu đổ nhầm dầu 32:**
+
+- Sáng máy chạy nhẹ, đến trưa cần và gầu chậm dần, lực đào yếu đi.
+- Dầu rò nhiều bên trong bơm, mô tơ và van, sinh thêm nhiệt nên dầu càng loãng.
+- Chạy tiếp lâu ngày, pít-tông và đĩa phân phối của bơm thiếu màng dầu dễ bị xước, mòn. Sửa hoặc thay bơm tốn hơn nhiều so với tiền một lần thay dầu.
+
+**Nếu đổ nhầm dầu 68:**
+
+- Sáng lạnh bơm phải hút dầu đặc gấp khoảng 1,7 lần dầu 46, dễ kêu rít. Hút không kịp thì sinh bọt hơi trong bơm (xâm thực) và làm rỗ bề mặt kim loại.
+- Cần, càng xe nâng và mâm cặp CNC phản ứng chậm hơn, vì dầu qua lỗ tiết lưu nhỏ khó hơn.
+- Máy ấm lên thì dấu hiệu giảm, nên dễ bị bỏ qua. Nếu hãng máy có cho dùng cả cấp 68 thì không phải lỗi.
+
+**Lỡ đổ nhầm thì làm gì?** Đừng cho máy làm nặng để "chạy cho hết dầu". Hãy xả khi dầu còn ấm, thay lọc rồi nạp lại đúng cấp 46. Với máy xúc, bài [chi phí thay dầu thủy lực máy xúc](/ho-tro-ky-thuat/chi-phi-thay-dau-thuy-luc-may-xuc) giúp bạn dự trù số lít và tiền lọc. Trường hợp chỉ thêm một ít dầu 68, xem tỷ lệ ở [mục hỏi đáp](#hoi-dap).
+
+<small>Cách tính: theo ASTM D341, từ TDS ENEOS Super Hyrando 46, 68 và Caltex Hydraulic Oil AW 32. Mức 16 và 10 mm²/s là giá trị điển hình, hãy ưu tiên số của hãng bơm. Xem thêm [các loại bơm thủy lực](/ho-tro-ky-thuat/cac-loai-bom-thuy-luc).</small>
+
+<div class="khung-ho-tro canh-bao" id="ho-tro-ky-thuat">
+
+**Chưa chắc có nên đổi dầu? Hỏi kỹ thuật trước khi đổ.** Đừng tự đổi dầu trong các trường hợp sau:
+
+- máy xúc đời cũ, khe hở bơm đã lớn, định lên 68 cho đỡ rò hoặc đỡ yếu;
+- xe nâng, CNC ghi 32 mà định dùng chung phuy 46 cho tiện;
+- máy ghi HV, JCMAS HK hoặc SAE 10W, chưa rõ dầu nào thay được;
+- máy còn bảo hành.
+
+Bạn gọi <a href="tel:0901511313" data-track="click_tel">0901 511 313</a> hoặc nhắn <a href="https://zalo.me/0901511313" target="_blank" rel="noopener" data-track="click_zalo">Zalo</a> để gặp bộ phận hỗ trợ kỹ thuật của Dầu Công Nghiệp HP – HT VINA. Hãy cho biết tên máy, đời máy, dầu đang dùng và nhiệt độ dầu lúc máy yếu. Chúng tôi dựa vào yêu cầu của hãng và tình trạng máy để khuyên nên giữ, nên đổi hay cần sửa máy trước, tránh thiệt hại ngoài mong muốn do dùng sai dầu.
+
+</div>
+
 ## Chọn mã dầu 46 cho máy xúc, CNC, máy ép nhỏ {#chon-ma}
 
 Nếu máy đòi dầu đạt DIN 51524-2, bạn chỉ cần so hai mã: Castrol Hyspin AWS 46 và ENEOS Super Hyrando 46. Các trường hợp khác có thêm lựa chọn như sau:
 
-| Máy của bạn | Mã nên xem trước | Vì sao | Lưu ý |
+| Yêu cầu của bạn | Dầu nên chọn | Vì sao | Lưu ý |
 | :--- | :--- | :--- | :--- |
 | Máy xúc ghi HM 46, HO46-HM | [ENEOS Super Hyrando 46](/dau-thuy-luc/eneos-super-hyrando-68) | Đạt DIN 51524-2, có cả phuy và xô 18 L | Nên để sẵn một xô cùng mã trên xe, phòng lúc nổ ống phải thêm dầu lạ |
 | Máy đòi dầu được Denison, Eaton chấp thuận | [Castrol Hyspin AWS 46](/dau-thuy-luc/castrol-hyspin-aws-68) | Castrol công bố các phê duyệt này cho dòng AWS | Chỉ có phuy 209 L. Không dùng cho bơm đòi dầu không kẽm |
@@ -63,7 +110,7 @@ Nếu máy đòi dầu đạt DIN 51524-2, bạn chỉ cần so hai mã: Castrol
 
 <div class="bang-rong">
 
-| Mã dầu | Tiêu chuẩn | Độ nhớt ở 40 °C / chỉ số độ nhớt | Chớp cháy | Đông đặc | Quy cách | Nguồn số liệu |
+| Tên dầu | Tiêu chuẩn | Độ nhớt ở 40 °C / chỉ số độ nhớt | Chớp cháy | Đông đặc | Quy cách | Nguồn số liệu |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Castrol Hyspin AWS 46](/dau-thuy-luc/castrol-hyspin-aws-68) | DIN 51524-2, ISO 11158 HM | 46 / – | 215 °C | −24 °C | Phuy 209 L | [TDS Castrol](https://www.castrol.com/content/dam/castrol/country-sites-new/en_us/united-states/home/documents/product/castrol-hyspin-aws-range-pds.pdf) |
 | [ENEOS Super Hyrando 46](/dau-thuy-luc/eneos-super-hyrando-68) | DIN 51524-2 | 46,5 / 103 | 242 °C | −27,5 °C | Phuy 200 L, xô 18 L | [ENEOS Việt Nam](https://www.eneos.com.vn/en/product/super-hyrando/) |
@@ -74,13 +121,13 @@ Nếu máy đòi dầu đạt DIN 51524-2, bạn chỉ cần so hai mã: Castrol
 
 Ba mã chưa có TDS cho cấp 46 nên không đưa vào bảng: [X-One AW 46](/dau-thuy-luc/x-one-aw-68) và [EMI AW 46](/dau-thuy-luc/emi-aw-68) (phuy 200 L, xô 18 L), [VHP Spinax AW 46](/dau-thuy-luc/vhp-spinax-aw) (phuy 200 L, hỏi tồn kho trước khi đặt).
 
-Độ nhớt tính bằng mm²/s, cấp 46 cho phép từ 41,4 đến 50,6 mm²/s. Cấp 46 và 68 của cùng một dòng được giới thiệu chung trên một trang sản phẩm.
+Độ nhớt tính bằng mm²/s, cấp 46 cho phép từ 41,4 đến 50,6 mm²/s. Cấp 46 và 68 của cùng một dòng được giới thiệu chung trên một trang sản phẩm. Các cấp và hãng khác có trong danh mục [dầu thủy lực](/dau-thuy-luc).
 
 ### Đang dùng Shell, Total, Mobil hay Petrolimex 46 {#doi-ma}
 
 Kho chúng tôi không bán bốn hãng này. Bảng dưới giúp bạn tìm mã gần nhất và biết phải kiểm tra gì trước khi đổi.
 
-| Dầu đang dùng | Loại | Mã gần nhất | Kiểm tra trước khi đổi |
+| Dầu đang dùng | Loại | Dầu nên chọn để thay | Kiểm tra trước khi đổi |
 | :--- | :--- | :--- | :--- |
 | Shell Tellus S2 MX 46, Total Azolla ZS 46, Mobil DTE 25 | HM | Castrol Hyspin AWS 46, ENEOS Super Hyrando 46 | Máy có đòi phê duyệt Bosch Rexroth không |
 | Petrolimex PLC AW Hydroil 46 | HM | ENEOS Super Hyrando 46 | Xin đại lý TDS để so, chúng tôi chưa tìm thấy bản công khai |
@@ -91,7 +138,7 @@ Kho chúng tôi không bán bốn hãng này. Bảng dưới giúp bạn tìm m�
 Với dầu 46, điểm dễ nhầm nhất là ba loại HM, HV và HK. Cả ba đều có thể ghi số 46 trên nhãn, nhưng được xây dựng cho ba nhu cầu khác nhau:
 
 - **HM 46** (Đức gọi là HLP 46, thị trường hay gọi là AW 46) là dầu chống mài mòn thông dụng, dùng cho máy trong xưởng và nhiều máy công trình.
-- **HV 46** (HVLP 46) là dầu HM được cải thiện để ít đổi độ đặc theo nhiệt độ. DIN 51524-3 đòi chỉ số độ nhớt từ 140 trở lên, trong khi các mã HM 46 có ghi chỉ số này ở bảng trên chỉ đạt 103–105.
+- **HV 46** (HVLP 46) là dầu HM được cải thiện để ít đổi độ đặc theo nhiệt độ. DIN 51524-3 đòi [chỉ số độ nhớt](/ho-tro-ky-thuat/chi-so-do-nhot-vi-dau-thuy-luc) từ 140 trở lên, trong khi các mã HM 46 có ghi chỉ số này ở bảng trên chỉ đạt 103–105.
 - **HK 46** theo JCMAS là dầu dành riêng cho máy xây dựng Nhật. Một mã HM 46 thông thường chưa chắc đạt bộ phép thử này, kể cả khi cùng độ nhớt.
 
 | Tiêu chuẩn | Áp dụng cho dầu 46 thế nào | TCVN tương ứng |
@@ -106,7 +153,7 @@ Cột đầu dẫn tới trang của tổ chức phát hành, cột cuối dẫn
 
 ## Máy xúc yếu, tay cần chậm khi nóng: chưa chắc do dầu {#su-co}
 
-Trước khi tốn tiền thay cả thùng, hãy đo nhiệt độ dầu, xem két làm mát và đo áp bơm lúc máy nóng. Bảng sau giúp bạn khoanh vùng nhanh hơn:
+Trước khi tốn tiền thay cả thùng, hãy đo nhiệt độ dầu, xem két làm mát và đo áp bơm lúc máy nóng. Bạn cũng nên so màu dầu theo [bảng dấu hiệu dầu cần thay](/dau-thuy-luc#su-co). Bảng sau giúp bạn khoanh vùng nhanh hơn:
 
 | Hiện tượng | Kiểm tra trước | Đổi dầu có giúp không? |
 | :--- | :--- | :--- |

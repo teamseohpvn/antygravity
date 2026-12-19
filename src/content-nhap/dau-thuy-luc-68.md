@@ -26,13 +26,56 @@ Dầu 68 dành cho máy mà hướng dẫn sử dụng<sup><a href="#chu-thich-h
 | SAE 10W, EO10-CD (một số máy xúc lật, máy ủi) | Không tự đổi khi còn bảo hành. Xem [cách xử lý máy ghi 10W](/ho-tro-ky-thuat/dau-thuy-luc-may-xuc#dau-10w) |
 | Zinc-free, ashless | Cần [dầu không kẽm](/ho-tro-ky-thuat/dau-thuy-luc-khong-kem-ashless-zddp), không dùng dầu AW 68 thông thường |
 
-Nếu không còn hướng dẫn sử dụng, hãy xem nhãn trên thùng dầu của máy, rồi đến nhãn phuy đang dùng. Máy vẫn chạy tốt thì giữ nguyên cấp. Phuy cũ ghi 46 thì đừng tự nâng lên 68 chỉ vì trời nóng.
+Máy đang chạy tốt thì giữ nguyên cấp dầu. Phuy cũ ghi 46 thì đừng tự nâng lên 68 chỉ vì trời nóng. Nếu biết máy lắp bơm pít-tông, cánh gạt hay bánh răng, bạn có thể đối chiếu thêm ở phần [chọn dầu theo từng loại bơm](/dau-thuy-luc#bom).
+
+<div class="khung-ho-tro">
+
+**Mất hướng dẫn sử dụng của máy?** Bạn gửi tên máy và đời máy tới Dầu Công Nghiệp HP – HT VINA qua <a href="https://zalo.me/0901511313" target="_blank" rel="noopener" data-track="click_zalo">Zalo</a> hoặc gọi <a href="tel:0901511313" data-track="click_tel">0901 511 313</a>. Chúng tôi hỗ trợ tìm lại hướng dẫn sử dụng, tra loại dầu hãng khuyên dùng và tìm dầu thay thế phù hợp. Có thêm ảnh nhãn máy, nắp thùng dầu hoặc nhãn phuy đang dùng thì tra nhanh hơn.
+
+</div>
+
+## Máy cần dầu 68 mà dùng nhầm 46 hoặc 32 thì sao? {#dung-sai-dau}
+
+**Dầu 46 và 32 loãng hơn dầu 68, nên khi máy nóng lên, màng dầu trong bơm mỏng đi, máy yếu dần và bơm mòn nhanh hơn.** Lúc nguội máy có thể vẫn chạy bình thường, vì vậy nhiều xưởng không nhận ra mình đang dùng sai dầu.
+
+Lấy máy ép dùng bơm cánh gạt làm ví dụ. Theo [bảng của Machinery Lubrication](https://www.machinerylubrication.com/Read/702/how-to-choose-right-hydraulic-fluid-oil), loại bơm này thường cần dầu từ 25 mm²/s trở lên. Chúng tôi tính thử với ba cấp dầu:
+
+| Dầu trong máy | Độ nhớt khi dầu nóng 60 °C | Loãng dưới 25 mm²/s khi dầu quá |
+| :--- | :--- | :--- |
+| Dầu 68 (đúng cấp) | khoảng 30 mm²/s | khoảng 65 °C |
+| Dầu 46 | khoảng 21 mm²/s | khoảng 55 °C |
+| Dầu 32 | khoảng 15 mm²/s | khoảng 45 °C |
+
+Dầu máy ép chạy nhiều ca mùa hè hay nóng 50–60 °C. Khi lên gần 60 °C, dầu 46 đã loãng hơn mức bơm này cần, còn dầu 32 thì loãng hơn nhiều. Hậu quả thường đến theo thứ tự sau:
+
+1. **Máy yếu khi nóng.** Dầu loãng rò qua khe hở bên trong bơm và van, nên áp tụt, ép chậm hoặc không giữ được lực.
+2. **Dầu nóng thêm.** Phần dầu rò sinh nhiệt, dầu nóng lại càng loãng. Máy đã yếu sẽ yếu nhanh hơn về cuối ca.
+3. **Bơm và van mòn.** Màng dầu không đủ dày thì cánh gạt, pít-tông cọ trực tiếp vào vỏ. Mạt kim loại theo dầu đi khắp hệ, làm xước van và phớt.
+
+Sai loại dầu cũng gây hại dù đúng số 68. Máy yêu cầu HV mà đổ HM thì sáng lạnh dầu đặc hơn, trưa nóng dầu loãng hơn mức hãng tính. Bơm đòi dầu không kẽm thì không đổ dầu AW 68 thông thường.
+
+**Lỡ đổ nhầm thì làm gì?** Nếu chưa chạy máy, hãy xả ra và nạp lại đúng dầu. Nếu đã chạy, hãy dừng máy, xả khi dầu còn ấm, thay lõi lọc rồi nạp dầu 68, theo [các bước thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc). Trường hợp chỉ thêm vài lít dầu 46, xem tỷ lệ cho phép ở [mục hỏi đáp](#hoi-dap).
+
+<small>Cách tính: theo ASTM D341, từ TDS ENEOS Super Hyrando 46, 68 và Caltex Hydraulic Oil AW 32. Con số 25 mm²/s là mức điển hình, bơm của bạn có thể khác.</small>
+
+<div class="khung-ho-tro canh-bao" id="ho-tro-ky-thuat">
+
+**Đang phân vân có nên đổi dầu không? Hãy hỏi trước khi đổ.** Bạn không nên tự đổi cấp hoặc đổi loại dầu khi:
+
+- máy đời cũ, bơm mòn, khe hở lớn, muốn lên dầu đặc hơn cho đỡ rò;
+- máy còn bảo hành, hoặc hãng máy chỉ ghi một cấp dầu;
+- máy yêu cầu dầu HV, dầu không kẽm hoặc dầu có phê duyệt của hãng bơm;
+- dầu nóng, máy yếu nhưng chưa rõ do dầu hay do máy.
+
+Bạn liên hệ bộ phận hỗ trợ kỹ thuật của Dầu Công Nghiệp HP – HT VINA qua <a href="tel:0901511313" data-track="click_tel">0901 511 313</a> hoặc <a href="https://zalo.me/0901511313" target="_blank" rel="noopener" data-track="click_zalo">Zalo</a>. Chúng tôi xem yêu cầu của hãng máy, nhiệt độ dầu và tình trạng bơm rồi mới đưa ra lời khuyên, để bạn có căn cứ kỹ thuật và tránh thiệt hại do dùng sai dầu.
+
+</div>
 
 ## Chọn mã dầu 68 theo nhu cầu của xưởng {#chon-ma}
 
 Kho có sẵn 11 dòng dầu 68, nhưng phần lớn xưởng chỉ cần cân nhắc một hoặc hai mã. Bạn tìm dòng gần với mình nhất:
 
-| Xưởng của bạn cần | Mã nên xem trước | Vì sao | Khi nào không nên chọn |
+| Yêu cầu của bạn | Dầu nên chọn | Vì sao | Khi nào không nên chọn |
 | :--- | :--- | :--- | :--- |
 | Dầu được hãng bơm Denison, Eaton chấp thuận | [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68) | Mã có sẵn duy nhất ghi Denison HF-0, HF-1, HF-2 và Eaton trên TDS | Bơm đòi dầu không kẽm |
 | Máy ép nhựa, máy dập chạy 2–3 ca | [ENEOS Super Hyrando 68](/dau-thuy-luc/eneos-super-hyrando-68) | Đạt DIN 51524-2, có cả phuy và xô cùng mã để thêm dầu | Máy bắt buộc có phê duyệt Denison hoặc Eaton |
@@ -43,11 +86,13 @@ Kho có sẵn 11 dòng dầu 68, nhưng phần lớn xưởng chỉ cần cân n
 
 Với máy cũ hay rò, bạn nên ghi lại số lít phải thêm mỗi tháng rồi so với tiền thay phớt. Dầu rẻ giúp giảm chi phí trước mắt, nhưng chỗ rò thường không tự nhỏ lại.
 
+Đã chọn được một hai loại, bạn xem giá phuy và xô của từng loại trong [báo giá dầu thủy lực](/bao-gia-dau-thuy-luc).
+
 ### Thông số các mã dầu 68 có sẵn {#thong-so}
 
 <div class="bang-rong">
 
-| Mã dầu | Tiêu chuẩn | Hãng bơm chấp thuận | Phụ gia kẽm | Độ nhớt ở 40 °C / chỉ số độ nhớt | Quy cách | Nguồn số liệu |
+| Tên dầu | Tiêu chuẩn | Hãng bơm chấp thuận | Phụ gia kẽm | Độ nhớt ở 40 °C / chỉ số độ nhớt | Quy cách | Nguồn số liệu |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68) | DIN 51524-2, ISO 11158 HM | Denison, Eaton | Có | 68 / trên 95 | Phuy 209 L | [TDS Castrol](https://www.castrol.com/content/dam/castrol/country-sites-new/en_us/united-states/home/documents/product/castrol-hyspin-aws-range-pds.pdf) |
 | [Castrol Hyspin HLP-Z 68](/dau-thuy-luc/castrol-hyspin-hlpz-68) | DIN 51524-2, ISO 11158 HM | Không công bố | Có | 68 / 93 | Xô 20 L | TDS Castrol 06/2025 |
@@ -75,7 +120,7 @@ Con số 68 cho biết dầu đặc hay loãng, còn phần chữ AW, HM, HLP ha
 | AW 68 | Viết tắt của *anti-wear*, chống mài mòn | Cách gọi trên thị trường, không phải một tiêu chuẩn. Cần xem thêm TDS |
 | HM 68 | Dầu khoáng chống gỉ, chống oxy hóa, thêm chống mài mòn (ISO) | Loại dùng cho phần lớn máy ép, máy dập |
 | HLP 68 | Tên gọi của Đức, tương ứng với HM | Máy châu Âu hay ghi ký hiệu này |
-| HV 68, HVLP 68 | Dầu HM có thêm tính ít loãng khi nóng, ít đặc khi lạnh | Không thay bằng HM khi máy yêu cầu HV |
+| HV 68, HVLP 68 | Dầu HM có [chỉ số độ nhớt](/ho-tro-ky-thuat/chi-so-do-nhot-vi-dau-thuy-luc) cao: ít loãng khi nóng, ít đặc khi lạnh | Không thay bằng HM khi máy yêu cầu HV |
 
 ### Tiêu chuẩn quốc tế và TCVN tương ứng {#tcvn}
 
@@ -101,7 +146,7 @@ Một TDS chỉ ghi "ISO 6743-4 HM" mới cho biết dầu được xếp vào l
 
 Đổi hãng được, miễn là mã mới cùng cấp 68, cùng loại HM và có đủ phê duyệt mà máy yêu cầu. Kho chúng tôi không bán các mã ở cột đầu, bảng này chỉ giúp bạn tìm mã thay và biết phải kiểm tra gì trước.
 
-| Dầu đang dùng | Loại | Mã có sẵn nên xem | Kiểm tra trước khi đổi |
+| Dầu đang dùng | Loại | Dầu nên chọn để thay | Kiểm tra trước khi đổi |
 | :--- | :--- | :--- | :--- |
 | Petrolimex PLC AW Hydroil 68 | HM | ENEOS Super Hyrando 68, VHP Spinax AW Super 68 | Chúng tôi chưa tìm thấy TDS công khai, hãy xin đại lý TDS để so |
 | Shell Tellus S2 MX 68 | HM, DIN 51524-2 | Castrol Hyspin AWS 68, ENEOS Super Hyrando 68 | Máy có đòi phê duyệt Bosch Rexroth không |
@@ -110,7 +155,7 @@ Một TDS chỉ ghi "ISO 6743-4 HM" mới cho biết dầu được xếp vào l
 | Caltex Rando HD 68 | HM, DIN 51524-2 | Castrol Hyspin AWS 68, ENEOS Super Hyrando 68 | Đừng nhầm với Caltex Hydraulic Oil AW, đây là hai dòng khác nhau |
 | Shell Tellus S2 **VX** 68, Total **Equivis** ZS 68 | HV, ít loãng khi nóng | Chưa có mã tương đương tại kho | Không thay bằng dầu HM khi máy yêu cầu HV |
 
-Mỗi hãng dùng một gói phụ gia riêng, nên cùng cấp vẫn chưa có nghĩa là đổ lẫn được. Khi đổi hãng, bạn làm theo ba bước:
+Mỗi hãng dùng một gói phụ gia riêng, nên cùng cấp vẫn chưa có nghĩa là [đổ lẫn hai loại dầu](/dau-thuy-luc#do-lan) được. Máy đời cũ hoặc chưa rõ hãng yêu cầu gì thì nên [hỏi kỹ thuật trước](#ho-tro-ky-thuat). Khi đổi hãng, bạn làm theo ba bước:
 
 1. **Thử trong lọ trước.** Trộn dầu cũ và dầu mới theo tỷ lệ 1:1 trong lọ thủy tinh, để qua đêm. Nếu dầu đục, tách lớp hay có cặn thì phải súc máy kỹ hơn.
 2. **Xả dầu cũ khi còn ấm và thay lõi lọc.** Phần dầu nằm trong ống và xi lanh vẫn còn lại, nên xả thùng một lần chưa hết dầu cũ.
@@ -144,7 +189,7 @@ Phần lớn các dấu hiệu dưới đây cần kiểm tra máy trước khi 
 | :--- | :--- | :--- |
 | Sáng ép khỏe, chiều nóng lên thì yếu | Nhiệt độ dầu, két làm mát, áp bơm khi nóng | Chỉ khi đang dùng dầu loãng hơn cấp hãng ghi. Bơm mòn thì phải sửa bơm |
 | Bơm kêu rít, dầu sủi bọt | Mức dầu, ống hút hở, lưới lọc hút tắc | Không. Phải xử lý chỗ hút khí trước |
-| Dầu trắng đục như sữa | Két làm mát bằng nước, nắp thùng, ống thở | Có, nhưng phải chặn đường nước vào trước |
+| Dầu trắng đục như sữa | Két làm mát bằng nước, nắp thùng, ống thở. Có thể [tự thử nước trong dầu](/ho-tro-ky-thuat/test-nuoc-trong-dau-tai-hien-truong) | Có, nhưng phải chặn đường nước vào trước |
 | Dầu nâu sẫm, mùi khét | Nhiệt độ dầu, hạn thay dầu và thay lọc | Có, thay cả dầu lẫn lọc |
 | Dầu hụt dần dù không thấy chảy | Phớt xi lanh, két làm mát, khớp nối | Không. Dầu mới sẽ tiếp tục hụt |
 
@@ -163,7 +208,7 @@ Hai ca chúng tôi trực tiếp xử lý cuối năm 2026 đều liên quan đ�
 
 **Máy ép trong nhà máy cám:** dầu nâu sẫm, đục và có vẩn. Lọc dầu đã quá hạn nên cặn không được giữ lại mà chạy vòng trong hệ. Chúng tôi thay dầu mới và khuyên khách thay lọc đúng lịch, vì nơi nhiều bụi cám thì lọc nhanh đầy hơn.
 
-**Máy công trình lâu không thay lọc:** dầu ngả cam đậm vì bị oxy hóa khi nóng, lưới lọc hút phủ kín một lớp cặn như bùn. Chúng tôi thay cả dầu lẫn lọc, đồng thời khuyên khách theo dõi nhiệt độ dầu và kiểm tra két làm mát. Nếu chỉ đổ dầu mới mà giữ lọc cũ, dầu sẽ bẩn lại rất nhanh.
+**Máy công trình lâu không thay lọc:** dầu ngả cam đậm vì bị oxy hóa khi nóng, lưới lọc hút phủ kín một lớp cặn như bùn. Chúng tôi thay cả dầu lẫn lọc, đồng thời khuyên khách theo dõi nhiệt độ dầu và kiểm tra két làm mát. Nếu chỉ đổ dầu mới mà giữ lọc cũ, dầu sẽ bẩn lại rất nhanh. Muốn biết dầu bẩn tới mức nào, bạn có thể đo [độ sạch dầu theo ISO 4406](/ho-tro-ky-thuat/do-sach-dau-thuy-luc-iso-4406-nas-1638).
 
 ## Câu hỏi thường gặp về dầu thủy lực 68 {#hoi-dap}
 

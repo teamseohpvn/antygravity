@@ -20,16 +20,17 @@ const gia = giaTheoCap('68');
   description={`Dầu thủy lực 68 phuy ${gia.phuy.gia}, có sẵn 11 dòng. Cách chọn mã theo máy, đổi từ Shell, Petrolimex, Total và kiểm tra phuy khi nhận.`}
   anh={{ src: '/images/san-pham/castrol-hyspin-aws-68-kho.webp', alt: 'Phuy Castrol Hyspin AWS 68 xếp trên pallet trong kho HT VINA', width: 1200, height: 1200 }}
   thongSo={[
-    ['Hợp nhất với', 'Máy ép nhựa, máy ép, máy dập, máy chấn chạy nhiều ca'],
+    ['Phù hợp nhất với', 'Máy ép nhựa, máy ép, máy dập, máy chấn chạy nhiều ca'],
     [`Giá phuy ${gia.phuy.dungTich}`, `${gia.phuy.gia} (${gia.vat})`],
     [`Giá xô ${gia.xo.dungTich}`, `${gia.xo.gia} (${gia.vat})`],
     ['Độ nhớt ở 40 °C', '61,2 đến 74,8 mm²/s (ISO VG 68)'],
   ]}
   muc={[
-    ['gia', 'Xem khoảng giá phuy, xô'],
-    ['may-nao', 'Kiểm tra máy có đúng dùng dầu 68'],
-    ['chon-ma', 'Chọn mã theo nhu cầu của xưởng'],
-    ['tieu-chuan', 'Hiểu ISO VG, AW, HM, HV và TCVN'],
+    ['gia', 'Khoảng giá phuy, xô'],
+    ['may-nao', 'Máy nào nên dùng dầu 68'],
+    ['dung-sai-dau', 'Dùng nhầm dầu 46, 32 thì sao?'],
+    ['chon-ma', 'Chọn dầu theo nhu cầu của xưởng'],
+    ['tieu-chuan', 'ISO VG, AW, HM, HV và TCVN'],
     ['doi-ma', 'Đổi từ Petrolimex, Shell, Total, Mobil'],
     ['kiem-phuy', 'Kiểm tra phuy dầu khi nhận hàng'],
     ['su-co', 'Máy nóng, ép yếu, bơm kêu'],
@@ -37,6 +38,6 @@ const gia = giaTheoCap('68');
   ]}
   {maDau}
 >
-  <p slot="mo-bai"><strong>Dầu thủy lực 68 là dầu có độ nhớt 61,2–74,8 mm²/s ở 40 °C (cấp ISO VG 68), hay dùng cho máy ép nhựa, máy ép, máy dập và máy chấn chạy nhiều ca.</strong> Kho của Dầu Công Nghiệp HP (HT VINA) có sẵn 11 dòng, phuy khoảng {gia.phuy.gia}. Máy ép chạy nhiều ca thì xem trước Castrol Hyspin AWS 68 hoặc ENEOS Super Hyrando 68.</p>
+  <p slot="mo-bai"><strong><a href="/dau-thuy-luc">Dầu thủy lực</a> 68 là dầu có độ nhớt 61,2–74,8 mm²/s ở 40 °C (cấp ISO VG 68), hay dùng cho máy ép nhựa, máy ép, máy dập và máy chấn chạy nhiều ca.</strong> Kho của Dầu Công Nghiệp HP (HT VINA) có sẵn 11 dòng, phuy khoảng {gia.phuy.gia}. Máy ép chạy nhiều ca thì nên chọn Castrol Hyspin AWS 68 hoặc ENEOS Super Hyrando 68.</p>
   <ContentBody><Content /><Fragment slot="chen"><KhoangGiaCap cap="68" /></Fragment></ContentBody>
 </TrangDoNhot>

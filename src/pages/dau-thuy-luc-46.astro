@@ -18,16 +18,17 @@ const gia = giaTheoCap('46');
   description={`Dầu thủy lực 46 phuy ${gia.phuy.gia}. Đọc ký hiệu HO46-HM, HLP 46, SAE 10W trên máy, khi nào phải lên 68 và chọn mã cho máy xúc, xe nâng, CNC.`}
   anh={{ src: '/images/san-pham/eneos-super-hyrando-68-phuy-200l-kho-t12-2026.webp', alt: 'Các phuy 200 lít dầu ENEOS trong kho HT VINA, tháng 12/2026', width: 1200, height: 900 }}
   thongSo={[
-    ['Hay gặp trên', 'Máy xúc, xe nâng, máy CNC, máy ép nhỏ'],
+    ['Phù hợp nhất với', 'Máy xúc, xe nâng, máy CNC, máy ép nhỏ'],
     [`Giá phuy ${gia.phuy.dungTich}`, `${gia.phuy.gia} (${gia.vat})`],
     [`Giá xô ${gia.xo.dungTich}`, `${gia.xo.gia} (${gia.vat})`],
     ['Độ nhớt ở 40 °C', '41,4 đến 50,6 mm²/s (ISO VG 46)'],
   ]}
   muc={[
     ['may-nao', 'Máy nào dùng dầu 46, đọc ký hiệu'],
-    ['gia', 'Xem khoảng giá phuy, xô'],
-    ['46-hay-68', 'Quyết định dùng 46 hay 68'],
-    ['chon-ma', 'Chọn mã cho máy xúc, CNC, máy ép'],
+    ['gia', 'Khoảng giá phuy, xô'],
+    ['46-hay-68', 'Dùng 46 hay 68'],
+    ['dung-sai-dau', 'Đổ nhầm dầu 32, 68 thì sao?'],
+    ['chon-ma', 'Chọn dầu cho máy xúc, CNC, máy ép'],
     ['tieu-chuan', 'Phân biệt HM, HV, JCMAS HK và TCVN'],
     ['su-co', 'Máy xúc yếu, chậm khi nóng'],
     ['mua-hang', 'Tính số lít, chọn xô hay phuy'],
@@ -35,6 +36,6 @@ const gia = giaTheoCap('46');
   ]}
   {maDau}
 >
-  <p slot="mo-bai"><strong>Dầu thủy lực 46 là dầu có độ nhớt 41,4–50,6 mm²/s ở 40 °C (cấp ISO VG 46), hay gặp trên máy xúc, máy CNC, máy ép nhỏ và một phần xe nâng.</strong> Trên máy có thể ghi HM 46, HLP 46 hoặc mã riêng như HO46-HM của Komatsu. Phuy dầu 46 khoảng {gia.phuy.gia}. Cần dầu đạt DIN 51524-2 thì xem trước Castrol Hyspin AWS 46 hoặc ENEOS Super Hyrando 46. Hãng chỉ ghi 46 thì nên giữ 46, kể cả mùa hè.</p>
+  <p slot="mo-bai"><strong><a href="/dau-thuy-luc">Dầu thủy lực</a> 46 là dầu có độ nhớt 41,4–50,6 mm²/s ở 40 °C (cấp ISO VG 46), hay gặp trên máy xúc, máy CNC, máy ép nhỏ và một phần xe nâng.</strong> Trên máy có thể ghi HM 46, HLP 46 hoặc mã riêng như HO46-HM của Komatsu. Phuy dầu 46 khoảng {gia.phuy.gia}. Cần dầu đạt DIN 51524-2 thì nên chọn Castrol Hyspin AWS 46 hoặc ENEOS Super Hyrando 46. Hãng chỉ ghi 46 thì nên giữ 46, kể cả mùa hè.</p>
   <ContentBody><Content /><Fragment slot="chen"><KhoangGiaCap cap="46" /></Fragment></ContentBody>
 </TrangDoNhot>
