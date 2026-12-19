@@ -1,0 +1,421 @@
+---
+// Khung giao diện riêng cho 2 trang nháp kiểm thử E-E-A-T: /dau-thuy-luc-68-test2 và /dau-thuy-luc-46-test2.
+// Không ảnh hưởng trang sản xuất nào; gắn noindex cứng để chặn lập chỉ mục.
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import MucLuc from './MucLuc.astro';
+import MucLucBen from './MucLucBen.astro';
+import QuoteCta from './QuoteCta.astro';
+import { bylineLabel, personUrl, type NhanSu } from '../lib/nhan-su';
+import type { MucLucItem } from '../lib/muc-luc';
+import type { Crumb } from '../lib/site';
+
+interface Props {
+  title: string;
+  seoTitle: string;
+  description: string;
+  image?: string;
+  published: string;
+  modified: string;
+  publishedText: string;
+  modifiedText: string;
+  sapo: string;
+  crumbs: Crumb[];
+  mucLucItems: MucLucItem[];
+  tacGia?: NhanSu;
+  reviewer?: NhanSu;
+  schemaData: object[];
+  ctaItem: string;
+  ctaHeading: string;
+  draftNote: string;
+}
+
+const {
+  title,
+  seoTitle,
+  description,
+  image,
+  published,
+  modified,
+  publishedText,
+  modifiedText,
+  sapo,
+  crumbs,
+  mucLucItems,
+  tacGia,
+  reviewer,
+  schemaData,
+  ctaItem,
+  ctaHeading,
+  draftNote,
+} = Astro.props;
+---
+
+<Layout
+  title={title}
+  seoTitle={seoTitle}
+  description={description}
+  image={image}
+  published={published}
+  modified={modified}
+  author={tacGia?.name}
+  noindex={true}
+  schemaData={schemaData}
+>
+  <div class="container cap-nhot-wrap">
+    <div class="draft-banner" role="note">
+      <strong>BẢN NHÁP (noindex)</strong> — {draftNote}
+    </div>
+
+    <Breadcrumbs items={crumbs} />
+
+    <header class="cn-header">
+      <h1>{title}</h1>
+      {tacGia && (
+        <p class="cn-byline">
+          Đăng ngày <time datetime={published}>{publishedText}</time>
+          {modified !== published && <> · Cập nhật ngày <time datetime={modified}>{modifiedText}</time></>}
+          {' · '}
+          <a href={personUrl(tacGia)} rel="author">{bylineLabel(tacGia)}</a>
+          {reviewer && reviewer.id !== tacGia.id && (
+            <> · Duyệt kỹ thuật: <a href={personUrl(reviewer)}>{bylineLabel(reviewer)}</a></>
+          )}
+        </p>
+      )}
+      <p class="cn-sapo">{sapo}</p>
+    </header>
+
+    <slot name="quick-bar" />
+
+    <div class="cn-grid">
+      <aside class="cn-sidebar">
+        <div class="cn-mlb-desktop">
+          <MucLucBen items={mucLucItems} />
+        </div>
+      </aside>
+
+      <article class="cn-article markdown-body">
+        <div class="cn-ml-mobile">
+          <MucLuc items={mucLucItems} />
+        </div>
+
+        <slot />
+
+        <QuoteCta
+          item={ctaItem}
+          danhMuc="dau-thuy-luc"
+          heading={ctaHeading}
+          bangGia={{ href: '/bao-gia-dau-thuy-luc', label: 'Xem bảng giá dầu thủy lực', tuVan: ctaHeading }}
+        />
+      </article>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  if (window.matchMedia('(max-width: 960px)').matches) {
+    document.querySelector('.cn-ml-mobile details')?.removeAttribute('open');
+  }
+</script>
+
+<style is:global>
+  .cap-nhot-wrap { padding-bottom: 40px; }
+  .draft-banner {
+    margin: 16px 0 0;
+    padding: 10px 14px;
+    border: 1px dashed #c2410c;
+    border-radius: 6px;
+    background: #fff7ed;
+    color: #9a3412;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .cn-header { margin: 18px 0 22px; }
+  .cn-header h1 {
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    color: var(--color-primary);
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+  .cn-byline {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    margin-bottom: 12px;
+  }
+  .cn-byline a { color: #0b5cad; text-decoration: underline; text-underline-offset: 2px; }
+  .cn-sapo {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: #1e293b;
+    background: #f1f5f9;
+    border-left: 4px solid var(--color-primary);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    max-width: 820px;
+  }
+
+  .cn-quick-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 0 0 28px;
+  }
+  .cn-quick-card {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .cn-quick-card__label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    margin-bottom: 4px;
+  }
+  .cn-quick-card__value {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 4px;
+  }
+  .cn-quick-card__note { font-size: 0.86rem; color: var(--color-text-light); line-height: 1.45; }
+
+  .cn-grid {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .cn-ml-mobile { display: none; }
+  @media (max-width: 960px) {
+    .cn-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .cn-sidebar { display: none; }
+    .cn-ml-mobile { display: block; }
+  }
+
+  .cn-article { min-width: 0; font-size: 1rem; line-height: 1.7; color: #1f2937; }
+  .cn-article h2 {
+    font-size: 1.42rem;
+    color: var(--color-primary);
+    margin: 34px 0 12px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-color);
+    line-height: 1.3;
+  }
+  .cn-article h2:first-of-type { margin-top: 8px; border-top: 0; padding-top: 0; }
+  .cn-article h3 {
+    font-size: 1.12rem;
+    color: #0f172a;
+    margin: 22px 0 8px;
+    line-height: 1.35;
+  }
+  .cn-article p { margin: 0 0 14px; }
+  .cn-article ul, .cn-article ol { margin: 0 0 16px 22px; }
+  .cn-article li { margin-bottom: 6px; }
+
+  .cn-answer-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-left: 4px solid #1d4ed8;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 0 0 16px;
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+  .cn-callout {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #d97706;
+    border-radius: 6px;
+    padding: 13px 16px;
+    margin: 18px 0;
+    font-size: 0.95rem;
+  }
+  .cn-callout--danger {
+    background: #fef2f2;
+    border-color: #fecaca;
+    border-left-color: #dc2626;
+  }
+  .cn-callout--info {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    border-left-color: #16a34a;
+  }
+  .cn-callout p:last-child, .cn-answer-box p:last-child { margin-bottom: 0; }
+
+  .cn-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 14px 0 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: #fff;
+  }
+  .cn-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.91rem;
+    line-height: 1.45;
+  }
+  .cn-table th, .cn-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+  }
+  .cn-table thead th {
+    background: #f1f5f9;
+    color: var(--color-primary);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .cn-table tbody tr:last-child td { border-bottom: 0; }
+  .cn-table tbody tr:hover td { background: #f8fafc; }
+  .cn-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .cn-disclaimer {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-style: italic;
+    margin: -10px 0 18px;
+  }
+
+  .cn-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 16px;
+    margin: 16px 0 22px;
+  }
+  .cn-product-card {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .cn-product-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    background: #f1f5f9;
+  }
+  .cn-product-card__body {
+    padding: 12px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  .cn-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cn-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+  .cn-badge--warn { background: #fef3c7; color: #92400e; }
+  .cn-badge--muted { background: #f1f5f9; color: #475569; }
+  .cn-badge--ok { background: #dcfce7; color: #166534; }
+  .cn-product-card h3 {
+    font-size: 1rem;
+    margin: 2px 0 0;
+    color: var(--color-primary);
+  }
+  .cn-product-card h3 a { text-decoration: none; color: var(--color-primary); }
+  .cn-product-card h3 a:hover { text-decoration: underline; }
+  .cn-product-card__meta { font-size: 0.85rem; color: #475569; margin: 0; line-height: 1.45; }
+  .cn-product-card__price { font-size: 0.88rem; font-weight: 600; color: #c2410c; margin: auto 0 0; padding-top: 6px; }
+  .cn-product-card__link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #0b5cad;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .cn-figure {
+    margin: 18px 0;
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .cn-figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
+  .cn-figure figcaption {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #475569;
+    line-height: 1.45;
+  }
+  .cn-img-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  @media (max-width: 640px) { .cn-img-pair { grid-template-columns: 1fr; } }
+
+  .cn-source-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 4px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .cn-source-tag--a { background: #dcfce7; color: #166534; }
+  .cn-source-tag--b { background: #e0f2fe; color: #075985; }
+  .cn-source-tag--c { background: #f1f5f9; color: #334155; }
+
+  .cn-faq-item {
+    border-top: 1px solid var(--border-color);
+    padding: 14px 0 4px;
+  }
+  .cn-faq-item:first-child { border-top: 0; padding-top: 0; }
+  .cn-faq-item h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--color-primary); }
+  .cn-faq-item p { margin: 0 0 10px; }
+
+  .cn-author-box {
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 22px 0;
+    font-size: 0.94rem;
+  }
+  .cn-author-box h3 { margin: 0 0 8px; color: var(--color-primary); font-size: 1.05rem; }
+  .cn-author-box p:last-child { margin-bottom: 0; }
+
+  .cn-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 14px;
+  }
+  .cn-filter-btn {
+    border: 1px solid var(--border-color);
+    background: #fff;
+    color: #334155;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .cn-filter-btn[aria-pressed="true"] {
+    background: var(--color-primary);
+    color: #fff;
+    border-color: var(--color-primary);
+  }
+</style>

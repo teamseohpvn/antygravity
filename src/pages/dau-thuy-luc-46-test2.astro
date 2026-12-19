@@ -1,0 +1,657 @@
+---
+import KhungCapNhotTest2 from '../components/KhungCapNhotTest2.astro';
+import { CONG_DUNG } from '../data/cong-dung-dau-thuy-luc';
+import giaCongKhai from '../data/gia-cong-khai.json';
+import { getActiveProducts } from '../lib/content';
+import { fmtNgay, fmtKhoang } from '../lib/gia-tinh';
+import { timNhanSu, personRef, personSchema } from '../lib/nhan-su';
+import { absUrl, breadcrumbSchema, ORG_ID, productImages } from '../lib/site';
+
+const PAGE_PATH = '/dau-thuy-luc-46-test2';
+const TITLE = 'Dầu thủy lực 46: Đọc ký hiệu hãng máy, so sánh TDS và giá tại kho';
+const SEO_TITLE = 'Dầu thủy lực 46 (ISO VG 46): Cách chọn & mã sẵn kho';
+const DESCRIPTION =
+  'Dầu thủy lực 46 (ISO VG 46) cho máy xúc, xe nâng, máy ép 1 ca. Giải mã HO46-HM, JCMAS HK, SAE 10W, so sánh 4 mã 46 tại kho HT VINA và giá theo lít.';
+const PUBLISHED = '2026-12-19';
+const MODIFIED = '2026-12-19';
+const PUBLISHED_TEXT = '19/12/2026';
+const MODIFIED_TEXT = '19/12/2026';
+
+const tacGia = timNhanSu('vu-minh-toan');
+const reviewer = timNhanSu('nguyen-thiet-lap');
+
+const ngayRaSoat = giaCongKhai.cau_hinh.ngay_ra_soat;
+const gomVat = giaCongKhai.cau_hinh.gom_vat;
+
+interface GiaRow {
+  danh_muc: string;
+  ten: string;
+  hang: string;
+  cap: string;
+  nguon: string;
+  quy_cach: string;
+  trang: string | null;
+  thap: number;
+  cao: number;
+  thap_don_vi: number;
+  cao_don_vi: number;
+}
+
+const rows46 = (giaCongKhai.rows as GiaRow[]).filter(
+  (r) => r.danh_muc === 'dau-thuy-luc' && r.cap === 'ISO VG 46',
+);
+const minPhuy = Math.min(...rows46.map((r) => r.thap));
+const maxPhuy = Math.max(...rows46.map((r) => r.cao));
+const minLit = Math.min(...rows46.map((r) => r.thap_don_vi));
+const maxLit = Math.max(...rows46.map((r) => r.cao_don_vi));
+
+const allHydraulic = (await getActiveProducts()).filter((p) => p.data.category === 'dau-thuy-luc');
+const productMap = new Map(allHydraulic.map((p) => [p.id, p]));
+
+interface Ma46 {
+  ten: string;
+  hang: string;
+  trang?: string;
+  loai: string;
+  nhot40: string;
+  nhot100: string;
+  vi: string;
+  chopChay: string;
+  dongDac: string;
+  kem: string;
+  chuanOem: string;
+  nguon?: { nhan: string; url: string };
+  kho: 'co-san' | 'khong-ban';
+  anhFallback?: { src: string; alt: string };
+  ghiChu: string;
+}
+
+const ds46Kho: Ma46[] = [
+  {
+    ten: 'Castrol Hyspin AWS 46',
+    hang: 'Castrol',
+    trang: 'castrol-hyspin-aws-68',
+    loai: 'HM / HLP',
+    nhot40: '46',
+    nhot100: '6,7',
+    vi: '–',
+    chopChay: '215',
+    dongDac: '−24',
+    kem: 'Có',
+    chuanOem: 'Denison HF-0, Eaton, Rexroth RE90220',
+    nguon: {
+      nhan: 'Castrol 01/2023',
+      url: 'https://www.castrol.com/content/dam/castrol/country-sites-new/en_us/united-states/home/documents/product/castrol-hyspin-aws-range-pds.pdf',
+    },
+    kho: 'co-san',
+    ghiChu: 'Thoát khí 8 phút ở 50 °C. Hợp máy yêu cầu chứng nhận hãng bơm rõ trên TDS.',
+  },
+  {
+    ten: 'ENEOS Super Hyrando 46',
+    hang: 'ENEOS',
+    trang: 'eneos-super-hyrando-68',
+    loai: 'HM / HLP',
+    nhot40: '46,5',
+    nhot100: '6,89',
+    vi: '103',
+    chopChay: '242',
+    dongDac: '−27,5',
+    kem: 'Không công bố (bản SE không kẽm)',
+    chuanOem: 'DIN 51524-2',
+    nguon: {
+      nhan: 'ENEOS VN 10/2015',
+      url: 'https://www.eneos.com.vn/en/product/super-hyrando/',
+    },
+    kho: 'co-san',
+    ghiChu: 'Điểm chớp cháy cao (242 °C), điểm đông đặc sâu (−27,5 °C).',
+  },
+  {
+    ten: 'AIO HM 46',
+    hang: 'AIO',
+    trang: 'aio-hm-68',
+    loai: 'L-HM',
+    nhot40: '45,8',
+    nhot100: '–',
+    vi: '105',
+    chopChay: '232',
+    dongDac: '−19',
+    kem: '–',
+    chuanOem: 'Chưa công bố OEM approval',
+    nguon: {
+      nhan: 'AIO v3.0 (26/10/2026)',
+      url: '/tai-lieu/tds/aio-hm-68.pdf',
+    },
+    kho: 'co-san',
+    anhFallback: {
+      src: '/images/san-pham/aio-hm-68-xo-18l-cap-46.webp',
+      alt: 'Hình minh họa xô 18 lít dầu thủy lực AIO HM 46',
+    },
+    ghiChu: 'Tách nước 10 phút (54 °C), thoát khí 3 phút (50 °C), TAN mới 0,48 mg KOH/g.',
+  },
+  {
+    ten: 'ENEOS Super Mulpus DX 46',
+    hang: 'ENEOS',
+    trang: 'eneos-super-mulpus-dx',
+    loai: 'Đa dụng (thủy lực / bánh răng / rãnh trượt)',
+    nhot40: '46,5',
+    nhot100: '6,90',
+    vi: '104',
+    chopChay: '–',
+    dongDac: '−32,5',
+    kem: '–',
+    chuanOem: 'FZG > cấp 12 (từ VG 46 trở lên)',
+    nguon: {
+      nhan: 'ENEOS 05/2024',
+      url: 'https://www.eneos.co.jp/english/products/lubricants/pdf/ind-2506-2405e.pdf',
+    },
+    kho: 'co-san',
+    ghiChu: 'Hợp máy công cụ, ụ trục chính máy tiện/phay muốn gom dầu đa dụng.',
+  },
+];
+
+const ds46DoiChieu: Ma46[] = [
+  {
+    ten: 'Shell Tellus S2 MX 46',
+    hang: 'Shell',
+    loai: 'HM / HLP',
+    nhot40: '46',
+    nhot100: '6,9',
+    vi: '105',
+    chopChay: '–',
+    dongDac: '–',
+    kem: 'Có',
+    chuanOem: 'ISO 11158 HM, DIN 51524-2',
+    nguon: {
+      nhan: 'Shell PDS',
+      url: 'https://shop.sclubricants.com/pub/media/pds/shell/Shell-Tellus-S2-MX-46-datasheet.pdf',
+    },
+    kho: 'khong-ban',
+    ghiChu: 'Ở 80 °C còn ~11,2 mm²/s; giữ mốc 16 mm²/s tới ~68 °C (tính ASTM D341).',
+  },
+  {
+    ten: 'Shell Tellus S2 VX 46',
+    hang: 'Shell',
+    loai: 'HV / HVLP',
+    nhot40: '46',
+    nhot100: '7,9',
+    vi: '143',
+    chopChay: '–',
+    dongDac: '–',
+    kem: 'Có',
+    chuanOem: 'ISO 11158 HV, DIN 51524-3',
+    nguon: {
+      nhan: 'Shell PDS',
+      url: 'http://parsianlub.com/Technical%20Data%20/Tellus/Tellus%20S2%20VX%2046.pdf',
+    },
+    kho: 'khong-ban',
+    ghiChu: 'Ở 30 °C loãng hơn (72 mm²/s); giữ 16 mm²/s tới ~71 °C (chỉ hơn HM 46 khoảng 3 °C).',
+  },
+  {
+    ten: 'Mobil DTE 25 Ultra',
+    hang: 'Mobil',
+    loai: 'HM / HLP',
+    nhot40: '46,2',
+    nhot100: '7,1',
+    vi: '110',
+    chopChay: '–',
+    dongDac: '–',
+    kem: 'Có',
+    chuanOem: 'ISO 11158 HM, DIN 51524-2',
+    nguon: {
+      nhan: 'Mobil TDS',
+      url: 'https://www.mobil.com/en/lubricants/for-businesses/industrial/lubricants/product-series/mobil-dte-20-ultra-series',
+    },
+    kho: 'khong-ban',
+    ghiChu: 'Giữ mốc 16 mm²/s tới ~69 °C (tính ASTM D341).',
+  },
+];
+
+const giaCua46 = (ten: string) => rows46.find((r) => r.ten === ten);
+
+const crumbs = [
+  { name: 'Trang chủ', href: '/' },
+  { name: 'Dầu thủy lực', href: '/dau-thuy-luc' },
+  { name: 'Dầu thủy lực 46 (Bản nháp)', href: PAGE_PATH },
+];
+
+const mucLucItems = [
+  { depth: 2, slug: 'la-gi', text: 'Dầu thủy lực 46 là gì và dùng cho máy nào?' },
+  { depth: 2, slug: 'ky-hieu-hang-may', text: 'Đọc ký hiệu trên máy: HO46-HM, JCMAS HK, HLP và SAE 10W' },
+  { depth: 2, slug: 'ma-tai-kho', text: 'Các mã cấp 46 đang có trong bảng giá HT VINA' },
+  { depth: 2, slug: 'so-sanh-tds', text: 'So sánh thông số theo TDS và mã đối chiếu thị trường' },
+  { depth: 2, slug: 'gia-tham-khao', text: 'Giá dầu thủy lực 46 tham khảo theo phuy và lít' },
+  { depth: 2, slug: '46-hay-68', text: 'Chọn cấp 46 hay 68? Có nên dùng dầu HV 46 thay 68?' },
+  { depth: 2, slug: 'kinh-nghiem-sai-lam', text: 'Kinh nghiệm vận hành & sai lầm hay gặp khi dùng cấp 46' },
+  { depth: 2, slug: 'hoi-dap', text: 'Câu hỏi thường gặp' },
+];
+
+const faqList = [
+  {
+    q: 'Dầu thủy lực 46 giá bao nhiêu 1 lít, 1 phuy?',
+    a: `Theo bảng rà soát ngày ${fmtNgay(ngayRaSoat)} (chưa gồm VAT), 4 mã ISO VG 46 trong bảng giá HT VINA có giá phuy 200–209 L từ ${fmtKhoang(minPhuy, maxPhuy)} đ/phuy, quy đổi khoảng ${fmtKhoang(minLit, maxLit)} đ/lít. Hiện bảng giá cấp 46 chủ yếu áp dụng quy cách phuy; nhu cầu xô lẻ vui lòng liên hệ kiểm tra tồn kho thực tế.`,
+  },
+  {
+    q: 'Máy xúc Hitachi yêu cầu JCMAS HK VG46W có dùng mã tại kho HT VINA được không?',
+    a: 'Không mã nào tại kho HT VINA ghi đạt chuẩn JCMAS HK trên TDS. Với máy xúc Hitachi còn bảo hành hoặc yêu cầu bắt buộc JCMAS HK VG46W, bạn nên dùng dầu chính hãng Hitachi Super EX 46HN để bảo đảm điều kiện bảo hành.',
+  },
+  {
+    q: 'Dầu HV 46 (VI cao) có thay được dầu HM 68 khi chạy mùa hè nóng không?',
+    a: 'Không thay hoàn toàn được. Tính theo ASTM D341 từ TDS, dầu HV 46 như Shell Tellus S2 VX 46 chỉ giữ ngưỡng độ nhớt 16 mm²/s cao hơn dầu HM 46 khoảng 3 °C (tới ~71 °C), trong khi dầu HM 68 giữ được tới ~78 °C. Dầu HV phát huy tác dụng nhất khi máy khởi động trời lạnh hoặc chênh lệch nhiệt độ ngày – đêm lớn.',
+  },
+  {
+    q: 'Máy công trình ghi SAE 10W có đổ dầu thủy lực 46 được không?',
+    a: 'Khi máy còn bảo hành, không nên tự đổi sang dầu thủy lực 46 hoặc 68 mà phải dùng đúng SAE 10W hoặc dầu được hãng chấp thuận. HT VINA hiện không có sẵn dầu thủy lực SAE 10W. Tuyệt đối không dùng dầu động cơ diesel 15W-40 hay 20W-50 thay thế vì đặc hơn nhiều lúc nguội và chứa phụ gia tẩy rửa khác biệt.',
+  },
+  {
+    q: 'Nên mua sẵn dầu 46 để châm bù cho máy đang dùng 68 không?',
+    a: 'Không nên trộn thường xuyên hai cấp độ nhớt. Dù châm lượng nhỏ cùng hãng, cùng loại HM không gây hỏng tức thì, nhưng độ nhớt của thùng sẽ bị loãng dần, nằm lơ lửng giữa hai cấp và làm mất mốc kiểm soát khi đo mẫu.',
+  },
+];
+
+const citationUrls = [
+  'https://www.iso.org/obp/ui/#iso:std:iso:3448:en',
+  'https://www.astm.org/Standards/D341.htm',
+  'https://www.komatsu.com/content/dam/komatsu/websites/south-africa/documents/parts/2-3.%20Oil%20-%20Hydraulic%20Oil.pdf',
+  'https://www.hitachicm.com/us/en/support/lubricants/lubricant-hydraulic-oil/',
+  'https://plantforce.com/wp-content/uploads/2022/12/R140LC-9_EN_operator-manual_English.pdf',
+  'https://rallye.putzmeister.com/hydraulics',
+  'https://www.heavyequipmentforums.com/threads/iso-46-or-iso-68-hydraulic-fluid.107106/',
+  'https://www.boschrexroth.com/media/57e7b0f4-fd27-41f6-8d13-469a539f590c',
+  ...[...ds46Kho, ...ds46DoiChieu]
+    .map((d) => d.nguon?.url)
+    .filter((u): u is string => Boolean(u && u.startsWith('http'))),
+];
+
+const schemaData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': ['CollectionPage', 'WebPage'],
+    '@id': absUrl(PAGE_PATH) + '#webpage',
+    name: TITLE,
+    description: DESCRIPTION,
+    url: absUrl(PAGE_PATH),
+    image: absUrl('/images/blog/dau-thuy-luc-may-xuc.webp'),
+    datePublished: PUBLISHED,
+    dateModified: MODIFIED,
+    ...(tacGia ? { author: personRef(tacGia) } : {}),
+    ...(reviewer ? { reviewedBy: personRef(reviewer) } : {}),
+    citation: [...new Set(citationUrls)],
+    publishingPrinciples: absUrl('/quy-trinh-bien-tap'),
+    inLanguage: 'vi-VN',
+    isPartOf: { '@id': absUrl('/') + '#website' },
+    publisher: { '@id': ORG_ID },
+  },
+  ...(tacGia ? [personSchema(tacGia)] : []),
+  ...(reviewer && reviewer.id !== tacGia?.id ? [personSchema(reviewer)] : []),
+  breadcrumbSchema(crumbs),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': absUrl(PAGE_PATH) + '#danh-sach-46',
+    name: 'Danh sách dầu thủy lực ISO VG 46 trong bảng giá HT VINA',
+    numberOfItems: ds46Kho.length,
+    itemListElement: ds46Kho.map((d, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: d.ten,
+      ...(d.trang ? { url: absUrl(`/dau-thuy-luc/${d.trang}`) } : {}),
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': absUrl(PAGE_PATH) + '#cau-hoi-thuong-gap',
+    inLanguage: 'vi-VN',
+    ...(tacGia ? { author: personRef(tacGia) } : {}),
+    ...(reviewer ? { reviewedBy: personRef(reviewer) } : {}),
+    publisher: { '@id': ORG_ID },
+    mainEntity: faqList.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<KhungCapNhotTest2
+  title={TITLE}
+  seoTitle={SEO_TITLE}
+  description={DESCRIPTION}
+  image="/images/blog/dau-thuy-luc-may-xuc.webp"
+  published={PUBLISHED}
+  modified={MODIFIED}
+  publishedText={PUBLISHED_TEXT}
+  modifiedText={MODIFIED_TEXT}
+  sapo="Dầu thủy lực 46 (ISO VG 46) là cấp độ nhớt tiêu chuẩn của đa số máy xúc, máy đào Nhật – Hàn, xe nâng và máy ép chạy tải vừa. Trang này giúp bạn giải mã nhanh các ký hiệu trên máy (HO46-HM, JCMAS HK, SAE 10W), xem trung thực 4 mã cấp 46 đang có trong bảng giá HT VINA, và biết chính xác khi nào không nên nhảy lên dầu 68."
+  crumbs={crumbs}
+  mucLucItems={mucLucItems}
+  tacGia={tacGia}
+  reviewer={reviewer}
+  schemaData={schemaData}
+  ctaItem="Dầu thủy lực ISO VG 46"
+  ctaHeading="Gửi ảnh nhãn dầu hoặc model máy để kiểm tra đúng mã VG 46"
+  draftNote="Trang thử nghiệm kiểu Hybrid Buying & Technical Hub riêng cho cấp ISO VG 46 (CollectionPage + ItemList + FAQPage). Không nằm trong sitemap, không ảnh hưởng /dau-thuy-luc và /bao-gia-dau-thuy-luc hiện hành."
+>
+  <div slot="quick-bar" class="cn-quick-cards">
+    <div class="cn-quick-card">
+      <div class="cn-quick-card__label">Độ nhớt chuẩn ở 40 °C</div>
+      <div class="cn-quick-card__value">41,4 – 50,6 mm²/s</div>
+      <div class="cn-quick-card__note">Theo ISO 3448 (TCVN 10507:2014). Loãng hơn cấp 68 khoảng 1/3.</div>
+    </div>
+    <div class="cn-quick-card">
+      <div class="cn-quick-card__label">Giá phuy tham khảo (chưa VAT)</div>
+      <div class="cn-quick-card__value">{fmtKhoang(minLit, maxLit)} đ/lít</div>
+      <div class="cn-quick-card__note">{fmtKhoang(minPhuy, maxPhuy)} đ/phuy 200–209 L · Rà soát {fmtNgay(ngayRaSoat)}.</div>
+    </div>
+    <div class="cn-quick-card">
+      <div class="cn-quick-card__label">Phù hợp nhất cho</div>
+      <div class="cn-quick-card__value">Thùng dầu 46 – 68 °C</div>
+      <div class="cn-quick-card__note">Máy xúc, xe nâng, máy dập 1 ca, xưởng thoáng, máy công cụ.</div>
+    </div>
+    <div class="cn-quick-card">
+      <div class="cn-quick-card__label">Danh mục tại HT VINA</div>
+      <div class="cn-quick-card__value">{ds46Kho.length} mã trong bảng giá</div>
+      <div class="cn-quick-card__note">Đối chiếu minh bạch cùng {ds46DoiChieu.length} mã hãng khác (không bán).</div>
+    </div>
+  </div>
+
+  <h2 id="la-gi">Dầu thủy lực 46 là gì và dùng cho máy nào?</h2>
+  <div class="cn-answer-box">
+    <p><strong>Trả lời nhanh:</strong> Dầu thủy lực 46 là dầu chống mài mòn (HM / HLP / AW) có độ nhớt trung bình 46 mm²/s tại 40 °C theo ISO 3448. Đây là cấp cân bằng giữa khởi động nhẹ và giữ áp tốt, được dùng phổ biến nhất trên máy xúc đào Komatsu, Hitachi, Hyundai, xe nâng, xe bơm bê tông và máy ép nhỏ chạy 1 ca trong xưởng mát.</p>
+  </div>
+
+  <p>So với cấp 68, dầu 46 giúp bơm hút nhẹ hơn lúc nổ máy buổi sáng và chảy nhanh hơn qua các van, tiết lưu nhỏ. Dù vậy, nếu máy đặt trong xưởng nóng chạy 2–3 ca liên tục làm thùng dầu vượt 60–68 °C, dầu 46 dễ bị loãng sát cận dưới của bơm pít-tông — khi đó cần đối chiếu tài liệu máy xem có được phép chuyển sang <a href="/dau-thuy-luc-68-test2">dầu thủy lực 68</a> hay không.</p>
+
+  <h2 id="ky-hieu-hang-may">Đọc ký hiệu trên máy: HO46-HM, JCMAS HK, HLP và SAE 10W</h2>
+  <p>
+    <span class="cn-source-tag cn-source-tag--c">Tầng C – Tài liệu hãng máy</span>
+    Nhiều chủ máy gọi chung là “nhớt thủy lực 46”, nhưng mỗi hãng máy lại ghi một ký hiệu riêng với điều kiện khác nhau. Trước khi mua dầu thay, hãy đối chiếu đúng dòng tài liệu của máy bạn:
+  </p>
+
+  <div class="cn-table-wrap">
+    <table class="cn-table">
+      <thead>
+        <tr>
+          <th>Ký hiệu trên máy / HDSD</th>
+          <th>Hãng máy thường ghi</th>
+          <th>Thay bằng dầu 46 thông dụng được không?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>HO46-HM</strong></td>
+          <td>Komatsu (máy xúc phổ biến PC130–PC400)</td>
+          <td><strong>Được</strong> nếu dầu đạt HM cấp ISO VG 46 (hỏi đại lý nếu còn bảo hành). Đừng tự lên 68 chỉ vì trời nóng.</td>
+        </tr>
+        <tr>
+          <td><strong>Super EX 46HN / JCMAS HK VG46W</strong></td>
+          <td>Hitachi</td>
+          <td><strong>Lưu ý:</strong> Không mã nào tại kho HT VINA ghi đạt chuẩn <strong>JCMAS HK</strong> trên TDS. Máy còn bảo hành nên dùng dầu chính hãng Hitachi.</td>
+        </tr>
+        <tr>
+          <td><strong>ISO VG 46 (có bảng VG 15 / 46 / 68)</strong></td>
+          <td>Hyundai (ví dụ R140LC-9)</td>
+          <td><strong>Được</strong> nếu đúng cấp VG 46. Hyundai dặn không trộn dầu của hai hãng khác nhau.</td>
+        </tr>
+        <tr>
+          <td><strong>HLP 46 (DIN 51524-2)</strong></td>
+          <td>Putzmeister, bơm bê tông, bơm Rexroth</td>
+          <td><strong>Được</strong> nếu TDS ghi đạt DIN 51524-2. Riêng xe bơm bê tông Putzmeister <strong>cấm dầu không kẽm</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>SAE 10W, EO10-CD, HYDO 10</strong></td>
+          <td>CAT, máy xúc lật / máy ủi Komatsu</td>
+          <td><strong>Không tự đổi</strong> khi máy còn bảo hành. Kho HT VINA hiện <strong>không bán</strong> dầu thủy lực SAE 10W.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cn-callout cn-callout--danger">
+    <p><strong>Cảnh báo trung thực từ HT VINA:</strong> Đọc kỹ yêu cầu <strong>JCMAS HK</strong> (với máy xúc Hitachi) và <strong>dầu không kẽm</strong> (ngược lại với Putzmeister cấm dầu không kẽm). Xem đầy đủ nguồn dẫn tài liệu gốc Komatsu, Hitachi, Hyundai, Putzmeister tại bài <a href="/ho-tro-ky-thuat/dau-thuy-luc-may-xuc">chọn dầu thủy lực máy xúc và máy công trình</a>.</p>
+  </div>
+
+  <h2 id="ma-tai-kho">Các mã cấp 46 đang có trong bảng giá HT VINA</h2>
+  <p>Kho HT VINA tập trung mạnh nhất ở cấp 68 cho xưởng công nghiệp miền Bắc; ở cấp <strong>ISO VG 46</strong>, hiện có 4 mã niêm yết công khai dưới đây (vui lòng hỏi nhân viên kho trước khi đặt để chốt tồn thực tế tại Hải Phòng / Kiến An / Như Quỳnh).</p>
+
+  <div class="cn-product-grid">
+    {ds46Kho.map((d) => {
+      const prod = d.trang ? productMap.get(d.trang) : undefined;
+      const img = d.anhFallback ?? (prod ? productImages(prod.data)[0] : undefined);
+      const gia = giaCua46(d.ten);
+      const mayText = CONG_DUNG[d.ten] ?? 'Máy xúc, xe nâng, máy dập tải trung bình';
+      return (
+        <article class="cn-product-card">
+          {img && (
+            <img
+              src={img.src}
+              alt={img.alt}
+              width="400"
+              height="300"
+              loading="lazy"
+              decoding="async"
+            />
+          )}
+          <div class="cn-product-card__body">
+            <div class="cn-badges">
+              <span class="cn-badge">{d.hang}</span>
+              <span class="cn-badge cn-badge--ok">ISO VG 46</span>
+            </div>
+            <h3>
+              {d.trang ? <a href={`/dau-thuy-luc/${d.trang}`}>{d.ten}</a> : d.ten}
+            </h3>
+            <p class="cn-product-card__meta">{mayText}</p>
+            <p class="cn-product-card__meta">{d.ghiChu}</p>
+            <p class="cn-product-card__price">
+              {gia
+                ? `${gia.quy_cach}: ${fmtKhoang(gia.thap_don_vi, gia.cao_don_vi)} đ/L`
+                : 'Liên hệ báo giá'}
+            </p>
+            {d.trang && (
+              <a class="cn-product-card__link" href={`/dau-thuy-luc/${d.trang}`}>
+                Xem trang dòng sản phẩm →
+              </a>
+            )}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <h2 id="so-sanh-tds">So sánh thông số theo TDS và mã đối chiếu thị trường</h2>
+  <p>
+    <span class="cn-source-tag cn-source-tag--c">Tầng C – TDS hãng</span>
+    Bảng dưới đối chiếu 4 mã cấp 46 của HT VINA với 3 mã phổ biến trên thị trường (<strong>Shell Tellus S2 MX 46, VX 46 và Mobil DTE 25 Ultra — kho không bán</strong>, chỉ đưa vào để so thông số khi bạn đang cân nhắc chuyển đổi).
+  </p>
+
+  <div class="cn-table-wrap">
+    <table class="cn-table">
+      <thead>
+        <tr>
+          <th>Mã sản phẩm</th>
+          <th>Loại</th>
+          <th class="num">40 °C (mm²/s)</th>
+          <th class="num">100 °C (mm²/s)</th>
+          <th class="num">VI</th>
+          <th class="num">Chớp cháy (°C)</th>
+          <th class="num">Đông đặc (°C)</th>
+          <th>Chuẩn / phê duyệt</th>
+          <th>Nguồn TDS</th>
+          <th>Tại kho</th>
+        </tr>
+      </thead>
+      <tbody>
+        {[...ds46Kho, ...ds46DoiChieu].map((d) => (
+          <tr>
+            <td>
+              {d.trang ? <a href={`/dau-thuy-luc/${d.trang}`}><strong>{d.ten}</strong></a> : <strong>{d.ten}</strong>}
+            </td>
+            <td>{d.loai}</td>
+            <td class="num">{d.nhot40}</td>
+            <td class="num">{d.nhot100}</td>
+            <td class="num">{d.vi}</td>
+            <td class="num">{d.chopChay}</td>
+            <td class="num">{d.dongDac}</td>
+            <td>{d.chuanOem}</td>
+            <td>
+              {d.nguon ? <a href={d.nguon.url} target="_blank" rel="noopener">{d.nguon.nhan}</a> : '–'}
+            </td>
+            <td>{d.kho === 'co-san' ? 'Có trong bảng giá' : 'Không bán (đối chiếu)'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="cn-disclaimer">
+    Lưu ý phương sai dữ liệu tiêu biểu (Typical Data Disclaimer): Thông số lấy trực tiếp từ TDS/PDS của từng hãng tại ngày phát hành ghi ở cột Nguồn TDS; từng lô sản xuất có thể dao động nhẹ trong sai số cho phép. Ô “–” là chỉ tiêu TDS đó không công bố (không mặc định là kém).
+  </p>
+
+  <h2 id="gia-tham-khao">Giá dầu thủy lực 46 tham khảo theo phuy và lít</h2>
+  <div class="cn-answer-box">
+    <p><strong>Trả lời nhanh:</strong> Tại bảng giá HT VINA rà soát ngày {fmtNgay(ngayRaSoat)} ({gomVat ? 'đã gồm' : 'chưa gồm'} VAT), dầu thủy lực 46 dạng phuy 200–209 L dao động từ <strong>{fmtKhoang(minPhuy, maxPhuy)} đ/phuy</strong>, quy đổi khoảng <strong>{fmtKhoang(minLit, maxLit)} đ/lít</strong>. Các mã cao cấp có phê duyệt OEM hoặc điểm chớp cháy cao thường có đơn giá cao hơn dòng đa dụng.</p>
+  </div>
+
+  <div class="cn-table-wrap">
+    <table class="cn-table">
+      <thead>
+        <tr>
+          <th>Mã sản phẩm</th>
+          <th>Nguồn</th>
+          <th>Quy cách</th>
+          <th class="num">Giá tham khảo (đ)</th>
+          <th class="num">Quy đổi đ/lít</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows46.map((r) => (
+          <tr>
+            <td>{r.trang ? <a href={`/dau-thuy-luc/${r.trang}`}>{r.ten}</a> : r.ten}</td>
+            <td>{r.nguon === 'nhap-khau' ? 'Nhập khẩu' : 'Trong nước'}</td>
+            <td>{r.quy_cach}</td>
+            <td class="num">{fmtKhoang(r.thap, r.cao)}</td>
+            <td class="num">{fmtKhoang(r.thap_don_vi, r.cao_don_vi)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="cn-disclaimer">
+    Giá tham khảo {gomVat ? 'đã gồm' : 'chưa gồm'} VAT (rà soát {fmtNgay(ngayRaSoat)}). Cần tính dự toán trọn gói cả dầu, lọc và nhân công cho máy xúc? Xem thêm bài <a href="/ho-tro-ky-thuat/chi-phi-thay-dau-thuy-luc-may-xuc">chi phí thay dầu thủy lực máy xúc</a> hoặc vào <a href="/bao-gia-dau-thuy-luc">trang báo giá tổng hợp</a>.
+  </p>
+
+  <h2 id="46-hay-68">Chọn cấp 46 hay 68? Có nên dùng dầu HV 46 thay 68?</h2>
+  <p>Nhiều người vận hành nghĩ chỉ cần mua dầu chỉ số độ nhớt cao (<strong>HV 46</strong>, VI khoảng 143) là sẽ “vừa loãng lúc sáng nguội, vừa đặc như 68 khi chạy nóng”. Tính toán bằng phương pháp <a href="https://www.astm.org/Standards/D341.htm" target="_blank" rel="noopener">ASTM D341</a> từ TDS của hãng cho thấy kết quả thực tế khác hẳn:</p>
+
+  <div class="cn-table-wrap">
+    <table class="cn-table">
+      <thead>
+        <tr>
+          <th>Mã dầu</th>
+          <th>Loại</th>
+          <th class="num">Ở 30 °C (mm²/s)</th>
+          <th class="num">Ở 80 °C (mm²/s)</th>
+          <th class="num">Giữ ≥ 16 mm²/s tới khoảng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Shell Tellus S2 MX 46 (đối chiếu)</td>
+          <td>HM</td>
+          <td class="num">75</td>
+          <td class="num">11,2</td>
+          <td class="num">68 °C</td>
+        </tr>
+        <tr>
+          <td>Shell Tellus S2 VX 46 (đối chiếu)</td>
+          <td>HV</td>
+          <td class="num">72</td>
+          <td class="num">12,5</td>
+          <td class="num">71 °C</td>
+        </tr>
+        <tr>
+          <td>ENEOS Super Mulpus DX 46</td>
+          <td>Đa dụng</td>
+          <td class="num">76</td>
+          <td class="num">11,3</td>
+          <td class="num">68,5 °C</td>
+        </tr>
+        <tr>
+          <td><a href="/dau-thuy-luc-68-test2">ENEOS Super Hyrando 68</a></td>
+          <td>HM</td>
+          <td class="num">118</td>
+          <td class="num">15,2</td>
+          <td class="num">78,5 °C</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Kết luận rõ ràng:</strong> HV 46 chỉ kéo dài ngưỡng nhiệt khoảng <strong>3 °C</strong> so với HM 46 (chưa kể dầu HV có thể mất độ nhớt sau thời gian cắt cơ học), trong khi HM 68 kéo dài được khoảng <strong>10 °C</strong>. Vì vậy, HV 46 chỉ hợp với máy phải khởi động lạnh sâu hoặc chênh lệch nhiệt ngày – đêm lớn — không thay thế cho dầu 68 ở máy chạy nóng liên tục giữa mùa hè.</p>
+
+  <figure class="cn-figure">
+    <img
+      src="/images/blog/nhiet-do-dau-46-68-theo-loai-bom.svg"
+      alt="So sánh khoảng nhiệt độ dầu làm việc giữa ISO VG 46 và ISO VG 68 theo 4 loại bơm thủy lực phổ biến"
+      width="760"
+      height="490"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>
+      <span class="cn-source-tag cn-source-tag--c">Tính từ TDS + tài liệu bơm</span>
+      Bơm pít-tông A10VSO: cấp 46 giữ đúng dải 16–36 mm²/s từ <strong>46 đến 68 °C</strong>. Khi máy hay nóng quá 68 °C, ưu tiên kiểm tra két làm mát trước khi nghĩ tới đổi cấp.
+    </figcaption>
+  </figure>
+
+  <h2 id="kinh-nghiem-sai-lam">Kinh nghiệm vận hành & sai lầm hay gặp khi dùng cấp 46</h2>
+  <ul>
+    <li>
+      <span class="cn-source-tag cn-source-tag--b">Tầng B – Cộng đồng</span>
+      <strong>“Thấy dầu nóng quá liền nhảy từ 46 lên 68”:</strong> Trên <a href="https://www.heavyequipmentforums.com/threads/iso-46-or-iso-68-hydraulic-fluid.107106/" target="_blank" rel="noopener">Heavy Equipment Forums</a>, người vận hành có kinh nghiệm nhắc rằng két làm mát mới là thứ giữ nhiệt độ ổn định — dầu 46 hay 68 đều sẽ nóng quá mức nếu két nghẹt bụi đất hoặc quạt yếu.
+    </li>
+    <li>
+      <span class="cn-source-tag cn-source-tag--a">Tầng A – Thực tế tại HT VINA</span>
+      <strong>Dầu máy xúc lẫn nước đục vàng xanh (ca kiểm tra tháng 12/2026):</strong> Khi mở nắp thùng lấy mẫu máy xúc Kobelco tại Hải Phòng, chúng tôi thấy dầu đục màu vàng xanh so với mẫu dầu mới vàng nhạt trong suốt. Trường hợp này phải tìm và chặn đường nước lọt (nắp thùng, ống thở, xịt rửa máy) trước khi xả thay dầu mới — lọc thường không tách được nước đã nhũ hóa.
+    </li>
+    <li>
+      <span class="cn-source-tag cn-source-tag--c">Khuyến cáo kỹ thuật</span>
+      <strong>Không quên độ sạch ISO 4406 với máy có bơm pít-tông:</strong> Dầu mới lấy từ phuy vẫn bẩn hơn ngưỡng bơm pít-tông chạy trên 210 bar đòi hỏi, nên hãy nạp qua bộ lọc thay vì đổ thẳng bằng ca xô trần. Xem <a href="/ho-tro-ky-thuat/do-sach-dau-thuy-luc-iso-4406-nas-1638">độ sạch ISO 4406 & NAS 1638</a> và <a href="/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc">hướng dẫn thay dầu thủy lực</a>.
+    </li>
+  </ul>
+
+  <figure class="cn-figure" style="max-width:520px">
+    <img
+      src="/images/dau-thuy-luc/kiem-tra/dau-thuy-luc-lan-nuoc-may-xuc-kobelco.webp"
+      alt="Cốc dầu thủy lực lấy từ máy xúc Kobelco bị đục vàng xanh do lẫn nước, đặt cạnh cốc dầu mới vàng nhạt"
+      width="789"
+      height="802"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>Ảnh chụp thực tế của HT VINA (Hải Phòng, 12/2026): dầu thủy lực máy xúc lẫn nước đục vàng xanh (trái) so với dầu mới (phải). Cách kiểm tra nhanh tại chỗ xem bài <a href="/ho-tro-ky-thuat/test-nuoc-trong-dau-tai-hien-truong">test nước trong dầu</a>.</figcaption>
+  </figure>
+
+  <div class="cn-author-box">
+    <h3>Tác giả & Kiểm duyệt chuyên môn</h3>
+    <p><strong>Biên soạn:</strong> <a href="/author/vu-minh-toan">Vũ Minh Toàn</a> — Giám đốc HT VINA, kỹ sư Công nghệ ô tô (ĐH Công nghiệp Hà Nội). Kinh nghiệm làm việc với dầu làm mát, bôi trơn từ năm 2009 và điều hành HT VINA từ 2015.</p>
+    <p><strong>Duyệt kỹ thuật:</strong> TS. Nguyễn Thiết Lập — giảng viên chính Khoa Cơ khí, Trường ĐH Giao thông vận tải (cộng tác viên cố vấn kỹ thuật). Kiểm tra số liệu TDS gốc, quy đổi ASTM D341 và dẫn chiếu tài liệu Komatsu/Hitachi/Hyundai/Putzmeister. Xem <a href="/quy-trinh-bien-tap">quy trình biên soạn nội dung</a>.</p>
+  </div>
+
+  <h2 id="hoi-dap">Câu hỏi thường gặp</h2>
+  {faqList.map((f) => (
+    <div class="cn-faq-item">
+      <h3>{f.q}</h3>
+      <p>{f.a}</p>
+    </div>
+  ))}
+
+  <p style="margin-top:20px;font-size:0.92rem;color:#475569">
+    <strong>Xem thêm trong cụm dầu thủy lực:</strong>
+    <a href="/dau-thuy-luc">Pillar dầu thủy lực tổng hợp</a> ·
+    <a href="/dau-thuy-luc-68-test2">Dầu thủy lực 68 (bản nháp)</a> ·
+    <a href="/bao-gia-dau-thuy-luc">Bảng giá dầu thủy lực</a> ·
+    <a href="/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau">So sánh 32, 46, 68</a> ·
+    <a href="/ho-tro-ky-thuat/dau-thuy-luc-may-xuc">Chọn dầu máy xúc</a>
+  </p>
+</KhungCapNhotTest2>
