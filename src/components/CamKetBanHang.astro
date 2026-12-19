@@ -1,0 +1,35 @@
+---
+// Mục "Cam kết" cuối trang dầu 68, 46 (người dùng yêu cầu 19/12/2026): cách lập bảng giá, mục đích thương mại, chính hãng, CO/CQ, VAT, trách nhiệm pháp luật.
+// Nội dung phải khớp #cam-ket của /bao-gia-dau-thuy-luc và các trang chính sách: sửa một nơi thì sửa cả các nơi còn lại.
+import { giaTheoCap } from '../lib/gia-cap';
+import { LEGAL_NAME, TAX_ID } from '../lib/site';
+import { timNhanSu, personUrl, displayName } from '../lib/nhan-su';
+interface Props { cap: '68' | '46' }
+const { cap } = Astro.props;
+const { ngay, vat } = giaTheoCap(cap);
+const lapGia = timNhanSu('nguyen-thi-hong')!;
+const duyetGia = timNhanSu('vu-minh-toan')!;
+---
+<section class="cam-ket" aria-labelledby="cam-ket">
+  <h2 id="cam-ket">Cam kết của Dầu Công Nghiệp HP – HT VINA khi bán dầu thủy lực {cap}</h2>
+  <p><strong>{LEGAL_NAME}</strong> (mã số thuế {TAX_ID}) là bên bán hàng và chịu trách nhiệm về các cam kết dưới đây.</p>
+  <h3>Chúng tôi lập bảng giá như thế nào?</h3>
+  <ul>
+    <li><strong>Nguồn giá:</strong> lấy từ giá bán của các mã dầu {cap} chúng tôi đang kinh doanh, rồi ghi mức thấp nhất đến cao nhất theo phuy và xô ({vat}).{cap === '46' && ' Mã nào chưa có giá riêng cho cấp 46 thì tạm lấy theo giá cấp 68 cùng dòng.'}</li>
+    <li><strong>Người làm:</strong> <a href={personUrl(lapGia)}>{displayName(lapGia)}</a> lập giá, <a href={personUrl(duyetGia)}>{displayName(duyetGia)}</a> duyệt. Lần rà soát gần nhất: {ngay}.</li>
+    <li><strong>Mục đích thương mại:</strong> bảng giá dùng để giới thiệu hàng chúng tôi bán, không phải khảo sát giá độc lập của thị trường. Giá chính thức ghi trong báo giá gửi riêng cho bạn, tùy mã dầu, số lượng và nơi giao. Giá từng mã xem ở <a href="/bao-gia-dau-thuy-luc">bảng báo giá dầu thủy lực</a>.</li>
+  </ul>
+  <h3>Chúng tôi cam kết gì khi bán hàng?</h3>
+  <ul>
+    <li><strong>Hàng chính hãng:</strong> cam kết này được ghi thành một điều khoản trong hợp đồng đặt hàng.</li>
+    <li><strong>Đủ chứng từ:</strong> có hóa đơn VAT và phiếu giao hàng. CO (chứng nhận xuất xứ), CQ (chứng nhận chất lượng) giao kèm theo lô với các hãng có cấp. Nếu hồ sơ của bạn bắt buộc có CO/CQ, hãy báo trước để chúng tôi xác nhận mã nào có.</li>
+    <li><strong>Giao đúng hợp đồng:</strong> giao sai tên dầu, sai cấp độ nhớt, sai quy cách hoặc thiếu hàng thì chúng tôi đổi, giao bù hoặc hoàn tiền và chịu toàn bộ chi phí, khi bạn báo trong 7 ngày từ ngày nhận.</li>
+    <li><strong>Chịu trách nhiệm trước pháp luật:</strong> nếu cung cấp hàng sai với hợp đồng đã ký, HT VINA chịu trách nhiệm theo hợp đồng và theo quy định của pháp luật.</li>
+  </ul>
+  <p>Điều kiện chi tiết: <a href="/chinh-sach">tất cả chính sách bán hàng</a>, <a href="/chinh-sach-doi-tra">đổi trả và hoàn tiền</a>, <a href="/chinh-sach-giao-hang">giao hàng</a>, <a href="/chinh-sach-thanh-toan">thanh toán và hóa đơn VAT</a>.</p>
+</section>
+
+<style>
+  .cam-ket ul { margin: 0 0 14px 22px; padding: 0; list-style: disc; }
+  .cam-ket li { margin-bottom: 8px; }
+</style>
