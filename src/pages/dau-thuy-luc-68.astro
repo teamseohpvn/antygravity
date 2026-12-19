@@ -1,0 +1,29 @@
+---
+// NHÁP 19/12/2026, noindex. Nội dung: src/content-nhap/dau-thuy-luc-68.md. Khung: src/components/TrangDoNhot.astro.
+import TrangDoNhot from '../components/TrangDoNhot.astro';
+import ContentBody from '../components/ContentBody.astro';
+import { Content } from '../content-nhap/dau-thuy-luc-68.md';
+const maDau = [
+  ['Castrol Hyspin AWS 68', 'castrol-hyspin-aws-68'], ['Castrol Hyspin HLP-Z 68', 'castrol-hyspin-hlpz-68'],
+  ['ENEOS Super Hyrando 68', 'eneos-super-hyrando-68'], ['ENEOS Super Mulpus DX 68', 'eneos-super-mulpus-dx'],
+  ['Caltex Hydraulic Oil AW 68', 'caltex-hydraulic-aw-68'], ['VHP Spinax AW Super 68', 'vhp-spinax-aw'],
+  ['AIO HM 68', 'aio-hm-68'], ['X-One AW 68', 'x-one-aw-68'], ['EMI AW 68', 'emi-aw-68'],
+  ['EMER LAW 68', 'emer-law-68'], ['APEX TL 68', 'apex-tl-68'],
+].map(([ten, trang]) => ({ ten, trang }));
+---
+<TrangDoNhot
+  cap="68"
+  title="Dầu Thủy Lực 68 (ISO VG 68): Chọn Mã Nào, Dùng Cho Máy Gì?"
+  description="Dầu thủy lực 68 hợp máy ép nhựa, máy dập, máy chấn chạy nhiều ca. So sánh 11 dòng Castrol, ENEOS, Caltex, VHP có sẵn tại Hải Phòng và cách chọn theo máy."
+  anh={{ src: '/images/san-pham/castrol-hyspin-aws-68-kho.webp', alt: 'Phuy Castrol Hyspin AWS 68 xếp trên pallet trong kho HT VINA', width: 1200, height: 1200 }}
+  thongSo={[
+    ['Cấp độ nhớt', 'ISO VG 68, từ 61,2 đến 74,8 mm²/s ở 40 °C'],
+    ['Loại dầu', 'Chống mài mòn, nhãn ghi HM, AW hoặc HLP'],
+    ['Hợp nhất với', 'Máy ép nhựa, máy ép, máy dập, máy chấn'],
+    ['Quy cách', 'Phuy 200–209 L, xô 18–20 L'],
+  ]}
+  {maDau}
+>
+  <p slot="mo-bai"><strong>Dầu thủy lực 68 là dầu có độ nhớt khoảng 68 mm²/s ở 40 °C</strong>, hợp với máy tải nặng, chạy nhiều ca và có thùng dầu hay nóng. Dầu Công Nghiệp HP (HT VINA) hiện có sẵn 11 dòng dầu 68 tại Hải Phòng.</p>
+  <ContentBody><Content /></ContentBody>
+</TrangDoNhot>

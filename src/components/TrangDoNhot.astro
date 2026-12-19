@@ -1,0 +1,94 @@
+---
+// NHÁP 19/12/2026: khung trang ngắn cho một cấp độ nhớt dầu thủy lực (/dau-thuy-luc-68, /dau-thuy-luc-46).
+// Trang chỉ lo chọn mã và chọn máy. Giá nằm ở /bao-gia-dau-thuy-luc, so sánh 32–46–68 nằm ở bài kỹ thuật: không chép sang đây.
+// Đang noindex và bị lọc khỏi sitemap (astro.config.mjs). Khi duyệt đăng: bỏ noindex, bỏ lọc sitemap, thêm tác giả/ngày, thêm link từ hub và trang sản phẩm.
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import QuoteCta from './QuoteCta.astro';
+import { absUrl, breadcrumbSchema, ORG_ID, webpSrcset } from '../lib/site';
+
+interface Props {
+  cap: string;
+  title: string;
+  description: string;
+  anh: { src: string; alt: string; width: number; height: number };
+  thongSo: [string, string][];
+  maDau: { ten: string; trang: string }[];
+}
+const { cap, title, description, anh, thongSo, maDau } = Astro.props;
+const pagePath = `/dau-thuy-luc-${cap}`;
+const crumbs = [
+  { name: 'Trang chủ', href: '/' },
+  { name: 'Dầu thủy lực', href: '/dau-thuy-luc' },
+  { name: `Dầu thủy lực ${cap}`, href: pagePath },
+];
+const schemaData = [
+  {
+    '@context': 'https://schema.org', '@type': ['CollectionPage', 'WebPage'], '@id': absUrl(pagePath) + '#webpage',
+    name: title, description, url: absUrl(pagePath), image: absUrl(anh.src), inLanguage: 'vi-VN',
+    about: { '@type': 'Thing', name: `Dầu thủy lực ISO VG ${cap}` },
+    isPartOf: { '@id': absUrl('/') + '#website' }, publisher: { '@id': ORG_ID },
+  },
+  breadcrumbSchema(crumbs),
+  {
+    '@context': 'https://schema.org', '@type': 'ItemList', name: `Các mã dầu thủy lực ${cap}`, numberOfItems: maDau.length,
+    itemListElement: maDau.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.ten, url: absUrl(`/dau-thuy-luc/${m.trang}`) })),
+  },
+];
+---
+<Layout {title} seoTitle={title} {description} image={anh.src} {schemaData} noindex>
+  <div class="container">
+    <Breadcrumbs items={crumbs} />
+    <header class="dau">
+      <div class="dau__chu">
+        <h1>{title}</h1>
+        <slot name="mo-bai" />
+        <dl>{thongSo.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
+      <img src={anh.src} srcset={webpSrcset(anh.src)} sizes="(max-width: 860px) 100vw, 380px" alt={anh.alt} width={anh.width} height={anh.height} fetchpriority="high" />
+    </header>
+    <div class="than seo-content markdown-body">
+      <slot />
+      <QuoteCta bangGia={{ href: '/bao-gia-dau-thuy-luc', label: 'Xem bảng giá dầu thủy lực' }} heading={`Chưa chắc máy hợp dầu ${cap}? Gửi ảnh nhãn máy để được tư vấn`} />
+      <p id="chu-thich-hdsd"><small>* Hướng dẫn sử dụng của máy là tài liệu hãng máy giao kèm, thường ở dạng sách giấy hoặc file PDF. Nếu bị mất, bạn có thể tìm trên trang chủ của hãng hoặc xin lại đại lý.</small></p>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .dau { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; background: white; border: 1px solid var(--border-color); border-radius: 8px; padding: clamp(18px, 4vw, 30px); margin-bottom: 22px; }
+  .dau h1 { font-size: clamp(1.55rem, 4vw, 2.2rem); line-height: 1.25; color: var(--color-primary); margin-bottom: 12px; text-wrap: balance; }
+  .dau :global(p) { line-height: 1.7; margin-bottom: 14px; }
+  .dau img { width: 100%; height: auto; max-height: 380px; object-fit: cover; border-radius: 8px; }
+  .dau dl { margin: 0; border-top: 1px solid var(--border-color); }
+  .dau dl div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border-color); }
+  .dau dt { color: var(--color-text-light); }
+  .dau dd { margin: 0; font-weight: 600; }
+  .than { background: white; border: 1px solid var(--border-color); border-radius: 8px; padding: clamp(18px, 4vw, 30px); margin-bottom: 30px; }
+  .than { font-size: 1.05rem; line-height: 1.75; }
+  .than :global(h2) { color: var(--color-primary); font-size: 1.5rem; line-height: 1.35; margin: 32px 0 12px; }
+  .than > :global(h2:first-child) { margin-top: 0; }
+  .than :global(h3) { color: var(--color-primary); font-size: 1.15rem; margin: 20px 0 6px; }
+  .than > :global(p) { margin-bottom: 14px; }
+  .than > :global(ul) { margin: 0 0 16px 22px; }
+  .than > :global(ul li) { margin-bottom: 8px; }
+  .than :global(.table-wrap) { overflow-x: auto; margin: 8px 0 18px; }
+  .than :global(table.match) { width: 100%; border-collapse: collapse; font-size: 0.97rem; line-height: 1.55; }
+  .than :global(.match th), .than :global(.match td) { border: 1px solid var(--border-color); padding: 10px 12px; text-align: left; vertical-align: top; }
+  .than :global(.match th) { background: #f1f5f9; font-weight: 600; }
+  @media (max-width: 860px) {
+    .dau { grid-template-columns: 1fr; }
+    .dau dl div { grid-template-columns: 120px minmax(0, 1fr); }
+  }
+  /* Điện thoại: mỗi dòng bảng thành một thẻ "Tên cột: giá trị", cùng cách với bài viết (BaiViet.astro). */
+  @media (max-width: 640px) {
+    .than { font-size: 1rem; }
+    .than :global(h2) { font-size: 1.3rem; }
+    .than :global(table.match), .than :global(.match tbody), .than :global(.match tr), .than :global(.match td) { display: block; }
+    .than :global(.match thead) { display: none; }
+    .than :global(.match tr) { border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 10px; padding: 8px 12px; }
+    .than :global(.match td) { border: 0; padding: 3px 0; }
+    .than :global(.match td:first-child) { font-weight: 700; }
+    .than :global(.match td:not(:first-child))::before { content: attr(data-label) ": "; color: var(--color-text-light); }
+  }
+</style>

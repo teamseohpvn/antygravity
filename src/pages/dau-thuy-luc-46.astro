@@ -1,0 +1,27 @@
+---
+// NHÁP 19/12/2026, noindex. Nội dung: src/content-nhap/dau-thuy-luc-46.md. Khung: src/components/TrangDoNhot.astro.
+import TrangDoNhot from '../components/TrangDoNhot.astro';
+import ContentBody from '../components/ContentBody.astro';
+import { Content } from '../content-nhap/dau-thuy-luc-46.md';
+const maDau = [
+  ['Castrol Hyspin AWS 46', 'castrol-hyspin-aws-68'], ['ENEOS Super Hyrando 46', 'eneos-super-hyrando-68'],
+  ['ENEOS Super Mulpus DX 46', 'eneos-super-mulpus-dx'], ['AIO HM 46', 'aio-hm-68'], ['X-One AW 46', 'x-one-aw-68'],
+  ['EMI AW 46', 'emi-aw-68'], ['VHP Spinax AW 46', 'vhp-spinax-aw'],
+].map(([ten, trang]) => ({ ten, trang }));
+---
+<TrangDoNhot
+  cap="46"
+  title="Dầu Thủy Lực 46: Các Mã ISO VG 46 Và Loại Máy Phù Hợp"
+  description="Dầu thủy lực 46 hợp máy xúc, xe nâng, máy CNC và máy ép nhỏ chạy mát. Thông số 7 mã Castrol, ENEOS, AIO, X-One, EMI, VHP có sẵn và khi nào nên dùng 68."
+  anh={{ src: '/images/san-pham/eneos-super-hyrando-68-phuy-200l-kho-t12-2026.webp', alt: 'Các phuy 200 lít dầu ENEOS trong kho HT VINA, tháng 12/2026', width: 1200, height: 900 }}
+  thongSo={[
+    ['Cấp độ nhớt', 'ISO VG 46, từ 41,4 đến 50,6 mm²/s ở 40 °C'],
+    ['Loại dầu', 'Chống mài mòn, nhãn ghi HM, AW hoặc HLP'],
+    ['Hợp nhất với', 'Máy xúc, xe nâng, máy CNC, máy ép nhỏ'],
+    ['Quy cách', 'Phuy 200–209 L, một số mã có xô 18 L'],
+  ]}
+  {maDau}
+>
+  <p slot="mo-bai"><strong>Dầu thủy lực 46 có độ nhớt khoảng 46 mm²/s ở 40 °C</strong>, loãng hơn dầu 68, nên hợp với máy tải vừa, chạy mát hoặc hay khởi động lạnh. Dầu Công Nghiệp HP (HT VINA) hiện có sẵn 7 mã dầu 46 tại Hải Phòng.</p>
+  <ContentBody><Content /></ContentBody>
+</TrangDoNhot>
