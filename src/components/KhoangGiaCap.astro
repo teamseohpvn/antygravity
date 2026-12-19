@@ -4,6 +4,7 @@ import { giaTheoCap } from '../lib/gia-cap';
 const { cap } = Astro.props as { cap: '68' | '46' };
 const g = giaTheoCap(cap);
 ---
+<p><strong>Dầu thủy lực {cap} hiện khoảng {g.phuy.moiLit}/lít khi mua phuy và {g.xo.moiLit}/lít khi mua xô</strong> ({g.vat}, theo bảng giá rà soát ngày {g.ngay}).</p>
 <div class="table-wrap">
   <table class="match">
     <thead><tr><th>Quy cách</th><th>Khoảng giá ({g.vat})</th><th>Tính ra mỗi lít</th><th>Số mã</th></tr></thead>
@@ -13,4 +14,4 @@ const g = giaTheoCap(cap);
     </tbody>
   </table>
 </div>
-<p>Khoảng giá lấy từ bảng giá rà soát ngày {g.ngay}.{cap === "68" && ` Mua theo phuy, mã có giá mỗi lít thấp nhất là ${g.phuy.reNhat}.`} Giá từng mã xem ở <a href="/bao-gia-dau-thuy-luc">bảng giá dầu thủy lực</a>.</p>
+<p>{cap === "46" && "Mã nào chưa có giá riêng cho cấp 46 thì chúng tôi lấy theo giá cấp 68 cùng dòng. "}{cap === "68" && `Mua theo phuy, mã có giá mỗi lít thấp nhất là ${g.phuy.reNhat}. `}Giá từng mã xem ở <a href="/bao-gia-dau-thuy-luc">bảng giá dầu thủy lực</a>.</p>

@@ -16,8 +16,8 @@ const gia = giaTheoCap('68');
 ---
 <TrangDoNhot
   cap="68"
-  title="Dầu Thủy Lực 68: Chọn Mã Theo Máy, Khoảng Giá Và Mã Thay Thế"
-  description={`Dầu thủy lực 68 phuy ${gia.phuy.gia}, có sẵn 11 dòng. Cách chọn theo máy, mã thay Shell, Petrolimex, Total và cách xử lý khi máy nóng, yếu.`}
+  title="Dầu Thủy Lực 68: Khoảng Giá, Mã Có Sẵn Và Cách Chọn Theo Máy"
+  description={`Dầu thủy lực 68 phuy ${gia.phuy.gia}, có sẵn 11 dòng. Cách chọn mã theo máy, đổi từ Shell, Petrolimex, Total và kiểm tra phuy khi nhận.`}
   anh={{ src: '/images/san-pham/castrol-hyspin-aws-68-kho.webp', alt: 'Phuy Castrol Hyspin AWS 68 xếp trên pallet trong kho HT VINA', width: 1200, height: 1200 }}
   thongSo={[
     ['Hợp nhất với', 'Máy ép nhựa, máy ép, máy dập, máy chấn chạy nhiều ca'],
@@ -26,15 +26,15 @@ const gia = giaTheoCap('68');
     ['Độ nhớt ở 40 °C', '61,2 đến 74,8 mm²/s (ISO VG 68)'],
   ]}
   muc={[
-    ['kiem-tra', 'Kiểm tra máy có đúng dùng dầu 68'],
     ['gia', 'Xem khoảng giá phuy, xô'],
-    ['chon-ma', 'Chọn mã theo tình huống của máy'],
-    ['doi-ma', 'Thay dầu Petrolimex, Shell, Total, Mobil'],
-    ['su-co', 'Máy nóng, yếu, bơm kêu'],
-    ['mua-hang', 'Tính số lượng, kiểm tra khi nhận hàng'],
+    ['may-nao', 'Kiểm tra máy có đúng dùng dầu 68'],
+    ['chon-ma', 'Chọn mã theo nhu cầu của xưởng'],
+    ['doi-ma', 'Đổi từ Petrolimex, Shell, Total, Mobil'],
+    ['kiem-phuy', 'Kiểm tra phuy dầu khi nhận hàng'],
+    ['su-co', 'Máy nóng, ép yếu, bơm kêu'],
   ]}
   {maDau}
 >
-  <p slot="mo-bai"><strong>Máy ghi ISO VG 68, AW 68, HM 68 hoặc HLP 68 thì dùng dầu thủy lực 68.</strong> Kho của Dầu Công Nghiệp HP (HT VINA) ở Hải Phòng có sẵn 11 dòng. Nếu máy ép, máy dập chạy nhiều ca, hãy xem trước Castrol Hyspin AWS 68 hoặc ENEOS Super Hyrando 68. Nếu bạn cần thay một mã đang dùng hoặc máy đang chạy yếu, hãy đi thẳng tới mục tương ứng bên dưới.</p>
+  <p slot="mo-bai"><strong>Dầu thủy lực 68 là dầu có độ nhớt 61,2–74,8 mm²/s ở 40 °C (cấp ISO VG 68), hay dùng cho máy ép nhựa, máy ép, máy dập và máy chấn chạy nhiều ca.</strong> Kho của Dầu Công Nghiệp HP (HT VINA) có sẵn 11 dòng, phuy khoảng {gia.phuy.gia}. Máy ép chạy nhiều ca thì xem trước Castrol Hyspin AWS 68 hoặc ENEOS Super Hyrando 68.</p>
   <ContentBody><Content /><Fragment slot="chen"><KhoangGiaCap cap="68" /></Fragment></ContentBody>
 </TrangDoNhot>
