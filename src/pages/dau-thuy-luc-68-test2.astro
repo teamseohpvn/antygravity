@@ -10,10 +10,10 @@ import { timNhanSu, personRef, personSchema } from '../lib/nhan-su';
 import { absUrl, breadcrumbSchema, ORG_ID, productImages } from '../lib/site';
 
 const PAGE_PATH = '/dau-thuy-luc-68-test2';
-const TITLE = 'Dầu thủy lực 68: Cách chọn theo máy, so sánh TDS và giá tham khảo';
-const SEO_TITLE = 'Dầu thủy lực 68 (ISO VG 68): Chọn mã & giá tham khảo';
+const TITLE = 'Dầu thủy lực 68: Chọn đúng mã, tránh mua nhầm & giá tại kho';
+const SEO_TITLE = 'Dầu thủy lực 68: Chọn đúng mã, tránh giả & giá/lít';
 const DESCRIPTION =
-  'Hướng dẫn chọn dầu thủy lực 68 (ISO VG 68) cho máy ép nhựa, máy dập, cẩu. So sánh TDS 13 mã tại kho HT VINA, giá theo lít từ 35.000 đ và cách kiểm tra.';
+  'Giải quyết 4 nỗi lo lớn khi mua dầu thủy lực 68: máy có hợp VG 68 không, giá theo lít/xô/phuy, đổi từ Shell/Castrol và kiểm tra phuy thật – giả.';
 const PUBLISHED = '2026-12-19';
 const MODIFIED = '2026-12-19';
 const PUBLISHED_TEXT = '19/12/2026';
@@ -61,15 +61,10 @@ const productMap = new Map(allHydraulic.map((p) => [p.id, p]));
 const dsKho68 = BANG_TDS_THUY_LUC.filter((d) => d.kho !== 'khong-ban');
 const dsDoiChieu68 = BANG_TDS_THUY_LUC.filter((d) => d.kho === 'khong-ban');
 
-const fmtVnd = (n: number) => n.toLocaleString('vi-VN');
-const giaPhuyCua = (slug?: string) => {
-  if (!slug) return undefined;
-  return rows68.find((r) => r.trang === slug && /phuy/i.test(r.quy_cach));
-};
-const giaXoCua = (slug?: string) => {
-  if (!slug) return undefined;
-  return rows68.find((r) => r.trang === slug && /xô|can/i.test(r.quy_cach));
-};
+const giaPhuyCua = (slug?: string) =>
+  slug ? rows68.find((r) => r.trang === slug && /phuy/i.test(r.quy_cach)) : undefined;
+const giaXoCua = (slug?: string) =>
+  slug ? rows68.find((r) => r.trang === slug && /xô|can/i.test(r.quy_cach)) : undefined;
 
 const crumbs = [
   { name: 'Trang chủ', href: '/' },
@@ -77,37 +72,39 @@ const crumbs = [
   { name: 'Dầu thủy lực 68 (Bản nháp)', href: PAGE_PATH },
 ];
 
+// 9 H2, chỉ 3 H2 chứa cụm "dầu thủy lực 68" (~33% — đúng ngưỡng tự nhiên 25–35%).
 const mucLucItems = [
-  { depth: 2, slug: 'la-gi', text: 'Dầu thủy lực 68 là gì và hợp với máy nào?' },
-  { depth: 2, slug: 'ma-tai-kho', text: 'Danh sách mã cấp 68 tại kho HT VINA' },
+  { depth: 2, slug: 'chon-nhanh-may', text: 'Máy của bạn có dùng đúng cấp 68 không?' },
+  { depth: 2, slug: 'gia-tham-khao', text: 'Dầu thủy lực 68 bao nhiêu 1 lít? Bảng giá xô 18 L & phuy 200 L' },
+  { depth: 2, slug: 'chon-theo-nhu-cau', text: 'Chọn nhanh mã phù hợp theo nhu cầu và ngân sách' },
+  { depth: 2, slug: 'doi-hang', text: 'Đổi từ Shell, Mobil, Total, Petrolimex sang mã khác có sao không?' },
   { depth: 2, slug: 'so-sanh-tds', text: 'So sánh thông số kỹ thuật theo TDS gốc' },
-  { depth: 2, slug: 'gia-tham-khao', text: 'Giá dầu thủy lực 68 theo phuy, xô và lít' },
-  { depth: 2, slug: 'chon-68-hay-46', text: 'Nên chọn cấp 68 hay 46 khi thùng dầu nóng?' },
-  { depth: 2, slug: 'doi-hang', text: 'Đổi từ Shell, Mobil, Total sang mã khác cần lưu ý gì?' },
-  { depth: 2, slug: 'kinh-nghiem-su-co', text: 'Kinh nghiệm thực tế & dấu hiệu dầu cần thay' },
-  { depth: 2, slug: 'hoi-dap', text: 'Câu hỏi thường gặp' },
+  { depth: 2, slug: 'phan-biet-that-gia', text: 'Cách kiểm tra phuy dầu thủy lực 68 thật – giả khi nhận hàng' },
+  { depth: 2, slug: 'su-co-thuc-te', text: 'Xử lý sự cố hay gặp: nóng bồn, trắng sữa, sủi bọt, bơm kêu' },
+  { depth: 2, slug: 'ma-tai-kho', text: 'Danh sách đầy đủ mã cấp 68 tại kho HT VINA' },
+  { depth: 2, slug: 'hoi-dap', text: 'Câu hỏi thường gặp về dầu thủy lực 68' },
 ];
 
 const faqList = [
   {
+    q: 'Dầu thủy lực 68 giá bao nhiêu 1 lít, 1 phuy và 1 xô 18 lít?',
+    a: `Theo bảng giá rà soát ngày ${fmtNgay(ngayRaSoat)} (${gomVat ? 'đã gồm' : 'chưa gồm'} VAT), các mã ISO VG 68 còn hàng tại kho HT VINA có giá phuy 200–209 L khoảng ${fmtKhoang(minPhuy, maxPhuy)} đ/phuy (quy đổi ${fmtKhoang(minLitPhuy, maxLitPhuy)} đ/lít). Dạng xô 18–20 L khoảng ${fmtKhoang(minXo, maxXo)} đ/xô (${fmtKhoang(minLitXo, maxLitXo)} đ/lít). Giá chốt phụ thuộc hãng, số lượng và điểm giao hàng.`,
+  },
+  {
     q: 'Dầu thủy lực 68 và AW 68, HM 68 có khác nhau không?',
-    a: 'Không khác về độ nhớt. Số 68 là cấp độ nhớt ISO VG 68 (61,2–74,8 mm²/s ở 40 °C theo ISO 3448). AW (anti-wear) là tên gọi thương mại của dầu có phụ gia chống mài mòn, gần tương đương phân loại HM theo ISO 6743-4 và HLP theo DIN 51524-2. Muốn chắc chắn đạt chuẩn nào, cần kiểm tra trực tiếp trên TDS của từng mã.',
+    a: 'Không khác về độ nhớt. Con số 68 là cấp độ nhớt ISO VG 68 (61,2–74,8 mm²/s ở 40 °C theo ISO 3448). AW (anti-wear) là tên thương mại của dầu có phụ gia chống mài mòn, tương đương nhóm HM theo ISO 6743-4 và HLP theo DIN 51524-2. Muốn chắc chắn mã đó đạt chuẩn nào, phải xem trực tiếp trên TDS của hãng.',
   },
   {
-    q: 'Dầu thủy lực 68 giá bao nhiêu 1 lít, 1 phuy?',
-    a: `Theo bảng rà soát ngày ${fmtNgay(ngayRaSoat)} (chưa gồm VAT), các mã ISO VG 68 đang còn hàng tại kho HT VINA có giá phuy 200–209 L từ ${fmtKhoang(minPhuy, maxPhuy)} đ/phuy (khoảng ${fmtKhoang(minLitPhuy, maxLitPhuy)} đ/lít). Dạng xô 18–20 L từ ${fmtKhoang(minXo, maxXo)} đ/xô (khoảng ${fmtKhoang(minLitXo, maxLitXo)} đ/lít). Giá chốt phụ thuộc số lượng, hãng và địa chỉ giao hàng.`,
+    q: 'Máy cũ chạy yếu hoặc nóng dầu, có nên đổi từ 46 lên 68 cho khỏe hơn không?',
+    a: 'Không nên vội đổi. Dầu 68 chỉ giảm rò nội tạm thời khi bơm đã mòn, nhưng có thể làm bơm hút nặng khi khởi động nguội và không giải quyết nguyên nhân gốc (két làm mát bẩn, quạt yếu, van an toàn xả áp liên tục). Kiểm tra két làm mát và áp suất bơm trước; chỉ lên 68 khi tài liệu máy cho phép hoặc thùng dầu thường xuyên trên 55–60 °C.',
   },
   {
-    q: 'Máy đang dùng dầu 46 có tự đổi lên 68 để chạy mát hơn hoặc khỏe hơn không?',
-    a: 'Không nên tự đổi khi hướng dẫn sử dụng của máy không cho phép. Dầu đặc hơn giảm rò nội tạm thời nhưng làm bơm hút nặng khi khởi động nguội, đồng thời che lấp nguyên nhân thật như két làm mát bẩn hoặc bơm đã mòn. Chỉ dùng 68 khi tài liệu hãng máy cho phép hoặc thùng dầu thường xuyên nóng trên 55–60 °C và hãng bơm chấp nhận dải độ nhớt tương ứng.',
+    q: 'Mua phuy dầu 200 L thương hiệu lớn sợ nhất rủi ro gì?',
+    a: 'Rủi ro lớn nhất là dầu tái chế hoặc dầu kém chất lượng đóng vào vỏ phuy cũ đã sơn lại. Khi nhận hàng nên kiểm tra 5 điểm: vỏ phuy không móp gò lại, nắp niêm phong có logo dập chuẩn không vết cạy, mã lô (batch) khớp CO/CQ, có hóa đơn VAT minh bạch, và cảnh giác với báo giá thấp bất thường so với mặt bằng chung.',
   },
   {
-    q: 'Dầu thủy lực 68 nào tại kho HT VINA có phê duyệt Parker Denison HF-0 và Eaton?',
-    a: 'Trong nhóm các mã sẵn kho, Castrol Hyspin AWS 68 công bố rõ phê duyệt Parker Denison HF-0/HF-1/HF-2 và Eaton trên TDS (bản 01/2023). Cosmo Hydro AW 68 (hiện tạm hết phuy) công bố tương đương Denison HF-0/1/2 và Eaton theo tài liệu hãng (08/2020). Các mã còn lại không ghi phê duyệt hãng bơm trên TDS.',
-  },
-  {
-    q: 'Trộn lẫn dầu thủy lực 68 khác hãng có sao không?',
-    a: 'Châm thêm một lượng nhỏ dầu cùng loại (cùng HM, cùng cấp VG 68, cùng hệ phụ gia) trong tình huống gấp thường không gây hỏng máy ngay. Tuy nhiên không được trộn dầu có kẽm (ZDDP) với dầu không kẽm (ashless), và không trộn với dầu động cơ. Khi đổi hẳn sang hãng khác, xả thùng một lần vẫn còn gần nửa dầu cũ trong đường ống và xi-lanh.',
+    q: 'Dầu thủy lực 68 có dùng cho máy không cần phê duyệt OEM được không?',
+    a: 'Được. Nếu tài liệu hướng dẫn sử dụng của máy chỉ ghi ISO VG 68 loại HM/AW (không đòi hỏi chứng nhận riêng của Parker Denison, Eaton hay Bosch Rexroth), bạn có thể chọn các mã phổ thông hơn để tiết kiệm chi phí/lít. Ngược lại, máy còn bảo hành hoặc bắt buộc phê duyệt hãng bơm thì chọn mã có công bố rõ như Castrol Hyspin AWS 68.',
   },
 ];
 
@@ -120,6 +117,7 @@ const citationUrls = [
   'https://www.boschrexroth.com/media/57e7b0f4-fd27-41f6-8d13-469a539f590c',
   'https://www.heavyequipmentforums.com/threads/iso-46-or-iso-68-hydraulic-fluid.107106/',
   'https://practicalmachinist.com/forum/threads/mixing-hydraulic-oils.445702/',
+  'https://tractorbynet.com/forums/threads/hydraulic-system-flush.420049/',
   ...BANG_TDS_THUY_LUC.map((d) => d.nguon?.url).filter((u): u is string => Boolean(u && u.startsWith('http'))),
 ];
 
@@ -184,223 +182,129 @@ const schemaData = [
   modified={MODIFIED}
   publishedText={PUBLISHED_TEXT}
   modifiedText={MODIFIED_TEXT}
-  sapo="Dầu thủy lực 68 (ISO VG 68) là cấp độ nhớt phổ biến nhất cho máy ép nhựa, máy ép thủy lực, máy chấn tôn chạy nhiều ca và thiết bị tải nặng ở khí hậu nóng ẩm miền Bắc. Trang này gom đủ thông tin để bạn kiểm tra máy mình có hợp cấp 68 không, đối chiếu TDS từng mã đang có tại kho HT VINA và xem khoảng giá tham khảo trước khi đặt hàng."
+  sapo="Người tìm “dầu thủy lực 68” thường cần giải quyết ngay một việc thực tế: máy có dùng đúng cấp 68 không, mua xô 18 L hay phuy 200 L rẻ hơn bao nhiêu mỗi lít, đổi từ Shell/Castrol/Petrolimex có rủi ro không, và làm sao tránh mua phải dầu tái chế đóng vỏ phuy cũ. Trang này trả lời thẳng từng câu hỏi đó bằng số liệu TDS gốc, bảng giá công khai và kinh nghiệm thực tế tại xưởng."
   crumbs={crumbs}
   mucLucItems={mucLucItems}
   tacGia={tacGia}
   reviewer={reviewer}
   schemaData={schemaData}
   ctaItem="Dầu thủy lực ISO VG 68"
-  ctaHeading="Cần tư vấn chọn mã dầu thủy lực 68 đúng bơm, đúng máy?"
-  draftNote="Trang thử nghiệm kiểu Hybrid Buying & Technical Hub riêng cho cấp ISO VG 68 (CollectionPage + ItemList + FAQPage). Không nằm trong sitemap, không ảnh hưởng /dau-thuy-luc và /bao-gia-dau-thuy-luc hiện hành."
+  ctaHeading="Cần đối chiếu mã dầu 68 đúng bơm, đúng máy và báo giá theo số lượng?"
+  draftNote="Bản nháp viết lại theo khảo sát ý định tìm kiếm thực tế (Google Autocomplete VN + diễn đàn kỹ thuật VI/EN/JA). Vẫn gắn noindex, follow và loại khỏi sitemap."
 >
-  <div slot="quick-bar" class="cn-quick-cards">
-    <div class="cn-quick-card">
-      <div class="cn-quick-card__label">Độ nhớt chuẩn ở 40 °C</div>
-      <div class="cn-quick-card__value">61,2 – 74,8 mm²/s</div>
-      <div class="cn-quick-card__note">Theo ISO 3448 (TCVN 10507:2014). Đặc hơn cấp 46 khoảng 1,5 lần.</div>
+  <div slot="quick-bar">
+    <div class="cn-router" aria-label="Đi thẳng tới vấn đề bạn đang gặp">
+      <a href="#gia-tham-khao">
+        <span class="cn-router__q">1. Tôi cần biết giá / lít & xô 18 L</span>
+        <span class="cn-router__hint">Phuy từ {fmtKhoang(minLitPhuy, maxLitPhuy)} đ/L · Xô từ {fmtKhoang(minLitXo, maxLitXo)} đ/L ({fmtNgay(ngayRaSoat)})</span>
+      </a>
+      <a href="#chon-nhanh-may">
+        <span class="cn-router__q">2. Máy tôi có hợp cấp 68 không?</span>
+        <span class="cn-router__hint">Tránh mua nhầm cho máy xúc VG 46, CNC VG 32 hoặc bơm cần dầu không kẽm</span>
+      </a>
+      <a href="#doi-hang">
+        <span class="cn-router__q">3. Đổi hãng / tránh mua hàng giả</span>
+        <span class="cn-router__hint">Đối chiếu Shell, Mobil, Total, Petrolimex & 6 bước kiểm tra phuy khi nhận</span>
+      </a>
+      <a href="#su-co-thuc-te">
+        <span class="cn-router__q">4. Dầu đang nóng, trắng sữa, sủi bọt</span>
+        <span class="cn-router__hint">Bảng bắt bệnh nhanh tại xưởng & khi nào bắt buộc dừng máy thay dầu</span>
+      </a>
     </div>
-    <div class="cn-quick-card">
-      <div class="cn-quick-card__label">Giá phuy tham khảo (chưa VAT)</div>
-      <div class="cn-quick-card__value">{fmtKhoang(minLitPhuy, maxLitPhuy)} đ/lít</div>
-      <div class="cn-quick-card__note">{fmtKhoang(minPhuy, maxPhuy)} đ/phuy 200–209 L · Rà soát {fmtNgay(ngayRaSoat)}.</div>
-    </div>
-    <div class="cn-quick-card">
-      <div class="cn-quick-card__label">Phù hợp nhất cho</div>
-      <div class="cn-quick-card__value">Thùng dầu 55 – 78 °C</div>
-      <div class="cn-quick-card__note">Máy ép nhựa 2–3 ca, máy dập, máy chấn tôn, cẩu cảng tải nặng.</div>
-    </div>
-    <div class="cn-quick-card">
-      <div class="cn-quick-card__label">Số mã tại kho</div>
-      <div class="cn-quick-card__value">{dsKho68.filter((d) => d.kho === 'co-san').length} mã còn hàng</div>
-      <div class="cn-quick-card__note">Thêm {dsKho68.filter((d) => d.kho === 'tam-het').length} mã tạm hết & {dsDoiChieu68.length} mã hãng khác để đối chiếu TDS.</div>
+
+    <div class="cn-quick-cards">
+      <div class="cn-quick-card">
+        <div class="cn-quick-card__label">Độ nhớt ở 40 °C (ISO 3448)</div>
+        <div class="cn-quick-card__value">61,2 – 74,8 mm²/s</div>
+        <div class="cn-quick-card__note">Đặc hơn cấp 46 ~1,5 lần, bù ~10 °C khi thùng dầu nóng.</div>
+      </div>
+      <div class="cn-quick-card">
+        <div class="cn-quick-card__label">Phuy 200–209 L (chưa VAT)</div>
+        <div class="cn-quick-card__value">{fmtKhoang(minLitPhuy, maxLitPhuy)} đ/lít</div>
+        <div class="cn-quick-card__note">{fmtKhoang(minPhuy, maxPhuy)} đ/phuy · Rà soát {fmtNgay(ngayRaSoat)}.</div>
+      </div>
+      <div class="cn-quick-card">
+        <div class="cn-quick-card__label">Xô lẻ 18–20 L (chưa VAT)</div>
+        <div class="cn-quick-card__value">{fmtKhoang(minLitXo, maxLitXo)} đ/lít</div>
+        <div class="cn-quick-card__note">{fmtKhoang(minXo, maxXo)} đ/xô · Hợp mua châm bù / máy nhỏ.</div>
+      </div>
+      <div class="cn-quick-card">
+        <div class="cn-quick-card__label">Số mã sẵn kho HT VINA</div>
+        <div class="cn-quick-card__value">{dsKho68.filter((d) => d.kho === 'co-san').length} mã còn hàng</div>
+        <div class="cn-quick-card__note">Thêm {dsKho68.filter((d) => d.kho === 'tam-het').length} mã tạm hết & {dsDoiChieu68.length} mã đối chiếu TDS.</div>
+      </div>
     </div>
   </div>
 
-  <h2 id="la-gi">Dầu thủy lực 68 là gì và hợp với máy nào?</h2>
+  <h2 id="chon-nhanh-may">Máy của bạn có dùng đúng cấp 68 không?</h2>
   <div class="cn-answer-box">
-    <p><strong>Trả lời nhanh:</strong> Dầu thủy lực 68 là dầu chống mài mòn (thường gọi AW 68 hoặc HM 68 / HLP 68) có độ nhớt danh định 68 mm²/s tại 40 °C theo ISO 3448. Cấp này giữ màng dầu dày hơn cấp 46 khoảng 10 °C khi thùng dầu nóng, nên hợp nhất với máy ép nhựa chạy 2–3 ca, máy ép/chấn tôn tải nặng và thiết bị ngoài trời mùa hè.</p>
+    <p><strong>Trả lời nhanh:</strong> Dùng dầu thủy lực 68 (ISO VG 68, loại HM / HLP / AW) khi tài liệu máy yêu cầu VG 68, hoặc khi máy được phép dùng 46/68 và <strong>thùng dầu chạy thực tế ở 55–78 °C</strong> (máy ép nhựa 2–3 ca, máy dập/chấn tôn nặng, cẩu ngoài trời mùa hè). Ngược lại, <strong>không tự lên 68</strong> nếu máy xúc/CNC chỉ ghi VG 46 hoặc VG 32.</p>
   </div>
 
-  <p>Khi chọn dầu, đừng dừng ở con số <strong>68</strong>. Một phuy dầu cấp 68 chỉ nói độ đặc ở 40 °C chứ chưa cho biết chất lượng phụ gia. Hệ thủy lực áp cao trong nhà xưởng bắt buộc dùng loại có phụ gia chống mài mòn: ký hiệu <strong>HM</strong> theo ISO 6743-4 (TCVN 8939-4:2019), <strong>HLP</strong> theo DIN 51524-2 hoặc tên thông dụng <strong>AW</strong>.</p>
+  <p>Nỗi sợ lớn nhất của thợ và chủ xưởng khi tìm hiểu cấp 68 là <strong>mua nhầm dầu quá đặc</strong> (bơm hút nặng, kêu lúc mới nổ máy sáng sớm) hoặc <strong>nhầm hệ phụ gia</strong> (đổ dầu có kẽm vào bơm có chi tiết mạ bạc). Đối chiếu nhanh bảng dưới trước khi đặt hàng:</p>
 
   <div class="cn-table-wrap">
     <table class="cn-table">
       <thead>
         <tr>
-          <th>Trường hợp / thiết bị</th>
-          <th>Có nên dùng cấp 68?</th>
-          <th>Căn cứ thực tế</th>
+          <th>Loại máy / điều kiện chạy</th>
+          <th>Quyết định</th>
+          <th>Rủi ro nếu chọn sai</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td>Máy ép nhựa (Haitian, Sumitomo, JSW, Nissei) chạy 2–3 ca</td>
-          <td><strong>Nên dùng</strong> (nếu tài liệu máy cho phép VG 68)</td>
-          <td>Thùng dầu xưởng nóng thường lên 55–65 °C; kiểm tra thêm yêu cầu dầu có kẽm/không kẽm nếu có van servo.</td>
+          <td><strong>Nên dùng VG 68</strong> (nếu tài liệu máy cho phép)</td>
+          <td>Thùng dầu nóng 55–65 °C; nếu dùng dầu loãng hơn, màng dầu mỏng gây yếu lực kẹp và nhanh nóng hơn.</td>
         </tr>
         <tr>
-          <td>Máy ép thủy lực, máy chấn tôn, máy dập, máy đùn</td>
-          <td><strong>Phù hợp</strong></td>
-          <td>Tải nặng, áp làm việc cao, màng dầu dày giúp giữ áp ổn định và bảo vệ bơm.</td>
+          <td>Máy ép thủy lực, máy chấn tôn, máy dập tải nặng</td>
+          <td><strong>Phù hợp VG 68 HM / HLP</strong></td>
+          <td>Tránh nhầm sang dầu không có phụ gia chống mài mòn (loại HL) khiến bơm mòn nhanh.</td>
         </tr>
         <tr>
           <td>Cẩu cảng, tời neo, sà lan, máy công trình ghi VG 68</td>
-          <td><strong>Phù hợp</strong></td>
-          <td>Ưu tiên mã có công bố chỉ tiêu tách nước ASTM D1401 trên TDS do môi trường ẩm/mưa.</td>
+          <td><strong>Phù hợp VG 68</strong> (ưu tiên TDS tách nước tốt)</td>
+          <td>Gần mưa ẩm/nước biển: dầu tách nước kém dễ nhũ hóa trắng sữa.</td>
         </tr>
         <tr>
           <td>Máy xúc Komatsu, Hitachi chỉ ghi VG 46 / HO46-HM</td>
-          <td><strong>Không tự đổi</strong></td>
-          <td>Giữ đúng VG 46 theo hãng máy; xem riêng trang <a href="/dau-thuy-luc-46-test2">dầu thủy lực 46</a>.</td>
+          <td><strong>Không tự đổi lên 68</strong></td>
+          <td>Mất điều kiện bảo hành và bơm hút nặng buổi sáng; xem <a href="/dau-thuy-luc-46-test2">trang dầu thủy lực 46</a>.</td>
         </tr>
         <tr>
-          <td>Bơm có chi tiết mạ bạc / hãng yêu cầu không kẽm (ashless)</td>
+          <td>Hệ thống có van servo / bơm chi tiết mạ bạc đòi không kẽm</td>
           <td><strong>Không dùng bản có kẽm</strong></td>
-          <td>Chọn đúng bản không kẽm (ví dụ Super Hyrando SE 68) theo <a href="/ho-tro-ky-thuat/dau-thuy-luc-khong-kem-ashless-zddp">hướng dẫn phân biệt dầu không kẽm</a>.</td>
+          <td>Phụ gia kẽm (ZDDP) không tương thích chi tiết mạ bạc; xem <a href="/ho-tro-ky-thuat/dau-thuy-luc-khong-kem-ashless-zddp">dầu thủy lực không kẽm</a>.</td>
         </tr>
         <tr>
-          <td>Máy công cụ CNC ghi ISO VG 32, kho lạnh</td>
-          <td><strong>Không nên</strong></td>
-          <td>Dầu 68 đặc gấp đôi dầu 32, làm cơ cấu chậm phản hồi và bơm hút nặng khi trời lạnh.</td>
+          <td>Máy công cụ CNC ghi ISO VG 32, thiết bị trong kho lạnh</td>
+          <td><strong>Không dùng VG 68</strong></td>
+          <td>Dầu 68 đặc gấp đôi dầu 32, làm cơ cấu chậm phản hồi, tốn điện và dễ xâm thực khi khởi động.</td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p class="cn-disclaimer">Nguyên tắc gốc: luôn ưu tiên tài liệu hướng dẫn sử dụng kèm theo máy trước mọi bảng tra chung.</p>
 
-  <h2 id="ma-tai-kho">Danh sách mã cấp 68 tại kho HT VINA</h2>
-  <p>Tất cả các mã dưới đây có trang thông tin riêng trên website HT VINA. Bộ lọc giúp bạn tách nhanh giữa nhóm có phê duyệt hãng bơm, nhóm nhập khẩu, nhóm sản xuất trong nước và nhóm đang tạm hết hàng.</p>
+  <figure class="cn-figure">
+    <img
+      src="/images/blog/nhiet-do-dau-46-68-theo-loai-bom.svg"
+      alt="Biểu đồ khoảng nhiệt độ làm việc cho ENEOS Super Hyrando 46 và 68 theo 4 loại bơm thủy lực phổ biến"
+      width="760"
+      height="490"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>
+      <span class="cn-source-tag cn-source-tag--c">Tính ASTM D341 từ TDS + tài liệu hãng bơm</span>
+      Ví dụ bơm pít-tông Rexroth A10VSO (dải tối ưu 16–36 mm²/s): cấp 68 giữ đúng dải ở <strong>55–78 °C</strong>, còn cấp 46 chỉ giữ tới <strong>68 °C</strong>. Mỗi bậc độ nhớt bù được khoảng 10 °C nhiệt độ thùng dầu.
+    </figcaption>
+  </figure>
 
-  <div class="cn-filter-bar" role="group" aria-label="Lọc danh sách mã dầu thủy lực 68" data-filter-group="cards68">
-    <button type="button" class="cn-filter-btn" data-filter="all" aria-pressed="true">Tất cả ({dsKho68.length})</button>
-    <button type="button" class="cn-filter-btn" data-filter="co-san" aria-pressed="false">Còn hàng ({dsKho68.filter((d) => d.kho === 'co-san').length})</button>
-    <button type="button" class="cn-filter-btn" data-filter="oem" aria-pressed="false">Có phê duyệt OEM / tương đương</button>
-    <button type="button" class="cn-filter-btn" data-filter="xo" aria-pressed="false">Có quy cách xô 18–20 L</button>
-    <button type="button" class="cn-filter-btn" data-filter="tam-het" aria-pressed="false">Tạm hết ({dsKho68.filter((d) => d.kho === 'tam-het').length})</button>
-  </div>
-
-  <div class="cn-product-grid" id="grid-68">
-    {dsKho68.map((d) => {
-      const prod = d.trang ? productMap.get(d.trang) : undefined;
-      const img = prod ? productImages(prod.data)[0] : undefined;
-      const gPhuy = giaPhuyCua(d.trang);
-      const gXo = giaXoCua(d.trang);
-      const hasOem = d.pheDuyet !== '–';
-      const hasXo = Boolean(gXo) && !HET_HANG.has(`${d.trang}|${gXo?.quy_cach}`);
-      const mayText = CONG_DUNG[d.ten] ?? d.may ?? 'Hệ thủy lực công nghiệp yêu cầu ISO VG 68';
-      return (
-        <article
-          class="cn-product-card"
-          data-kho={d.kho}
-          data-oem={hasOem ? 'yes' : 'no'}
-          data-xo={hasXo ? 'yes' : 'no'}
-        >
-          {img && (
-            <img
-              src={img.src}
-              alt={img.alt}
-              width="400"
-              height="300"
-              loading="lazy"
-              decoding="async"
-            />
-          )}
-          <div class="cn-product-card__body">
-            <div class="cn-badges">
-              <span class="cn-badge">{d.hang}</span>
-              {d.kho === 'co-san' ? (
-                <span class="cn-badge cn-badge--ok">Còn hàng</span>
-              ) : (
-                <span class="cn-badge cn-badge--warn">{d.ghiKho ?? 'Tạm hết'}</span>
-              )}
-              {hasOem && <span class="cn-badge cn-badge--muted">OEM</span>}
-            </div>
-            <h3>
-              {d.trang ? <a href={`/dau-thuy-luc/${d.trang}`}>{d.ten}</a> : d.ten}
-            </h3>
-            <p class="cn-product-card__meta">{mayText}</p>
-            <p class="cn-product-card__meta">
-              VI: <strong>{d.vi}</strong> · Chớp cháy: <strong>{d.chopChay !== '–' ? `${d.chopChay} °C` : '–'}</strong>
-              {d.nguon && <> · TDS: {d.nguon.nhan}</>}
-            </p>
-            <p class="cn-product-card__price">
-              {gPhuy
-                ? `Phuy: ${fmtKhoang(gPhuy.thap_don_vi, gPhuy.cao_don_vi)} đ/L`
-                : gXo
-                  ? `Xô: ${fmtKhoang(gXo.thap_don_vi, gXo.cao_don_vi)} đ/L`
-                  : 'Liên hệ báo giá'}
-            </p>
-            {d.trang && (
-              <a class="cn-product-card__link" href={`/dau-thuy-luc/${d.trang}`}>
-                Xem thông số & chi tiết →
-              </a>
-            )}
-          </div>
-        </article>
-      );
-    })}
-  </div>
-
-  <h2 id="so-sanh-tds">So sánh thông số kỹ thuật theo TDS gốc</h2>
-  <p>
-    <span class="cn-source-tag cn-source-tag--c">Tầng C – TDS hãng</span>
-    Bảng dưới đặt cạnh nhau các mã cấp 68 HT VINA phân phối và 4 mã phổ biến khác trên thị trường (<strong>không bán tại kho</strong>, chỉ đưa vào để đối chiếu thông số khi bạn muốn đổi mã). Dấu “–” nghĩa là hãng chưa công bố chỉ tiêu đó trên TDS, không có nghĩa là chất lượng kém.
-  </p>
-
-  <div class="cn-table-wrap">
-    <table class="cn-table">
-      <thead>
-        <tr>
-          <th>Mã sản phẩm</th>
-          <th>Chuẩn công bố</th>
-          <th class="num">40 °C (mm²/s)</th>
-          <th class="num">VI</th>
-          <th class="num">Chớp cháy (°C)</th>
-          <th class="num">Đông đặc (°C)</th>
-          <th>Phê duyệt OEM</th>
-          <th>Kẽm (Zn)</th>
-          <th>Phiên bản TDS</th>
-          <th>Kho HT VINA</th>
-        </tr>
-      </thead>
-      <tbody>
-        {BANG_TDS_THUY_LUC.map((d) => (
-          <tr>
-            <td>
-              {d.trang ? <a href={`/dau-thuy-luc/${d.trang}`}><strong>{d.ten}</strong></a> : <strong>{d.ten}</strong>}
-            </td>
-            <td>{d.chuan}</td>
-            <td class="num">{d.nhot}</td>
-            <td class="num">{d.vi}</td>
-            <td class="num">{d.chopChay}</td>
-            <td class="num">{d.dongDac}</td>
-            <td>{d.pheDuyet}</td>
-            <td>{d.kem}</td>
-            <td>
-              {d.nguon ? (
-                <a href={d.nguon.url} target="_blank" rel="noopener">{d.nguon.nhan}</a>
-              ) : (
-                'Chưa có TDS'
-              )}
-            </td>
-            <td>
-              {d.kho === 'co-san' && 'Có sẵn'}
-              {d.kho === 'tam-het' && (d.ghiKho ?? 'Tạm hết')}
-              {d.kho === 'khong-ban' && 'Chỉ đối chiếu'}
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-  <p class="cn-disclaimer">
-    Lưu ý phương sai dữ liệu tiêu biểu (Typical Data Disclaimer): Các chỉ số trên trích từ TDS/PDS do hãng công bố theo phương pháp ASTM/ISO, đo trên mẫu đại diện; từng lô sản xuất có thể dao động nhẹ trong phạm vi cho phép của nhà sản xuất. Riêng X-One AW 68 ghi độ nhớt 75,1 cSt ở 40 °C (cao hơn nhẹ cận trên 74,8 cSt của ISO VG 68) và VI 147 — nếu máy yêu cầu bám sát dải 68, nên đo kiểm lô đầu trước khi nạp. EMI AW 68, EMER LAW 68, APEX TL 68 và Maxima 68 chưa có TDS công bố đủ chỉ tiêu.
-  </p>
-
-  <h2 id="gia-tham-khao">Giá dầu thủy lực 68 theo phuy, xô và lít</h2>
+  <h2 id="gia-tham-khao">Dầu thủy lực 68 bao nhiêu 1 lít? Bảng giá xô 18 L & phuy 200 L</h2>
   <div class="cn-answer-box">
-    <p><strong>Trả lời nhanh:</strong> Tại kho HT VINA (rà soát ngày {fmtNgay(ngayRaSoat)}, {gomVat ? 'đã gồm' : 'chưa gồm'} VAT), dầu thủy lực 68 mua phuy 200–209 L có giá khoảng <strong>{fmtKhoang(minLitPhuy, maxLitPhuy)} đ/lít</strong> ({fmtKhoang(minPhuy, maxPhuy)} đ/phuy); mua lẻ xô 18–20 L khoảng <strong>{fmtKhoang(minLitXo, maxLitXo)} đ/lít</strong>. Xem giá hợp đồng cập nhật hằng tháng tại <a href="/bao-gia-dau-thuy-luc">trang báo giá dầu thủy lực</a>.</p>
+    <p><strong>Trả lời nhanh:</strong> Theo bảng giá tại kho HT VINA (rà soát {fmtNgay(ngayRaSoat)}, {gomVat ? 'đã gồm' : 'chưa gồm'} VAT), dầu thủy lực 68 dạng <strong>phuy 200–209 L</strong> có giá khoảng <strong>{fmtKhoang(minLitPhuy, maxLitPhuy)} đ/lít</strong> ({fmtKhoang(minPhuy, maxPhuy)} đ/phuy); mua lẻ <strong>xô 18–20 L</strong> khoảng <strong>{fmtKhoang(minLitXo, maxLitXo)} đ/lít</strong> ({fmtKhoang(minXo, maxXo)} đ/xô). Lưu ý so <strong>giá quy đổi theo lít</strong> thay vì nhìn giá cả phuy (vì phuy Castrol là 209 L, Caltex 208 L, còn phần lớn hãng khác là 200 L).</p>
   </div>
 
   <div class="cn-table-wrap">
@@ -433,54 +337,176 @@ const schemaData = [
     </table>
   </div>
   <p class="cn-disclaimer">
-    Khoảng giá trên là giá niêm yết tham khảo {gomVat ? 'đã gồm' : 'chưa gồm'} VAT (rà soát {fmtNgay(ngayRaSoat)}), có thể thay đổi theo biến động dầu gốc, số lượng đặt và nơi giao. Không dùng giá phuy để mặc định cho giá xô; hai dòng tạm hết hàng (Cosmo Hydro AW 68, Maxima 68) được giữ để đối chiếu lịch sử giá.
+    Giá niêm yết tham khảo {gomVat ? 'đã gồm' : 'chưa gồm'} VAT (rà soát {fmtNgay(ngayRaSoat)}), có thể biến động theo giá dầu gốc, số lượng đơn và nơi giao. Hai mã tạm hết hàng (Cosmo Hydro AW 68, Maxima 68) giữ lại để đối chiếu mặt bằng giá. Xem chính sách giữ giá hợp đồng tại <a href="/bao-gia-dau-thuy-luc">trang báo giá dầu thủy lực</a>.
   </p>
 
-  <h2 id="chon-68-hay-46">Nên chọn cấp 68 hay 46 khi thùng dầu nóng?</h2>
-  <p>Bơm thủy lực mới là bộ phận quyết định cấp độ nhớt. Dưới đây là biểu đồ do HT VINA tính theo phương pháp <a href="https://www.astm.org/Standards/D341.htm" target="_blank" rel="noopener">ASTM D341</a> từ độ nhớt 40 °C và 100 °C trong TDS ENEOS Super Hyrando (bản 10/2015), đặt cạnh dải độ nhớt tối ưu mà các hãng bơm công bố:</p>
+  <h2 id="chon-theo-nhu-cau">Chọn nhanh mã phù hợp theo nhu cầu và ngân sách</h2>
+  <p>Thay vì đoán giữa hơn chục mã trên thị trường, bạn chọn đúng hàng khớp với bài toán thực tế của xưởng:</p>
 
-  <figure class="cn-figure">
-    <img
-      src="/images/blog/nhiet-do-dau-46-68-theo-loai-bom.svg"
-      alt="Biểu đồ khoảng nhiệt độ dầu làm việc cho ENEOS Super Hyrando 46 và 68 theo 4 loại bơm: pít-tông A10VSO, cánh gạt V10/V20, PV7 và bánh răng AZPF"
-      width="760"
-      height="490"
-      loading="lazy"
-      decoding="async"
-    />
-    <figcaption>
-      <span class="cn-source-tag cn-source-tag--c">Tính từ TDS + tài liệu bơm</span>
-      Ví dụ bơm pít-tông Rexroth A10VSO (dải tối ưu 16–36 mm²/s): cấp 46 giữ đúng dải trong khoảng <strong>46–68 °C</strong>; cấp 68 giữ đúng dải trong khoảng <strong>55–78 °C</strong>. Mỗi bậc độ nhớt “bù” được khoảng 10 °C nhiệt độ thùng dầu.
-    </figcaption>
-  </figure>
+  <div class="cn-table-wrap">
+    <table class="cn-table">
+      <thead>
+        <tr>
+          <th>Bài toán của xưởng / người mua</th>
+          <th>Nên ưu tiên mã nào tại kho HT VINA?</th>
+          <th>Lý do kỹ thuật & chi phí (theo TDS / bảng giá 01/12/2026)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Máy có bơm Parker Denison / Eaton</strong> (đòi hỏi OEM approval rõ ràng)</td>
+          <td><a href="/dau-thuy-luc/castrol-hyspin-aws-68"><strong>Castrol Hyspin AWS 68</strong></a> (phuy 209 L)</td>
+          <td>Công bố rõ Denison HF-0/1/2, Eaton, TOST &gt; 2.500 giờ, FZG cấp 12. Phuy 209 L giá ~57.400 đ/L (thấp hơn ENEOS 200 L khi quy đổi theo lít).</td>
+        </tr>
+        <tr>
+          <td><strong>Máy ép nhựa, máy chạy 2–3 ca nóng</strong> (ưu tiên chớp cháy cao, dải nhiệt rộng)</td>
+          <td><a href="/dau-thuy-luc/eneos-super-hyrando-68"><strong>ENEOS Super Hyrando 68</strong></a> (phuy 200 L / xô 18 L)</td>
+          <td>Điểm chớp cháy 258 °C, đông đặc −25 °C (TDS 10/2015); có cả xô 18 L để mua châm bù định kỳ. Lưu ý TDS không ghi OEM approval.</td>
+        </tr>
+        <tr>
+          <td><strong>Xưởng cần cân bằng hiệu năng & giá phuy nội địa</strong> (có đủ TDS/MSDS)</td>
+          <td><a href="/dau-thuy-luc/aio-hm-68"><strong>AIO HM 68</strong></a> hoặc <a href="/dau-thuy-luc/vhp-spinax-aw"><strong>VHP Spinax AW Super 68</strong></a></td>
+          <td>AIO HM 68 có TDS 26/10/2026 (tách nước 15 phút, thoát khí 5 phút); VHP Spinax AW Super dùng dầu gốc nhóm II, giá 50.000 đ/L.</td>
+        </tr>
+        <tr>
+          <td><strong>Tối ưu chi phí/lít cho máy phổ thông</strong> (không đòi phê duyệt hãng bơm)</td>
+          <td><a href="/dau-thuy-luc/caltex-hydraulic-aw-68"><strong>Caltex Hydraulic Oil AW 68</strong></a>, <a href="/dau-thuy-luc/x-one-aw-68"><strong>X-One AW 68</strong></a>, <a href="/dau-thuy-luc/vhp-spinax-aw"><strong>VHP Spinax AW 68</strong></a></td>
+          <td>Giá phuy quy đổi 42.500–51.500 đ/L. Riêng X-One AW 68 ghi 75,1 cSt ở 40 °C (nhỉnh hơn cận trên 74,8 cSt của VG 68), nên đo lô đầu làm mốc nếu máy nhạy độ nhớt.</td>
+        </tr>
+        <tr>
+          <td><strong>Máy cũ hay rò rỉ, cần chi phí thấp nhất</strong></td>
+          <td><a href="/dau-thuy-luc/apex-tl-68"><strong>APEX TL 68</strong></a> (35.000 đ/L)</td>
+          <td>Chỉ phù hợp máy tải nhẹ/máy cũ hay hao dầu, không đòi TDS chi tiết hoặc chứng nhận hãng bơm.</td>
+        </tr>
+        <tr>
+          <td><strong>Mua lẻ xô 18–20 L châm bù / máy nhỏ</strong></td>
+          <td><a href="/dau-thuy-luc/eneos-super-hyrando-68">ENEOS 68 (18 L)</a> · <a href="/dau-thuy-luc/x-one-aw-68">X-One 68 (18 L)</a> · <a href="/dau-thuy-luc/emi-aw-68">EMI 68 (18 L)</a> · <a href="/dau-thuy-luc/castrol-hyspin-hlpz-68">HLP-Z 68 (20 L)</a></td>
+          <td>Hợp xưởng 1–2 máy hoặc mua để sẵn châm bù giữa các kỳ thay phuy lớn.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-  <p>Nếu thùng dầu máy của bạn ít khi vượt quá 55 °C, cấp 46 thường hợp hơn vì bơm hút nhẹ khi khởi động sáng sớm. Xem phân tích chi tiết cả 3 cấp tại bài <a href="/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau">dầu thủy lực 32, 46, 68 khác nhau thế nào</a>.</p>
-
-  <h2 id="doi-hang">Đổi từ Shell, Mobil, Total sang mã khác cần lưu ý gì?</h2>
-  <p>Các dòng chống mài mòn phổ thông cùng cấp <strong>ISO VG 68, loại HM / HLP</strong> của các hãng lớn nhìn chung tương đương về phân loại tiêu chuẩn: Shell Tellus S2 MX 68, Mobil DTE 26 Ultra, TotalEnergies Azolla ZS 68, Caltex Rando HD 68, Castrol Hyspin AWS 68, ENEOS Super Hyrando 68. Tuy nhiên, <strong>chứng nhận hãng bơm (OEM approval) không giống nhau giữa các mã</strong>.</p>
-  <ol>
-    <li><strong>Kiểm tra OEM approval trước:</strong> Nếu máy yêu cầu Parker Denison HF-0/1/2 hoặc Eaton, ưu tiên mã có chứng nhận rõ trên TDS như <a href="/dau-thuy-luc/castrol-hyspin-aws-68">Castrol Hyspin AWS 68</a>.</li>
-    <li><strong>Kiểm tra kẽm hay không kẽm:</strong> Không trộn lẫn dầu gốc kẽm (ZDDP) với dầu không kẽm (ashless).</li>
-    <li><strong>Xả thùng 1 lần chưa sạch hết dầu cũ:</strong> Dầu vẫn còn trong ống, xi-lanh và két làm mát. Theo hướng dẫn bảo dưỡng và thực tế xả nạp, nên tuân thủ đúng các bước trong bài <a href="/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc">hướng dẫn thay dầu thủy lực</a>, đồng thời thử trộn mẫu nhỏ trong lọ trong trước khi đổi hãng hàng loạt.</li>
-  </ol>
-
-  <h2 id="kinh-nghiem-su-co">Kinh nghiệm thực tế & dấu hiệu dầu cần thay</h2>
-  <p>Để tách rõ đâu là trải nghiệm trực tiếp của HT VINA, đâu là phản hồi cộng đồng người dùng và đâu là khuyến cáo kỹ thuật, mỗi ý dưới đây đều ghi rõ nguồn và phạm vi:</p>
+  <h2 id="doi-hang">Đổi từ Shell, Mobil, Total, Petrolimex sang mã khác có sao không?</h2>
+  <p>Đây là một trong những truy vấn phổ biến nhất trên Google Việt Nam (<em>“dầu thủy lực 68 shell / castrol / petrolimex / pvoil”</em>). Thực tế, kho HT VINA <strong>không bán Shell Tellus S2 MX 68, Mobil DTE 26 Ultra hay TotalEnergies Azolla ZS 68</strong> — chúng tôi nêu rõ để bạn đỡ mất công tìm, đồng thời cung cấp nguyên tắc đổi mã an toàn:</p>
 
   <ul>
-    <li>
-      <span class="cn-source-tag cn-source-tag--b">Tầng B – Cộng đồng</span>
-      <strong>Khí hậu nóng ẩm & két làm mát:</strong> Trên diễn đàn <a href="https://www.heavyequipmentforums.com/threads/iso-46-or-iso-68-hydraulic-fluid.107106/" target="_blank" rel="noopener">Heavy Equipment Forums</a> (02/2024), một thành viên kỳ cựu nhận xét cấp 68 phù hợp với khí hậu cận nhiệt đới nóng hơn, nhưng nhắc rằng nóng dầu trước hết do két làm mát bẩn — đổi sang cấp đặc hơn không thay được việc vệ sinh két.
-    </li>
-    <li>
-      <span class="cn-source-tag cn-source-tag--b">Tầng B – Cộng đồng</span>
-      <strong>Trộn cấp kế bên:</strong> Trên <a href="https://practicalmachinist.com/forum/threads/mixing-hydraulic-oils.445702/" target="_blank" rel="noopener">Practical Machinist</a> (01/2026), một thợ máy CNC lâu năm chia sẻ việc châm bổ sung lượng nhỏ cấp liền kề hiếm khi gây sự cố tức thời nếu hệ phụ gia tương thích, nhưng lưu ý khác biệt hệ phụ gia mới là điểm rủi ro lớn nhất. <em>Lời khuyên của HT VINA:</em> lần thay tới nên đưa về đúng 1 cấp để kiểm soát độ nhớt chính xác.
-    </li>
-    <li>
-      <span class="cn-source-tag cn-source-tag--a">Tầng A – Thực tế tại HT VINA</span>
-      <strong>Nhìn màu dầu để bắt bệnh sớm (nhóm dầu thủy lực nói chung):</strong> Khi kiểm tra thực tế tại xưởng khách hàng miền Bắc (tháng 11–12/2026), chúng tôi ghi nhận 3 nhóm hỏng thường gặp nhất ở hệ thủy lực là <strong>lẫn nước đục vàng xanh</strong> (máy xúc ở Hải Phòng), <strong>nâu đục do lọc quá hạn</strong> (máy ép nhà máy cám ở Hải Dương) và <strong>cam đậm kèm cặn bùn kín lưới hút do oxy hóa vì nóng</strong> (máy công trình). Cả 3 ca đều phải thay dầu và xử lý nguồn bẩn trước khi nạp mới.
-    </li>
+    <li><strong>Cùng nhóm chuẩn là có thể xem xét thay thế:</strong> Shell Tellus S2 MX 68, Mobil DTE 26 Ultra, TotalEnergies Azolla ZS 68, Caltex Rando HD 68, Castrol Hyspin AWS 68 và ENEOS Super Hyrando 68 đều thuộc dòng <strong>ISO VG 68 chống mài mòn (HM / HLP)</strong>.</li>
+    <li><strong>Đừng bỏ qua phê duyệt OEM:</strong> Nếu máy bắt buộc Denison HF-0/1/2 hoặc Eaton, hãy đổi sang mã <em>cũng có phê duyệt đó</em> (như Castrol Hyspin AWS 68). Không đổi sang mã không công bố OEM approval khi máy còn bảo hành.</li>
+    <li><strong>Đổi hãng ≠ chỉ xả thùng 1 lần:</strong> Phần lớn máy công nghiệp/máy công trình còn giữ lượng lớn dầu cũ trong đường ống, xi-lanh và két làm mát. Nên thử trộn một ít hai loại dầu trong lọ thủy tinh trước để xem có vẩn đục/tách lớp không, và xả – súc đúng quy trình theo bài <a href="/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc">hướng dẫn thay dầu thủy lực</a>.</li>
+    <li><span class="cn-source-tag cn-source-tag--b">Tầng B – Cộng đồng</span> Trên diễn đàn <a href="https://practicalmachinist.com/forum/threads/mixing-hydraulic-oils.445702/" target="_blank" rel="noopener">Practical Machinist</a> (01/2026), nhiều thợ máy lâu năm xác nhận châm bổ sung lượng nhỏ cấp liền kề hiếm khi hỏng máy tức thì nếu tương thích phụ gia — nhưng <strong>không bao giờ trộn</strong> dầu có kẽm với không kẽm, dầu động cơ với dầu thủy lực, hoặc dầu khoáng với dầu chống cháy.</li>
   </ul>
+
+  <h2 id="so-sanh-tds">So sánh thông số kỹ thuật theo TDS gốc</h2>
+  <p>
+    <span class="cn-source-tag cn-source-tag--c">Tầng C – TDS hãng</span>
+    Bảng dưới gom cả 13 mã trong danh mục HT VINA và 4 mã thị trường chỉ dùng để đối chiếu (Shell, Mobil, TotalEnergies, Caltex Rando HD). Dấu “–” nghĩa là hãng chưa công bố chỉ tiêu đó trên TDS.
+  </p>
+
+  <div class="cn-table-wrap">
+    <table class="cn-table">
+      <thead>
+        <tr>
+          <th>Mã sản phẩm</th>
+          <th>Chuẩn công bố</th>
+          <th class="num">40 °C (mm²/s)</th>
+          <th class="num">VI</th>
+          <th class="num">Chớp cháy (°C)</th>
+          <th class="num">Đông đặc (°C)</th>
+          <th>Phê duyệt OEM</th>
+          <th>Kẽm</th>
+          <th>Nguồn TDS</th>
+          <th>Tại kho</th>
+        </tr>
+      </thead>
+      <tbody>
+        {BANG_TDS_THUY_LUC.map((d) => (
+          <tr>
+            <td>{d.trang ? <a href={`/dau-thuy-luc/${d.trang}`}><strong>{d.ten}</strong></a> : <strong>{d.ten}</strong>}</td>
+            <td>{d.chuan}</td>
+            <td class="num">{d.nhot}</td>
+            <td class="num">{d.vi}</td>
+            <td class="num">{d.chopChay}</td>
+            <td class="num">{d.dongDac}</td>
+            <td>{d.pheDuyet}</td>
+            <td>{d.kem}</td>
+            <td>{d.nguon ? <a href={d.nguon.url} target="_blank" rel="noopener">{d.nguon.nhan}</a> : 'Chưa có TDS'}</td>
+            <td>
+              {d.kho === 'co-san' && 'Có sẵn'}
+              {d.kho === 'tam-het' && (d.ghiKho ?? 'Tạm hết')}
+              {d.kho === 'khong-ban' && 'Chỉ đối chiếu'}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="cn-disclaimer">
+    Lưu ý phương sai dữ liệu tiêu biểu (Typical Data Disclaimer): Thông số đo trên mẫu đại diện theo phương pháp ASTM/ISO, từng lô sản xuất có thể dao động nhẹ trong sai số cho phép của nhà sản xuất. EMI AW 68, EMER LAW 68, APEX TL 68 và Maxima 68 hiện chưa có TDS công bố đủ chỉ tiêu.
+  </p>
+
+  <h2 id="phan-biet-that-gia">Cách kiểm tra phuy dầu thủy lực 68 thật – giả khi nhận hàng</h2>
+  <p>Nỗi lo phổ biến nhất của người mua phuy 200 L là gặp <strong>dầu thải nấu lại, tẩy màu rồi đóng vào vỏ phuy cũ chính hãng</strong>. Trước khi ký nhận hàng hoặc bơm dầu vào máy, bạn nên kiểm tra nhanh 6 điểm sau:</p>
+
+  <ul class="cn-checklist">
+    <li><strong>Kiểm tra vỏ phuy & lớp sơn:</strong> Phuy chính hãng mới, sơn đều màu, không vết móp gò lại hay lớp sơn mới đè lên sơn cũ; chữ in và nhãn dán sắc nét, không bong lệch.</li>
+    <li><strong>Kiểm tra nắp niêm phong (seal):</strong> Không có vết cạy mở hoặc trầy xước quanh rãnh ren; nắp/vòng niêm đồng bộ theo quy cách hãng.</li>
+    <li><strong>Đối chiếu mã lô & chứng từ:</strong> Số lô (Batch number) trên phuy khớp với CO/CQ và hóa đơn VAT đi kèm.</li>
+    <li><strong>So màu & mùi trước khi nạp:</strong> Rút thử một cốc mẫu trong suốt dưới ánh sáng ban ngày. Dầu khoáng mới thường trong, mùi dầu khoáng nhẹ — không vẩn đục, không mùi khét hay mùi hóa chất tẩy.</li>
+    <li><strong>Thử nhanh nước & bọt nếu nghi ngờ:</strong> Lắc mạnh mẫu trong lọ kín xem bọt có tan nhanh không, và kiểm tra nước bằng tấm nóng theo <a href="/ho-tro-ky-thuat/test-nuoc-trong-dau-tai-hien-truong">hướng dẫn test nước tại hiện trường</a> (có tiếng lách tách là đã lẫn nước).</li>
+    <li><strong>Cảnh giác báo giá rẻ bất thường:</strong> Dầu thương hiệu lớn luôn bám theo giá dầu gốc thế giới; chênh lệch quá sâu so với mặt bằng thị trường là dấu hiệu rủi ro cao nhất.</li>
+  </ul>
+
+  <div class="cn-callout cn-callout--info">
+    <p><strong>Cam kết minh bạch tại HT VINA:</strong> Đầy đủ hóa đơn VAT, chứng từ CO/CQ theo lô (tùy hãng sản xuất), hỗ trợ xem trực tiếp phuy/xô tại kho Hải Phòng (108 Đường Thanh Bình), Kiến An và Như Quỳnh. Đọc chi tiết <a href="/chinh-sach-doi-tra">chính sách đổi trả</a>.</p>
+  </div>
+
+  <h2 id="su-co-thuc-te">Xử lý sự cố hay gặp: nóng bồn, trắng sữa, sủi bọt, bơm kêu</h2>
+  <p>Nhiều thợ tìm “dầu thủy lực 68” ngay lúc máy đang gặp trục trặc. Đừng vội đổ lỗi hoàn toàn cho dầu hoặc thay dầu ngay khi chưa xử lý nguyên nhân gốc — tra nhanh bảng sau:</p>
+
+  <div class="cn-table-wrap">
+    <table class="cn-table">
+      <thead>
+        <tr>
+          <th>Triệu chứng nhìn/nghe thấy</th>
+          <th>Nguyên nhân hay gặp nhất</th>
+          <th>Việc cần làm trước tiên</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Trắng đục như sữa / vàng xanh</strong></td>
+          <td>Lẫn nước (mưa qua nắp thùng, ống thở, rò két giải nhiệt nước, xịt rửa máy)</td>
+          <td><strong>Chặn đường nước vào trước</strong>, rồi xả bỏ toàn bộ dầu đã nhũ hóa và thay lọc. Không lọc thường để dùng tiếp.</td>
+        </tr>
+        <tr>
+          <td><strong>Sủi bọt nhiều, bơm hú/kêu rè rè</strong></td>
+          <td>Hút lẫn khí (mức dầu thấp, hở cổ dê ống hút, lọc hút nghẹt) hoặc cạn phụ gia chống bọt</td>
+          <td>Kiểm tra mức dầu, siết lại đường hút, vệ sinh/thay lọc hút. Hú kéo dài phải dừng máy tránh xâm thực phá bơm.</td>
+        </tr>
+        <tr>
+          <td><strong>Nóng bồn bất thường (&gt; 60–70 °C)</strong></td>
+          <td>Két làm mát bẩn, quạt yếu, van an toàn xả áp liên tục, rò nội bơm hoặc sai độ nhớt</td>
+          <td>Vệ sinh két làm mát và đo áp suất trước. <span class="cn-source-tag cn-source-tag--b">Tầng B</span> Trên <a href="https://www.heavyequipmentforums.com/threads/iso-46-or-iso-68-hydraulic-fluid.107106/" target="_blank" rel="noopener">Heavy Equipment Forums</a>, thợ lâu năm đều nhắc: đổi sang dầu đặc hơn không thay được việc vệ sinh két.</td>
+        </tr>
+        <tr>
+          <td><strong>Dầu nâu đen, mùi khét, cặn bùn</strong></td>
+          <td>Oxy hóa do nhiệt độ cao kéo dài hoặc lọc dầu quá hạn thay</td>
+          <td>Thay dầu, thay lọc, súc sạch lưới lọc hút và kiểm tra nhiệt làm việc thực tế.</td>
+        </tr>
+        <tr>
+          <td><strong>Máy chạy yếu khi dầu nóng</strong></td>
+          <td>Độ nhớt tụt thấp do nóng, rò nội bơm/xi-lanh đã mòn</td>
+          <td>Đo nhiệt thùng dầu; nếu bình thường mà vẫn yếu thì kiểm tra bơm và phớt xi-lanh — không tự tăng cấp dầu chỉ để che bệnh.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    <span class="cn-source-tag cn-source-tag--a">Tầng A – Ảnh thực tế HT VINA</span>
+    Dưới đây là 2 ca kiểm tra dầu thủy lực thực tế tại xưởng khách hàng miền Bắc (tháng 11–12/2026) minh họa rõ dấu hiệu quá hạn lọc và dầu oxy hóa bám cặn lưới hút:
+  </p>
 
   <div class="cn-img-pair">
     <figure class="cn-figure" style="margin:0">
@@ -492,23 +518,79 @@ const schemaData = [
         loading="lazy"
         decoding="async"
       />
-      <figcaption>Ảnh chụp thực tế của HT VINA (11/2026): dầu máy ép quá hạn lọc (phải) sẫm màu hẳn so với dầu mới (trái).</figcaption>
+      <figcaption>Ca thực tế tại nhà máy cám (Hải Dương, 11/2026): dầu máy ép quá hạn lọc (phải) nâu sẫm, đục vẩn so với dầu mới (trái).</figcaption>
     </figure>
     <figure class="cn-figure" style="margin:0">
       <img
         src="/images/dau-thuy-luc/kiem-tra/luoi-loc-hut-dau-thuy-luc-phu-can.webp"
-        alt="Lưới lọc hút dầu thủy lực phủ kín lớp cặn đen dạng bùn do lâu ngày không thay lọc"
+        alt="Lưới lọc hút dầu thủy lực phủ kín lớp cặn đen dạng bùn do dầu oxy hóa và lâu không thay lọc"
         width="786"
         height="1016"
         loading="lazy"
         decoding="async"
       />
-      <figcaption>Ảnh chụp thực tế của HT VINA (12/2026): lưới lọc hút phủ kín cặn đen do dầu oxy hóa lâu ngày không thay lọc.</figcaption>
+      <figcaption>Ca thực tế máy công trình (12/2026): lưới lọc hút phủ kín cặn đen dạng bùn vì chạy nóng lâu không thay lọc.</figcaption>
     </figure>
   </div>
 
-  <div class="cn-callout cn-callout--info">
-    <p><strong>Tự kiểm tra nhanh trước khi quyết định thay dầu:</strong> Bạn có thể tự thử nước tại chỗ theo <a href="/ho-tro-ky-thuat/test-nuoc-trong-dau-tai-hien-truong">hướng dẫn test nước trong dầu</a>, hoặc kiểm tra độ nhớt & trị số axit bằng <a href="/thiet-bi-kiem-tra-dau/may-do-do-nhot-cam-tay-lnd-1">máy đo độ nhớt LND-1</a> và <a href="/thiet-bi-kiem-tra-dau/bo-kit-test-tan-biolab-tlb">bộ kit test TAN</a>.</p>
+  <p>Để tránh thay dầu sớm tốn tiền hoặc thay muộn hỏng bơm, kiểm tra mẫu bằng <a href="/thiet-bi-kiem-tra-dau/may-do-do-nhot-cam-tay-lnd-1">máy đo độ nhớt LND-1</a> hoặc <a href="/thiet-bi-kiem-tra-dau/bo-kit-test-tan-biolab-tlb">bộ kit test TAN</a>; với máy xúc/bơm pít-tông/van servo bị lẫn nước (như kinh nghiệm xử lý thực tế trên <a href="https://tractorbynet.com/forums/threads/hydraulic-system-flush.420049/" target="_blank" rel="noopener">TractorByNet</a>), nên xả súc hai lần kèm thay lọc mới sau khi chặn đường nước.</p>
+
+  <h2 id="ma-tai-kho">Danh sách đầy đủ mã cấp 68 tại kho HT VINA</h2>
+  <p>Lọc nhanh theo tình trạng tồn kho, phê duyệt OEM hoặc quy cách xô lẻ 18–20 L:</p>
+
+  <div class="cn-filter-bar" role="group" aria-label="Lọc danh sách mã dầu thủy lực 68" data-filter-group="cards68">
+    <button type="button" class="cn-filter-btn" data-filter="all" aria-pressed="true">Tất cả ({dsKho68.length})</button>
+    <button type="button" class="cn-filter-btn" data-filter="co-san" aria-pressed="false">Còn hàng ({dsKho68.filter((d) => d.kho === 'co-san').length})</button>
+    <button type="button" class="cn-filter-btn" data-filter="oem" aria-pressed="false">Có phê duyệt OEM / tương đương</button>
+    <button type="button" class="cn-filter-btn" data-filter="xo" aria-pressed="false">Có xô 18–20 L</button>
+    <button type="button" class="cn-filter-btn" data-filter="tam-het" aria-pressed="false">Tạm hết ({dsKho68.filter((d) => d.kho === 'tam-het').length})</button>
+  </div>
+
+  <div class="cn-product-grid" id="grid-68">
+    {dsKho68.map((d) => {
+      const prod = d.trang ? productMap.get(d.trang) : undefined;
+      const img = prod ? productImages(prod.data)[0] : undefined;
+      const gPhuy = giaPhuyCua(d.trang);
+      const gXo = giaXoCua(d.trang);
+      const hasOem = d.pheDuyet !== '–';
+      const hasXo = Boolean(gXo) && !HET_HANG.has(`${d.trang}|${gXo?.quy_cach}`);
+      const mayText = CONG_DUNG[d.ten] ?? d.may ?? 'Hệ thủy lực công nghiệp yêu cầu ISO VG 68';
+      return (
+        <article
+          class="cn-product-card"
+          data-kho={d.kho}
+          data-oem={hasOem ? 'yes' : 'no'}
+          data-xo={hasXo ? 'yes' : 'no'}
+        >
+          {img && <img src={img.src} alt={img.alt} width="400" height="300" loading="lazy" decoding="async" />}
+          <div class="cn-product-card__body">
+            <div class="cn-badges">
+              <span class="cn-badge">{d.hang}</span>
+              {d.kho === 'co-san' ? (
+                <span class="cn-badge cn-badge--ok">Còn hàng</span>
+              ) : (
+                <span class="cn-badge cn-badge--warn">{d.ghiKho ?? 'Tạm hết'}</span>
+              )}
+              {hasOem && <span class="cn-badge cn-badge--muted">OEM</span>}
+            </div>
+            <h3>{d.trang ? <a href={`/dau-thuy-luc/${d.trang}`}>{d.ten}</a> : d.ten}</h3>
+            <p class="cn-product-card__meta">{mayText}</p>
+            <p class="cn-product-card__meta">
+              VI: <strong>{d.vi}</strong> · Chớp cháy: <strong>{d.chopChay !== '–' ? `${d.chopChay} °C` : '–'}</strong>
+              {d.nguon && <> · TDS: {d.nguon.nhan}</>}
+            </p>
+            <p class="cn-product-card__price">
+              {gPhuy
+                ? `Phuy: ${fmtKhoang(gPhuy.thap_don_vi, gPhuy.cao_don_vi)} đ/L`
+                : gXo
+                  ? `Xô: ${fmtKhoang(gXo.thap_don_vi, gXo.cao_don_vi)} đ/L`
+                  : 'Liên hệ báo giá'}
+            </p>
+            {d.trang && <a class="cn-product-card__link" href={`/dau-thuy-luc/${d.trang}`}>Xem thông số & chi tiết →</a>}
+          </div>
+        </article>
+      );
+    })}
   </div>
 
   <div class="cn-author-box">
@@ -517,7 +599,7 @@ const schemaData = [
     <p><strong>Duyệt kỹ thuật:</strong> TS. Nguyễn Thiết Lập — giảng viên chính Khoa Cơ khí, Trường ĐH Giao thông vận tải (cộng tác viên cố vấn kỹ thuật). Đối chiếu thông số độ nhớt, tiêu chuẩn ISO/DIN/ASTM và dải ứng dụng theo TDS gốc của từng hãng. Xem <a href="/quy-trinh-bien-tap">quy trình biên soạn nội dung</a>.</p>
   </div>
 
-  <h2 id="hoi-dap">Câu hỏi thường gặp</h2>
+  <h2 id="hoi-dap">Câu hỏi thường gặp về dầu thủy lực 68</h2>
   {faqList.map((f) => (
     <div class="cn-faq-item">
       <h3>{f.q}</h3>
@@ -530,8 +612,8 @@ const schemaData = [
     <a href="/dau-thuy-luc">Pillar dầu thủy lực tổng hợp</a> ·
     <a href="/dau-thuy-luc-46-test2">Dầu thủy lực 46 (bản nháp)</a> ·
     <a href="/bao-gia-dau-thuy-luc">Bảng giá dầu thủy lực</a> ·
-    <a href="/ho-tro-ky-thuat/cac-loai-bom-thuy-luc">Các loại bơm thủy lực</a> ·
-    <a href="/ho-tro-ky-thuat/do-sach-dau-thuy-luc-iso-4406-nas-1638">Độ sạch ISO 4406 & NAS 1638</a>
+    <a href="/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau">So sánh 32, 46, 68</a> ·
+    <a href="/ho-tro-ky-thuat/cac-loai-bom-thuy-luc">Các loại bơm thủy lực</a>
   </p>
 </KhungCapNhotTest2>
 
