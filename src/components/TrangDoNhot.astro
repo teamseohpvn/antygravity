@@ -108,14 +108,15 @@ const schemaData = [
   .dau .byline a { color: inherit; text-decoration: underline; }
   .dau :global(p:not(.byline)) { line-height: 1.7; margin-bottom: 14px; }
   .dau img { width: 100%; height: auto; max-height: 380px; object-fit: cover; border-radius: 8px; }
-  .tom-tat { border: 2px solid var(--color-primary); border-radius: 10px; overflow: hidden; background: #f0f7ff; box-shadow: 0 4px 14px rgba(0, 51, 102, 0.12); }
-  .dau .tom-tat__ten { margin: 0; padding: 9px 16px; background: var(--color-primary); color: white; font-weight: 700; font-size: 1.05rem; line-height: 1.4; }
-  .dau dl { margin: 0; padding: 4px 16px; }
+  /* Cùng kiểu khung .khung-ho-tro.canh-bao trong thân bài (user chốt 19/12/2026). */
+  .tom-tat { padding: 14px 18px; border: 1px solid #fed7aa; border-left: 5px solid #f97316; border-radius: 8px; background: #fff7ed; }
+  .dau .tom-tat__ten { margin: 0 0 4px; font-weight: 700; line-height: 1.5; }
+  .dau dl { margin: 0; }
   .dau :global(p a:not(.byline a)) { color: #0b5cad; text-decoration: underline; text-underline-offset: 3px; }
-  .dau dl div { display: grid; grid-template-columns: 165px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #cfe0f1; }
+  .dau dl div { display: grid; grid-template-columns: 165px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #fde3c8; }
   .dau dt { color: var(--color-text); }
-  .dau dl div:last-child { border-bottom: 0; }
-  .dau dd { margin: 0; font-weight: 700; color: var(--color-primary); }
+  .dau dl div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .dau dd { margin: 0; font-weight: 600; }
   .muc { background: white; border: 1px solid var(--border-color); border-radius: 8px; padding: 16px clamp(18px, 4vw, 30px); margin-bottom: 22px; }
   .muc { display: none; }
   .muc summary { font-weight: 700; color: var(--color-primary); cursor: pointer; }
