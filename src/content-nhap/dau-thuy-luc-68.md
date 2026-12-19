@@ -83,7 +83,7 @@ Bạn liên hệ bộ phận hỗ trợ kỹ thuật của Dầu Công Nghiệp 
 
 ## Chọn mã dầu 68 theo nhu cầu của xưởng {#chon-ma}
 
-Kho có sẵn 11 dòng dầu 68, nhưng phần lớn xưởng chỉ cần cân nhắc một hoặc hai mã. Bạn tìm dòng gần với mình nhất:
+Kho có sẵn 12 mã dầu 68, nhưng phần lớn xưởng chỉ cần cân nhắc một hoặc hai mã. Bạn tìm dòng gần với mình nhất:
 
 | Yêu cầu của bạn | Dầu nên chọn | Vì sao | Khi nào không nên chọn |
 | :--- | :--- | :--- | :--- |
