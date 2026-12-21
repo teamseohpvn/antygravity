@@ -64,7 +64,7 @@ Quy về cùng 200 L, mua can sẽ tốn hơn mua một phuy khoảng 1,78–2,2
 </div>
 
 
-## Chọn nhanh nhớt theo loại xe, máy
+## Chọn nhanh nhớt theo loại xe, máy {#chon-nhanh}
 
 Bạn tìm dòng giống xe hoặc máy của mình, rồi đối chiếu với cấp API ghi trong hướng dẫn sử dụng. Khi hai bên khác nhau, hãy làm theo hướng dẫn sử dụng.
 
@@ -81,7 +81,7 @@ Nhớt hộp số và nhớt cầu xe tải có cấp riêng (API GL-4, GL-5), k
 
 <!-- phan-sau -->
 
-## 15W-40 hay 20W-50: ở miền Bắc, số sau chữ W mới quyết định
+## 15W-40 hay 20W-50: ở miền Bắc, số sau chữ W mới quyết định {#15w40-20w50}
 
 Ở đồng bằng và trung du Bắc Bộ, máy dùng 15W-40 hay 20W-50 đều đề nổ tốt quanh năm. Điểm khác nhau thật sự giữa hai cấp là **độ đặc của dầu khi động cơ đã nóng**, tức con số đứng sau chữ W.
 
@@ -110,7 +110,7 @@ Nếu hướng dẫn sử dụng chỉ ghi 15W-40 thì bạn cứ dùng 15W-40, 
 
 Tuy vậy, dầu đặc hơn chỉ giúp giảm lượng dầu hao, không chữa được chỗ mòn. Nếu hao dầu tăng nhanh, bạn vẫn cần kiểm tra xéc măng, phớt và tuabin tăng áp.
 
-## Cấp API CF-4, CI-4, CK-4 khác nhau thế nào
+## Cấp API CF-4, CI-4, CK-4 khác nhau thế nào {#cap-api}
 
 Chữ **C** là dầu dành cho động cơ diesel. Chữ cái đứng sau càng về cuối bảng chữ cái thì cấp càng mới và yêu cầu càng cao. Theo [bảng phân loại dầu động cơ của Viện Dầu khí Hoa Kỳ (API)](https://www.api.org/products-and-services/engine-oil/eolcs-categories-and-classifications/oil-categories), các cấp đang bán phổ biến ở Việt Nam có quan hệ như sau:
 
@@ -150,7 +150,7 @@ ACEA là Hiệp hội các nhà sản xuất ô tô châu Âu. Khác với API c
 
 Bảng này giải thích vì sao Shell Rimula R4 X và Rubia TIR 7400 (E7) có tro 1,45% và TBN 10,5–11, còn hai mã Castrol E11 có tro 1,0%. E7 hợp với xe đời cũ chạy dầu DO nhiều lưu huỳnh. E11 dành cho xe có DPF. Cấp **E9** in trên xô Castrol Vecton thuộc các bản ACEA trước, bản 2024 không còn E9 mà có E4, E7, E8, E11 và F01. Nhãn và TDS của lô xô Vecton hiện có vẫn ghi E9. Nếu hướng dẫn sử dụng của xe ghi E9, mã này đúng yêu cầu; xe ghi E11 thì chọn mã có E11.
 
-## So sánh thông số TDS các mã nhớt diesel có tại kho
+## So sánh thông số TDS các mã nhớt diesel có tại kho {#so-sanh-tds}
 
 Bảng dưới chép từ bảng thông số kỹ thuật (TDS) do từng hãng công bố, cột cuối dẫn tới tài liệu gốc. Ô ghi "–" là TDS không nêu chỉ tiêu đó. Dòng tiêu đề ghi phép đo hãng dùng và TCVN tương ứng. Riêng TBN của ENEOS DEO CI-4, TDS không ghi phương pháp đo, còn VHP chỉ ghi mức tối thiểu. Trang ENEOS Việt Nam và PDF Castrol CRB Turbomax ghi chung hai cấp độ nhớt trong một tài liệu.
 
@@ -214,7 +214,7 @@ Một vài điểm nên biết khi dùng bảng này:
 - **Việt Nam chưa có TCVN chỉ tiêu cho dầu động cơ diesel.** Họ E hiện chỉ có TCVN 10509:2014 cho dầu xăng hai kỳ và TCVN 10510:2014 cho dầu xe máy bốn kỳ. Với nhớt xe tải, cấp API, ACEA và SAE J300 vẫn là căn cứ để chọn.
 - **Phân loại khác chỉ tiêu.** TCVN 8939-15 (ISO 6743-15) chỉ đặt tên loại dầu. SAE J300, cấp API và ACEA mới ghi bộ số dầu phải đạt. Còn [QCVN 14:2018/BKHCN](https://tcvn.gov.vn/wp-content/uploads/2018/06/scan238-1.pdf) là quy chuẩn bắt buộc về chất lượng và ghi nhãn với dầu nhờn động cơ bán ở Việt Nam.
 
-## Bao lâu thay nhớt xe tải, máy phát điện
+## Bao lâu thay nhớt xe tải, máy phát điện {#thay-nhot}
 
 Không có một con số km chung cho mọi xe tải. Bạn hãy thay theo lịch bảo dưỡng của hãng xe hoặc hãng động cơ, tính theo số km (xe) hoặc số giờ chạy máy (máy xúc, máy phát điện), và thay lọc dầu cùng lúc.
 
@@ -234,7 +234,7 @@ Với xe của bạn, điều này nghĩa là: con số km trong sổ bảo dư�
 
 Khi chưa chắc dầu còn dùng được hay không, bạn có thể tự kiểm tra nhanh tại xưởng bằng giấy thấm, que thử nước theo [hướng dẫn test chất lượng dầu](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau). Đây chính là phép thử vết dầu mà nghiên cứu trên khuyên dùng. Muốn chắc hơn, bạn gửi mẫu đi phân tích để đo TBN (ASTM D2896) và độ nhớt còn lại (ASTM D445). Phòng phân tích sẽ so kết quả với dầu mới cùng mã. Độ nhớt 100 °C đã ra khỏi khoảng của cấp SAE (bảng ở mục 15W-40 hay 20W-50) là dấu hiệu dễ hiểu nhất cho thấy dầu cần thay.
 
-## Kiểm tra nhớt chính hãng trước khi đổ vào máy
+## Kiểm tra nhớt chính hãng trước khi đổ vào máy {#chinh-hang}
 
 Nhớt đúng hàng phải có giấy tờ đi kèm và thông số trên nhãn khớp với TDS. Từ ngày 15/12/2018, mọi dầu nhờn động cơ đốt trong sản xuất, pha chế và nhập khẩu bán ra thị trường đều phải áp dụng [QCVN 14:2018/BKHCN](https://tcvn.gov.vn/wp-content/uploads/2018/06/scan238-1.pdf) (Thông tư 06/2018/TT-BKHCN). Vì vậy, khi nhận hàng bạn nên kiểm tra các điểm sau:
 
@@ -244,7 +244,7 @@ Nhớt đúng hàng phải có giấy tờ đi kèm và thông số trên nhãn 
 
 Các mã có TDS công khai đều có đường dẫn trong bảng giá để bạn đối chiếu trước khi đặt; riêng hai mã EMI, bạn hỏi chúng tôi giấy tờ của lô hàng.
 
-## Thanh toán và nhận hàng
+## Thanh toán và nhận hàng {#thanh-toan}
 
 Hàng xuất từ ba kho ở Hải Dương cũ, Kiến An và Như Quỳnh (Hưng Yên). Chính sách hàng chính hãng, hóa đơn VAT, CO/CQ, miễn phí vận chuyển và giao trong ngày được ghi đầy đủ ở mục [cam kết khi bán hàng](#cam-ket) cuối trang. Mục này chỉ nói thêm ba việc khi đặt và nhận hàng:
 
@@ -252,7 +252,7 @@ Hàng xuất từ ba kho ở Hải Dương cũ, Kiến An và Như Quỳnh (Hưn
 - **Thanh toán:** chuyển khoản vào tài khoản đứng tên công ty, hoặc trả tiền mặt với đơn lẻ tại TP Hải Phòng. Mua theo hợp đồng thì thời hạn công nợ ghi trong hợp đồng ([chính sách thanh toán](/chinh-sach-thanh-toan)).
 - **Nhận hàng:** cùng người giao kiểm tra tên hàng, cấp API trên nhãn, số lượng, nắp và niêm phong. Có sai lệch thì ghi ngay trên phiếu giao hàng; điều kiện đổi trả xem [chính sách đổi trả](/chinh-sach-doi-tra).
 
-## Câu hỏi thường gặp
+## Câu hỏi thường gặp {#hoi-dap}
 
 ### Giá nhớt xe tải 15W-40 một phuy khoảng bao nhiêu?
 
