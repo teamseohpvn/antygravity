@@ -27,7 +27,7 @@ Dầu thủy lực 46 hay gặp trên máy xúc, máy CNC, máy ép nhỏ và m�
 - **Máy xúc, máy công trình:** nhiều hãng ghi 46, nhưng một số máy xúc lật, máy ủi lại dùng SAE 10W.
 - **Máy tiện, máy phay CNC:** máy ghi 46 thì dùng 46, máy ghi 32 thì giữ 32. Mâm cặp và đài dao đi qua các lỗ tiết lưu nhỏ, nên đổi cấp dầu là đổi luôn tốc độ kẹp.
 - **Máy ép nhỏ, máy dập chạy một ca:** xưởng thoáng, dầu không quá nóng thì 46 giúp máy khởi động nhẹ hơn 68.
-- **Xe nâng:** nhiều xe ghi 32 chứ không phải 46. Trên diễn đàn [ForkliftAction](https://www.forkliftaction.com/forum/thread.aspx?qid=137036) (09/2024), khi chủ một xe Toyota muốn đổi 32 sang 46 vì nơi làm việc nóng, một kỹ thuật viên Toyota khuyên giữ đúng 32 để không mất bảo hành. Một người khác cho biết dầu 46 vẫn chạy được, nhưng trời rất lạnh thì càng hạ chậm.
+- **Xe nâng:** nhiều xe ghi 32 chứ không phải 46. Trên diễn đàn [ForkliftAction](https://www.forkliftaction.com/forum/thread.aspx?qid=137036) (09/2024), khi chủ một xe Toyota muốn đổi 32 sang 46 vì nơi làm việc nóng, một kỹ thuật viên Toyota khuyên giữ đúng 32 để không mất bảo hành. Một người khác cho biết dầu 46 vẫn chạy được, nhưng trời càng rét thì càng hạ chậm, thao tác ì hơn.
 
 ### Đọc ký hiệu dầu ghi trên máy {#ky-hieu}
 
@@ -92,7 +92,7 @@ Nhiều máy xúc dùng bơm pít-tông hướng trục. Theo [bảng của Mach
 - Cần, càng xe nâng và mâm cặp CNC phản ứng chậm hơn, vì dầu qua lỗ tiết lưu nhỏ khó hơn.
 - Máy ấm lên thì dấu hiệu giảm, nên dễ bị bỏ qua. Nếu hãng máy có cho dùng cả cấp 68 thì không phải lỗi.
 
-**Lỡ đổ nhầm thì làm gì?** Đừng cho máy làm nặng để "chạy cho hết dầu". Hãy xả khi dầu còn ấm, thay lọc rồi nạp lại đúng cấp 46. Với máy xúc, bài [chi phí thay dầu thủy lực máy xúc](/ho-tro-ky-thuat/chi-phi-thay-dau-thuy-luc-may-xuc) giúp bạn dự trù số lít và tiền lọc. Trường hợp chỉ thêm một ít dầu 68, xem tỷ lệ ở [mục hỏi đáp](#hoi-dap).
+**Lỡ đổ nhầm thì làm gì?** Trong trường hợp này, chúng tôi khuyên các bạn thợ máy đừng cố cho máy chạy nốt cho hết dầu, kể cả chỉ chạy rà hay làm việc nhẹ, vì suốt thời gian đó dầu sai cấp vẫn đi khắp bơm, van và xi lanh. Cách an toàn hơn là xả dầu ngay khi dầu còn ấm, thay lọc rồi nạp lại đúng dầu cấp 46. Với máy xúc, bài [chi phí thay dầu thủy lực máy xúc](/ho-tro-ky-thuat/chi-phi-thay-dau-thuy-luc-may-xuc) giúp bạn dự trù số lít và tiền lọc. Trường hợp chỉ thêm một ít dầu 68, xem tỷ lệ ở [mục hỏi đáp](#hoi-dap).
 
 <small>Cách tính: theo ASTM D341, từ TDS ENEOS Super Hyrando 46, 68 và Caltex Hydraulic Oil AW 32. Mức 16 và 10 mm²/s là giá trị điển hình, hãy ưu tiên số của hãng bơm. Xem thêm [các loại bơm thủy lực](/ho-tro-ky-thuat/cac-loai-bom-thuy-luc).</small>
 
