@@ -1,0 +1,44 @@
+---
+// Khối gọn "Về người viết và Dầu Công Nghiệp HP – HT VINA" (B3c, 21/12/2026), mẫu từ TrangDoNhot.astro (trang nháp dầu 68, 46).
+// Giới thiệu Vũ Minh Toàn; chỉ dùng dữ kiện trong src/lib/nhan-su.ts. vaiTro phải khớp byline và schema (author / reviewedBy).
+import { BUSINESS } from '../lib/site';
+import { timNhanSu, personUrl, yearsOf } from '../lib/nhan-su';
+interface Props {
+  /** Ví dụ "người duyệt nội dung bài này", "người viết và duyệt bài này" */
+  vaiTro: string;
+  /** Nhóm hàng của trang, có link */
+  nhom: { ten: string; href: string };
+  /** 3 việc chúng tôi giúp được, theo nhóm hàng (HTML ngắn, không chứa dữ liệu người dùng) */
+  giup?: string[];
+}
+const { vaiTro, nhom, giup } = Astro.props;
+const toan = timNhanSu('vu-minh-toan')!;
+const dsGiup = giup ?? [
+  'tra dầu theo tên máy, đời máy và tìm mã thay thế khi đổi hãng;',
+  'xem mẫu dầu, tìm nguyên nhân khi dầu đổi màu, máy nóng hoặc yếu;',
+  'giao hàng từ ba kho ở Hải Dương cũ, Kiến An (Hải Phòng) và Như Quỳnh (Hưng Yên), có hóa đơn VAT và TDS khi hãng có phát hành.',
+];
+---
+<section class="ve-chung-toi" aria-labelledby="ve-chung-toi">
+  <h2 id="ve-chung-toi">Về người viết và Dầu Công Nghiệp HP – HT VINA</h2>
+  <div class="ve-chung-toi__nguoi">
+    <img src={toan.photo} alt={`${toan.name}, ${toan.role} HT VINA`} width="96" height="96" loading="lazy" decoding="async" />
+    <p><strong><a href={personUrl(toan)}>{toan.name}</a></strong>, {toan.role.toLowerCase()} HT VINA, là {vaiTro}. Kỹ sư Công nghệ ô tô, Trường Đại học Công nghiệp Hà Nội, có {yearsOf(toan)} năm làm việc với dầu mỡ bôi trơn: từ năm 2009 phụ trách dầu làm mát và bôi trơn tại một nhà máy chế tạo thiết bị làm mát ở Taiwan, đến năm 2015 thành lập HT VINA.</p>
+  </div>
+  <p><strong>Dầu Công Nghiệp HP</strong> là thương hiệu của Công ty Cổ phần Thương mại Dịch vụ HT VINA, hoạt động từ năm 2015, bán <a href={nhom.href}>{nhom.ten}</a> và dầu mỡ bôi trơn cho nhà máy, công trường, đội xe ở miền Bắc. Chúng tôi có thể giúp bạn:</p>
+  <ul>{dsGiup.map((g) => <li set:html={g} />)}</ul>
+  <p>Hỗ trợ kỹ thuật: <a href={`tel:${BUSINESS.phone}`} data-track="click_tel">{BUSINESS.phoneDisplay}</a>, <a href={BUSINESS.zaloUrl} target="_blank" rel="noopener" data-track="click_zalo">Zalo</a> hoặc <a href={`mailto:${BUSINESS.email}`} data-track="click_email">{BUSINESS.email}</a>.</p>
+</section>
+
+<style>
+  .ve-chung-toi { margin: 30px 0 18px; padding: 18px 20px; border: 1px solid var(--border-color); border-radius: 8px; background: #f8fafc; scroll-margin-top: 90px; }
+  .ve-chung-toi h2 { margin-top: 0; }
+  .ve-chung-toi ul { margin: 0 0 12px 22px; }
+  .ve-chung-toi__nguoi { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .ve-chung-toi__nguoi img { width: 96px; height: 96px; object-fit: cover; object-position: top; border-radius: 50%; }
+  @media (max-width: 600px) {
+    .ve-chung-toi { padding: 14px; }
+    .ve-chung-toi__nguoi { display: flow-root; }
+    .ve-chung-toi__nguoi img { float: left; width: 76px; height: 76px; margin: 2px 12px 6px 0; }
+  }
+</style>
