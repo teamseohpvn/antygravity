@@ -138,7 +138,7 @@ Hãy mở tài liệu hướng dẫn sử dụng kèm theo máy và đối chi�
 
 Hướng dẫn của hãng máy luôn được ưu tiên. Khi hướng dẫn cho phép cả hai cấp, AIO gợi ý dựa trên nhiệt độ dầu trong thùng lúc máy chạy ổn định: dưới khoảng 55 °C chọn HM 46, trên khoảng 65 °C chọn HM 68, ở giữa thì xét thêm tải và loại máy. Máy công trình, cẩu và máy ép tải nặng thường hợp cấp 68; máy ép nhựa, máy CNC trong xưởng có điều hòa thường hợp cấp 46.
 
-Cả hai cấp có điểm đông đặc từ -15 °C trở xuống, dư cho mùa đông miền Bắc. Cách chọn chi tiết theo nhiệt độ và áp suất có trong bài [dầu thủy lực 32, 46, 68 khác nhau thế nào](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau).
+Cả hai cấp có điểm đông đặc từ -15 °C trở xuống, dư cho mùa đông miền Bắc. Cách chọn chi tiết theo nhiệt độ và áp suất có trong bài [dầu thủy lực 32, 46, 68 khác nhau thế nào](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau). Các mã cấp 46 khác đang có ở kho được tổng hợp tại trang [dầu thủy lực 46](/dau-thuy-luc/dau-thuy-luc-46).
 
 ## AIO HM 68 khác gì Castrol Hyspin AWS 68 và ENEOS Super Hyrando 68? {#so-sanh-hang}
 
