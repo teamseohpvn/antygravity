@@ -61,6 +61,11 @@ const LIST: TieuChuan[] = [
   { code: 'ASTM D6184', name: 'Tách dầu của mỡ (phương pháp côn)', url: astm('6184') },
   { code: 'ASTM D2266', name: 'Mài mòn bốn bi của mỡ', url: astm('2266') },
   { code: 'ASTM D5293', name: 'Độ nhớt khởi động lạnh CCS', url: astm('5293') },
+  // 21/12/2026: nhóm nhớt động cơ (B2b). TCVN 12413, 12414 theo QĐ 2249/QĐ-BKHCN ngày 08/8/2019 (tcvn.gov.vn); D4684, D7042 tra vsqi 21/12/2026 không thấy TCVN.
+  { code: 'ASTM D4684', name: 'Giới hạn bơm ở nhiệt độ thấp MRV (nhớt động cơ)', url: astm('4684') },
+  { code: 'ASTM D4683', name: 'Độ nhớt HTHS ở 150 °C, máy mô phỏng ổ trượt côn (nhớt động cơ)', url: astm('4683'), tcvn: 'TCVN 12413:2019', tcvnNote: 'Chấp nhận ASTM D4683-17 (QĐ 2249/QĐ-BKHCN)' },
+  { code: 'ASTM D4741', name: 'Độ nhớt HTHS, máy đo dạng nút côn (nhớt động cơ)', url: astm('4741'), tcvn: 'TCVN 12414:2019', tcvnNote: 'Chấp nhận ASTM D4741-17 (QĐ 2249/QĐ-BKHCN)' },
+  { code: 'ASTM D7042', name: 'Độ nhớt động học bằng máy Stabinger', url: astm('7042') },
   { code: 'ASTM D2983', name: 'Độ nhớt Brookfield ở nhiệt độ thấp', url: astm('2983') },
   { code: 'ASTM D3427', name: 'Khả năng thoát khí', url: astm('3427') },
   { code: 'ASTM D6304', name: 'Hàm lượng nước (Karl Fischer điện lượng)', url: astm('6304'), tcvn: 'TCVN 3182:2013', tcvnNote: 'IDT ASTM D6304-07' },
@@ -95,6 +100,11 @@ const LIST: TieuChuan[] = [
   { code: 'ISO 16889', name: 'Đánh giá hiệu quả lọc theo hệ số beta (multi-pass)', url: isoObp('16889') },
   { code: 'ISO 12925-1', name: 'Yêu cầu kỹ thuật dầu bánh răng kín (họ C)', url: isoObp('12925', '1'), tcvn: 'TCVN 13622-1:2023', tcvnNote: 'IDT ISO 12925-1:2018/Amd 1:2020' },
   { code: 'ISO 6743-9', name: 'Phân loại mỡ bôi trơn (họ X)', url: isoObp('6743', '9'), tcvn: 'TCVN 8939-9:2011', tcvnNote: 'IDT ISO 6743-9:2003' },
+  { code: 'ISO 6743-15', name: 'Phân loại dầu động cơ đốt trong (họ E)', url: isoObp('6743', '15'), tcvn: 'TCVN 8939-15:2014', tcvnNote: 'IDT ISO 6743-15:2007' },
+  // ---- Phân loại, cấp hiệu năng nhớt động cơ (không phải phương pháp thử; chưa có TCVN, tra vsqi 21/12/2026) ----
+  { code: 'SAE J300', name: 'Phân loại độ nhớt dầu động cơ (0W…25W, 8…60)', url: 'https://www.sae.org/standards/content/j300_202405/' },
+  { code: 'API 1509', name: 'Hệ thống cấp phép và chứng nhận dầu động cơ EOLCS (cấp API CK-4, CI-4…)', url: 'https://www.api.org/products-and-services/engine-oil/eolcs-categories-and-classifications/oil-categories' },
+  { code: 'ACEA', name: 'Bộ chỉ tiêu dầu động cơ châu Âu, nhóm E cho động cơ diesel tải nặng (bản 2024)', url: 'https://www.acea.auto/files/2024-ACEA-oil-sequences-heavy-duty-engines-December-2024-Rev1.pdf' },
   { code: 'ISO 12924', name: 'Yêu cầu kỹ thuật mỡ bôi trơn (họ X)', url: isoObp('12924'), tcvn: 'TCVN 8938:2011', tcvnNote: 'IDT ISO 12924:2010' },
 ];
 

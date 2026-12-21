@@ -11,9 +11,8 @@ import NutBaoGia from '../../components/NutBaoGia.astro';
 import { trangBaoGiaCua } from '../../lib/bao-gia-danh-muc';
 import ThuVienAnh from '../../components/ThuVienAnh.astro';
 import XemThem from '../../components/XemThem.astro';
-import CachVietBai from '../../components/CachVietBai.astro';
-import ChinhSachGiaKho from '../../components/ChinhSachGiaKho.astro';
-import ThongTinDoanhNghiep from '../../components/ThongTinDoanhNghiep.astro';
+import CamKetMuaHang from '../../components/CamKetMuaHang.astro';
+import VeChungToi from '../../components/VeChungToi.astro';
 import { getEntry, render } from 'astro:content';
 import { getActiveProducts, getActivePosts, postPath } from '../../lib/content';
 import { tachPhuongPhap } from '../../lib/tieu-chuan';
@@ -114,7 +113,7 @@ const soSanh = bangSoSanh(product, activeProducts);
 const coSpecs = !!d.specs?.length;
 const coUngDung = !!(d.applications?.length || d.not_for?.length);
 const coBaoQuan = !!(d.warnings?.length || d.storage || d.shelf_life);
-// Khối cuối bài B3a (QUY-TRINH-VIET-BAI-EEAT.md): bật khi trang khai báo nguon_tds (bảng nguồn TDS kèm ngày tra cứu).
+// Khối cuối bài B3c (QUY-TRINH-VIET-BAI-EEAT.md, 21/12/2026): bật khi trang khai báo nguon_tds: bảng nguồn TDS, Cam kết, giới thiệu gọn.
 const coKhoiCuoi = !!d.nguon_tds?.length;
 const mucThongSo = [
   ...(coSpecs ? [{ depth: 2, slug: 'thong-so-ky-thuat', text: 'Thông số kỹ thuật điển hình' }] : []),
@@ -130,7 +129,7 @@ const tocItems = mucLuc([
   ...(soSanh ? [{ depth: 2, slug: 'so-sanh-cung-loai', text: `So sánh với các ${soSanh.tenNhom} khác` }] : []),
   ...(equivalents.length ? [{ depth: 2, slug: 'san-pham-tuong-duong', text: 'Sản phẩm tương đương' }] : []),
   ...(coBaoQuan ? [{ depth: 2, slug: 'bao-quan-an-toan', text: 'Bảo quản và an toàn' }] : []),
-  ...(coKhoiCuoi ? [{ depth: 2, slug: 'cach-viet-bai', text: 'Cách chúng tôi viết và cập nhật bài này' }] : []),
+  ...(coKhoiCuoi ? [{ depth: 2, slug: 'nguon-tds', text: 'Nguồn thông số (TDS)' }, { depth: 2, slug: 'cam-ket', text: 'Cam kết khi bán hàng' }] : []),
 ], { tat: d.muc_luc === false });
 // **đậm** trong tom_tat → <strong>, phần còn lại được escape.
 const dam = (t: string) =>
@@ -171,6 +170,11 @@ const ngay = ngayBai(d);
 // Tác giả: nhân viên HT VINA (mặc định Ms. Hồng); người duyệt nội dung: TS. Lập. Hiển thị và schema khớp nhau.
 const tacGia = timNhanSu(d.tac_gia) ?? timNhanSu(DEFAULT_PRODUCT_AUTHOR_ID);
 const reviewer = timNhanSu(d.reviewed_by) ?? timNhanSu(DEFAULT_REVIEWER_ID);
+// Vai trò của Vũ Minh Toàn trong khối #ve-chung-toi (B3c), khớp byline và schema.
+const vaiTroToan = tacGia?.id === 'vu-minh-toan' && reviewer?.id === 'vu-minh-toan' ? 'người viết và duyệt bài này'
+  : tacGia?.id === 'vu-minh-toan' ? 'người viết bài này'
+  : reviewer?.id === 'vu-minh-toan' ? 'người duyệt nội dung bài này' : 'người phụ trách kỹ thuật của HT VINA';
+const tenDanhMuc = categoryLabel.toLowerCase();
 const authorName = tacGia ? tacGia.name : `${SITE_NAME} (${LEGAL_SHORT})`;
 const tenNgan = (p: NonNullable<typeof tacGia>) => p.bylineName ?? displayName(p);
 
@@ -268,7 +272,7 @@ const schemaData = [
           {ngay.modified && ngay.modified !== ngay.published && <> · Cập nhật ngày <time datetime={ngay.modified}>{ngay.modifiedText}</time></>}
           {' · '}<a href={personUrl(tacGia!)} rel="author">{tenNgan(tacGia!)}</a>
           {reviewer && reviewer.id !== tacGia?.id && <> · Duyệt nội dung: <a href={personUrl(reviewer)}>{tenNgan(reviewer)}</a></>}
-          {coKhoiCuoi && <> · <a href="#cach-viet-bai">Cách chúng tôi viết bài</a></>}
+          {coKhoiCuoi && <> · <a href="#nguon-tds">Nguồn thông số</a></>}
         </p>
         <div class="tags">
           {isThuyLuc && <a class="badge" href="/dau-thuy-luc">Dầu thủy lực</a>}
@@ -392,17 +396,19 @@ const schemaData = [
           {(reHon || caoHon) && <p class="goi-y-chon__ghi-chu">Xếp theo giá thấp nhất mỗi {d.category.startsWith('mo-') ? 'kg' : 'lít'} trên bảng giá công khai của HT VINA; giá cao hơn không có nghĩa là hợp với máy của bạn hơn, hãy chọn theo cấp và tiêu chuẩn máy yêu cầu.</p>}
         </aside>
       )}
-      {coKhoiCuoi && tacGia && reviewer && (
-        <CachVietBai tacGia={tacGia} nguoiDuyet={reviewer} ngayGia={gia.rows.length ? gia.cauHinh.ngay_ra_soat : undefined} ngayCapNhat={ngay.modified ?? ngay.published!}>
-          <div class="table-wrap" slot="nguon"><table>
+      {coKhoiCuoi && (
+        <section class="nguon-tds" aria-labelledby="nguon-tds">
+          <h2 id="nguon-tds">Nguồn thông số (TDS)</h2>
+          <p>Thông số trên trang lấy từ tài liệu kỹ thuật của hãng dưới đây. Khi hãng phát hành bản mới, chúng tôi sửa bảng thông số và ngày tra cứu.</p>
+          <div class="table-wrap"><table>
             <thead><tr><th>Tài liệu</th><th>Bản hoặc ngày phát hành</th><th>Ngày tra cứu</th><th>Liên kết</th></tr></thead>
             <tbody>{d.nguon_tds!.map((t) => <tr><td>{t.ten}</td><td>{t.ban}</td><td>{t.tra}</td><td>{t.url ? <a href={t.url} rel="noopener" target="_blank">Mở tài liệu</a> : '–'}</td></tr>)}</tbody>
           </table></div>
-        </CachVietBai>
+        </section>
       )}
       <QuoteCta item={d.title} danhMuc={d.category} />
-      {coKhoiCuoi && <ChinhSachGiaKho />}
-      {coKhoiCuoi && <ThongTinDoanhNghiep />}
+      {coKhoiCuoi && <CamKetMuaHang nhom={d.title} ngayGia={gia.rows.length ? gia.cauHinh.ngay_ra_soat : undefined} gomVat={gia.cauHinh.gom_vat} />}
+      {coKhoiCuoi && <VeChungToi vaiTro={vaiTroToan} nhom={{ ten: tenDanhMuc, href: `/${d.category}` }} />}
       <XemThem muc={xemThem} boQua={[pagePath]} toiDa={4} />
     </section>
     </NoiDungBai>

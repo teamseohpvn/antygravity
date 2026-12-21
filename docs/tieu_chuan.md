@@ -48,6 +48,10 @@ Bảng tra dùng khi viết trang sản phẩm: mỗi phương pháp thử trong
 | [ASTM D6184](https://www.astm.org/Standards/D6184.htm) | Tách dầu của mỡ (phương pháp côn) | – | Chưa có TCVN tương đương |
 | [ASTM D2266](https://www.astm.org/Standards/D2266.htm) | Mài mòn bốn bi của mỡ | – | Chưa có TCVN tương đương |
 | [ASTM D5293](https://www.astm.org/Standards/D5293.htm) | Độ nhớt khởi động lạnh CCS | – | Chưa có TCVN tương đương |
+| [ASTM D4684](https://www.astm.org/Standards/D4684.htm) | Giới hạn bơm ở nhiệt độ thấp MRV (nhớt động cơ) | – | Chưa có TCVN tương đương (tra 21/12/2026) |
+| [ASTM D4683](https://www.astm.org/Standards/D4683.htm) | Độ nhớt HTHS ở 150 °C, máy mô phỏng ổ trượt côn | [TCVN 12413:2019](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+12413%3A2019) | Chấp nhận ASTM D4683-17 (QĐ 2249/QĐ-BKHCN) |
+| [ASTM D4741](https://www.astm.org/Standards/D4741.htm) | Độ nhớt HTHS, máy đo dạng nút côn | [TCVN 12414:2019](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+12414%3A2019) | Chấp nhận ASTM D4741-17 (QĐ 2249/QĐ-BKHCN) |
+| [ASTM D7042](https://www.astm.org/Standards/D7042.htm) | Độ nhớt động học bằng máy Stabinger | – | Chưa có TCVN tương đương (tra 21/12/2026) |
 | [ASTM D2983](https://www.astm.org/Standards/D2983.htm) | Độ nhớt Brookfield ở nhiệt độ thấp | – | Chưa có TCVN tương đương |
 | [ASTM D3427](https://www.astm.org/Standards/D3427.htm) | Khả năng thoát khí | – | Chưa có TCVN tương đương |
 | [ASTM D6304](https://www.astm.org/Standards/D6304.htm) | Hàm lượng nước (Karl Fischer điện lượng) | [TCVN 3182:2013](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+3182%3A2013) | IDT ASTM D6304-07 |
@@ -103,3 +107,13 @@ Các phương pháp ghi "Chưa có TCVN tương đương" đã tra trên VSQI th
 
 DIN 51524-2/-3, DIN 51517-3, ASTM D4378, SAE J300/J306, API, các phép thử GOST, IP, IEC: chưa tra link công bố và TCVN. Bổ sung khi có sản phẩm cần.
 
+## Nhớt động cơ: phân loại và cấp hiệu năng (bổ sung 21/12/2026)
+
+| Mã | Quy định gì | TCVN | Ghi chú |
+| :--- | :--- | :--- | :--- |
+| [ISO 6743-15](https://www.iso.org/obp/ui/#iso:std:iso:6743:-15:en) | Phân loại dầu động cơ đốt trong (họ E) | [TCVN 8939-15:2014](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+8939-15%3A2014) | IDT ISO 6743-15:2007 |
+| [SAE J300](https://www.sae.org/standards/content/j300_202405/) | Cấp độ nhớt 15W-40, 20W-50…: CCS (D5293), MRV (D4684), độ nhớt 100 °C (D445), HTHS (D4683…) | – | Chưa có TCVN |
+| [API 1509](https://www.api.org/products-and-services/engine-oil/eolcs-categories-and-classifications/oil-categories) | Cấp API CK-4, CI-4, CF-4…; cấp phép qua chương trình EOLCS | – | Chưa có TCVN |
+| [ACEA 2024 (tải nặng)](https://www.acea.auto/files/2024-ACEA-oil-sequences-heavy-duty-engines-December-2024-Rev1.pdf) | Nhóm E4, E7, E8, E11, F01: giới hạn tro, TBN, HTHS và bài thử động cơ | – | Chưa có TCVN; E9 không còn trong bản 2024 |
+
+TCVN yêu cầu kỹ thuật cho họ E hiện chỉ có TCVN 10509:2014 (xăng hai kỳ) và TCVN 10510:2014 (xe máy bốn kỳ); chưa có TCVN chỉ tiêu cho dầu động cơ diesel (tra vsqi 21/12/2026). Dầu nhờn động cơ bán ra phải theo QCVN 14:2018/BKHCN.

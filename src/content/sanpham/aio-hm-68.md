@@ -35,7 +35,7 @@ specs:
 tds_date: "26/10/2026"
 tds_url: "/tai-lieu/tds/aio-hm-68.pdf"
 sds_url: "/tai-lieu/sds/aio-hm-68.pdf"
-# Bảng nguồn trong khối "Cách chúng tôi viết và cập nhật bài này" (#cach-viet-bai).
+# Bảng nguồn TDS hiện ở mục "Nguồn thông số (TDS)" (#nguon-tds) cuối trang.
 nguon_tds:
   - { ten: "TDS AIO HM 46 / HM 68", ban: "Phiên bản 3.0, 26/10/2026", tra: "19/11/2026", url: "https://aioil.vn/tai-lieu/tds-aio-hm-46-hm-68.pdf" }
   - { ten: "MSDS AIO HM 46 / HM 68 (16 mục)", ban: "Phiên bản 3.0, 26/10/2026", tra: "19/11/2026", url: "https://aioil.vn/tai-lieu/msds-aio-hm-46-hm-68.pdf" }
@@ -91,7 +91,7 @@ updated: "2026-12-01"
 
 **Xin nói rõ trước:** AIO (AI OIL) là thương hiệu của chính Công ty Cổ phần Thương mại Dịch vụ HT VINA, đơn vị vận hành website này. Công thức do AI LUBRICANT LAB, bộ phận nghiên cứu phát triển của HT VINA, xây dựng; dầu được sản xuất tại nhà máy ở KCN Hải Sơn, Đức Hòa, Tây Ninh. Vì là hàng của mình, chúng tôi chỉ đưa số liệu in trong [TDS](/tai-lieu/tds/aio-hm-68.pdf) và để bạn tự so với các hãng khác bằng số, không dùng lời khen.
 
-Hiện chúng tôi có sẵn **phuy 200 lít** (khoảng 170 kg dầu) cho cả cấp 68 và cấp 46, cùng giá theo báo giá ngày 01/12/2026 là **12 triệu đồng/phuy, chưa VAT**, tức khoảng 60.000 đ/lít; giá chính thức xác nhận khi đặt hàng, theo [chính sách kiểm chứng giá và tồn kho](#chinh-sach-gia-kho). **Xô 18 lít tạm hết hàng.** Mỗi lô có hóa đơn VAT và phiếu kiểm nghiệm (COA) theo số lô in trên bao bì. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ). Miễn phí vận chuyển trong 80 km kể từ kho của chúng tôi.
+Hiện chúng tôi có sẵn **phuy 200 lít** (khoảng 170 kg dầu) cho cả cấp 68 và cấp 46, cùng giá theo báo giá ngày 01/12/2026 là **12 triệu đồng/phuy, chưa VAT**, tức khoảng 60.000 đ/lít; giá chính thức xác nhận khi đặt hàng, theo [cam kết khi bán hàng](#cam-ket). **Xô 18 lít tạm hết hàng.** Mỗi lô có hóa đơn VAT và phiếu kiểm nghiệm (COA) theo số lô in trên bao bì. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ). Miễn phí vận chuyển trong 80 km kể từ kho của chúng tôi.
 
 ## AIO HM có hợp với máy của bạn không? {#hop-may}
 
@@ -162,7 +162,7 @@ Cả ba mã cùng loại HM, cùng cấp 68 và đều có tại kho HT VINA. S�
 
 > **Nhận định của HT VINA:** Chọn **Castrol Hyspin AWS 68** khi máy bắt buộc dầu được hãng bơm phê duyệt hoặc bạn cần số TOST để lập kế hoạch bảo trì. Chọn **ENEOS Super Hyrando 68** khi cần điểm chớp cháy và điểm đông đặc rộng nhất trong ba mã. Chọn **AIO HM 68** khi máy chỉ ghi HM/AW 68, bạn muốn có COA theo từng lô, hoặc xưởng dùng cả cấp 46 lẫn 68 và muốn cùng một giá phuy. Máy đang chạy ổn với một mã thì cứ giữ mã đó, không cần đổi.
 
-Giá các mã khác xem tại [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc). Giá thay đổi theo số lượng và nơi giao, hãy [gửi yêu cầu báo giá](/bao-gia?sp=AIO%20HM%2068); giá chính thức xác nhận khi đặt hàng, theo [chính sách kiểm chứng giá và tồn kho](#chinh-sach-gia-kho).
+Giá các mã khác xem tại [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc). Giá thay đổi theo số lượng và nơi giao, hãy [gửi yêu cầu báo giá](/bao-gia?sp=AIO%20HM%2068); giá chính thức xác nhận khi đặt hàng, theo [cam kết khi bán hàng](#cam-ket).
 
 ## Kinh nghiệm sử dụng AIO HM: đã có gì, chưa có gì? {#kinh-nghiem}
 
@@ -210,7 +210,7 @@ Theo MSDS, hạn sử dụng là 4 năm khi chưa mở nắp, bảo quản trong
 
 - **Quy cách:** phuy 200 L (khoảng 170 kg) có sẵn cho cả cấp 68 và cấp 46. Xô 18 L (khoảng 15,3 kg) tạm hết hàng; cần xô thì [để lại yêu cầu](/bao-gia?sp=AIO%20HM%2068), chúng tôi báo lại khi có hàng.
 - **Giấy tờ:** hóa đơn VAT; COA theo số lô; [TDS](/tai-lieu/tds/aio-hm-68.pdf) và [MSDS](/tai-lieu/sds/aio-hm-68.pdf) tải ngay trên trang này.
-- **Giá:** phuy 200 L cấp 68 và cấp 46 cùng giá 12 triệu đồng/phuy, chưa VAT (báo giá 01/12/2026). Giá thay đổi theo số lượng và nơi giao; giá chính thức xác nhận khi đặt hàng, theo [chính sách kiểm chứng giá và tồn kho](#chinh-sach-gia-kho).
+- **Giá:** phuy 200 L cấp 68 và cấp 46 cùng giá 12 triệu đồng/phuy, chưa VAT (báo giá 01/12/2026). Giá thay đổi theo số lượng và nơi giao; giá chính thức xác nhận khi đặt hàng, theo [cam kết khi bán hàng](#cam-ket).
 - **Giao hàng:** từ kho tại TP Hải Phòng (Hải Dương cũ) đi các tỉnh miền Bắc, theo [chính sách giao hàng](/chinh-sach-giao-hang).
 - **Vận chuyển:** miễn phí 80 km từ kho 108 đường Thanh Bình, P. Lê Thanh Nghị.
 - **Trang thương hiệu:** thông tin gốc của AIO tại [aioil.vn](https://aioil.vn/).

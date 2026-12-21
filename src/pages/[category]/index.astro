@@ -7,9 +7,8 @@ import QuoteCta from '../../components/QuoteCta.astro';
 import StockTable from '../../components/StockTable.astro';
 import NutBaoGia from '../../components/NutBaoGia.astro';
 import PriceTable from '../../components/PriceTable.astro';
-import CachVietBai from '../../components/CachVietBai.astro';
-import ChinhSachGiaKho from '../../components/ChinhSachGiaKho.astro';
-import ThongTinDoanhNghiep from '../../components/ThongTinDoanhNghiep.astro';
+import CamKetMuaHang from '../../components/CamKetMuaHang.astro';
+import VeChungToi from '../../components/VeChungToi.astro';
 import { bangGiaTuJson } from '../../lib/gia-json';
 import { fmtNgay, fmtKhoang } from '../../lib/gia-tinh';
 import type { DongGiaCongKhai } from '../../lib/gia';
@@ -112,6 +111,24 @@ const citation = [...new Set([
   ...products.map((p) => p.data.tds_url),
   ...((categoryInfo.body ?? '').match(/https?:\/\/[^\s)"'<>]+/g) ?? []),
 ].filter((u): u is string => Boolean(u) && !u!.includes('daucongnghiephp.com.vn')))];
+
+// Vai trò của Vũ Minh Toàn trong khối #ve-chung-toi, khớp byline và schema.
+const vaiTroToan = tacGia?.id === 'vu-minh-toan' && reviewer?.id === 'vu-minh-toan' ? 'người viết và duyệt bài này'
+  : tacGia?.id === 'vu-minh-toan' ? 'người viết bài này'
+  : reviewer?.id === 'vu-minh-toan' ? 'người duyệt nội dung bài này' : 'người phụ trách kỹ thuật của HT VINA';
+// 3 việc hỗ trợ theo nhóm hàng; danh mục không khai báo dùng mặc định trong VeChungToi.
+const GIUP: Record<string, string[]> = {
+  'dau-dong-co-diesel': [
+    'tra nhớt theo đời xe, đời máy, mức khí thải và sổ bảo dưỡng; tìm mã thay thế khi đổi hãng;',
+    'đọc TDS, so cấp API, ACEA và độ nhớt SAE giữa các mã trước khi mua;',
+    'giao phuy, xô từ ba kho ở Hải Dương cũ, Kiến An (Hải Phòng) và Như Quỳnh (Hưng Yên), có hóa đơn VAT và TDS khi hãng có phát hành.',
+  ],
+  'dau-may-nen-khi': [
+    'tra dầu theo hãng, đời máy nén khí trục vít, piston và tìm mã thay thế khi đổi hãng;',
+    'xem mẫu dầu, tìm nguyên nhân dầu đổi màu, máy báo nhiệt độ cao;',
+    'giao hàng từ ba kho ở Hải Dương cũ, Kiến An (Hải Phòng) và Như Quỳnh (Hưng Yên), có hóa đơn VAT và TDS khi hãng có phát hành.',
+  ],
+};
 
 const PAGE_ID = absUrl(pagePath) + '#webpage';
 const PAGE_TYPE = ['CollectionPage', 'WebPage'];
@@ -271,11 +288,11 @@ const schemaData = [
               {ngay.modified && <>Cập nhật: <time datetime={ngay.modified}>{ngay.modifiedText}</time>.</>}
             </p>
           )}
-          {bang_gia && tacGia && reviewer && ngay.modified && (
+          {/* B3c (21/12/2026): trang danh mục có bảng giá là trang mua hàng: Cam kết + giới thiệu gọn thay CachVietBai, ChinhSachGiaKho, ThongTinDoanhNghiep. */}
+          {bang_gia && (
             <>
-              <CachVietBai tacGia={tacGia} nguoiDuyet={reviewer} chucDanhDuyet={reviewer.id === 'vu-minh-toan' ? 'kỹ sư Công nghệ ô tô, 6 năm phụ trách dầu làm mát và bôi trơn tại nhà máy (2009–2015)' : undefined} ngayGia={giaJson!.cauHinh.ngay_ra_soat || undefined} ngayCapNhat={ngay.modified} />
-              <ChinhSachGiaKho />
-              <ThongTinDoanhNghiep />
+              <CamKetMuaHang nhom={(nav_label ?? title).toLowerCase()} ngayGia={giaJson!.cauHinh.ngay_ra_soat || undefined} gomVat={giaJson!.cauHinh.gom_vat} bangGiaHref="#bang-gia" />
+              <VeChungToi vaiTro={vaiTroToan} nhom={{ ten: (nav_label ?? title).toLowerCase(), href: pagePath }} giup={GIUP[category!]} />
             </>
           )}
         </div>

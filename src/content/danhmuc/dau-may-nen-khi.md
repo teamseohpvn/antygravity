@@ -129,7 +129,7 @@ Về nước trong dầu, Machinery Lubrication cho biết dầu máy trục ví
 
 - **Quy cách có sẵn:** Idemitsu Daphne Super Screw thùng 20 L; ENEOS Faircol RA 32 can 18 L; VHP Rosia CPR xô 18 L. Phuy 200–209 L và các cấp khác nhận đặt.
 - **Chứng từ:** hóa đơn VAT, CO/CQ theo lô, TDS và SDS của hãng khi có.
-- **Giá:** bảng trên là khoảng giá tham khảo chưa gồm VAT, giá chính thức xác nhận khi đặt hàng (xem [chính sách kiểm chứng giá và tồn kho](#chinh-sach-gia-kho)).
+- **Giá:** bảng trên là khoảng giá tham khảo chưa gồm VAT, giá chính thức xác nhận khi đặt hàng (xem [cam kết khi bán hàng](#cam-ket)).
 - **Giao hàng:** hàng xuất từ kho Thanh Bình (Hải Dương cũ), Kiến An và Như Quỳnh; chi tiết ở [chính sách giao hàng](/chinh-sach-giao-hang).
 
 **Vận chuyển:** miễn phí 80 km từ kho 108 đường Thanh Bình, P. Lê Thanh Nghị.
