@@ -1,6 +1,6 @@
 ## Dầu thủy lực 46 mua ở đâu, giá bao nhiêu? {#gia}
 
-**Dầu thủy lực 46 có bán tại ba kho của Dầu Công Nghiệp HP – HT VINA:** 108 Đường Thanh Bình (Hải Dương cũ), 145 Quán Trữ, Kiến An (Hải Phòng) và Như Quỳnh (Hưng Yên). Dù mua ở đâu, bạn cũng nên yêu cầu ghi rõ tên dầu trong hợp đồng, có hóa đơn VAT và được xem niêm phong trước khi nhận.
+**Dầu thủy lực 46 có bán tại ba kho của Dầu Công Nghiệp HP – HT VINA:** 108 Đường Thanh Bình (Hải Phòng), 145 Quán Trữ (Kiến An, Hải Phòng) và Như Quỳnh (Hưng Yên). Dù mua ở đâu, bạn cũng nên yêu cầu ghi rõ tên dầu trong hợp đồng, có hóa đơn VAT và được xem niêm phong trước khi nhận.
 
 <!-- chen -->
 
