@@ -17,11 +17,12 @@ const SITE = (process.env.PUBLIC_SITE_URL || 'https://daucongnghiephp.com.vn').r
 // <lastmod> trong sitemap = ngày cập nhật (hoặc ngày đăng) ghi trong frontmatter, trùng với ngày hiện trên trang
 // và dateModified trong schema. Trang không có ngày thì bỏ <lastmod>, không dùng ngày build.
 // Trang tĩnh trong src/pages (chính sách...) lấy ngày từ prop updated="YYYY-MM-DD".
-const STATIC_LASTMOD = readdirSync('src/pages')
-  .filter((f) => f.endsWith('.astro'))
+const STATIC_LASTMOD = readdirSync('src/pages', { recursive: true })
+  .map(String)
+  .filter((f) => f.endsWith('.astro') && !f.includes('['))
   .map((f) => [f, readFileSync(path.join('src/pages', f), 'utf8').match(/\bupdated="(\d{4}-\d{2}-\d{2})"/)?.[1]])
   .filter(([, d]) => d)
-  .map(([f, d]) => [`${SITE}/${f.replace(/\.astro$/, '')}`, d]);
+  .map(([f, d]) => [`${SITE}/${f.replace(/\.astro$/, '').replace(/\/?index$/, '')}`, d]);
 // Trang báo giá render phía server: ngày mới nhất trong ngày sửa nội dung, ngày đợt tin và ngày rà giá, trùng dateModified trên trang.
 const BAO_GIA_LASTMOD = [
   ...[...readFileSync('src/pages/bao-gia-dau-thuy-luc.astro', 'utf8').matchAll(/(?:NGAY_SUA_NOI_DUNG = |capNhatLuc: )'(\d{4}-\d{2}-\d{2})/g)].map((m) => m[1]),
@@ -130,7 +131,7 @@ export default defineConfig({
     sitemap({
       // Trang render phía server (giá đọc từ D1) không tự vào sitemap, phải khai báo tay.
       customPages: [`${SITE}/bao-gia-dau-thuy-luc`],
-      filter: (page) => !page.includes('-test2') && !page.includes('/bao-gia-thanh-cong') && !page.includes('/api/') && !page.includes('/quan-tri') && !page.includes('/xem-yeu-cau-bao-gia') && (!page.includes('/author/') || /\/author\/(vu-minh-toan|nguyen-thi-hong)\/?$/.test(page)),
+      filter: (page) => !page.includes('-test2') && !page.includes('/bao-gia-thanh-cong') && !page.includes('/api/') && !page.includes('/quan-tri') && !page.includes('/xem-yeu-cau-bao-gia') && !/\/dau-thuy-luc-68\/?$/.test(page) && (!page.includes('/author/') || /\/author\/(vu-minh-toan|nguyen-thi-hong)\/?$/.test(page)),
       serialize(item) {
         const url = item.url.replace(/\/+$/, '');
         const lastmod = LASTMOD.get(url);
