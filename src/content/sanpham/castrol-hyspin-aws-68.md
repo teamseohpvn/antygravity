@@ -107,6 +107,8 @@ Chọn cấp 68 khi hướng dẫn sử dụng của máy yêu cầu ISO VG 68, 
 
 > **Nhận định của HT VINA:** Trường hợp hay gặp nhất ở miền Bắc là máy ép nhựa và máy ép thủy lực chạy hai, ba ca trong nhà xưởng, và với những máy này thì cấp 68 hợp hơn. Cách chọn chi tiết có trong bài [hướng dẫn chọn độ nhớt](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau).
 
+Nếu máy của bạn dùng cấp 46, trang [dầu thủy lực 46](/dau-thuy-luc/dau-thuy-luc-46) liệt kê các mã cấp 46 đang có ở kho, kèm loại máy hay dùng.
+
 ## Hyspin AWS 68 hay ENEOS Super Hyrando 68?
 
 Hai mã cùng loại HM, cùng cấp 68 và đều có sẵn tại kho HT VINA. Số liệu dưới đây lấy từ TDS của hai hãng, còn giá tham khảo theo [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc) (rà soát 02/10/2026).

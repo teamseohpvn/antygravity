@@ -100,7 +100,7 @@ Cứ dùng đúng cấp hướng dẫn sử dụng của máy ghi. Trường h�
 
 Người dùng máy công trình cũng chọn theo cách này. Trên [Heavy Equipment Forums](https://www.heavyequipmentforums.com/threads/iso-46-or-iso-68-hydraulic-fluid.107106/), hướng dẫn sử dụng của một máy xúc mini ghi ISO 46 cho thời tiết mát và ISO 68 cho thời tiết nóng; một thành viên lâu năm nhận xét dầu 68 thường được dùng ở vùng khí hậu cận nhiệt đới, mà mùa hè nóng ẩm ở miền Bắc cũng gần với điều kiện đó.
 
-> **Nhận định của HT VINA:** Ở xưởng miền Bắc, nếu dầu trong thùng thường xuyên trên 55 °C thì chúng tôi khuyên dùng 68, trừ khi hướng dẫn sử dụng của máy ghi khác. Cách chọn chi tiết theo loại bơm và nhiệt độ có trong bài [hướng dẫn chọn cấp độ nhớt](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau).
+> **Nhận định của HT VINA:** Ở xưởng miền Bắc, nếu dầu trong thùng thường xuyên trên 55 °C thì chúng tôi khuyên dùng 68, trừ khi hướng dẫn sử dụng của máy ghi khác. Cách chọn chi tiết theo loại bơm và nhiệt độ có trong bài [hướng dẫn chọn cấp độ nhớt](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau). Máy dùng cấp 46 thì xem thêm trang [dầu thủy lực 46](/dau-thuy-luc/dau-thuy-luc-46).
 
 ## Bản thường hay bản SE?
 
