@@ -1,0 +1,220 @@
+---
+// NHÁP 19/12/2026: khung trang ngắn cho một cấp độ nhớt dầu thủy lực (/dau-thuy-luc-68, /dau-thuy-luc-46).
+// Viết lại 19/12/2026 (bản 2) theo 4 nhóm người tìm: thợ máy công trình, bảo trì xưởng, nhân viên mua hàng, người mua ít.
+// Giá sơ bộ từng mã ở bảng KhoangGiaCap (đọc từ bảng giá công khai); giá theo lít, so sánh và thông số nằm ở /bao-gia-dau-thuy-luc.
+// 21/12/2026 (user): đăng /dau-thuy-luc-46 (nhap=false, có trong sitemap). /dau-thuy-luc-68 còn nháp: mặc định nhap=true → noindex; nhánh draft/dau-thuy-luc-68-46.
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import QuoteCta from './QuoteCta.astro';
+import MucLucBen from './MucLucBen.astro';
+import CamKetBanHang from './CamKetBanHang.astro';
+import { absUrl, breadcrumbSchema, BUSINESS, ORG_ID, webpSrcset } from '../lib/site';
+import { timNhanSu, personRef, personUrl, personSchema, yearsOf } from '../lib/nhan-su';
+
+interface Props {
+  cap: '68' | '46';
+  title: string;
+  description: string;
+  anh: { src: string; alt: string; width: number; height: number; chuThich?: string };
+  thongSo: [string, string][];
+  maDau: { ten: string; trang: string }[];
+  /** Mục lục nhanh: [id, chữ hiển thị]. */
+  muc: [string, string][];
+  /** true (mặc định) = trang nháp, noindex. */
+  nhap?: boolean;
+  /** Ngày đăng / cập nhật, YYYY-MM-DD. */
+  ngayDang?: string;
+  updated?: string;
+}
+const { cap, title, description, anh, thongSo, maDau, nhap = true, ngayDang, updated = '2026-12-19' } = Astro.props;
+const muc: [string, string][] = [...Astro.props.muc, ['cam-ket', 'Cam kết bán hàng, cách lập giá']];
+const pagePath = `/dau-thuy-luc-${cap}`;
+// 19/12/2026 (user chốt): Vũ Minh Toàn vừa viết vừa duyệt hai trang này; schema author và reviewedBy khớp dòng hiển thị dưới H1.
+const tacGia = timNhanSu('vu-minh-toan')!;
+const mucBen = muc.map(([slug, text]) => ({ depth: 2, slug, text }));
+const NGAY = updated;
+const ngayVn = (d: string) => d.split('-').reverse().join('/');
+const crumbs = [
+  { name: 'Trang chủ', href: '/' },
+  { name: 'Dầu thủy lực', href: '/dau-thuy-luc' },
+  { name: `Dầu thủy lực ${cap}`, href: pagePath },
+];
+// FAQPage lấy thẳng từ mục #hoi-dap đã hiển thị (mỗi ### là một câu hỏi), để schema luôn khớp chữ trên trang.
+const than = await Astro.slots.render('default');
+const chu = (h: string) => h.replace(/<[^>]+>/g, '').replace(/&quot;|&#34;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const faq = [...(than.split(/<h2[^>]*id="hoi-dap"/)[1] ?? '').matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h[23]|$)/g)]
+  .map((m) => ({ q: chu(m[1]), a: chu(m[2]) }));
+const schemaData = [
+  {
+    '@context': 'https://schema.org', '@type': ['CollectionPage', 'WebPage'], '@id': absUrl(pagePath) + '#webpage',
+    name: title, description, url: absUrl(pagePath), image: absUrl(anh.src), inLanguage: 'vi-VN',
+    about: { '@type': 'Thing', name: `Dầu thủy lực ISO VG ${cap}` },
+    isPartOf: { '@id': absUrl('/') + '#website' }, publisher: { '@id': ORG_ID },
+    ...(ngayDang ? { datePublished: ngayDang } : {}), dateModified: NGAY, author: personRef(tacGia), reviewedBy: personRef(tacGia), publishingPrinciples: absUrl('/quy-trinh-bien-tap'),
+  },
+  personSchema(tacGia),
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage', '@id': absUrl(pagePath) + '#hoi-dap', inLanguage: 'vi-VN',
+    mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+  breadcrumbSchema(crumbs),
+  {
+    '@context': 'https://schema.org', '@type': 'ItemList', name: `Các mã dầu thủy lực ${cap}`, numberOfItems: maDau.length,
+    itemListElement: maDau.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.ten, url: absUrl(`/dau-thuy-luc/${m.trang}`) })),
+  },
+];
+---
+<Layout {title} seoTitle={title} {description} image={anh.src} {schemaData} noindex={nhap}>
+  <div class="container">
+    <Breadcrumbs items={crumbs} />
+    <header class="dau">
+      <div class="dau__chu">
+        <h1>{title}</h1>
+        <p class="byline">Cập nhật ngày <time datetime={NGAY}>{ngayVn(NGAY)}</time> · Viết và duyệt nội dung: <a href={personUrl(tacGia)} rel="author">{tacGia.name}</a></p>
+        <slot name="mo-bai" />
+        <section class="tom-tat" aria-labelledby="tieu-de-tom-tat">
+          <p class="tom-tat__ten" id="tieu-de-tom-tat">Tóm tắt dầu thủy lực {cap}</p>
+          <dl>{thongSo.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        </section>
+      </div>
+      <figure class="dau__anh">
+      <img src={anh.src} srcset={webpSrcset(anh.src)} sizes="(max-width: 860px) 100vw, 380px" alt={anh.alt} width={anh.width} height={anh.height} fetchpriority="high" />
+      {anh.chuThich && <figcaption>{anh.chuThich}</figcaption>}
+      </figure>
+    </header>
+    {/* Máy tính: menu dính cột trái. Điện thoại, máy tính bảng: mục lục gập, bấm mới mở. */}
+    <details class="muc">
+      <summary>Nội dung chính</summary>
+      <ul>{muc.map(([id, chu]) => <li><a href={`#${id}`}>{chu}</a></li>)}</ul>
+    </details>
+    <div class="hai-cot">
+    <aside class="cot-menu"><MucLucBen items={mucBen} /></aside>
+    <div class="than seo-content markdown-body">
+      <Fragment set:html={than} />
+      <QuoteCta bangGia={{ href: '/bao-gia-dau-thuy-luc', label: 'Xem bảng giá dầu thủy lực' }} heading={`Chưa chắc máy hợp dầu ${cap}? Gửi ảnh nhãn máy để được tư vấn`} />
+      <CamKetBanHang {cap} />
+      <section class="gioi-thieu" aria-labelledby="ve-chung-toi">
+        <h2 id="ve-chung-toi">Về người viết và Dầu Công Nghiệp HP – HT VINA</h2>
+        <div class="gioi-thieu__nguoi">
+          <img src={tacGia.photo} alt={`${tacGia.name}, ${tacGia.role} HT VINA`} width="96" height="96" loading="lazy" decoding="async" />
+          <p><strong><a href={personUrl(tacGia)}>{tacGia.name}</a></strong>, {tacGia.role} HT VINA, là người viết và duyệt bài này. Kỹ sư Công nghệ ô tô, Trường Đại học Công nghiệp Hà Nội, có {yearsOf(tacGia)} năm làm việc với dầu mỡ bôi trơn công nghiệp: từ năm 2009 phụ trách dầu làm mát và bôi trơn tại một nhà máy chế tạo thiết bị làm mát ở Taiwan, đến năm 2015 thành lập HT VINA.</p>
+        </div>
+        <p><strong>Dầu Công Nghiệp HP</strong> là thương hiệu của Công ty Cổ phần Thương mại Dịch vụ HT VINA, hoạt động từ năm 2015, chuyên <a href="/dau-thuy-luc">dầu thủy lực</a> và dầu mỡ bôi trơn cho nhà máy, công trường ở miền Bắc. Chúng tôi có thể giúp bạn:</p>
+        <ul>
+          <li>tra dầu theo tên máy, đời máy và tìm dầu thay thế khi đổi hãng;</li>
+          <li>xem mẫu dầu, tìm nguyên nhân dầu đục, dầu đen, máy yếu khi nóng;</li>
+          <li>giao hàng từ ba kho ở Hải Dương cũ, Kiến An (Hải Phòng) và Như Quỳnh (Hưng Yên), có hóa đơn VAT và TDS khi hãng có phát hành.</li>
+        </ul>
+        <p>Hỗ trợ kỹ thuật: <a href={`tel:${BUSINESS.phone}`} data-track="click_tel">{BUSINESS.phoneDisplay}</a>, <a href={BUSINESS.zaloUrl} target="_blank" rel="noopener" data-track="click_zalo">Zalo</a> hoặc <a href={`mailto:${BUSINESS.email}`} data-track="click_email">{BUSINESS.email}</a>.</p>
+      </section>
+      <p id="chu-thich-hdsd"><small>* Hướng dẫn sử dụng của máy là tài liệu hãng máy giao kèm, thường ở dạng sách giấy hoặc file PDF. Nếu bị mất, bạn có thể tìm trên trang chủ của hãng hoặc xin lại đại lý. Chúng tôi cũng hỗ trợ tìm lại khi bạn gửi tên máy, đời máy.</small></p>
+    </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .dau { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; background: white; border: 1px solid var(--border-color); border-radius: 8px; padding: clamp(18px, 4vw, 30px); margin-bottom: 22px; }
+  .dau h1 { font-size: clamp(1.55rem, 4vw, 2.2rem); line-height: 1.25; color: var(--color-primary); margin-bottom: 12px; text-wrap: balance; }
+  .dau .byline { font-size: 0.85rem; color: var(--color-text-light); margin: -4px 0 10px; }
+  .dau .byline a { color: inherit; text-decoration: underline; }
+  .dau :global(p:not(.byline)) { line-height: 1.7; margin-bottom: 14px; }
+  .dau img { width: 100%; height: auto; max-height: 380px; object-fit: cover; border-radius: 8px; }
+  /* Cùng kiểu khung .khung-ho-tro.canh-bao trong thân bài (user chốt 19/12/2026). */
+  .tom-tat { padding: 14px 18px; border: 1px solid #fed7aa; border-left: 5px solid #f97316; border-radius: 8px; background: #fff7ed; }
+  .dau .tom-tat__ten { margin: 0 0 4px; font-weight: 700; line-height: 1.5; }
+  .dau__anh { margin: 0; }
+  .dau__anh img { aspect-ratio: 4 / 3; object-fit: cover; }
+  .dau__anh figcaption { margin-top: 6px; font-size: 0.88rem; color: var(--color-text-light); }
+  .dau dl { margin: 0; }
+  .dau :global(p a:not(.byline a)) { color: #0b5cad; text-decoration: underline; text-underline-offset: 3px; }
+  .dau dl div { display: grid; grid-template-columns: 165px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #fde3c8; }
+  .dau dt { color: var(--color-text); }
+  .dau dl div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .dau dd { margin: 0; font-weight: 600; }
+  .muc { background: white; border: 1px solid var(--border-color); border-radius: 8px; padding: 16px clamp(18px, 4vw, 30px); margin-bottom: 22px; }
+  .muc { display: none; }
+  .muc summary { font-weight: 700; color: var(--color-primary); cursor: pointer; }
+  .hai-cot { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 26px; }
+  .than :global(.khung-ho-tro) { margin: 18px 0; padding: 14px 18px; border: 1px solid #bcd7f0; border-left: 5px solid var(--color-primary); border-radius: 8px; background: #f0f7ff; }
+  .than :global(.khung-ho-tro.canh-bao) { border-color: #fed7aa; border-left-color: #f97316; background: #fff7ed; scroll-margin-top: 90px; }
+  .than :global(.khung-ho-tro p) { margin: 0 0 8px; }
+  .than :global(.khung-ho-tro ul) { margin: 0 0 10px 22px; }
+  .than :global(.khung-ho-tro > :last-child) { margin-bottom: 0; }
+  .gioi-thieu { margin: 30px 0 18px; padding: 18px 20px; border: 1px solid var(--border-color); border-radius: 8px; background: #f8fafc; }
+  .gioi-thieu h2 { margin-top: 0; }
+  .gioi-thieu p { margin-bottom: 12px; }
+  .gioi-thieu ul { margin: 0 0 12px 22px; }
+  .gioi-thieu__nguoi { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .gioi-thieu__nguoi img { width: 96px; height: 96px; object-fit: cover; object-position: top; border-radius: 50%; }
+  .muc ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 4px 24px; }
+  .muc a { display: block; padding: 6px 0; color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+  .than :global(figure) { margin: 18px 0; max-width: 420px; }
+  .than :global(figure.bieu-do) { max-width: 560px; }
+  .than :global(.luoi-anh) { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin: 6px 0 18px; }
+  .than :global(.luoi-anh figure) { margin: 0; max-width: 260px; }
+  .than :global(.luoi-anh img) { display: block; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--border-color); }
+  .than :global(.luoi-anh figcaption) { font-size: 0.88rem; line-height: 1.45; }
+  .than :global(.hai-anh) { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; max-width: 760px; margin-bottom: 8px; }
+  .than :global(.hai-anh figure) { margin: 10px 0; }
+  .than :global(.hai-anh img) { aspect-ratio: 4 / 5; object-fit: cover; }
+  .than :global(figure img) { width: 100%; height: auto; border-radius: 8px; }
+  .than :global(figcaption) { font-size: 0.92rem; color: var(--color-text-light); margin-top: 6px; }
+  .than :global(blockquote) { margin: 12px 0 18px; padding: 12px 18px; border-left: 4px solid var(--color-primary); background: #f8fafc; }
+  .than > :global(ol) { margin: 0 0 16px 22px; }
+  .than > :global(ol li) { margin-bottom: 8px; }
+  .than :global(h2[id]) { scroll-margin-top: 90px; }
+  .than { background: white; border: 1px solid var(--border-color); border-radius: 8px; padding: clamp(18px, 4vw, 30px); margin-bottom: 30px; }
+  .than { font-size: 1.05rem; line-height: 1.75; }
+  .than :global(h2) { color: var(--color-primary); font-size: 1.5rem; line-height: 1.35; margin: 32px 0 12px; }
+  .than > :global(h2:first-child) { margin-top: 0; }
+  .than :global(h3) { color: var(--color-primary); font-size: 1.15rem; margin: 20px 0 6px; }
+  .than > :global(p) { margin-bottom: 14px; }
+  .than > :global(ul) { margin: 0 0 16px 22px; }
+  .than > :global(ul li) { margin-bottom: 8px; }
+  .than :global(.table-wrap) { overflow-x: auto; margin: 8px 0 18px; }
+  .than :global(table.match) { width: 100%; border-collapse: collapse; font-size: 0.97rem; line-height: 1.55; }
+  .than :global(.match th), .than :global(.match td) { border: 1px solid var(--border-color); padding: 10px 12px; text-align: left; vertical-align: top; }
+  .than :global(.match th) { background: #f1f5f9; font-weight: 600; }
+  @media (max-width: 1000px) {
+    .muc { display: block; }
+    .hai-cot { grid-template-columns: minmax(0, 1fr); }
+    .cot-menu { display: none; }
+  }
+  @media (max-width: 860px) {
+    .dau { grid-template-columns: 1fr; }
+    .dau dl div { grid-template-columns: 120px minmax(0, 1fr); }
+  }
+  /* Điện thoại: bảng 4 cột chữ thành thẻ; bảng tới 3 cột giữ dạng bảng; bảng thông số (.bang-rong) cuộn ngang, cột tên mã đứng yên. */
+  @media (max-width: 640px) {
+    .than { font-size: 1rem; }
+    .than :global(.luoi-anh) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .gioi-thieu { padding: 14px; }
+    .gioi-thieu__nguoi { display: flow-root; }
+    .gioi-thieu__nguoi img { float: left; width: 76px; height: 76px; margin: 2px 12px 6px 0; }
+    .than :global(h2) { font-size: 1.3rem; }
+    .than :global(table.match), .than :global(.match tbody), .than :global(.match tr), .than :global(.match td) { display: block; }
+    .than :global(.match thead) { display: none; }
+    .than :global(.match tr) { border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 10px; padding: 8px 12px; }
+    .than :global(.match td) { border: 0; padding: 3px 0; }
+    .than :global(.match td:first-child) { font-weight: 700; }
+    .than :global(.match td:not(:first-child))::before { content: attr(data-label) ": "; color: var(--color-text-light); }
+    .than :global(.match tr) { padding: 7px 11px; margin-bottom: 8px; }
+    .than :global(.match td) { padding: 1px 0; line-height: 1.45; font-size: 0.93rem; }
+
+    .than :global(:is(.bang-rong, .bang-gia) table.match), .than :global(table.match:not(:has(th:nth-child(4)))) { display: table; font-size: 0.86rem; line-height: 1.45; }
+    .than :global(:is(.bang-rong, .bang-gia) .match thead), .than :global(table.match:not(:has(th:nth-child(4))) thead) { display: table-header-group; }
+    .than :global(:is(.bang-rong, .bang-gia) .match tbody), .than :global(table.match:not(:has(th:nth-child(4))) tbody) { display: table-row-group; }
+    .than :global(:is(.bang-rong, .bang-gia) .match tr), .than :global(table.match:not(:has(th:nth-child(4))) tr) { display: table-row; }
+    .than :global(:is(.bang-rong, .bang-gia) .match :is(th, td)), .than :global(table.match:not(:has(th:nth-child(4))) :is(th, td)) { display: table-cell; border: 1px solid var(--border-color); padding: 7px 6px; font-size: inherit; overflow-wrap: normal; word-break: normal; }
+    .than :global(:is(.bang-rong, .bang-gia) .match td:not(:first-child))::before, .than :global(table.match:not(:has(th:nth-child(4))) td:not(:first-child))::before { content: none; }
+    .than :global(.bang-gia .match :is(th, td):nth-child(4)) { display: none; }
+
+    .than :global(.bang-rong)::before { content: "Vuốt ngang để xem đủ các cột →"; display: block; font-size: 0.85rem; color: var(--color-text-light); }
+    .than :global(.bang-rong table.match) { width: max-content; border-collapse: separate; border-spacing: 0; }
+    .than :global(.bang-rong .match :is(th, td)) { max-width: 128px; overflow-wrap: normal; border-width: 0 1px 1px 0; }
+    .than :global(.bang-rong .match tr:first-child th) { border-top-width: 1px; }
+    .than :global(.bang-rong .match :is(th, td):first-child) { position: sticky; left: 0; z-index: 1; width: 112px; max-width: 112px; border-left-width: 1px; background: white; }
+    .than :global(.bang-rong .match th:first-child) { background: #f1f5f9; }
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+// Đăng 21/12/2026 (user yêu cầu), index, có trong sitemap. Viết 19/12/2026. Nội dung: src/content-nhap/dau-thuy-luc-46.md. Khung: src/components/TrangDoNhot.astro.
+import TrangDoNhot from '../components/TrangDoNhot.astro';
+import ContentBody from '../components/ContentBody.astro';
+import KhoangGiaCap from '../components/KhoangGiaCap.astro';
+import { giaTheoCap } from '../lib/gia-cap';
+import { Content } from '../content-nhap/dau-thuy-luc-46.md';
+const maDau = [
+  ['Castrol Hyspin AWS 46', 'castrol-hyspin-aws-68'], ['ENEOS Super Hyrando 46', 'eneos-super-hyrando-68'],
+  ['ENEOS Super Mulpus DX 46', 'eneos-super-mulpus-dx'], ['AIO HM 46', 'aio-hm-68'], ['X-One AW 46', 'x-one-aw-68'],
+  ['EMI AW 46', 'emi-aw-68'], ['VHP Spinax AW 46', 'vhp-spinax-aw'],
+].map(([ten, trang]) => ({ ten, trang }));
+const gia = giaTheoCap('46');
+---
+<TrangDoNhot
+  cap="46"
+  nhap={false}
+  ngayDang="2026-12-21"
+  updated="2026-12-21"
+  title="Dầu Thủy Lực 46: Mua Ở Đâu, Bao Nhiêu?"
+  description={`Mua dầu thủy lực 46 tại kho Hải Phòng, Hưng Yên, phuy khoảng ${gia.phuy.gia} (${gia.vat}), dùng cho máy xúc, CNC, xe nâng. Cách tránh dầu giả.`}
+  anh={{ src: '/images/blog/kho-ht-vina-15-11-phuy-eneos-2.webp', chuThich: 'Phuy dầu 200 L trong kho, chụp ngày 15/11/2026.', alt: 'Các phuy 200 lít dầu ENEOS trong kho HT VINA, ngày 15/11/2026', width: 1200, height: 900 }}
+  thongSo={[
+    ['Phù hợp nhất với', 'Máy xúc, xe nâng, máy CNC, máy ép nhỏ'],
+    [`Giá phuy ${gia.phuy.dungTich}`, `${gia.phuy.gia} (${gia.vat})`],
+    [`Giá xô ${gia.xo.dungTich}`, `${gia.xo.gia} (${gia.vat})`],
+    ['Độ nhớt ở 40 °C', '41,4 đến 50,6 mm²/s (ISO VG 46)'],
+  ]}
+  muc={[
+    ['gia', 'Mua ở đâu, giá bao nhiêu'],
+    ['may-nao', 'Máy nào dùng dầu 46, đọc ký hiệu'],
+    ['46-hay-68', 'Dùng 46 hay 68'],
+    ['dung-sai-dau', 'Đổ nhầm dầu 32, 68 thì sao?'],
+    ['chon-ma', 'Chọn dầu cho máy xúc, CNC, máy ép'],
+    ['tieu-chuan', 'Phân biệt HM, HV, JCMAS HK và TCVN'],
+    ['su-co', 'Máy xúc yếu, chậm khi nóng'],
+    ['mua-hang', 'Tính số lít, chọn xô hay phuy'],
+    ['hoi-dap', '12 câu hỏi thường gặp'],
+  ]}
+  {maDau}
+>
+  <p slot="mo-bai"><strong><a href="/dau-thuy-luc">Dầu thủy lực</a> 46 là dầu có độ nhớt 41,4–50,6 mm²/s ở 40 °C (cấp ISO VG 46), hay gặp trên máy xúc, máy CNC, máy ép nhỏ và một phần xe nâng.</strong> Trên máy có thể ghi HM 46, HLP 46 hoặc mã riêng như HO46-HM của Komatsu. Phuy dầu 46 khoảng {gia.phuy.gia}. Cần dầu đạt DIN 51524-2 thì nên chọn Castrol Hyspin AWS 46 hoặc ENEOS Super Hyrando 46. Hãng chỉ ghi 46 thì nên giữ 46, kể cả mùa hè.</p>
+  <ContentBody><Content /><Fragment slot="chen"><KhoangGiaCap cap="46" /></Fragment></ContentBody>
+</TrangDoNhot>
