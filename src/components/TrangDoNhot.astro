@@ -25,10 +25,12 @@ interface Props {
   /** Ngày đăng / cập nhật, YYYY-MM-DD. */
   ngayDang?: string;
   updated?: string;
+  /** Đường dẫn trang; mặc định /dau-thuy-luc-{cap} (nháp). 21/12/2026: trang 46 đăng tại /dau-thuy-luc/dau-thuy-luc-46. */
+  duongDan?: string;
 }
 const { cap, title, description, anh, thongSo, maDau, nhap = true, ngayDang, updated = '2026-12-19' } = Astro.props;
 const muc: [string, string][] = [...Astro.props.muc, ['cam-ket', 'Cam kết bán hàng, cách lập giá']];
-const pagePath = `/dau-thuy-luc-${cap}`;
+const pagePath = Astro.props.duongDan ?? `/dau-thuy-luc-${cap}`;
 // 19/12/2026 (user chốt): Vũ Minh Toàn vừa viết vừa duyệt hai trang này; schema author và reviewedBy khớp dòng hiển thị dưới H1.
 const tacGia = timNhanSu('vu-minh-toan')!;
 const mucBen = muc.map(([slug, text]) => ({ depth: 2, slug, text }));
