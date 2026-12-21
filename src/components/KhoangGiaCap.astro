@@ -15,7 +15,6 @@ const ds = TIEU_BIEU[cap].map((ten) => {
   if (!m) throw new Error(`KhoangGiaCap: ${ten} hết hàng hoặc không có trong bảng giá, chọn mã khác`);
   return m;
 });
-const coMuon = ds.some((m) => m.goi.some((q) => q.muon));
 const neo = (chiXo: boolean) => `/bao-gia-dau-thuy-luc#${chiXo ? `bang-gia-xo-${cap}` : cap === '46' ? 'bang-gia-46' : 'bang-gia'}`;
 ---
 <h3 id="san-hang">Dầu thủy lực {cap} tiêu biểu, sẵn hàng giao nhanh</h3>
@@ -28,7 +27,7 @@ const neo = (chiXo: boolean) => `/bao-gia-dau-thuy-luc#${chiXo ? `bang-gia-xo-${
           <th scope="row"><a href={`/dau-thuy-luc/${m.trang}`}>{m.ten}</a></th>
           <td>{m.goi.map((q) => <span class="dong">{q.ten}</span>)}</td>
           <td>
-            {m.goi.map((q) => <span class="dong">{q.loai} {q.gia.replace(/ đ$/, '\u00a0đ')}{q.muon && '*'}</span>)}
+            {m.goi.map((q) => <span class="dong">{q.loai} {q.gia.replace(/ đ$/, '\u00a0đ')}</span>)}
             <a class="chi-tiet" href={neo(m.goi.every((q) => q.loai === 'Xô'))} aria-label={`Xem chi tiết giá ${m.ten}`}>Xem chi tiết</a>
           </td>
         </tr>
@@ -36,7 +35,6 @@ const neo = (chiXo: boolean) => `/bao-gia-dau-thuy-luc#${chiXo ? `bang-gia-xo-${
     </tbody>
   </table>
 </div>
-{coMuon && <p><small>* Chưa có giá riêng cho cấp {cap}, tạm lấy theo giá cấp 68 cùng dòng.</small></p>}
 <div class="xem-gia">
   <p><strong>Ba mã trên chỉ là đại diện. Cần mã khác, hoặc muốn mua theo phuy, xô hay số lít cụ thể?</strong></p>
   <p class="nut">

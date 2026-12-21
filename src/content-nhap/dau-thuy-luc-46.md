@@ -1,6 +1,6 @@
 ## Dầu thủy lực 46 mua ở đâu, giá bao nhiêu? {#gia}
 
-**Dầu thủy lực 46 có bán tại ba kho của Dầu Công Nghiệp HP – HT VINA:** 108 Đường Thanh Bình (Hải Dương cũ), 145 Quán Trữ, Kiến An (Hải Phòng) và Như Quỳnh (Hưng Yên). Dù mua ở đâu, bạn cũng nên yêu cầu ghi rõ tên dầu trong hợp đồng, có hóa đơn VAT và được xem niêm phong trước khi nhận.
+**Dầu thủy lực 46 có bán tại ba kho của Dầu Công Nghiệp HP – HT VINA:** 108 Đường Thanh Bình (Hải Phòng), 145 Quán Trữ (Kiến An, Hải Phòng) và Như Quỳnh (Hưng Yên). Dù mua ở đâu, bạn cũng nên yêu cầu ghi rõ tên dầu trong hợp đồng, có hóa đơn VAT và được xem niêm phong trước khi nhận.
 
 <!-- chen -->
 
@@ -27,7 +27,7 @@ Dầu thủy lực 46 hay gặp trên máy xúc, máy CNC, máy ép nhỏ và m�
 - **Máy xúc, máy công trình:** nhiều hãng ghi 46, nhưng một số máy xúc lật, máy ủi lại dùng SAE 10W.
 - **Máy tiện, máy phay CNC:** máy ghi 46 thì dùng 46, máy ghi 32 thì giữ 32. Mâm cặp và đài dao đi qua các lỗ tiết lưu nhỏ, nên đổi cấp dầu là đổi luôn tốc độ kẹp.
 - **Máy ép nhỏ, máy dập chạy một ca:** xưởng thoáng, dầu không quá nóng thì 46 giúp máy khởi động nhẹ hơn 68.
-- **Xe nâng:** nhiều xe ghi 32 chứ không phải 46. Trên diễn đàn [ForkliftAction](https://www.forkliftaction.com/forum/thread.aspx?qid=137036) (09/2024), khi chủ một xe Toyota muốn đổi 32 sang 46 vì nơi làm việc nóng, một kỹ thuật viên Toyota khuyên giữ đúng 32 để không mất bảo hành. Một người khác cho biết dầu 46 vẫn chạy được, nhưng trời rất lạnh thì càng hạ chậm.
+- **Xe nâng:** nhiều xe ghi 32 chứ không phải 46. Trên diễn đàn [ForkliftAction](https://www.forkliftaction.com/forum/thread.aspx?qid=137036) (09/2024), khi chủ một xe Toyota muốn đổi 32 sang 46 vì nơi làm việc nóng, một kỹ thuật viên Toyota khuyên giữ đúng 32 để không mất bảo hành. Một người khác cho biết dầu 46 vẫn chạy được, nhưng trời càng rét thì càng hạ chậm, thao tác ì hơn.
 
 ### Đọc ký hiệu dầu ghi trên máy {#ky-hieu}
 
@@ -37,7 +37,7 @@ Hướng dẫn sử dụng hiếm khi ghi gọn "dầu thủy lực 46". Bạn t
 | :--- | :--- | :--- |
 | ISO VG 46, AW 46, HM 46, HLP 46 | Dầu thủy lực chống mài mòn cấp 46 | Được |
 | HO46-HM (Komatsu) | Dầu HM cấp 46 chính hãng | Được, chọn dầu loại HM. Còn bảo hành thì hỏi đại lý trước |
-| Super EX 46HN, JCMAS HK VG46W (Hitachi) | Dầu 46 theo tiêu chuẩn máy xây dựng Nhật | Không khi còn bảo hành. Chưa mã nào ở kho chúng tôi ghi đạt JCMAS HK |
+| Super EX 46HN, JCMAS HK VG46W (Hitachi) | Dầu 46 theo tiêu chuẩn máy xây dựng Nhật | Không khi còn bảo hành. Chưa có loại dầu nào ở kho chúng tôi ghi đạt JCMAS HK |
 | ISO VG 46 (SAE 10W) (Hyundai) | Dầu thủy lực cấp 46 | Được, và không trộn hai hãng dầu |
 | SAE 10W, EO10-CD, HYDO 10 (CAT, máy xúc lật, máy ủi Komatsu) | Dầu gốc dầu động cơ | Không tự đổi khi còn bảo hành |
 | HV 46, HVLP 46 | Dầu ít thay đổi độ đặc theo nhiệt độ | Không thay bằng dầu HM 46 thông thường |
@@ -62,7 +62,7 @@ Hãng máy chỉ ghi 46 thì giữ 46. Hãng cho cả hai cấp thì mới xét 
 
 Vùng 16–36 mm²/s lấy từ [tài liệu bơm A10VSO của Bosch Rexroth](https://www.boschrexroth.com/media/57e7b0f4-fd27-41f6-8d13-469a539f590c), bơm hãng khác có thể khác đôi chút. Ở 60 °C, dầu 46 còn khoảng 21 mm²/s, vẫn nằm trong vùng này. Đến 80 °C, dầu 46 chỉ còn 11 mm²/s và dầu 68 cũng xuống khoảng 15 mm²/s, tức là cả hai đều quá loãng. Từ đó có ba trường hợp:
 
-- **Hãng máy chỉ ghi 46:** giữ 46. Dầu hay lên quá 80 °C thì xử lý két làm mát, quạt và van an toàn trước, vì lên 68 cũng không đủ bù.
+- **Hãng máy chỉ ghi 46:** giữ 46. Dầu hay lên quá 80 °C thì xử lý két làm mát, quạt và van an toàn trước, vì lên 68 cũng không thể giải quyết được vấn đề của trường hợp này.
 - **Hãng máy cho cả 46 và 68:** máy chạy nặng giữa mùa hè thì chọn dầu thủy lực 68 (cách chọn theo nhiệt độ dầu có trong bài [dầu thủy lực 32, 46, 68 khác nhau thế nào](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau)). Máy chạy nhẹ, dầu thường dưới 55 °C thì 46 là đủ.
 - **Không còn giấy tờ nào:** giữ cấp đang dùng nếu máy chạy ổn, rồi hỏi đại lý của hãng máy. Đừng đổi cấp chỉ vì nghe máy khác đổi thấy khỏe hơn.
 
@@ -92,7 +92,7 @@ Nhiều máy xúc dùng bơm pít-tông hướng trục. Theo [bảng của Mach
 - Cần, càng xe nâng và mâm cặp CNC phản ứng chậm hơn, vì dầu qua lỗ tiết lưu nhỏ khó hơn.
 - Máy ấm lên thì dấu hiệu giảm, nên dễ bị bỏ qua. Nếu hãng máy có cho dùng cả cấp 68 thì không phải lỗi.
 
-**Lỡ đổ nhầm thì làm gì?** Đừng cho máy làm nặng để "chạy cho hết dầu". Hãy xả khi dầu còn ấm, thay lọc rồi nạp lại đúng cấp 46. Với máy xúc, bài [chi phí thay dầu thủy lực máy xúc](/ho-tro-ky-thuat/chi-phi-thay-dau-thuy-luc-may-xuc) giúp bạn dự trù số lít và tiền lọc. Trường hợp chỉ thêm một ít dầu 68, xem tỷ lệ ở [mục hỏi đáp](#hoi-dap).
+**Lỡ đổ nhầm thì làm gì?** Trong trường hợp này, chúng tôi khuyên các bạn thợ máy đừng cố cho máy chạy nốt cho hết dầu, kể cả chỉ chạy rà hay làm việc nhẹ, vì suốt thời gian đó dầu sai cấp vẫn đi khắp bơm, van và xi lanh. Cách an toàn hơn là xả dầu ngay khi dầu còn ấm, thay lọc rồi nạp lại đúng dầu cấp 46. Với máy xúc, bài [chi phí thay dầu thủy lực máy xúc](/ho-tro-ky-thuat/chi-phi-thay-dau-thuy-luc-may-xuc) giúp bạn dự trù số lít và tiền lọc. Trường hợp chỉ thêm một ít dầu 68, xem tỷ lệ ở [mục hỏi đáp](#hoi-dap).
 
 <small>Cách tính: theo ASTM D341, từ TDS ENEOS Super Hyrando 46, 68 và Caltex Hydraulic Oil AW 32. Mức 16 và 10 mm²/s là giá trị điển hình, hãy ưu tiên số của hãng bơm. Xem thêm [các loại bơm thủy lực](/ho-tro-ky-thuat/cac-loai-bom-thuy-luc).</small>
 
