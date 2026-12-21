@@ -37,7 +37,7 @@ Hướng dẫn sử dụng hiếm khi ghi gọn "dầu thủy lực 46". Bạn t
 | :--- | :--- | :--- |
 | ISO VG 46, AW 46, HM 46, HLP 46 | Dầu thủy lực chống mài mòn cấp 46 | Được |
 | HO46-HM (Komatsu) | Dầu HM cấp 46 chính hãng | Được, chọn dầu loại HM. Còn bảo hành thì hỏi đại lý trước |
-| Super EX 46HN, JCMAS HK VG46W (Hitachi) | Dầu 46 theo tiêu chuẩn máy xây dựng Nhật | Không khi còn bảo hành. Chưa mã nào ở kho chúng tôi ghi đạt JCMAS HK |
+| Super EX 46HN, JCMAS HK VG46W (Hitachi) | Dầu 46 theo tiêu chuẩn máy xây dựng Nhật | Không khi còn bảo hành. Chưa có loại dầu nào ở kho chúng tôi ghi đạt JCMAS HK |
 | ISO VG 46 (SAE 10W) (Hyundai) | Dầu thủy lực cấp 46 | Được, và không trộn hai hãng dầu |
 | SAE 10W, EO10-CD, HYDO 10 (CAT, máy xúc lật, máy ủi Komatsu) | Dầu gốc dầu động cơ | Không tự đổi khi còn bảo hành |
 | HV 46, HVLP 46 | Dầu ít thay đổi độ đặc theo nhiệt độ | Không thay bằng dầu HM 46 thông thường |
@@ -62,7 +62,7 @@ Hãng máy chỉ ghi 46 thì giữ 46. Hãng cho cả hai cấp thì mới xét 
 
 Vùng 16–36 mm²/s lấy từ [tài liệu bơm A10VSO của Bosch Rexroth](https://www.boschrexroth.com/media/57e7b0f4-fd27-41f6-8d13-469a539f590c), bơm hãng khác có thể khác đôi chút. Ở 60 °C, dầu 46 còn khoảng 21 mm²/s, vẫn nằm trong vùng này. Đến 80 °C, dầu 46 chỉ còn 11 mm²/s và dầu 68 cũng xuống khoảng 15 mm²/s, tức là cả hai đều quá loãng. Từ đó có ba trường hợp:
 
-- **Hãng máy chỉ ghi 46:** giữ 46. Dầu hay lên quá 80 °C thì xử lý két làm mát, quạt và van an toàn trước, vì lên 68 cũng không đủ bù.
+- **Hãng máy chỉ ghi 46:** giữ 46. Dầu hay lên quá 80 °C thì xử lý két làm mát, quạt và van an toàn trước, vì lên 68 cũng không thể giải quyết được vấn đề của trường hợp này.
 - **Hãng máy cho cả 46 và 68:** máy chạy nặng giữa mùa hè thì chọn dầu thủy lực 68 (cách chọn theo nhiệt độ dầu có trong bài [dầu thủy lực 32, 46, 68 khác nhau thế nào](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau)). Máy chạy nhẹ, dầu thường dưới 55 °C thì 46 là đủ.
 - **Không còn giấy tờ nào:** giữ cấp đang dùng nếu máy chạy ổn, rồi hỏi đại lý của hãng máy. Đừng đổi cấp chỉ vì nghe máy khác đổi thấy khỏe hơn.
 
