@@ -3,7 +3,7 @@
 // Chỉ chạy với route server; trang prerender không đi qua đây khi khách truy cập.
 import { defineMiddleware } from 'astro:middleware';
 import { COOKIE, readSession, sameOrigin } from './lib/admin-auth';
-import { docTrang, ghiTrang, headersTrangTinh, laTrangGia } from './lib/trang-tinh';
+import { docTrang, ghiTrang, headersTrangTinh, laTrangGia, laXemTruoc } from './lib/trang-tinh';
 
 const isAdminPath = (p: string) => p === '/quan-tri' || p.startsWith('/quan-tri/') || p.startsWith('/api/quan-tri/');
 const PUBLIC_ADMIN = new Set(['/quan-tri/dang-nhap', '/api/quan-tri/dang-nhap']);
@@ -13,7 +13,7 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
 
   if (laTrangGia(path) && (ctx.request.method === 'GET' || ctx.request.method === 'HEAD')) {
     // Đang xuất bản (gọi từ API quản trị): render mới từ D1.
-    if (ctx.locals.taoLaiTrangTinh) return next();
+    if (ctx.locals.taoLaiTrangTinh || laXemTruoc(ctx.url)) return next();
     try {
       const saved = await docTrang(path);
       if (saved) return new Response(ctx.request.method === 'HEAD' ? null : saved.html, { headers: headersTrangTinh(saved.meta) });

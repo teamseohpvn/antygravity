@@ -65,7 +65,7 @@ date: "2026-09-21"
 updated: "2026-11-17"
 ---
 
-**Castrol Hyspin AWS 68** là [dầu thủy lực](/dau-thuy-luc) chống mài mòn cấp [độ nhớt](https://vi.wikipedia.org/wiki/%C4%90%E1%BB%99_nh%E1%BB%9Bt) ISO VG 68 của Castrol, pha chế từ dầu gốc khoáng tinh chế cao cùng phụ gia chống mài mòn gốc kẽm ([ZDDP](https://en.wikipedia.org/wiki/Zinc_dithiophosphate)) đã được ổn định hóa. Dầu đạt loại **HM** theo [ISO 11158](https://www.iso.org/standard/84812.html) (tương đương [TCVN 12416:2019](https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+12416%3A2019)) và **HLP** theo DIN 51524-2, nên bôi trơn và bảo vệ được hầu hết hệ thủy lực công nghiệp chạy bơm bánh răng, cánh gạt và pít-tông.
+**Castrol Hyspin AWS 68** là [dầu thủy lực](/dau-thuy-luc) chống mài mòn cấp [độ nhớt](https://vi.wikipedia.org/wiki/%C4%90%E1%BB%99_nh%E1%BB%9Bt) ISO VG 68 của Castrol, pha chế từ dầu gốc khoáng tinh chế cao cùng phụ gia chống mài mòn gốc kẽm ([ZDDP](https://en.wikipedia.org/wiki/Zinc_dithiophosphate)) đã được ổn định hóa. Dầu đạt loại **HM** theo [ISO 11158](https://www.iso.org/standard/84812.html) (tương đương [TCVN 12416:2019](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+12416%3A2019)) và **HLP** theo DIN 51524-2, nên bôi trơn và bảo vệ được hầu hết hệ thủy lực công nghiệp chạy bơm bánh răng, cánh gạt và pít-tông.
 
 Sản phẩm này chúng tôi luôn có sẵn tại kho: Castrol Hyspin AWS 68 **phuy 209 lít**, có CO/CQ và hóa đơn VAT. Cấp **AWS 46** cũng có sẵn tại kho. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ). Miễn phí vận chuyển trong 80 km kể từ kho của chúng tôi.
 
@@ -106,6 +106,8 @@ Nếu chưa chắc hướng dẫn sử dụng của máy ghi gì, bạn cứ ch�
 Chọn cấp 68 khi hướng dẫn sử dụng của máy yêu cầu ISO VG 68, hoặc khi dầu trong thùng thường xuyên nóng trên 55–60 °C. Nói chung với máy móc làm việc ngoài trời trong điều kiện khí hậu nhiệt đới của Việt Nam, hoặc trong các nhà xưởng có nhiệt độ đặc thù cao (như nhà máy gạch, xưởng đúc, rèn, gia công cơ khí, ép đùn nhựa định hình...). Ngược lại với các máy móc chạy ở các nước xứ lạnh thường dùng cấp 46 đảm bảo độ nhớt khi nhiệt độ xuống thấp.
 
 > **Nhận định của HT VINA:** Trường hợp hay gặp nhất ở miền Bắc là máy ép nhựa và máy ép thủy lực chạy hai, ba ca trong nhà xưởng, và với những máy này thì cấp 68 hợp hơn. Cách chọn chi tiết có trong bài [hướng dẫn chọn độ nhớt](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau).
+
+Nếu máy của bạn dùng cấp 46, trang [dầu thủy lực 46](/dau-thuy-luc/dau-thuy-luc-46) liệt kê các mã cấp 46 đang có ở kho, kèm loại máy hay dùng.
 
 ## Hyspin AWS 68 hay ENEOS Super Hyrando 68?
 

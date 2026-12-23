@@ -1,0 +1,226 @@
+---
+// Bảng so sánh TDS dầu thủy lực 68 có lọc (cấp độ nhớt, hãng, loại máy), sắp xếp theo cột số và so sánh nhanh 2 mã.
+// Bảng in sẵn trong HTML (Google đọc được), JS chỉ ẩn/hiện, sắp xếp và dựng bảng so sánh từ chính các ô trong bảng,
+// nên không cần JSON-LD hay khối dữ liệu riêng. Dữ liệu: src/data/so-sanh-tds-thuy-luc.ts.
+import { BANG_TDS_THUY_LUC, NHOM_MAY, type DongTds } from '../data/so-sanh-tds-thuy-luc';
+import giaCongKhai from '../data/gia-cong-khai.json';
+import { getActiveProducts } from '../lib/content';
+
+const sp = new Map((await getActiveProducts()).filter((p) => p.data.category === 'dau-thuy-luc').map((p) => [p.id, p]));
+// Cấp VG của từng dòng dầu (trang sản phẩm), lấy từ dữ liệu cấp trong bảng giá công khai.
+const capBan = new Map<string, Set<number>>();
+for (const r of giaCongKhai.rows as { trang?: string | null; cap?: string; danh_muc?: string }[]) {
+  const m = r.danh_muc === 'dau-thuy-luc' && r.trang && r.cap?.match(/VG\s*(\d+)/);
+  if (m) capBan.set(r.trang!, (capBan.get(r.trang!) ?? new Set()).add(Number(m[1])));
+}
+const so = (t: string) => {
+  const m = t.replace(/−/g, '-').replace(',', '.').match(/-?\d+(\.\d+)?/);
+  return m ? m[0] : '';
+};
+const dong = BANG_TDS_THUY_LUC.filter((d) => !d.trang || sp.has(d.trang)).map((d: DongTds) => {
+  const p = d.trang ? sp.get(d.trang) : undefined;
+  const mayGoc = d.may ?? (p?.data.applications?.[0] ?? '–').replace(/^Thiết bị:\s*/i, '');
+  const may = mayGoc.charAt(0).toUpperCase() + mayGoc.slice(1);
+  const cap = d.trang ? [...(capBan.get(d.trang) ?? new Set([68]))].sort() : (d.capDong ?? [68]);
+  const nhom = NHOM_MAY.filter((n) => n.re.test(may)).map((n) => n.nhan);
+  const tds = d.nguon ?? (p?.data.tds_url ? { nhan: 'TDS', url: p.data.tds_url } : undefined);
+  return { ...d, may, cap, nhom, tds, href: d.trang ? `/dau-thuy-luc/${d.trang}` : undefined };
+});
+const hangs = [...new Set(dong.map((d) => d.hang))].sort((a, b) => a.localeCompare(b, 'vi'));
+const nhoms = NHOM_MAY.map((n) => n.nhan).filter((n) => dong.some((d) => d.nhom.includes(n)));
+const COT_SO = [
+  { key: 'nhot', nhan: 'Độ nhớt 40 °C (mm²/s)' },
+  { key: 'vi', nhan: 'Chỉ số độ nhớt (VI)' },
+  { key: 'chopchay', nhan: 'Chớp cháy cốc hở (°C)' },
+  { key: 'dongdac', nhan: 'Đông đặc (°C)' },
+] as const;
+---
+
+<div class="bang-tds" id="bang-tds">
+  <div class="bang-tds__loc" role="group" aria-label="Lọc bảng so sánh">
+    <label>Cấp độ nhớt
+      <select data-loc="cap">
+        <option value="">Tất cả</option>
+        <option value="46">VG 46</option>
+        <option value="68">VG 68</option>
+      </select>
+    </label>
+    <label>Loại máy
+      <select data-loc="nhom">
+        <option value="">Tất cả</option>
+        {nhoms.map((n) => <option value={n}>{n}</option>)}
+      </select>
+    </label>
+    <label>Thương hiệu
+      <select data-loc="hang">
+        <option value="">Tất cả</option>
+        {hangs.map((h) => <option value={h}>{h}</option>)}
+      </select>
+    </label>
+    <button type="button" class="bang-tds__nut-ss" data-ss disabled>So sánh 2 mã đã chọn</button>
+  </div>
+  <p class="bang-tds__goi-y" data-goi-y>Tích ô ở cột <strong>Chọn</strong> của 2 mã để so sánh nhanh. Bấm tên cột số để sắp xếp.</p>
+
+  <div class="bang-tds__cuon">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Chọn</th>
+          <th scope="col">Mã dầu</th>
+          <th scope="col">Cấp độ nhớt</th>
+          <th scope="col">Các loại máy phù hợp</th>
+          <th scope="col">Tiêu chuẩn &amp; chứng nhận hãng bơm</th>
+          {COT_SO.map((c) => <th scope="col" aria-sort="none"><button type="button" data-sap={c.key}>{c.nhan}</button></th>)}
+          <th scope="col">Kẽm</th>
+        </tr>
+      </thead>
+      <tbody>
+        {dong.map((d) => (
+          <tr data-ma={d.ten} data-hang={d.hang} data-cap={d.cap.join(' ')} data-nhom={d.nhom.join('|')}
+            data-nhot={so(d.nhot)} data-vi={so(d.vi)} data-chopchay={so(d.chopChay)} data-dongdac={so(d.dongDac)}>
+            <td data-cot="Chọn"><input type="checkbox" aria-label={`Chọn ${d.ten} để so sánh`} data-chon /></td>
+            <th scope="row" data-cot="Mã dầu">
+              {d.href ? <a href={d.href}>{d.ten}</a> : d.ten}
+              <small class="bang-tds__hang">{d.hang}</small>
+              {d.tds
+                ? <><a class="tds-link" href={d.tds.url} target="_blank" rel="noopener" data-track="download_tds" title={`Nguồn: TDS ${d.tds.nhan}`}>Tải TDS</a><small class="bang-tds__nguon">Nguồn: {/\d/.test(d.tds.nhan) ? d.tds.nhan : d.hang}</small></>
+                : <small class="muted">Chưa có TDS đủ chỉ tiêu</small>}
+            </th>
+            <td data-cot="Cấp độ nhớt">{`VG ${d.cap.join(', ')}`}</td>
+            <td data-cot="Các loại máy phù hợp">{d.may}</td>
+            <td data-cot="Tiêu chuẩn & chứng nhận hãng bơm">{d.chuan}{d.pheDuyet !== '–' && <><br /><strong>Chứng nhận:</strong> {d.pheDuyet}</>}</td>
+            <td data-cot="Độ nhớt 40 °C (mm²/s)">{d.nhot}</td>
+            <td data-cot="Chỉ số độ nhớt (VI)">{d.vi}</td>
+            <td data-cot="Chớp cháy cốc hở (°C)">{d.chopChay}</td>
+            <td data-cot="Đông đặc (°C)">{d.dongDac}</td>
+            <td data-cot="Kẽm">{d.kem}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="bang-tds__trong" data-trong hidden>Không có mã nào khớp bộ lọc. Bỏ bớt điều kiện lọc để xem lại.</p>
+
+  <section class="bang-tds__ss" data-ket-qua hidden aria-live="polite">
+    <div class="bang-tds__ss-dau">
+      <p><strong>So sánh nhanh 2 mã</strong> (ô tô vàng: hai mã khác nhau)</p>
+      <button type="button" data-dong-ss>Đóng</button>
+    </div>
+    <div class="bang-tds__cuon"><table data-bang-ss></table></div>
+  </section>
+</div>
+
+<script>
+  const goc = document.getElementById('bang-tds');
+  if (goc) {
+    const tbody = goc.querySelector('tbody')!;
+    const hang = [...tbody.querySelectorAll<HTMLTableRowElement>('tr')];
+    const loc = (k: string) => goc.querySelector<HTMLSelectElement | HTMLInputElement>(`[data-loc="${k}"]`)!;
+    const nutSs = goc.querySelector<HTMLButtonElement>('[data-ss]')!;
+    const ketQua = goc.querySelector<HTMLElement>('[data-ket-qua]')!;
+    const bangSs = goc.querySelector<HTMLTableElement>('[data-bang-ss]')!;
+    const daChon = () => hang.filter((r) => r.querySelector<HTMLInputElement>('[data-chon]')!.checked && !r.hidden);
+
+    const apDungLoc = () => {
+      const cap = loc('cap').value, nhom = loc('nhom').value, h = loc('hang').value;
+      let con = 0;
+      for (const r of hang) {
+        const ok = (!cap || r.dataset.cap!.split(' ').includes(cap))
+          && (!nhom || r.dataset.nhom!.split('|').includes(nhom))
+          && (!h || r.dataset.hang === h);
+        r.hidden = !ok;
+        if (ok) con++;
+      }
+      goc.querySelector<HTMLElement>('[data-trong]')!.hidden = con > 0;
+      capNhatNut();
+    };
+    const capNhatNut = () => {
+      const n = daChon().length;
+      nutSs.disabled = n !== 2;
+      nutSs.textContent = n === 2 ? 'So sánh 2 mã đã chọn' : n > 2 ? 'Chỉ chọn 2 mã' : `So sánh 2 mã đã chọn (${n}/2)`;
+    };
+    goc.querySelectorAll('[data-loc]').forEach((el) => el.addEventListener('change', apDungLoc));
+    tbody.addEventListener('change', (e) => { if ((e.target as HTMLElement).matches('[data-chon]')) capNhatNut(); });
+
+    // Sắp xếp theo cột số; ô "–" luôn xuống cuối.
+    goc.querySelectorAll<HTMLButtonElement>('[data-sap]').forEach((nut) => nut.addEventListener('click', () => {
+      const th = nut.closest('th')!;
+      const tang = th.getAttribute('aria-sort') !== 'ascending';
+      goc.querySelectorAll('th[aria-sort]').forEach((x) => x.setAttribute('aria-sort', 'none'));
+      th.setAttribute('aria-sort', tang ? 'ascending' : 'descending');
+      const k = nut.dataset.sap!;
+      const gt = (r: HTMLTableRowElement) => (r.dataset[k] === '' ? null : Number(r.dataset[k]));
+      hang.sort((a, b) => {
+        const x = gt(a), y = gt(b);
+        if (x === null) return y === null ? 0 : 1;
+        if (y === null) return -1;
+        return tang ? x - y : y - x;
+      }).forEach((r) => tbody.appendChild(r));
+    }));
+
+    // Bảng so sánh: lấy chữ trong từng ô của 2 dòng đã chọn, đánh dấu dòng khác nhau.
+    nutSs.addEventListener('click', () => {
+      const [a, b] = daChon();
+      if (!a || !b) return;
+      const tieuDe = (r: HTMLTableRowElement) => r.dataset.ma!;
+      const o = (r: HTMLTableRowElement) => [...r.querySelectorAll<HTMLElement>('td[data-cot]')].filter((c) => c.dataset.cot !== 'Chọn');
+      const oa = o(a), ob = o(b);
+      bangSs.replaceChildren();
+      const dau = bangSs.createTHead().insertRow();
+      for (const t of ['Chỉ tiêu', tieuDe(a), tieuDe(b)]) { const th = document.createElement('th'); th.scope = 'col'; th.textContent = t; dau.appendChild(th); }
+      const than = bangSs.createTBody();
+      oa.forEach((c, i) => {
+        const tr = than.insertRow();
+        const th = document.createElement('th'); th.scope = 'row'; th.textContent = c.dataset.cot!; tr.appendChild(th);
+        const x = c.innerText.trim(), y = ob[i].innerText.trim();
+        for (const v of [x, y]) tr.insertCell().textContent = v;
+        if (x !== y) tr.classList.add('khac');
+      });
+      ketQua.hidden = false;
+      ketQua.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    goc.querySelector('[data-dong-ss]')!.addEventListener('click', () => { ketQua.hidden = true; });
+    capNhatNut();
+  }
+</script>
+
+<style is:global>
+  .bang-tds { margin: 16px 0 20px; }
+  .bang-tds__loc { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
+  .bang-tds__loc label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; font-weight: 600; color: var(--color-primary); }
+  .bang-tds__loc select { min-height: 40px; padding: 4px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; font-weight: 400; background: #fff; }
+  .bang-tds__nut-ss { min-height: 40px; padding: 6px 14px; border: 1px solid #c2410c; border-radius: 6px; background: #c2410c; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .bang-tds__nut-ss:disabled { background: #fff; color: #94a3b8; border-color: #cbd5e1; cursor: not-allowed; }
+  .bang-tds__goi-y { font-size: .85rem; color: var(--color-text-light); margin: 6px 0 8px; }
+  .bang-tds__cuon { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .bang-tds table, .seo-content .bang-tds table { display: table; width: 100%; border-collapse: collapse; font-size: .88rem; min-width: 1000px; margin: 0; overflow: visible; }
+  .bang-tds thead th:first-child, .bang-tds td[data-cot="Chọn"] { width: 52px; white-space: nowrap; text-align: center; }
+  .bang-tds thead th { white-space: normal; min-width: 80px; }
+  .bang-tds td[data-cot="Các loại máy phù hợp"] { min-width: 200px; }
+  .bang-tds td[data-cot="Tiêu chuẩn & chứng nhận hãng bơm"] { min-width: 190px; }
+  .bang-tds th, .bang-tds td { padding: 8px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+  .bang-tds thead th { background: var(--color-primary); color: #fff; position: sticky; top: 0; }
+  .bang-tds thead th button { all: unset; cursor: pointer; text-decoration: underline dotted; }
+  .bang-tds thead th[aria-sort="ascending"] button::after { content: ' ▲'; }
+  .bang-tds thead th[aria-sort="descending"] button::after { content: ' ▼'; }
+  .bang-tds tbody th { font-weight: 700; min-width: 170px; }
+  .bang-tds tbody tr:nth-child(even) { background: #f8fafc; }
+  .bang-tds__hang { display: block; font-weight: 400; color: var(--color-text-light); }
+  .bang-tds a.tds-link { text-decoration: none !important; }
+  .bang-tds .tds-link { display: inline-block; margin-top: 6px; padding: 2px 9px; border: 1px solid var(--color-primary); border-radius: 999px; font-size: .78rem; font-weight: 600; text-decoration: none; }
+  .bang-tds .tds-link:hover { background: var(--color-primary); color: #fff; }
+  .bang-tds__nguon { display: block; margin-top: 3px; font-size: .72rem; font-weight: 400; line-height: 1.35; color: var(--color-text-light); }
+  .bang-tds__trong { padding: 10px; background: #fff7ed; border-radius: 6px; }
+  .bang-tds__ss { margin-top: 14px; padding: 12px; border: 2px solid #c2410c; border-radius: 8px; }
+  .bang-tds__ss-dau { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .bang-tds__ss-dau p { margin: 0; }
+  .bang-tds__ss-dau button { min-height: 40px; padding: 4px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; font: inherit; cursor: pointer; }
+  .bang-tds__ss table, .seo-content .bang-tds__ss table { min-width: 0; }
+  .bang-tds__ss td { white-space: pre-line; }
+  .bang-tds__ss tr.khac td { background: #fef9c3; }
+  .bang-tds__ss th[scope="row"] { width: 32%; font-weight: 600; }
+  @media (max-width: 640px) {
+    .bang-tds__loc label { flex: 1 1 45%; }
+    .bang-tds__nut-ss { flex: 1 1 100%; }
+  }
+</style>

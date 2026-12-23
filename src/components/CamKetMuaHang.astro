@@ -1,0 +1,65 @@
+---
+// Khối "Cam kết" cuối trang mua hàng dầu, mỡ (B3c trong du-lieu-noi-bo/QUY-TRINH-VIET-BAI-EEAT.md, 21/12/2026).
+// Dùng chung cho trang danh mục và trang sản phẩm; thay CachVietBai, ChinhSachGiaKho, ThongTinDoanhNghiep trên loại trang này.
+// Nội dung phải khớp #cam-ket của /bao-gia-dau-thuy-luc và các trang chính sách: đổi chính sách thì sửa site.ts, promo.ts hoặc trang chính sách,
+// không gõ số km, giờ chốt đơn, tên KCN vào bài.
+import { LEGAL_NAME, TAX_ID, KCN_THEO_KHO, KCN_FAR } from '../lib/site';
+import { PROMO } from '../lib/promo';
+import { timNhanSu, personUrl, displayName } from '../lib/nhan-su';
+import { fmtNgay } from '../lib/gia-tinh';
+interface Props {
+  /** Tên nhóm hàng viết thường, ví dụ "nhớt xe tải", "dầu máy nén khí" */
+  nhom: string;
+  /** Ngày rà soát giá (cau_hinh.ngay_ra_soat); bỏ trống nếu trang không có giá */
+  ngayGia?: string;
+  gomVat?: boolean;
+  /** Trang hoặc mục có bảng giá chi tiết */
+  bangGiaHref?: string;
+}
+const { nhom, ngayGia, gomVat = false, bangGiaHref } = Astro.props;
+const lapGia = timNhanSu('nguyen-thi-hong')!;
+const duyetGia = timNhanSu('vu-minh-toan')!;
+const CUTOFF = PROMO.sameDayCutoff;
+---
+<section class="cam-ket" aria-labelledby="cam-ket">
+  <h2 id="cam-ket">Cam kết của Dầu Công Nghiệp HP – HT VINA khi bán {nhom}</h2>
+  <p><strong>{LEGAL_NAME}</strong> (mã số thuế {TAX_ID}) là bên bán hàng và chịu trách nhiệm về các cam kết dưới đây.</p>
+
+  {ngayGia && (
+    <>
+      <h3>Chúng tôi lập bảng giá như thế nào?</h3>
+      <ul>
+        <li><strong>Nguồn giá:</strong> lấy từ giá bán các mã {nhom} chúng tôi đang kinh doanh, ghi thành khoảng từ giá kho đến giá kho cộng 15%, {gomVat ? 'đã gồm' : 'chưa gồm'} VAT.</li>
+        <li><strong>Người làm:</strong> <a href={personUrl(lapGia)}>{displayName(lapGia)}</a> lập giá, <a href={personUrl(duyetGia)}>{displayName(duyetGia)}</a> duyệt. Lần rà soát gần nhất: <time datetime={ngayGia}>{fmtNgay(ngayGia)}</time>.</li>
+        <li><strong>Mục đích thương mại:</strong> bảng giá dùng để giới thiệu hàng chúng tôi bán, không phải khảo sát giá độc lập của thị trường. Giá chính thức ghi trong báo giá gửi riêng cho bạn, tùy mã, số lượng và nơi giao.{bangGiaHref && <> Xem <a href={bangGiaHref}>bảng giá chi tiết</a>.</>}</li>
+      </ul>
+    </>
+  )}
+
+  <h3>Hàng chính hãng, hóa đơn và CO/CQ</h3>
+  <ul>
+    <li><strong>Hàng chính hãng:</strong> cam kết này được ghi thành một điều khoản trong hợp đồng đặt hàng.</li>
+    <li><strong>Hóa đơn:</strong> hóa đơn VAT điện tử theo thông tin doanh nghiệp bạn cung cấp, kèm phiếu giao hàng ghi tên hàng, quy cách, số lượng.</li>
+    <li><strong>CO, CQ:</strong> CO (chứng nhận xuất xứ), CQ (chứng nhận chất lượng) giao kèm theo lô với các hãng có cấp. Nếu hồ sơ của bạn bắt buộc có CO/CQ, hãy báo trước để chúng tôi xác nhận mã nào có. TDS (bảng thông số) và SDS (phiếu an toàn) gửi kèm khi bạn yêu cầu.</li>
+  </ul>
+
+  <h3>Miễn phí vận chuyển, giao nhanh</h3>
+  <ul>
+    <li><strong>Miễn phí vận chuyển trong 80 km</strong> tính từ kho có hàng gần điểm giao nhất, không yêu cầu giá trị đơn tối thiểu. <strong>Đơn từ 3 phuy trở lên</strong> được miễn phí tới 150 km. Xa hơn thì phí vận chuyển ghi rõ trong báo giá, không phát sinh khi giao.</li>
+    <li><strong>Giao trong ngày</strong> khi chốt đơn trước {CUTOFF}, thứ Hai đến thứ Sáu, với hàng có sẵn tại kho: {KCN_THEO_KHO.map((k, i) => <>{i > 0 && '; '}{k.kho} giao KCN {k.kcn.join(', ')}</>)}.</li>
+    <li><strong>KCN xa hơn</strong> ({KCN_FAR.join(', ')}) giao theo lịch hẹn; các tỉnh miền Bắc khác báo thời gian cùng báo giá. Hàng phải đặt từ hãng thì báo ngày dự kiến khi gửi báo giá.</li>
+  </ul>
+
+  <h3>Giao sai thì đổi, chịu trách nhiệm theo hợp đồng</h3>
+  <ul>
+    <li><strong>Giao đúng hợp đồng:</strong> giao sai tên hàng, sai cấp, sai quy cách hoặc thiếu hàng thì chúng tôi đổi, giao bù hoặc hoàn tiền và chịu toàn bộ chi phí, khi bạn báo trong 7 ngày từ ngày nhận.</li>
+    <li><strong>Chịu trách nhiệm trước pháp luật:</strong> nếu cung cấp hàng sai với hợp đồng đã ký, HT VINA chịu trách nhiệm theo hợp đồng và theo quy định của pháp luật.</li>
+  </ul>
+  <p>Điều kiện chi tiết: <a href="/chinh-sach">tất cả chính sách bán hàng</a>, <a href="/chinh-sach-doi-tra">đổi trả và hoàn tiền</a>, <a href="/chinh-sach-giao-hang">giao hàng</a>, <a href="/chinh-sach-thanh-toan">thanh toán và hóa đơn VAT</a>.</p>
+</section>
+
+<style>
+  .cam-ket { margin-top: 30px; scroll-margin-top: 90px; }
+  .cam-ket ul { margin: 0 0 14px 22px; padding: 0; list-style: disc; }
+  .cam-ket li { margin-bottom: 8px; }
+</style>

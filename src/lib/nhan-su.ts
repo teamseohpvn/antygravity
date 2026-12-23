@@ -3,6 +3,8 @@
 import { ORG_ID, SITE_URL } from './site';
 
 export interface NhanSu {
+  /** true: cho Google lập chỉ mục trang /author/<id> và đưa vào sitemap. Không ghi là noindex. */
+  congKhai?: boolean;
   id: string; // dùng làm anchor: /about#<id>
   name: string;
   role: string;
@@ -98,6 +100,7 @@ export const NHAN_SU: NhanSu[] = [
   },
   {
     id: 'vu-minh-toan',
+    congKhai: true, // 03/12/2026: người dùng đồng ý công khai hồ sơ; ảnh vẫn noindex (public/_headers)
     name: 'Vũ Minh Toàn',
     // Theo hồ sơ LinkedIn công khai (19/10/2026): President, HT VINA; kỹ sư Công nghệ ô tô, Trường Đại học Công nghiệp Hà Nội, tốt nghiệp 2009 (anh/chị xác nhận 20/10/2026). Ảnh cắt từ du-lieu-noi-bo/bot2.jpg, bỏ logo nền.
     verifiedFrom: 'Anh/chị xác nhận 21/11/2026: vào Khoa Cơ khí Ô tô ĐH Công nghiệp Hà Nội năm 2005; 2009–2015 làm tại 玉鼎電機實業有限公司 (Dali District, Taichung, Taiwan), chế tạo thiết bị làm mát và điều nhiệt, phụ trách dầu làm mát, bôi trơn; 2015 thành lập HT VINA. Cùng ngày anh/chị đồng ý giữ toàn bộ gợi ý: ngành đã làm việc, các bài toán thực tế, tiêu chuẩn áp dụng, chức danh chuyên môn, khung kiểm duyệt trên hub mỡ.',
@@ -115,9 +118,9 @@ export const NHAN_SU: NhanSu[] = [
     desc: 'Người sáng lập, điều hành Công ty Cổ phần Thương mại Dịch vụ HT VINA. Kỹ sư Công nghệ ô tô, phụ trách dầu làm mát và bôi trơn tại nhà máy chế tạo thiết bị làm mát ở Taiwan từ 2009 trước khi thành lập HT VINA; duyệt nội dung kỹ thuật mảng mỡ bôi trơn.',
     metaDescription: 'Vũ Minh Toàn, Giám đốc HT VINA, kỹ sư Công nghệ ô tô; từ 2009 phụ trách dầu làm mát, bôi trơn tại nhà máy thiết bị làm mát ở Taiwan; duyệt nội dung mỡ bôi trơn.',
     bio: [
-      'Vũ Minh Toàn là người sáng lập và Giám đốc Công ty Cổ phần Thương mại Dịch vụ HT VINA. Anh học Khoa Cơ khí Ô tô, Trường Đại học Công nghiệp Hà Nội từ năm 2005 và tốt nghiệp kỹ sư Công nghệ ô tô năm 2009.',
+      'Vũ Minh Toàn là người sáng lập và Giám đốc Công ty Cổ phần Thương mại Dịch vụ HT VINA, đơn vị đứng sau thương hiệu Dầu Công Nghiệp HP. Anh học Khoa Cơ khí Ô tô, Trường Đại học Công nghiệp Hà Nội từ năm 2005 và tốt nghiệp kỹ sư Công nghệ ô tô năm 2009.',
       'Từ năm 2009 đến năm 2015, anh Toàn làm việc tại nhà máy 玉鼎電機實業有限公司 (Dali District, Taichung, Taiwan), đơn vị sản xuất, chế tạo thiết bị làm mát và điều nhiệt. Tại đây anh phụ trách mảng dầu làm mát và dầu mỡ bôi trơn của nhà máy. Kinh nghiệm về bôi trơn của anh vì vậy có từ trước khi thành lập HT VINA.',
-      'Năm 2015, anh Toàn thành lập HT VINA. Từ đó đến nay anh làm việc trực tiếp với các nhà máy cơ khí, xi măng, khai khoáng, ép nhựa, dệt may ở miền Bắc về chọn và dùng dầu, mỡ bôi trơn. Tính từ năm 2009, anh có hơn 17 năm làm việc với dầu làm mát và dầu mỡ bôi trơn công nghiệp.',
+      'Năm 2015, anh Toàn thành lập HT VINA, nay bán hàng dưới thương hiệu Dầu Công Nghiệp HP. Từ đó đến nay anh làm việc trực tiếp với các nhà máy cơ khí, xi măng, khai khoáng, ép nhựa, dệt may ở miền Bắc về chọn và dùng dầu, mỡ bôi trơn. Tính từ năm 2009, anh có hơn 17 năm làm việc với dầu làm mát và dầu mỡ bôi trơn công nghiệp.',
       'Trên website, anh Toàn là người kiểm duyệt kỹ thuật các trang về mỡ bôi trơn và các trang liệt kê ở cuối hồ sơ này.',
     ],
     thucTe: [
@@ -141,19 +144,24 @@ export const NHAN_SU: NhanSu[] = [
     ],
     trangPhuTrach: [
       { ten: 'Mỡ bôi trơn công nghiệp', url: '/mo-boi-tron-cong-nghiep', vai: 'Duyệt nội dung' },
-      { ten: 'Bảng giá dầu thủy lực', url: '/bao-gia-dau-thuy-luc', vai: 'Duyệt nội dung' },
+      { ten: 'Bảng giá dầu thủy lực', url: '/bao-gia-dau-thuy-luc', vai: 'Duyệt giá, duyệt nội dung' },
       { ten: 'Nhớt xe tải, dầu động cơ diesel (kèm bảng giá)', url: '/dau-dong-co-diesel', vai: 'Duyệt nội dung' },
-      { ten: 'Báo giá mỡ bôi trơn', url: '/bao-gia-mo-boi-tron', vai: 'Duyệt nội dung' },
+      { ten: 'Báo giá mỡ bôi trơn', url: '/bao-gia-mo-boi-tron', vai: 'Duyệt giá, duyệt nội dung' },
       { ten: 'Mỡ cho vòng bi động cơ điện', url: '/ho-tro-ky-thuat/mo-vong-bi-dong-co-dien', vai: 'Viết bài' },
       { ten: 'Trộn hai loại mỡ bôi trơn được không?', url: '/ho-tro-ky-thuat/tron-mo-boi-tron', vai: 'Viết bài' },
       { ten: 'Mỡ bôi trơn bị chảy, khô cứng, tách dầu', url: '/ho-tro-ky-thuat/mo-boi-tron-bi-chay-kho-tach-dau', vai: 'Viết bài' },
+      { ten: 'Dầu thủy lực 68, 46, 32: phân loại và cách chọn', url: '/dau-thuy-luc', vai: 'Viết bài' },
       { ten: 'Các loại bơm thủy lực', url: '/ho-tro-ky-thuat/cac-loai-bom-thuy-luc', vai: 'Viết bài' },
+      { ten: 'Dầu máy nén khí (kèm bảng giá)', url: '/dau-may-nen-khi', vai: 'Duyệt nội dung' },
+      { ten: 'Các loại máy nén khí phổ biến', url: '/ho-tro-ky-thuat/cac-loai-may-nen-khi', vai: 'Viết bài' },
+      { ten: 'Dầu máy nén khí có tác dụng gì', url: '/ho-tro-ky-thuat/dau-may-nen-khi-co-tac-dung-gi', vai: 'Viết bài' },
     ],
     knowsAbout: [
       'Sửa chữa, bảo dưỡng hệ thống thủy lực',
       'Dầu làm mát và dầu mỡ bôi trơn cho nhà máy chế tạo thiết bị làm mát',
       'Mỡ bôi trơn công nghiệp',
       'Bôi trơn vòng bi, gối đỡ',
+      'Độ đặc NLGI của mỡ bôi trơn',
       'Tiêu chuẩn thử mỡ ASTM D217, ASTM D566, ASTM D2596',
       'Thiết kế và bảo dưỡng hệ thống bôi trơn công nghiệp',
       'Sửa chữa, bảo dưỡng động cơ đốt trong',
@@ -178,6 +186,7 @@ export const NHAN_SU: NhanSu[] = [
   },
   {
     id: 'nguyen-thi-hong',
+    congKhai: true, // 03/12/2026: người dùng đồng ý công khai hồ sơ; ảnh vẫn noindex (public/_headers)
     name: 'Nguyễn Thị Hồng',
     // 01/12/2026: ảnh chân dung người dùng gửi (anh-goc/nhan_vien). Còn chờ trang cá nhân, số điện thoại:
     photo: '/images/nhan-su/nguyen-thi-hong.webp',
@@ -185,18 +194,21 @@ export const NHAN_SU: NhanSu[] = [
     // telephone: '<số điện thoại>',
     role: 'Quản lý bán hàng',
     desc: 'Phụ trách quản lý bán hàng, hóa đơn và các thủ tục liên quan.',
-    metaDescription: 'Nguyễn Thị Hồng, Quản lý bán hàng HT VINA. Phụ trách quản lý bán hàng, hóa đơn và các thủ tục liên quan.',
+    metaDescription: 'Nguyễn Thị Hồng, Quản lý bán hàng HT VINA. Lập giá dầu nhớt, mỡ bôi trơn tại kho; phụ trách báo giá, hóa đơn và chứng từ bán hàng.',
     bio: [
-      'Nguyễn Thị Hồng là Quản lý bán hàng của Công ty Cổ phần Thương mại Dịch vụ HT VINA, phụ trách quản lý bán hàng, hóa đơn và các thủ tục liên quan.',
-      'Trên website, Nguyễn Thị Hồng đứng tên người viết các trang liệt kê ở cuối hồ sơ này.',
+      'Nguyễn Thị Hồng là Quản lý bán hàng của Công ty Cổ phần Thương mại Dịch vụ HT VINA (thương hiệu Dầu Công Nghiệp HP), phụ trách quản lý bán hàng, hóa đơn và các thủ tục liên quan.',
+      'Với các trang báo giá, Nguyễn Thị Hồng lập giá từ giá bán tại kho, rồi chuyển Giám đốc Vũ Minh Toàn duyệt trước khi đăng.',
+      'Trên website, Nguyễn Thị Hồng đứng tên người viết hoặc người lập giá các trang liệt kê ở cuối hồ sơ này.',
     ],
     method: [],
     trangPhuTrach: [
       { ten: 'Mỡ bôi trơn công nghiệp', url: '/mo-boi-tron-cong-nghiep', vai: 'Người viết' },
-      { ten: 'Bảng giá dầu thủy lực', url: '/bao-gia-dau-thuy-luc', vai: 'Người viết' },
+      { ten: 'Dầu máy nén khí (kèm bảng giá)', url: '/dau-may-nen-khi', vai: 'Người viết' },
+      { ten: 'Bảng giá dầu thủy lực', url: '/bao-gia-dau-thuy-luc', vai: 'Người viết, lập giá' },
+      { ten: 'Báo giá mỡ bôi trơn', url: '/bao-gia-mo-boi-tron', vai: 'Người viết, lập giá' },
       { ten: 'Nhớt xe tải, dầu động cơ diesel (kèm bảng giá)', url: '/dau-dong-co-diesel', vai: 'Người viết' },
     ],
-    knowsAbout: ['Giá bán dầu nhớt công nghiệp', 'Báo giá và hợp đồng mua bán', 'Hóa đơn, chứng từ bán hàng'],
+    knowsAbout: ['Lập bảng giá mỡ bôi trơn, dầu thủy lực', 'Giá bán dầu nhớt công nghiệp', 'Báo giá và hợp đồng mua bán', 'Hóa đơn, chứng từ bán hàng'],
   },
   {
     id: 'pham-van-huu',
@@ -295,4 +307,4 @@ export const profileLabel = (u: string) =>
   u.includes('linkedin.com') ? 'LinkedIn' : u.includes('utc.edu.vn') ? 'Hồ sơ giảng viên, Trường ĐH Giao thông vận tải' : u.includes('orcid.org') ? 'ORCID' : new URL(u).hostname;
 
 /** Tham chiếu gọn tới Person trong schema trang khác. */
-export const personRef = (p: NhanSu) => ({ '@type': 'Person', '@id': personId(p), name: p.name, jobTitle: p.role, url: `${SITE_URL}${personUrl(p)}` });
+export const personRef = (p: NhanSu) => ({ '@type': 'Person', '@id': personId(p), name: p.name, jobTitle: p.chucDanhChuyenMon ? [p.role, p.chucDanhChuyenMon] : p.role, url: `${SITE_URL}${personUrl(p)}` });

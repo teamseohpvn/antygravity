@@ -265,7 +265,7 @@ const schemas = [...organizationSchema(), websiteSchema(), ...pageSchemas];
   <body>
     <header class="site-header">
       <div class="container nav-container">
-        <a href="/" class="logo" aria-label="HT VINA – Dầu công nghiệp, về trang chủ"><img src="/images/logo-ht-vina.webp" alt="HT VINA – Dầu công nghiệp" width="612" height="160" /></a>
+        <a href="/" class="logo" aria-label="Dầu Công Nghiệp HP (HT VINA), về trang chủ"><img src="/images/logo-ht-vina.webp" alt="Logo Dầu Công Nghiệp HP – HT VINA" width="612" height="160" /></a>
 
         <ul class="nav-links">
           <li><a href="/">Trang chủ</a></li>
@@ -369,8 +369,8 @@ const schemas = [...organizationSchema(), websiteSchema(), ...pageSchemas];
         </div>
         {/* 04/12/2026 (người dùng yêu cầu): dòng bản quyền riêng "© năm + chủ sở hữu" để người đọc và máy đọc nhận ra ngay. Năm đầu theo ngày thành lập (DKKD). */}
         <div class="footer-bottom">
-          <p class="footer-ban-quyen">&copy; {DKKD.lanDau.slice(0, 4)}–{new Date().getFullYear()} {LEGAL_NAME}. Bảo lưu mọi quyền.</p>
-          <p>{SITE_NAME} là thương hiệu của {LEGAL_SHORT}. Dầu nhớt và mỡ bôi trơn công nghiệp cho nhà máy tại {AREA_TEXT} và miền Bắc.</p>
+          <p class="footer-ban-quyen">&copy; {DKKD.lanDau.slice(0, 4)}–{new Date().getFullYear()} {SITE_NAME} – {LEGAL_NAME}. Bảo lưu mọi quyền.</p>
+          <p>{SITE_NAME} là thương hiệu của {LEGAL_NAME} ({LEGAL_SHORT}). Dầu nhớt và mỡ bôi trơn công nghiệp cho nhà máy tại {AREA_TEXT} và miền Bắc.</p>
         </div>
       </div>
     </footer>

@@ -1,0 +1,483 @@
+---
+import DanhGiaGoogle from '../components/DanhGiaGoogle.astro';
+import Layout from '../layouts/Layout.astro';
+import ContentBody from '../components/ContentBody.astro';
+import BangTdsThuyLuc from '../components/BangTdsThuyLuc.astro';
+import { BANG_TDS_THUY_LUC } from '../data/so-sanh-tds-thuy-luc';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import QuoteCta from '../components/QuoteCta.astro';
+import NutBaoGia from '../components/NutBaoGia.astro';
+import PriceTable from '../components/PriceTable.astro';
+import CachVietBai from '../components/CachVietBai.astro';
+import ChinhSachGiaKho from '../components/ChinhSachGiaKho.astro';
+import ThongTinDoanhNghiep from '../components/ThongTinDoanhNghiep.astro';
+import { bangGiaTuJson } from '../lib/gia-json';
+import { fmtNgay, fmtKhoang } from '../lib/gia-tinh';
+import type { DongGiaCongKhai } from '../lib/gia';
+import { trangBaoGiaCua } from '../lib/bao-gia-danh-muc';
+import stockRows from '../data/san-pham-kho.json';
+import giaCongKhai from '../data/gia-cong-khai.json';
+import { getActiveProducts, getActiveCategories } from '../lib/content';
+import { ngayBai } from '../lib/ngay';
+import { timNhanSu, DEFAULT_REVIEWER_ID, DEFAULT_PRODUCT_AUTHOR_ID, bylineLabel, personRef, personUrl, personSchema } from '../lib/nhan-su';
+import { absUrl, breadcrumbSchema, ORG_ID, publicImageExists, webpSrcset, productImages } from '../lib/site';
+
+// 13/12/2026: trang riêng cho /dau-thuy-luc (bài kỹ thuật + danh mục: bảng so sánh TDS có bộ lọc, đánh giá Google, mục lục bên).
+// Thân bài, title, H1, meta, tác giả nằm ở src/content/danhmuc/dau-thuy-luc.md; [category]/index.astro bỏ qua danh mục này.
+import MucLuc from '../components/MucLuc.astro';
+import MucLucBen from '../components/MucLucBen.astro';
+import { mucLuc } from '../lib/muc-luc';
+import { render } from 'astro:content';
+const category = 'dau-thuy-luc';
+const categoryInfo = (await getActiveCategories()).find((c) => c.id === category)!;
+const { Content, headings } = await render(categoryInfo);
+const dsSanPham = (await getActiveProducts()).filter((p) => p.data.category === category);
+const trangGia = trangBaoGiaCua(category);
+// Thứ tự hãng trong lưới (29/11/2026): các hãng ưu tiên lên đầu, hãng khác giữ thứ tự cũ phía sau.
+const THU_TU_HANG: Record<string, string[]> = {
+  'dau-thuy-luc': ['ENEOS', 'EMI', 'AIO', 'X-One', 'Castrol', 'EMER'],
+};
+const uuTien = THU_TU_HANG[category!] ?? [];
+const viTri = (brand: string) => (uuTien.indexOf(brand) === -1 ? uuTien.length : uuTien.indexOf(brand));
+const products = [...dsSanPham].sort((a, b) => viTri(a.data.brand) - viTri(b.data.brand));
+// 13/12/2026: số thẻ hiện sẵn trong lưới; phần còn lại mở bằng nút "Xem tất cả".
+const HIEN_TRUOC = 6;
+// Danh mục không có bảng giá gộp: phần trên dòng <!-- phan-sau --> (đoạn trả lời ngắn) hiện trước lưới sản phẩm.
+const coTachDau = true;
+const mucLucItems = mucLuc(headings);
+const { nav_label, reviewed_by, tac_gia, updated, bang_gia } = categoryInfo.data;
+
+// Danh mục gộp báo giá (trường bang_gia, 20/11/2026): bảng giá nằm ngay trong trang danh mục.
+const giaJson = bang_gia ? bangGiaTuJson(category!) : undefined;
+const thangGia = fmtNgay(giaJson?.cauHinh.ngay_ra_soat, 'thang');
+const coThang = (t: string) => t.replace('{thang}', thangGia).replace(/\s*\{thang\}/, '');
+const title = coThang(categoryInfo.data.title);
+const seo_title = categoryInfo.data.seo_title ? coThang(categoryInfo.data.seo_title) : undefined;
+const description = coThang(categoryInfo.data.description);
+// 13/12/2026: sapo dưới H1 tách khỏi meta description theo ý user (tên gọi khác + 3 cách phân loại).
+const sapo = 'Dầu thủy lực, tên gọi khác là nhớt thủy lực hoặc dầu nhớt thủy lực, được phân loại theo độ nhớt ISO VG 32, 46, 68, theo tính năng HM, HV và theo phụ gia có kẽm hoặc không kẽm.';
+const rowsGia: DongGiaCongKhai[] = giaJson ? [
+  ...giaJson.rows.filter((r) => r.thap && r.cao),
+  ...(bang_gia?.lien_he ?? []).map((r) => ({ ...r, trang: r.trang ?? null, thap: null, cao: null, thap_don_vi: null, cao_don_vi: null, don_vi_do: 'L' as const })),
+] : [];
+type Khoang = { thap: number; cao: number; lThap: number; lCao: number };
+const khoangCua = (xs: DongGiaCongKhai[]): Khoang | null => {
+  const co = xs.filter((r) => r.thap && r.cao && r.thap_don_vi && r.cao_don_vi);
+  return co.length ? {
+    thap: Math.min(...co.map((r) => r.thap!)), cao: Math.max(...co.map((r) => r.cao!)),
+    lThap: Math.min(...co.map((r) => r.thap_don_vi!)), lCao: Math.max(...co.map((r) => r.cao_don_vi!)),
+  } : null;
+};
+const kPhuy = khoangCua(rowsGia.filter((r) => /phuy/i.test(r.quy_cach)));
+const dongCan = rowsGia.filter((r) => /can|xô|thùng/i.test(r.quy_cach));
+const kCan = khoangCua(dongCan);
+// Có thùng 20 L (dầu máy nén khí Idemitsu) thì nhãn ghi đủ "thùng 18–20 L"; danh mục chỉ có can, xô giữ nhãn cũ.
+const nhanCan = dongCan.some((r) => /thùng/i.test(r.quy_cach)) ? 'Can, xô, thùng 18–20 L' : 'Can, xô 18 L';
+const ngay = ngayBai(categoryInfo.data);
+// Bỏ ảnh khi file chưa được tạo (tránh og:image và schema trỏ tới ảnh 404).
+const image = publicImageExists(categoryInfo.data.image) ? categoryInfo.data.image : undefined;
+const pagePath = `/${category}`;
+const hasStock = stockRows.some((r) => r.danh_muc === category);
+// Cắt mô tả ở ranh giới từ, không cắt giữa chữ.
+const catGon = (t: string, n: number) => (t.length > n ? t.slice(0, t.lastIndexOf(' ', n) > 0 ? t.lastIndexOf(' ', n) : n) + '…' : t);
+const activePages = new Set(products.map((p) => p.id));
+const tdsTheoTrang = Object.fromEntries(products.map((p) => [p.id, p.data.tds_url as string | undefined]));
+// Danh mục có trang báo giá riêng (12/11/2026): trang danh mục lo chọn và mua, không đặt nút "Báo giá"/"Nhận giá sỉ";
+// thay bằng link sang trang báo giá để hai trang không tranh từ khóa giá.
+const BANG_GIA: Record<string, { href: string; label: string; tuVan: string }> = {
+  'dau-thuy-luc': { href: '/bao-gia-dau-thuy-luc', label: 'Xem bảng giá dầu thủy lực', tuVan: 'Cần tư vấn chọn dầu thủy lực?' },
+};
+const bangGia = category ? BANG_GIA[category] : undefined;
+
+const crumbs = [
+  { name: 'Trang chủ', href: '/' },
+  { name: nav_label ?? title, href: pagePath },
+];
+
+// Bộ lọc chỉ hiện khi có từ 2 giá trị trở lên, lấy từ sản phẩm thật trong danh mục.
+const brands = [...new Set(products.map((p) => p.data.brand))].sort();
+// 13/12/2026: cấp VG lấy từ bảng giá công khai (một trang sản phẩm có thể bán cả VG 46 và 68), không chỉ trường vg.
+const capTheoTrang = new Map<string, Set<string>>();
+for (const r of giaCongKhai.rows as { trang?: string | null; cap?: string; danh_muc?: string }[]) {
+  const m = r.danh_muc === category && r.trang && r.cap?.match(/VG\s*(\d+)/);
+  if (m) capTheoTrang.set(r.trang!, (capTheoTrang.get(r.trang!) ?? new Set()).add(`VG ${m[1]}`));
+}
+const capCua = (p: (typeof products)[number]) =>
+  [...(capTheoTrang.get(p.id) ?? (p.data.vg ? [`VG ${p.data.vg}`] : []))].sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)));
+const grades = [...new Set(products.flatMap(capCua))].sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)));
+const showFilter = products.length >= 4 && (brands.length > 1 || grades.length > 1);
+
+const productGrade = (p: (typeof products)[number]) => (capCua(p).length ? capCua(p).join(', ') : null);
+
+// Tác giả: Ms. Hồng (tac_gia); duyệt nội dung: TS. Lập (reviewed_by). Giống trang sản phẩm.
+// 13/12/2026 (user duyệt): tác giả Vũ Minh Toàn (kinh nghiệm thực tế), duyệt TS. Nguyễn Thiết Lập. Khi xuất bản: tac_gia: vu-minh-toan trong danhmuc.
+const tacGia = timNhanSu(tac_gia) ?? timNhanSu(DEFAULT_PRODUCT_AUTHOR_ID);
+const reviewer = timNhanSu(reviewed_by) ?? timNhanSu(DEFAULT_REVIEWER_ID);
+// Nguồn dẫn: TDS của các sản phẩm trong danh mục + liên kết ra ngoài site trong nội dung bài danh mục.
+const citation = [...new Set([
+  ...products.map((p) => (p.data.tds_url ? (p.data.tds_url.startsWith('http') ? p.data.tds_url : absUrl(p.data.tds_url)) : undefined)),
+  ...((categoryInfo.body ?? '').match(/https?:\/\/[^\s)"'<>]+/g) ?? []),
+  ...BANG_TDS_THUY_LUC.map((d) => d.nguon?.url).filter((u) => u?.startsWith('http')),
+].filter((u): u is string => Boolean(u) && !u!.includes('daucongnghiephp.com.vn')))];
+
+// 13/12/2026: chữ thuần của thân bài cho schema (text + wordCount) ngay trong thực thể trang, không tạo khối JSON-LD thứ hai.
+// Chỉ lấy phần văn xuôi (bỏ bảng, ảnh, khung HTML, link), cắt khoảng 1.500 từ đầu ở ranh giới câu để khối nhẹ.
+const raw = categoryInfo.body ?? '';
+const vanXuoi = raw
+  .replace(/^---[\s\S]*?---/, '')
+  .replace(/<figure[\s\S]*?<\/figure>/g, ' ')
+  .replace(/<[^>]+>/g, ' ')
+  .split('\n').filter((l) => !/^\s*\|/.test(l)).join('\n')
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+  .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+  .replace(/\{#[^}]+\}/g, '')
+  .replace(/^#{1,6}\s+/gm, '')
+  .replace(/[*_`>]|\\\*/g, '')
+  .replace(/^\s*[-\d.]+\s+/gm, '')
+  .replace(/\s+/g, ' ')
+  .trim();
+const tuVanXuoi = vanXuoi.split(' ');
+const GIOI_HAN_TU = 1500;
+let textSchema = tuVanXuoi.slice(0, GIOI_HAN_TU).join(' ');
+if (tuVanXuoi.length > GIOI_HAN_TU) textSchema = textSchema.slice(0, textSchema.lastIndexOf('.') + 1);
+const PAGE_ID = absUrl(pagePath) + '#webpage';
+const ITEMLIST_ID = absUrl(pagePath) + '#danh-sach-san-pham';
+// FAQPage lấy đúng câu hỏi, câu trả lời đang hiện ở mục "Câu hỏi thường gặp" (H3 + đoạn trả lời), bỏ cú pháp markdown.
+const boMd = (t: string) => t.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/<[^>]+>/g, '').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim();
+const phanHoiDap = raw.split(/^## Câu hỏi thường gặp.*$/m)[1]?.split(/^---\s*$/m)[0] ?? '';
+const hoiDap = [...phanHoiDap.matchAll(/^### (.+)\n+([\s\S]*?)(?=^### |$(?![\s\S]))/gm)]
+  .map((m) => ({ hoi: boMd(m[1]), dap: boMd(m[2]) }))
+  .filter((x) => x.hoi && x.dap);
+const PAGE_TYPE = ['CollectionPage', 'WebPage'];
+
+const schemaData = [
+  {
+    '@context': 'https://schema.org',
+    // Thêm WebPage cạnh CollectionPage: một số công cụ kiểm tra E-E-A-T chỉ nhận WebPage/Article.
+    '@type': PAGE_TYPE,
+    '@id': PAGE_ID,
+    name: title,
+    description,
+    about: { '@type': 'Thing', name: 'Dầu thủy lực', alternateName: ['Nhớt thủy lực', 'Dầu nhớt thủy lực'], sameAs: 'https://en.wikipedia.org/wiki/Hydraulic_fluid' },
+    // 13/12/2026: KHÔNG gắn mainEntity → ItemList: công cụ chấm E-E-A-T coi danh sách sản phẩm là nội dung chính (không tác giả, không nguồn) nên hạ điểm tin cậy.
+    url: absUrl(pagePath),
+    ...(image ? { image: absUrl(image) } : {}),
+    ...(ngay.published ? { datePublished: ngay.published } : {}),
+    ...(ngay.modified ? { dateModified: ngay.modified } : {}),
+    ...(tacGia ? { author: personRef(tacGia) } : {}),
+    ...(reviewer ? { reviewedBy: personRef(reviewer) } : {}),
+    ...(citation.length ? { citation } : {}),
+    text: textSchema,
+    wordCount: tuVanXuoi.length,
+    publishingPrinciples: absUrl('/quy-trinh-bien-tap'),
+    inLanguage: 'vi-VN',
+    isPartOf: { '@id': absUrl('/') + '#website' },
+    publisher: { '@id': ORG_ID },
+  },
+  // Tác giả kèm workExample = các bài tự viết trên site (trangPhuTrach vai "Viết bài", đã gồm trang này).
+  ...(tacGia ? [{
+    ...personSchema(tacGia),
+    ...(tacGia.trangPhuTrach?.some((t) => /viết bài/i.test(t.vai)) ? {
+      workExample: tacGia.trangPhuTrach.filter((t) => /viết bài/i.test(t.vai)).sort((a, b) => Number(b.url === pagePath) - Number(a.url === pagePath)).map((t) => ({ '@type': 'CreativeWork', name: t.ten, url: absUrl(t.url) })),
+    } : {}),
+  }] : []),
+  ...(reviewer && reviewer.id !== tacGia?.id ? [personSchema(reviewer)] : []),
+  breadcrumbSchema(crumbs),
+  ...(products.length
+    ? [{
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        '@id': ITEMLIST_ID,
+        name: 'Danh sách dầu thủy lực phổ biến',
+        numberOfItems: products.length,
+        itemListElement: products.map((p, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          url: absUrl(`/${category}/${p.id}`),
+          name: p.data.title,
+        })),
+      }]
+    : []),
+  ...(hoiDap.length ? [{
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': absUrl(pagePath) + '#cau-hoi-thuong-gap',
+    isPartOf: { '@id': PAGE_ID },
+    inLanguage: 'vi-VN',
+    // FAQPage cũng là một trang: ghi đủ tác giả, người duyệt, ngày, đơn vị xuất bản như trang chính để công cụ chấm không coi là nội dung vô danh.
+    ...(ngay.published ? { datePublished: ngay.published } : {}),
+    ...(ngay.modified ? { dateModified: ngay.modified } : {}),
+    ...(tacGia ? { author: personRef(tacGia) } : {}),
+    ...(reviewer ? { reviewedBy: personRef(reviewer) } : {}),
+    publisher: { '@id': ORG_ID },
+    mainEntity: hoiDap.map((x) => ({ '@type': 'Question', name: x.hoi, acceptedAnswer: { '@type': 'Answer', text: x.dap } })),
+  }] : [])
+];
+---
+
+<Layout
+  title={title}
+  seoTitle={seo_title}
+  {description}
+  {image}
+  published={ngay.published}
+  modified={ngay.modified}
+  author={tacGia?.name}
+  {schemaData}
+>
+  <div class="container">
+    <Breadcrumbs items={crumbs} />
+
+    <header class="category-header">
+      <h1>{title}</h1>
+      {tacGia && (
+        <p class="byline">
+          {ngay.published && <>Đăng ngày <time datetime={ngay.published}>{ngay.publishedText}</time> · </>}
+          {ngay.modified && ngay.modified !== ngay.published && <>Cập nhật ngày <time datetime={ngay.modified}>{ngay.modifiedText}</time> · </>}
+          <a href={personUrl(tacGia)} rel="author">{bylineLabel(tacGia)}</a>
+          {reviewer && reviewer.id !== tacGia.id && <> · Duyệt nội dung: <a href={personUrl(reviewer)}>{bylineLabel(reviewer)}</a></>}
+        </p>
+      )}
+      <p class="sapo">{sapo}</p>
+      {!bangGia && trangGia && <p class="link-bang-gia"><a href={trangGia.href}>{trangGia.chuDanhMuc} →</a></p>}
+      {/* 29/11/2026: /dau-thuy-luc bỏ 3 nút Báo giá/Gọi/Zalo dưới H1 (khối liên hệ đầy đủ vẫn ở cuối trang). */}
+      {category !== 'dau-thuy-luc' && <QuoteCta item={nav_label ?? title} danhMuc={category} compact bangGia={bangGia} />}
+    </header>
+
+    {bang_gia && (
+      <div class="seo-content markdown-body gop-truoc">
+        <ContentBody phan="truoc">
+          <Content />
+          <section slot="sau-doan-dau" class="gia-gop" id="bang-gia" aria-labelledby="tieu-de-bang-gia">
+            <h2 id="tieu-de-bang-gia">{coThang(bang_gia.tieu_de)}</h2>
+            <ul class="gia-gop__tom-tat">
+              {kPhuy && <li><strong>Phuy 200–209 L:</strong> {fmtKhoang(kPhuy.thap, kPhuy.cao)} đ/phuy, quy đổi {fmtKhoang(kPhuy.lThap, kPhuy.lCao)} đ/lít.</li>}
+              {kCan && <li><strong>{nhanCan}:</strong> {fmtKhoang(kCan.thap, kCan.cao)} đ/{/thùng/.test(nhanCan) ? 'can, thùng' : 'can'}, quy đổi {fmtKhoang(kCan.lThap, kCan.lCao)} đ/lít.</li>}
+              <li>Giá {giaJson!.cauHinh.gom_vat ? 'đã gồm' : 'chưa gồm'} VAT, rà soát ngày <time datetime={giaJson!.cauHinh.ngay_ra_soat}>{fmtNgay(giaJson!.cauHinh.ngay_ra_soat)}</time>. Mỗi dòng là khoảng từ giá kho đến giá kho cộng 15%, giá chốt theo số lượng và nơi giao.</li>
+            </ul>
+            <PriceTable rows={rowsGia} {activePages} category={category!} gomVat={giaJson!.cauHinh.gom_vat} tds={tdsTheoTrang} gon />
+          </section>
+        </ContentBody>
+      </div>
+    )}
+
+    {!bang_gia && coTachDau && (
+      <div class="seo-content markdown-body gop-truoc">
+        <ContentBody phan="truoc"><Content /></ContentBody>
+      </div>
+    )}
+
+    <div class:list={['layout-grid', { 'no-filter': !showFilter }]}>
+      {showFilter && (
+        <aside class="sidebar">
+          <div class="filter-box" id="product-filter">
+            <p class="filter-title">Lọc sản phẩm</p>
+            {grades.length > 1 && (
+              <fieldset class="filter-group">
+                <legend>Cấp độ nhớt</legend>
+                {grades.map((g) => <label><input type="checkbox" name="grade" value={g} /> {g}</label>)}
+              </fieldset>
+            )}
+            {brands.length > 1 && (
+              <fieldset class="filter-group">
+                <legend>Thương hiệu</legend>
+                {brands.map((b) => <label><input type="checkbox" name="brand" value={b} /> {b}</label>)}
+              </fieldset>
+            )}
+          </div>
+          {/* 13/12/2026: mục lục "Nội dung chính" dính cột trái trên máy tính, dưới bộ lọc. */}
+          <div class="mlb-trai"><MucLucBen items={mucLucItems} /></div>
+        </aside>
+      )}
+
+      <div class="products-area">
+        {/* 13/12/2026 (user chốt): tiêu đề lưới trên trang nháp. */}
+        {products.length > 0 && <h2 class="tieu-de-luoi" id="danh-sach">Danh sách dầu thủy lực phổ biến</h2>}
+        {products.length > 0 ? (<>
+          {/* 13/12/2026: lưới thu gọn, mặc định hiện HIEN_TRUOC mã đầu; cả 13 thẻ và link vẫn có sẵn trong HTML (chỉ ẩn bằng CSS). */}
+          <div class:list={['grid', { 'thu-gon': products.length > HIEN_TRUOC }]} id="product-grid">
+            {products.map((product, i) => (
+              <article class:list={['product-card', { 'an-bot': i >= HIEN_TRUOC }]} data-brand={product.data.brand} data-grade={capCua(product).join('|')}>
+                {productImages(product.data)[0] && (
+              <img src={productImages(product.data)[0].src} srcset={webpSrcset(productImages(product.data)[0].src)} sizes="(max-width: 600px) 100vw, 400px" alt={productImages(product.data)[0].alt} width="400" height="200" loading="lazy" decoding="async" />
+            )}
+                <div class="product-info">
+                  <div class="tags">
+                    <span class="badge">{product.data.brand}</span>
+                    {productGrade(product) && <span class="badge badge-outline">{productGrade(product)}</span>}
+                  </div>
+                  <h3 class="ten-sp"><a href={`/${category}/${product.id}`}>{product.data.title}</a></h3>
+                  <p>{catGon(product.data.description, 110)}</p>
+                  <div class="card-actions">
+                    <a href={`/${category}/${product.id}`} class="btn-view">Xem chi tiết →</a>
+                    {!bangGia && <NutBaoGia sp={product.data.title} danhMuc={category} class="btn-quote">Báo giá</NutBaoGia>}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+          {products.length > HIEN_TRUOC && (
+            <button type="button" class="nut-xem-het" id="nut-xem-het" aria-controls="product-grid" aria-expanded="false">
+              Xem tất cả {products.length} mã dầu ▾
+            </button>
+          )}
+        </>) : !hasStock && (
+          <div class="empty-state">
+            <p><strong>Danh sách sản phẩm {(nav_label ?? title).toLowerCase()} đang được cập nhật.</strong></p>
+            <p>Các mã hàng phổ biến và sản phẩm tương đương được liệt kê trong phần nội dung bên dưới. Gửi yêu cầu để nhận báo giá và kiểm tra tồn kho.</p>
+            <QuoteCta item={nav_label ?? title} danhMuc={category} compact />
+          </div>
+        )}
+
+        {/* 13/12/2026: bỏ bảng "có tại kho" (StockTable) vì trùng lưới sản phẩm ngay trên. */}
+
+        <div class="seo-content markdown-body">
+          <div class="muc-luc-trong-bai"><MucLuc items={mucLucItems} /></div>
+          <ContentBody phan={bang_gia || coTachDau ? 'sau' : undefined}><Content /><BangTdsThuyLuc slot="chen" /><DanhGiaGoogle slot="chen-danh-gia" level={3} heading="Khách hàng đánh giá Dầu Công Nghiệp HP trên Google" chuDe={['chat-luong', 'phuc-vu']} ten={['Chính N.', 'Huu P. N.']} toiDa={2} moTaNhom="về chất lượng hàng và tư vấn" /></ContentBody>
+          <QuoteCta item={nav_label ?? title} danhMuc={category} bangGia={bangGia} heading={bangGia?.tuVan} />
+          {!tacGia && (reviewed_by || updated) && (
+            <p class="review-meta">
+              {reviewed_by && <>Nội dung được duyệt kỹ thuật bởi {reviewed_by}. </>}
+              {ngay.modified && <>Cập nhật: <time datetime={ngay.modified}>{ngay.modifiedText}</time>.</>}
+            </p>
+          )}
+          {bang_gia && tacGia && reviewer && ngay.modified && (
+            <>
+              <CachVietBai tacGia={tacGia} nguoiDuyet={reviewer} chucDanhDuyet={reviewer.id === 'vu-minh-toan' ? 'kỹ sư Công nghệ ô tô, 6 năm phụ trách dầu làm mát và bôi trơn tại nhà máy (2009–2015)' : undefined} ngayGia={giaJson!.cauHinh.ngay_ra_soat || undefined} ngayCapNhat={ngay.modified} />
+              <ChinhSachGiaKho />
+              <ThongTinDoanhNghiep />
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  // Lọc sản phẩm phía client theo hãng và cấp độ nhớt / NLGI.
+  const box = document.getElementById('product-filter');
+  const cards = document.querySelectorAll<HTMLElement>('#product-grid .product-card');
+  // Điện thoại: mục lục trong bài thu lại một dòng (khối "Đi thẳng tới phần bạn cần" ở đầu bài đã có lối tắt).
+  if (window.matchMedia('(max-width: 860px)').matches) document.querySelector('.muc-luc-trong-bai details')?.removeAttribute('open');
+  const luoi = document.getElementById('product-grid');
+  const nutXemHet = document.getElementById('nut-xem-het');
+  const moHet = () => { luoi?.classList.remove('thu-gon'); nutXemHet?.remove(); };
+  nutXemHet?.addEventListener('click', moHet);
+  box?.addEventListener('change', () => {
+    moHet();
+    const picked = (name: string) =>
+      [...box.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)].map((i) => i.value);
+    const brands = picked('brand');
+    const grades = picked('grade');
+    cards.forEach((card) => {
+      const okBrand = !brands.length || brands.includes(card.dataset.brand ?? '');
+      const okGrade = !grades.length || (card.dataset.grade ?? '').split('|').some((g) => grades.includes(g));
+      card.hidden = !(okBrand && okGrade);
+    });
+  });
+</script>
+
+<style>
+  .seo-content :global(.chu-thich-tieu-chuan) { margin: 22px 0 10px; font-size: .85rem; font-style: italic; color: var(--color-text-light); }
+  .seo-content :global(.chu-thich-tieu-chuan p) { margin: 0 0 6px; }
+  .seo-content :global(.chu-thich-tieu-chuan table) { font-size: .82rem; margin: 6px 0 0; }
+  .seo-content :global(.chu-thich-tieu-chuan th), .seo-content :global(.chu-thich-tieu-chuan td) { padding: 4px 8px; }
+  .seo-content :global(.anh-kho-nho) { margin: 18px 0 8px; }
+  .seo-content :global(.anh-kho-nho__tieu-de) { font-size: .92rem; font-weight: 600; margin: 0 0 8px; }
+  .seo-content :global(.anh-kho-nho__luoi) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 640px; }
+  .seo-content :global(.anh-kho-nho figure) { margin: 0; }
+  .seo-content :global(.anh-kho-nho img) { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-color, #e2e8f0); }
+  .seo-content :global(.anh-kho-nho figcaption) { font-size: .78rem; color: var(--color-text-light); margin-top: 4px; line-height: 1.35; }
+  @media (max-width: 600px) { .seo-content :global(.anh-kho-nho__luoi) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .seo-content :global(.khung-tac-gia .gg-reviews p) { font-style: normal; }
+  .seo-content :global(.khung-tac-gia .gg-reviews) { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #fdba74; }
+  .seo-content :global(.tom-tat-bai) { margin: 18px 0 22px; padding: 14px 20px 10px; border: 1px solid #93c5fd; border-left: 5px solid #1d4ed8; border-radius: 8px; background: #eff6ff; }
+  .seo-content :global(.tom-tat-bai__tieu-de) { margin: 0 0 8px; font-weight: 700; color: #1d4ed8; }
+  .seo-content :global(.tom-tat-bai ul) { margin: 0; padding-left: 1.2rem; list-style: disc; }
+  .seo-content :global(.tom-tat-bai li) { margin: 0 0 6px; line-height: 1.55; }
+  /* 13/12/2026: khung giới thiệu tác giả, chữ nghiêng để tách khỏi nội dung kỹ thuật. */
+  .seo-content :global(.khung-tac-gia) { margin: 18px 0 22px; padding: 16px 20px; border: 1px solid #fdba74; border-left: 5px solid #c2410c; border-radius: 8px; background: #fff7ed; }
+  .seo-content :global(.khung-tac-gia h3) { margin: 0 0 10px; font-style: normal; color: #c2410c; }
+  .seo-content :global(.khung-tac-gia p) { font-style: italic; margin: 0 0 10px; }
+  .seo-content :global(.khung-tac-gia p:last-child) { margin-bottom: 0; }
+  /* 13/12/2026: lưới ảnh mẫu dầu (mục #dau-can-thay), 2 cột trên máy tính, 1 cột trên điện thoại. */
+  .seo-content :global(.luoi-anh-dau) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
+  .seo-content :global(.luoi-anh-dau figure) { margin: 0; }
+  .seo-content :global(.luoi-anh-dau img) { border-radius: 6px; aspect-ratio: 3 / 4; object-fit: cover; }
+  .seo-content :global(.luoi-anh-dau figcaption) { font-size: .85rem; color: var(--color-text-light); margin-top: .35rem; line-height: 1.45; }
+  @media (max-width: 600px) { .seo-content :global(.luoi-anh-dau) { grid-template-columns: 1fr; } }
+  .category-header { background: white; padding: 32px; border-radius: 8px; margin: 0 0 30px; border: 1px solid var(--border-color); }
+  .category-header h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); color: var(--color-primary); margin-bottom: 10px; line-height: 1.25; text-wrap: balance; }
+  .category-header p { max-width: 75ch; color: var(--color-text-light); }
+  .category-header .byline { font-size: 0.85rem; margin: -4px 0 10px; }
+  .category-header .byline a { color: inherit; text-decoration: underline; }
+
+  .layout-grid { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px; margin-bottom: 60px; }
+  .layout-grid.no-filter { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 860px) { .layout-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+
+  .sidebar .filter-box { background: white; padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); }
+  .sidebar { display: flex; flex-direction: column; gap: 20px; }
+  .mlb-trai { flex: 1; }
+  @media (max-width: 860px) { .mlb-trai { display: none; } }
+  @media (min-width: 861px) { .muc-luc-trong-bai { display: none; } }
+  .filter-title { font-weight: 700; color: var(--color-primary); }
+  .filter-group { border: 0; margin-top: 16px; }
+  .filter-group legend { font-weight: 600; margin-bottom: 8px; }
+  .filter-group label { display: block; margin-bottom: 6px; color: var(--color-text-light); cursor: pointer; }
+
+  .products-area .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-bottom: 40px; }
+  .product-card { background: white; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color); display: flex; flex-direction: column; }
+  .product-card[hidden] { display: none; }
+  .grid.thu-gon .product-card.an-bot { display: none; }
+  .nut-xem-het { display: block; width: 100%; margin: -24px 0 36px; min-height: 46px; padding: 10px 16px; border: 1px solid var(--color-primary); border-radius: 8px; background: #fff; color: var(--color-primary); font: inherit; font-weight: 700; cursor: pointer; }
+  .nut-xem-het:hover { background: var(--color-primary); color: #fff; }
+  /* Điện thoại: thẻ ngang gọn (ảnh nhỏ bên trái, bỏ mô tả), bộ lọc dạng nút xếp hàng ngang. */
+  @media (max-width: 600px) {
+    .products-area .grid { grid-template-columns: 1fr; gap: 10px; margin-bottom: 30px; }
+    .products-area .product-card { flex-direction: row; align-items: center; }
+    .products-area .product-card img { width: 84px; height: 84px; flex: 0 0 84px; object-fit: cover; }
+    .products-area .product-info { padding: 8px 12px; }
+    .products-area .product-info .ten-sp { margin: 4px 0 0; font-size: 1rem; }
+    .products-area .product-info p, .products-area .card-actions { display: none; }
+    .product-info .tags { font-size: .8rem; }
+    .nut-xem-het { margin: -18px 0 28px; }
+    .filter-group label { display: inline-flex; align-items: center; gap: 4px; margin: 0 12px 6px 0; }
+    .sidebar .filter-box { padding: 12px 14px; }
+    .filter-group { margin-top: 8px; }
+  }
+  .product-card img { width: 100%; height: 200px; object-fit: cover; }
+  .product-info { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+  .tieu-de-luoi { color: var(--color-primary); margin: 0 0 16px; font-size: 1.5rem; }
+  .product-info .ten-sp { margin: 12px 0 8px; font-size: 1.1rem; color: var(--color-primary); }
+  .product-info h2 { margin: 12px 0 8px; font-size: 1.1rem; color: var(--color-primary); }
+  .product-info p { color: var(--color-text-light); font-size: 0.95rem; margin-bottom: 16px; flex-grow: 1; }
+  .card-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .btn-view { color: var(--color-primary); font-weight: 600; }
+  .btn-quote { color: var(--color-accent); font-weight: 600; }
+  .link-bang-gia { margin: 6px 0 0; }
+  .link-bang-gia a { color: var(--color-accent); font-weight: 600; }
+  .badge { background: #e2e8f0; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-right: 5px; }
+  .badge-outline { background: transparent; border: 1px solid #cbd5e1; }
+
+  .empty-state { background: white; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 24px; margin-bottom: 30px; }
+  .empty-state p + p { margin-top: 8px; color: var(--color-text-light); }
+
+  .gop-truoc { margin-bottom: 30px; }
+  .gia-gop__tom-tat { background: #f8fafc; border: 1px solid var(--border-color); border-radius: 8px; padding: 14px 18px 14px 34px; }
+  .seo-content { background: white; padding: clamp(20px, 4vw, 40px); border-radius: 8px; border: 1px solid var(--border-color); overflow-wrap: anywhere; }
+  .review-meta { margin-top: 20px; font-size: 0.9rem; color: var(--color-text-light); }
+  :global(.seo-content h2) { color: var(--color-primary); margin: 32px 0 14px; font-size: 1.6rem; line-height: 1.3; }
+  :global(.seo-content h3) { color: var(--color-primary); margin: 22px 0 10px; font-size: 1.25rem; }
+  :global(.seo-content p) { margin-bottom: 15px; line-height: 1.7; font-size: 1.05rem; max-width: 80ch; }
+  :global(.seo-content ul), :global(.seo-content ol) { margin: 0 0 15px 22px; line-height: 1.7; font-size: 1.05rem; }
+  :global(.seo-content li) { margin-bottom: 8px; }
+  :global(.seo-content strong) { font-weight: 700; color: #111; }
+  /* Chỉ link chữ trong bài; nút (btn-primary, btn-secondary) giữ màu riêng, nếu không chữ nút cam bị tô cam trùng nền. */
+  :global(.seo-content a:not(.btn-primary):not(.btn-secondary)) { color: var(--color-accent); text-decoration: underline; }
+  :global(.seo-content table) { display: block; overflow-x: auto; border-collapse: collapse; margin: 10px 0 20px; font-size: 0.95rem; }
+  :global(.seo-content th), :global(.seo-content td) { border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+  :global(.seo-content th) { background: #f1f5f9; }
+  :global(.seo-content hr) { border: 0; border-top: 1px solid var(--border-color); margin: 30px 0; }
+</style>

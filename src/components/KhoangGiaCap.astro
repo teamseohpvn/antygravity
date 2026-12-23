@@ -1,0 +1,73 @@
+---
+// Bảng "Danh sách sản phẩm sẵn hàng" của một cấp (68 hoặc 46): tên dầu, quy cách, giá sơ bộ, link sang /bao-gia-dau-thuy-luc.
+// Chỉ 3 mã tiêu biểu (rẻ, tầm giữa, cao) để không trùng bảng giá đầy đủ; đủ mã nằm ở trang báo giá (user chốt 19/12/2026).
+// User yêu cầu 19/12/2026: khách hỏi giá phải thấy ngay tên dầu và giá sơ bộ, không phải sang trang khác. Giá đọc từ gia-cong-khai.json nên luôn khớp trang báo giá.
+import { giaTheoCap } from '../lib/gia-cap';
+import { PROMO } from '../lib/promo';
+const { cap } = Astro.props as { cap: '68' | '46' };
+const g = giaTheoCap(cap);
+const TIEU_BIEU = {
+  '68': ['APEX TL 68', 'X-One AW 68', 'ENEOS Super Hyrando 68'],
+  '46': ['ENEOS Super Mulpus DX 46', 'Castrol Hyspin AWS 46', 'ENEOS Super Hyrando 46'],
+};
+const ds = TIEU_BIEU[cap].map((ten) => {
+  const m = g.danhSach.find((x) => x.ten === ten);
+  if (!m) throw new Error(`KhoangGiaCap: ${ten} hết hàng hoặc không có trong bảng giá, chọn mã khác`);
+  return m;
+});
+const neo = (chiXo: boolean) => `/bao-gia-dau-thuy-luc#${chiXo ? `bang-gia-xo-${cap}` : cap === '46' ? 'bang-gia-46' : 'bang-gia'}`;
+---
+<h3 id="san-hang">Dầu thủy lực {cap} tiêu biểu, sẵn hàng giao nhanh</h3>
+<div class="bang-san-hang">
+  <table>
+    <thead><tr><th scope="col">Tên dầu</th><th scope="col">Quy cách</th><th scope="col">Khoảng giá ({g.vat})</th></tr></thead>
+    <tbody>
+      {ds.map((m) => (
+        <tr>
+          <th scope="row"><a href={`/dau-thuy-luc/${m.trang}`}>{m.ten}</a></th>
+          <td>{m.goi.map((q) => <span class="dong">{q.ten}</span>)}</td>
+          <td>
+            {m.goi.map((q) => <span class="dong">{q.loai} {q.gia.replace(/ đ$/, '\u00a0đ')}</span>)}
+            <a class="chi-tiet" href={neo(m.goi.every((q) => q.loai === 'Xô'))} aria-label={`Xem chi tiết giá ${m.ten}`}>Xem chi tiết</a>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<div class="xem-gia">
+  <p><strong>Ba mã trên chỉ là đại diện. Cần mã khác, hoặc muốn mua theo phuy, xô hay số lít cụ thể?</strong></p>
+  <p class="nut">
+    <a class="chinh" href={neo(false)}>Xem tất cả giá dầu thủy lực {cap}</a>
+    <a class="phu" href="/bao-gia-dau-thuy-luc#gui-yeu-cau">Gửi yêu cầu báo giá</a>
+  </p>
+</div>
+<p>Giá rà soát ngày {g.ngay}. Đơn chốt trước {PROMO.sameDayCutoff}, thứ Hai đến thứ Sáu, được giao trong ngày tới các khu công nghiệp gần kho, miễn phí trong 80 km (<a href="/chinh-sach-giao-hang">chính sách giao hàng</a>).</p>
+
+<style>
+  .bang-san-hang table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.97rem; }
+  .bang-san-hang th, .bang-san-hang td { padding: 9px 12px; border: 1px solid var(--border-color); text-align: left; vertical-align: top; }
+  .bang-san-hang thead th { background: #f1f5f9; }
+  .bang-san-hang tbody th { font-weight: 600; }
+  .bang-san-hang .dong { display: block; }
+  .bang-san-hang .chi-tiet { font-size: 0.9rem; font-weight: 600; color: #1d5fa8; text-decoration: underline; text-underline-offset: 2px; }
+  .bang-san-hang td:nth-child(2) .dong { white-space: nowrap; }
+  @media (min-width: 700px) {
+    .bang-san-hang td:last-child { position: relative; padding-right: 120px; }
+    .bang-san-hang .chi-tiet { position: absolute; top: 10px; right: 12px; }
+  }
+  .xem-gia { margin: 14px 0 18px; padding: 14px 18px; border: 1px solid #fed7aa; border-left: 5px solid #f97316; border-radius: 8px; background: #fff7ed; }
+  .xem-gia p { margin: 0 0 10px; }
+  .xem-gia .nut { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+  .xem-gia .nut a { padding: 10px 16px; border-radius: 6px; border: 2px solid var(--color-primary); font-weight: 700; text-decoration: none; text-align: center; }
+  .xem-gia .nut a.chinh { background: var(--color-primary); color: #fff; }
+  .xem-gia .nut a.phu { background: #fff; color: var(--color-primary); }
+  @media (max-width: 600px) {
+    .xem-gia { padding: 12px 14px; }
+    .xem-gia .nut a { flex: 1 1 100%; padding: 10px 6px; font-size: 0.95rem; }
+    .bang-san-hang table { font-size: 0.88rem; table-layout: fixed; }
+    .bang-san-hang th, .bang-san-hang td { padding: 8px 7px; }
+    .bang-san-hang thead th:nth-child(1) { width: 31%; }
+    .bang-san-hang thead th:nth-child(2) { width: 28%; }
+  }
+</style>

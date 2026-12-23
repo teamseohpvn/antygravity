@@ -100,7 +100,7 @@ Cứ dùng đúng cấp hướng dẫn sử dụng của máy ghi. Trường h�
 
 Người dùng máy công trình cũng chọn theo cách này. Trên [Heavy Equipment Forums](https://www.heavyequipmentforums.com/threads/iso-46-or-iso-68-hydraulic-fluid.107106/), hướng dẫn sử dụng của một máy xúc mini ghi ISO 46 cho thời tiết mát và ISO 68 cho thời tiết nóng; một thành viên lâu năm nhận xét dầu 68 thường được dùng ở vùng khí hậu cận nhiệt đới, mà mùa hè nóng ẩm ở miền Bắc cũng gần với điều kiện đó.
 
-> **Nhận định của HT VINA:** Ở xưởng miền Bắc, nếu dầu trong thùng thường xuyên trên 55 °C thì chúng tôi khuyên dùng 68, trừ khi hướng dẫn sử dụng của máy ghi khác. Cách chọn chi tiết theo loại bơm và nhiệt độ có trong bài [hướng dẫn chọn cấp độ nhớt](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau).
+> **Nhận định của HT VINA:** Ở xưởng miền Bắc, nếu dầu trong thùng thường xuyên trên 55 °C thì chúng tôi khuyên dùng 68, trừ khi hướng dẫn sử dụng của máy ghi khác. Cách chọn chi tiết theo loại bơm và nhiệt độ có trong bài [hướng dẫn chọn cấp độ nhớt](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau). Máy dùng cấp 46 thì xem thêm trang [dầu thủy lực 46](/dau-thuy-luc/dau-thuy-luc-46).
 
 ## Bản thường hay bản SE?
 
@@ -205,7 +205,7 @@ Không đo thì không biết dầu còn bảo vệ được bơm hay không, c�
 
 | Chỉ tiêu | Mức nên thay dầu | Dụng cụ đo tại xưởng |
 | :--- | :--- | :--- |
-| Độ nhớt ở 40 °C ([ASTM D445](https://www.astm.org/Standards/D445.htm), tương đương [TCVN 3171:2011](https://tieuchuan.vsqi.gov.vn/tieuchuan/view?sohieu=TCVN+3171%3A2011)) | Ngoài khoảng 62,6–76,5 mm²/s (lệch quá ±10% so với 69,5 mm²/s) | [Máy đo độ nhớt cầm tay LND-1](/thiet-bi-kiem-tra-dau/may-do-do-nhot-cam-tay-lnd-1) |
+| Độ nhớt ở 40 °C ([ASTM D445](https://www.astm.org/Standards/D445.htm), tương đương [TCVN 3171:2011](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+3171%3A2011)) | Ngoài khoảng 62,6–76,5 mm²/s (lệch quá ±10% so với 69,5 mm²/s) | [Máy đo độ nhớt cầm tay LND-1](/thiet-bi-kiem-tra-dau/may-do-do-nhot-cam-tay-lnd-1) |
 | Trị số axit (TAN) | Tăng thêm 0,2 mg KOH/g so với dầu mới (mức cảnh báo theo [ASTM D6224](https://www.astm.org/Standards/D6224.htm)) | [Bộ kit test TAN](/thiet-bi-kiem-tra-dau/bo-kit-test-tan-biolab-tlb) |
 | Nước | Trên 0,05% (500 ppm), hoặc dầu đục màu sữa | [Kiểm tra nước trong dầu tại hiện trường](/ho-tro-ky-thuat/test-nuoc-trong-dau-tai-hien-truong) |
 
