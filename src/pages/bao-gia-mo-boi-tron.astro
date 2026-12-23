@@ -9,6 +9,7 @@ import QuoteForm from '../components/QuoteForm.astro';
 import CachVietBai from '../components/CachVietBai.astro';
 import ChinhSachGiaKho from '../components/ChinhSachGiaKho.astro';
 import ThongTinDoanhNghiep from '../components/ThongTinDoanhNghiep.astro';
+import MucLucBen from '../components/MucLucBen.astro';
 import PriceTable from '../components/PriceTable.astro';
 import DanhGiaGoogle from '../components/DanhGiaGoogle.astro';
 import { getActiveProducts } from '../lib/content';
@@ -115,6 +116,20 @@ const quyTrinh = [
   { buoc: 'Bàn giao chứng từ', viec: 'Hàng giao kèm phiếu giao hàng, hóa đơn VAT điện tử và CO/CQ theo lô với các hãng có cấp chứng từ này.', nguoi: nguoiGia },
 ];
 
+// Mục lục (23/12/2026, người dùng yêu cầu): máy tính là cột phải đi theo khi cuộn; màn hình hẹp là hàng nút dưới tóm tắt (nhãn `ngan`).
+const mucLuc = [
+  { slug: 'bang-gia', text: 'Bảng giá theo độ đặc NLGI', ngan: 'Bảng giá' },
+  { slug: 'chua-gom', text: 'Khoản chưa gồm trong giá', ngan: 'Chưa gồm' },
+  { slug: 'giao-hang', text: 'Giao nhận, vận chuyển', ngan: 'Giao hàng' },
+  { slug: 'vi-sao-chenh', text: 'Vì sao giá chênh nhau', ngan: 'Vì sao chênh' },
+  { slug: 'phuy-hay-xo', text: 'Mua phuy hay xô', ngan: 'Phuy hay xô' },
+  { slug: 'doc-thong-so', text: 'Đọc thông số kỹ thuật', ngan: 'Đọc thông số' },
+  { slug: 'dat-hang', text: 'Quy trình đặt hàng', ngan: 'Đặt hàng' },
+  { slug: 'cach-lap-gia', text: 'Cách lập giá', ngan: 'Cách lập giá' },
+  { slug: 'hoi-dap', text: 'Câu hỏi thường gặp', ngan: 'Hỏi đáp' },
+  { slug: 'thong-tin-doanh-nghiep', text: 'Liên hệ báo giá', ngan: 'Liên hệ' },
+].map((m) => ({ ...m, depth: 2 }));
+
 const crumbs = [
   { name: 'Trang chủ', href: '/' },
   { name: 'Mỡ bôi trơn (mỡ bò)', href: HUB },
@@ -156,6 +171,8 @@ const schemaData = [
   <div class="container price-page">
     <Breadcrumbs items={crumbs} />
 
+    <div class="luoi-gia">
+    <div class="cot-bai">
     <NoiDungBai articleId={ARTICLE_ID}>
     <header class="price-hero">
       <h1>{title}</h1>
@@ -179,16 +196,7 @@ const schemaData = [
         </ul>
       </div>
       <nav class="muc-luc" aria-label="Mục lục">
-        <a href="#bang-gia">Bảng giá</a>
-        <a href="#chua-gom">Chưa gồm</a>
-        <a href="#giao-hang">Giao hàng</a>
-        <a href="#vi-sao-chenh">Vì sao chênh</a>
-        <a href="#phuy-hay-xo">Phuy hay xô</a>
-        <a href="#doc-thong-so">Đọc thông số</a>
-        <a href="#dat-hang">Đặt hàng</a>
-        <a href="#cach-lap-gia">Cách lập giá</a>
-        <a href="#hoi-dap">Hỏi đáp</a>
-        <a href="#thong-tin-doanh-nghiep">Liên hệ</a>
+        {mucLuc.map((m) => <a href={`#${m.slug}`}>{m.ngan}</a>)}
       </nav>
     </header>
 
@@ -438,6 +446,9 @@ const schemaData = [
     <ChinhSachGiaKho />
     <p class="small">Thấy giá hoặc thông số chưa đúng, bạn gọi, nhắn Zalo hoặc gửi email cho chúng tôi; chúng tôi kiểm tra lại với bảng giá kho và TDS, sửa bài và ghi ngày cập nhật. Đăng ngày <time datetime={NGAY_DANG}>{fmtNgay(NGAY_DANG)}</time>, cập nhật ngày <time datetime={ngayCapNhat}>{fmtNgay(ngayCapNhat)}</time>.</p>
     </NoiDungBai>
+    </div>
+    <aside class="cot-muc-luc"><MucLucBen items={mucLuc} /></aside>
+    </div>
   </div>
 </Layout>
 
@@ -480,6 +491,14 @@ const schemaData = [
   .muc-luc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
   .price-hero .muc-luc a { display: inline-block; padding: 6px 12px; border: 1px solid var(--border-color, #e2e8f0); border-radius: 999px; font-size: 0.88rem; text-decoration: none; background: #f8fafc; }
   .price-hero .muc-luc a:hover { border-color: var(--color-primary); }
+  .cot-muc-luc { display: none; }
+  .cot-bai { min-width: 0; }
+  @media (min-width: 1100px) {
+    .price-page { max-width: 1360px; }
+    .luoi-gia { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 24px; }
+    .cot-muc-luc { display: block; }
+    .price-hero .muc-luc { display: none; }
+  }
   .price-body h2 { color: var(--color-primary); margin-bottom: 16px; }
   .price-body h3 { color: var(--color-primary); margin: 18px 0 6px; font-size: 1.05rem; }
   .price-body p, .price-body li { margin-bottom: 8px; }
