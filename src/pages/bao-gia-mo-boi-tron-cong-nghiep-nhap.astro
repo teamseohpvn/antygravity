@@ -120,6 +120,24 @@ items.push(
   { depth: 2, slug: 'danh-gia', text: 'Khách hàng đánh giá' },
   { depth: 2, slug: 'cach-viet-bai', text: H2_HT },
 );
+// Menu cột phải (máy tính): chữ ngắn để mỗi mục nằm trên một dòng, bỏ H3 trừ form báo giá. Mục lục trong thân bài vẫn dùng tiêu đề đầy đủ.
+const TEN_NGAN: Record<string, string> = {
+  'bang-gia': 'Bảng giá mỡ bôi trơn',
+  'vi-sao-chenh': 'Vì sao giá khác nhau',
+  'xo-hay-phuy': 'Mua xô hay phuy',
+  'so-bao-gia': 'So hai báo giá',
+  'chon-mo': 'Chọn mỡ theo máy',
+  'mua-hang': 'Giao hàng, chứng từ',
+  'gui-yeu-cau': 'Gửi yêu cầu báo giá',
+  'tra-mo': 'Tra mỡ và đổi mỡ',
+  'hoi-dap': 'Câu hỏi thường gặp',
+  'danh-gia': 'Khách hàng đánh giá',
+  'cach-viet-bai': 'Về HT VINA',
+};
+const itemsBen = items.filter((i) => i.depth === 2 || i.slug === 'gui-yeu-cau').map((i) => {
+  if (!TEN_NGAN[i.slug]) throw new Error(`Menu cột phải: thiếu tên ngắn cho #${i.slug}`);
+  return { ...i, text: TEN_NGAN[i.slug] };
+});
 const hetHieuLuc = HIEU_LUC ? new Date().toISOString().slice(0, 10) > HIEU_LUC.den : false;
 const crumbs = [{ name: 'Trang chủ', href: '/' }, { name: 'Mỡ bôi trơn (mỡ bò)', href: '/mo-boi-tron-cong-nghiep' }, { name: 'Báo giá mỡ công nghiệp (nháp)', href: path }];
 
@@ -301,7 +319,7 @@ const schemaData = [
         </div>
       </div>
     </article>
-    <aside class="cot-muc-luc"><MucLucBen {items} /></aside>
+    <aside class="cot-muc-luc"><MucLucBen items={itemsBen} /></aside>
     </div>
   </div>
   <SoSanhDau ds={dsSS} cot={COT_MO} gomVat={cauHinh.gom_vat} ten="mỡ bôi trơn" donVi="kg" tenCap="Độ đặc NLGI" canhBao="Bạn đang chọn các mã khác độ đặc NLGI. Hãy chọn độ đặc theo hướng dẫn sử dụng của máy." />
