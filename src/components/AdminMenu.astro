@@ -1,0 +1,28 @@
+---
+// Thanh menu chung của trang nội bộ, kèm cảnh báo khi chưa đặt mật khẩu riêng.
+import { dungMatKhauMacDinh } from '../lib/xem-yeu-cau-auth';
+interface Props { dang: '/admin' | '/xem-yeu-cau-bao-gia' | '/admin/kho' }
+const { dang } = Astro.props;
+const MUC = [['/admin', 'Tổng quan'], ['/xem-yeu-cau-bao-gia', 'Yêu cầu báo giá'], ['/admin/kho', 'Kho hàng']] as const;
+---
+
+<header class="menu">
+  <strong>Quản trị HP</strong>
+  <nav aria-label="Quản trị">
+    {MUC.map(([href, ten]) => <a href={href} aria-current={href === dang ? 'page' : undefined}>{ten}</a>)}
+  </nav>
+  <form method="post"><input type="hidden" name="dang_xuat" value="1" /><button>Đăng xuất</button></form>
+</header>
+{dungMatKhauMacDinh() && (
+  <p class="canh-bao" role="note"><b>Đang dùng mật khẩu mặc định.</b> Trang này có số điện thoại khách và sửa được số tồn trên web, nên hãy đặt mật khẩu riêng, dài từ 12 ký tự: Cloudflare → Workers → clauderseo → Settings → Variables and Secrets → thêm Secret <code>XEM_YC_PASSWORD</code>.</p>
+)}
+
+<style>
+  .menu { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; background: #003366; color: white; padding: 10px 20px; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+  nav a { padding: 7px 12px; border-radius: 6px; color: #dbeafe; text-decoration: none; }
+  nav a:hover { background: rgba(255, 255, 255, .12); }
+  nav a[aria-current] { background: white; color: #003366; font-weight: 700; }
+  button { border: 0; background: none; color: #fecaca; font-weight: 600; cursor: pointer; padding: 7px 0; }
+  .canh-bao { background: #fff7ed; border-bottom: 1px solid #fed7aa; color: #7c2d12; padding: 9px 20px; font-size: .9rem; }
+</style>

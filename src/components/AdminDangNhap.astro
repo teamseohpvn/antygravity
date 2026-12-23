@@ -1,0 +1,26 @@
+---
+// Form đăng nhập chung của trang nội bộ (đi kèm moCong trong src/lib/cong-quan-tri.ts).
+interface Props { tieuDe: string; loi: string; cho: number }
+const { tieuDe, loi, cho } = Astro.props;
+---
+
+<form class="login" method="post">
+  <h1>{tieuDe}</h1>
+  {loi && <p class="err" role="alert">{loi}</p>}
+  {cho > 0 && <p class="err" role="alert">Đã nhập sai 3 lần trong 1 phút. Vui lòng thử lại sau {cho} giây.</p>}
+  <label>Mật khẩu
+    <input name="mat_khau" type="password" required autocomplete="current-password" autofocus />
+  </label>
+  <button type="submit">Đăng nhập</button>
+  <p class="hint">Tối đa 3 lần nhập sai trong 1 phút.</p>
+</form>
+
+<style>
+  .login { max-width: 380px; margin: 10vh auto; background: white; padding: 28px; border-radius: 10px; border: 1px solid #e2e8f0; display: grid; gap: 14px; }
+  h1 { font-size: 1.3rem; color: #003366; }
+  label { display: grid; gap: 6px; font-weight: 600; font-size: 0.92rem; }
+  input { padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; }
+  button { padding: 9px 14px; border: 0; border-radius: 6px; background: #003366; color: white; font-weight: 700; cursor: pointer; }
+  .err { color: #b91c1c; background: #fef2f2; padding: 8px 10px; border-radius: 6px; }
+  .hint { font-size: 0.85rem; color: #64748b; }
+</style>

@@ -1,0 +1,191 @@
+---
+// Nhập số lượng có sẵn tại 3 kho. Bấm "Áp dụng": lưu D1 rồi chỉ dựng lại trang báo giá mỡ (/api/admin/kho).
+import AdminShell from '../../components/AdminShell.astro';
+import AdminDangNhap from '../../components/AdminDangNhap.astro';
+import AdminMenu from '../../components/AdminMenu.astro';
+import { moCong } from '../../lib/cong-quan-tri';
+import { KHO, SO_TOI_DA, docLichSuTon, docTonKho, gioCapNhat, khoaTon } from '../../lib/ton-kho';
+import { dongGiaMo } from '../../lib/dong-gia-mo';
+import { TRANG_KHO } from '../../lib/trang-tinh';
+
+export const prerender = false;
+
+const cong = await moCong(Astro, '/admin/kho');
+if (cong instanceof Response) return cong;
+const { d, daDangNhap, loi, cho } = cong;
+
+const ton = daDangNhap ? await docTonKho(d) : new Map();
+const lichSu = daDangNhap ? await docLichSuTon(d) : [];
+const dong = dongGiaMo().map((r) => ({ ...r, khoa: khoaTon(r.ten, r.quy_cach), ton: ton.get(khoaTon(r.ten, r.quy_cach)) }));
+const hang = [...new Set(dong.map((r) => r.hang))].sort((a, b) => a.localeCompare(b));
+const TRANG = TRANG_KHO[0];
+---
+
+<AdminShell title="Kho hàng – Quản trị HP">
+  {!daDangNhap ? <AdminDangNhap tieuDe="Kho hàng" {loi} {cho} /> : (
+    <>
+      <AdminMenu dang="/admin/kho" />
+      <main>
+        <h1>Số lượng có sẵn tại kho</h1>
+        <p>Nhập số phuy, xô hoặc thùng đang có ở từng kho, hết hàng thì nhập 0. Dòng để trống cả 3 ô sẽ hiện "Hỏi kho" trên web. <a href={TRANG} target="_blank" rel="noopener">Xem trang báo giá</a></p>
+        <label class="tim">Tìm mặt hàng <input type="search" id="tim" placeholder="Ví dụ: Licas, phuy, Shell" autocomplete="off" /></label>
+        <form id="kho" autocomplete="off" data-trang={TRANG}>
+          {hang.map((h) => (
+            <section>
+              <h2>{h}</h2>
+              <div class="cot" aria-hidden="true"><span>Mặt hàng</span>{KHO.map((k) => <span>{k}</span>)}</div>
+              {dong.filter((r) => r.hang === h).map((r) => (
+                <div class="dong" role="group" aria-label={`${r.ten}, ${r.quy_cach}`} data-khoa={r.khoa} data-cu={r.ton ? r.ton.so.join('/') : ''}>
+                  <div class="ten"><b>{r.ten}</b> <span>{r.quy_cach}</span><small>{r.ton ? `Cập nhật ${gioCapNhat(r.ton.capNhat)}` : 'Chưa nhập'}</small></div>
+                  {KHO.map((k, i) => (
+                    <label><span>{k}</span><input type="text" inputmode="numeric" maxlength={String(SO_TOI_DA).length} value={r.ton ? String(r.ton.so[i]) : ''} aria-label={`${r.ten}, ${r.quy_cach}, kho ${k}`} /></label>
+                  ))}
+                </div>
+              ))}
+            </section>
+          ))}
+          <div class="thanh">
+            <p id="trang-thai" role="status">Chưa có thay đổi</p>
+            <label class="kiem"><input type="checkbox" id="da-kiem" /> Đã kiểm lại cả kho, ghi giờ mới cho mọi dòng</label>
+            <button type="submit" id="ap-dung" disabled>Áp dụng</button>
+          </div>
+        </form>
+        <section class="lich-su">
+          <h2>20 lần sửa gần nhất</h2>
+          {lichSu.length ? (
+            <ul>{lichSu.map((x) => <li><span>{gioCapNhat(x.luc)}</span> {x.khoa === '*' ? 'Xác nhận đã kiểm cả kho' : <>{x.khoa.replace('|', ', ')}: {x.cu ?? 'chưa có'} → <b>{x.moi}</b></>}</li>)}</ul>
+          ) : <p>Chưa có lần sửa nào.</p>}
+          <p class="mo">Số ghi theo thứ tự {KHO.join(' / ')}.</p>
+        </section>
+      </main>
+    </>
+  )}
+</AdminShell>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#kho');
+  if (form) {
+    const dong = [...form.querySelectorAll<HTMLElement>('.dong')];
+    const nut = form.querySelector<HTMLButtonElement>('#ap-dung')!;
+    const kiem = form.querySelector<HTMLInputElement>('#da-kiem')!;
+    const tt = form.querySelector<HTMLElement>('#trang-thai')!;
+    let dangGui = false;
+    let canDangLai = false;
+
+    const so = (el: HTMLElement) => [...el.querySelectorAll<HTMLInputElement>('input')].map((i) => i.value.trim());
+    const xet = (el: HTMLElement) => {
+      const v = so(el);
+      const trong = v.every((x) => x === '');
+      const cu = el.dataset.cu!;
+      if (trong && !cu) return 'nhu-cu';
+      if (!v.every((x) => /^\d{1,4}$/.test(x))) return 'loi';
+      return v.map(Number).join('/') === cu ? 'nhu-cu' : 'doi';
+    };
+    const bao = (chu: string, loai = '') => { tt.textContent = chu; tt.dataset.loai = loai; };
+    const xem = () => {
+      let doi = 0, loi = 0;
+      for (const el of dong) {
+        const k = xet(el);
+        el.classList.toggle('doi', k === 'doi');
+        el.classList.toggle('loi', k === 'loi');
+        if (k === 'doi') doi++; else if (k === 'loi') loi++;
+      }
+      if (loi) bao(`${loi} dòng chưa đủ: nhập số nguyên cho cả 3 kho`, 'loi');
+      else if (doi) bao(`${doi} dòng đã đổi, chưa lưu`);
+      else bao(kiem.checked ? 'Sẽ ghi giờ mới cho mọi dòng đã nhập' : 'Chưa có thay đổi');
+      nut.disabled = dangGui || loi > 0 || (!doi && !kiem.checked);
+      return { doi, loi };
+    };
+    form.addEventListener('input', () => { canDangLai = false; nut.textContent = 'Áp dụng'; xem(); });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (dangGui || (!canDangLai && xem().loi)) return;
+      const doi = dong.filter((el) => xet(el) === 'doi');
+      dangGui = true; nut.disabled = true;
+      bao('Đang lưu và đăng lại trang…');
+      try {
+        const res = await fetch('/api/admin/kho', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(canDangLai ? { chiDangLai: true } : {
+            daKiemHet: kiem.checked,
+            dong: doi.map((el) => ({ khoa: el.dataset.khoa, so: so(el).map(Number), cu: el.dataset.cu ? el.dataset.cu.split('/').map(Number) : null })),
+          }),
+        });
+        const kq = await res.json();
+        dangGui = false;
+        if (!kq.ok) { bao(kq.loi ?? 'Chưa lưu được, hãy thử lại.', 'loi'); nut.disabled = false; return; }
+        // Đã lưu D1: số trên màn hình thành số gốc.
+        const luc = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+        const tatCa = kiem.checked;
+        for (const el of dong) {
+          if (doi.includes(el)) { el.dataset.cu = so(el).map(Number).join('/'); el.classList.remove('doi'); }
+          if (doi.includes(el) || (tatCa && el.dataset.cu)) el.querySelector('small')!.textContent = `Vừa cập nhật lúc ${luc}`;
+        }
+        kiem.checked = false;
+        const hong = (kq.trang ?? []).filter((t: { ok: boolean }) => !t.ok);
+        canDangLai = hong.length > 0;
+        if (canDangLai) {
+          bao('Đã lưu số, nhưng trang báo giá chưa đăng lại được. Bấm "Đăng lại trang" để thử lại.', 'loi');
+          nut.textContent = 'Đăng lại trang';
+          nut.disabled = false;
+          return;
+        }
+        nut.textContent = 'Áp dụng';
+        bao(kq.xemTruoc ? 'Đã lưu. Tải lại trang báo giá để thấy số mới.' : 'Đã lưu và đăng lại trang báo giá. Khách thấy số mới sau khoảng 1–2 phút.', 'xong');
+      } catch {
+        dangGui = false; nut.disabled = false;
+        bao('Mất kết nối, chưa rõ đã lưu chưa. Hãy tải lại trang để kiểm tra.', 'loi');
+      }
+    });
+    window.addEventListener('beforeunload', (e) => { if (dong.some((el) => xet(el) !== 'nhu-cu')) e.preventDefault(); });
+
+    const khongDau = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+    document.querySelector<HTMLInputElement>('#tim')!.addEventListener('input', (e) => {
+      const tu = khongDau((e.target as HTMLInputElement).value).split(/\s+/).filter(Boolean);
+      for (const el of dong) el.hidden = !tu.every((t) => khongDau(el.dataset.khoa!).includes(t));
+      form.querySelectorAll('section').forEach((s) => { s.hidden = !s.querySelector('.dong:not([hidden])'); });
+    });
+    // Trình duyệt có thể giữ số đã gõ khi tải lại trang.
+    xem();
+  }
+</script>
+
+<style>
+  main { max-width: 900px; margin: 0 auto; padding: 20px; display: grid; gap: 14px; }
+  h1 { font-size: 1.35rem; color: #003366; }
+  h2 { font-size: 1rem; color: #003366; padding: 10px 14px; background: #e8eff8; border-radius: 9px 9px 0 0; }
+  a { color: #1d4ed8; }
+  .tim { display: grid; gap: 4px; font-weight: 600; max-width: 380px; }
+  input[type='search'], .dong input { width: 100%; padding: 9px 10px; border: 1px solid #94a3b8; border-radius: 6px; background: white; }
+  form { display: grid; gap: 14px; }
+  section { background: white; border: 1px solid #e2e8f0; border-radius: 10px; }
+  .cot, .dong { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 110px); gap: 10px; align-items: center; padding: 9px 14px; }
+  .cot { font-size: .82rem; color: #64748b; padding-bottom: 0; align-items: end; }
+  .dong + .dong { border-top: 1px solid #e2e8f0; }
+  .ten small { display: block; color: #64748b; font-size: .8rem; }
+  .dong label span { display: none; }
+  .dong input { text-align: right; font-variant-numeric: tabular-nums; }
+  .dong.doi { background: #fefce8; box-shadow: inset 4px 0 #ca8a04; }
+  .dong.loi { background: #fef2f2; box-shadow: inset 4px 0 #b91c1c; }
+  .thanh { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 12px 14px; background: white; border: 1px solid #94a3b8; border-radius: 10px 10px 0 0; box-shadow: 0 -4px 14px rgba(15, 23, 42, .1); }
+  #trang-thai { flex: 1 1 220px; font-weight: 600; }
+  #trang-thai[data-loai='loi'] { color: #b91c1c; }
+  #trang-thai[data-loai='xong'] { color: #15803d; }
+  .kiem { display: flex; gap: 7px; align-items: center; font-size: .9rem; }
+  .thanh button { min-height: 44px; padding: 10px 26px; border: 0; border-radius: 6px; background: #c2410c; color: white; font-weight: 700; cursor: pointer; }
+  .thanh button:disabled { background: #cbd5e1; color: #475569; cursor: not-allowed; }
+  .lich-su ul, .lich-su > p { padding: 10px 14px; list-style: none; font-size: .9rem; }
+  .lich-su li { padding: 4px 0; }
+  .lich-su li span { color: #64748b; margin-right: 6px; }
+  .mo { color: #64748b; }
+  @media (max-width: 640px) {
+    main { padding: 14px; }
+    .cot { display: none; }
+    .dong { grid-template-columns: repeat(3, 1fr); align-items: end; }
+    .ten { grid-column: 1 / -1; }
+    .dong label span { display: block; font-size: .78rem; color: #64748b; }
+    .thanh button { width: 100%; }
+  }
+</style>

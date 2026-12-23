@@ -18,12 +18,19 @@ import SoSanhDau from '../components/SoSanhDau.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { COT_MO, dsThongSo, TDS_NGAY_XEM, TDS_LINK_BO_SUNG, dsSoSanhMo, tdsNhanhMo, khoaTdsMo } from '../lib/so-sanh-mo';
 import { bangGiaTuJson } from '../lib/gia-json';
+import { dongGiaMo } from '../lib/dong-gia-mo';
+import { docTonKhoCongKhai, khoaTon, type TonKho } from '../lib/ton-kho';
+import { laXemTruoc } from '../lib/trang-tinh';
 import type { DongGiaCongKhai } from '../lib/gia';
 import { fmtNgay } from '../lib/gia-tinh';
 import { getActiveProducts } from '../lib/content';
-import { AN_DONG, KG_QUY_CACH, HET_HANG_MO, NHAN_DAT_MO, HIEU_LUC } from '../data/bao-gia-mo-boi-tron';
+import { KG_QUY_CACH, HET_HANG_MO, NHAN_DAT_MO, HIEU_LUC } from '../data/bao-gia-mo-boi-tron';
 import { Content as Dau, compiledContent as htmlDau } from '../content-nhap/bao-gia-mo-cong-nghiep-dau.md';
 import { Content, getHeadings, compiledContent } from '../content-nhap/bao-gia-mo-cong-nghiep.md';
+
+// Render phía server để đọc tồn kho từ D1. Khách nhận bản HTML đã lưu trong KV (src/middleware.ts), không đọc D1 mỗi lượt.
+// Bấm "Áp dụng" ở /admin/kho thì chỉ trang này được dựng lại (src/lib/xuat-ban.ts).
+export const prerender = false;
 
 const path = '/bao-gia-mo-boi-tron-cong-nghiep-nhap';
 const nguoiGia = timNhanSu('nguyen-thi-hong')!;
@@ -44,8 +51,7 @@ const tdsTheoTrang = Object.fromEntries(sanPham.map((p) => [p.id, p.data.tds_url
 const maNhiet = new Set(nhiet.rows.map((r) => r.trang));
 const lam100 = (n: number) => Math.round(n / 100) * 100;
 const kgTrongTen = (qc: string) => Number(qc.match(/(\d+)\s*kg/i)?.[1]) || KG_QUY_CACH[qc] || null;
-const rows: DongGiaCongKhai[] = [...nhiet.rows, ...thuong.rows]
-  .filter((r) => !AN_DONG.includes(r.ten) && r.thap && r.cao)
+const rows: DongGiaCongKhai[] = dongGiaMo()
   .map((r) => {
     const kg = kgTrongTen(r.quy_cach);
     const coKg = r.don_vi_do === 'kg' && r.thap_don_vi;
@@ -57,6 +63,10 @@ const rows: DongGiaCongKhai[] = [...nhiet.rows, ...thuong.rows]
       ...(!coKg && kg ? { don_vi_do: 'kg', thap_don_vi: lam100(r.thap! / kg), cao_don_vi: lam100(r.cao! / kg) } : {}),
     };
   });
+let tonKho: Map<string, TonKho> = await docTonKhoCongKhai(!!Astro.locals.taoLaiTrangTinh);
+// Link xem trước mà D1 chưa có số nào: hiện số mẫu để xem bố cục, có ghi "(số mẫu)". Tên miền chính không bao giờ dùng số mẫu.
+const tonMau = !tonKho.size && laXemTruoc(Astro.url);
+if (tonMau) tonKho = new Map(rows.map((r) => [khoaTon(r.ten, r.quy_cach), { so: [3, 5, 8], capNhat: new Date().toISOString() }]));
 const khoaDong = (r: DongGiaCongKhai) => `${r.ten}|${r.quy_cach}`;
 // Mục đích sử dụng của từng mã (thứ tự hiện trên bảng). Là cách xếp của HT VINA theo TDS và trang sản phẩm.
 const MUC_DICH: [string, RegExp][] = [
@@ -80,7 +90,8 @@ const mucDichCua = (r: DongGiaCongKhai) => {
 const tenMucDich = MUC_DICH.map(([t]) => t).filter((t) => rows.some((r) => mucDichCua(r) === t));
 const hrefSp = (r: DongGiaCongKhai) => (r.trang && activePages.has(r.trang) ? `/${danhMucCua[r.trang]}/${r.trang}` : undefined);
 const khoaKho = (r: DongGiaCongKhai) => `${r.trang}|${r.ten.replace(' (chịu nhiệt)', '')}|${r.quy_cach}`;
-const hetHang = (r: DongGiaCongKhai) => HET_HANG_MO.has(khoaKho(r));
+// Hết hàng: khai báo tay, hoặc cả ba kho đều nhập 0.
+const hetHang = (r: DongGiaCongKhai) => HET_HANG_MO.has(khoaKho(r)) || (tonKho.get(khoaTon(r.ten, r.quy_cach))?.so.every((n) => n === 0) ?? false);
 const nhanDat = (r: DongGiaCongKhai) => !hetHang(r) && NHAN_DAT_MO.has(khoaKho(r));
 const tdsNhanh = tdsNhanhMo(rows, sanPham);
 // Danh sách TDS của các mã trong bảng (khối thu gọn, mục lục trỏ tới).
@@ -220,7 +231,7 @@ const schemaData = [
           <h2 id="bang-gia">{H2_BANG}</h2>
           <p>Chúng tôi thiết kế bảng báo giá giúp bạn xem và chọn nhanh theo mục đích sử dụng, giá mỗi kg, độ đặc NLGI, hãng và quy cách. Hãy bấm menu "Chọn theo" và "Xem theo" ngay dưới đây.</p>
           <p class="cach-xep"><strong>Cách sắp xếp:</strong> bảng đang xếp theo mục đích sử dụng. Bấm "Giá mỗi kg" để xem từ rẻ đến đắt, hoặc "Độ đặc NLGI" để xem từ mềm đến cứng. Trong mỗi nhóm, mã rẻ hơn đứng trước. Dùng "Xem theo" để lọc phuy, xô, hàng nhập khẩu, trong nước hoặc từng hãng.</p>
-          <BangGiaMo {rows} mucDich={tenMucDich} {mucDichCua} {hrefSp} {khoaTds} {hetHang} {nhanDat} gomVat={!!cauHinh.gom_vat} category="mo-boi-tron-cong-nghiep" />
+          <BangGiaMo {rows} mucDich={tenMucDich} {mucDichCua} {hrefSp} {khoaTds} {hetHang} {nhanDat} gomVat={!!cauHinh.gom_vat} category="mo-boi-tron-cong-nghiep" {tonKho} {tonMau} />
           <p class="mua-nhanh">Mọi đơn đều có hóa đơn VAT, giao miễn phí trong 80 km tính từ kho có hàng gần nhất. Xem <a href="#mua-hang">giao hàng, chứng từ và đổi trả</a>.</p>
           <details class="mo-rong" id="tai-tds">
             <summary>Tải TDS theo mã ({dsTds.length} loại mỡ)</summary>
