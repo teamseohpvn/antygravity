@@ -14,7 +14,6 @@ import MucLucBen from '../components/MucLucBen.astro';
 import DanhGiaGoogle from '../components/DanhGiaGoogle.astro';
 import BangGiaMo from '../components/BangGiaMo.astro';
 import HopTds from '../components/HopTds.astro';
-import { TON_SO_MAU } from '../lib/ton-kho-mo';
 import SoSanhDau from '../components/SoSanhDau.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { COT_MO, dsThongSo, TDS_NGAY_XEM, TDS_LINK_BO_SUNG, dsSoSanhMo, tdsNhanhMo, khoaTdsMo } from '../lib/so-sanh-mo';
@@ -22,7 +21,7 @@ import { bangGiaTuJson } from '../lib/gia-json';
 import type { DongGiaCongKhai } from '../lib/gia';
 import { fmtNgay } from '../lib/gia-tinh';
 import { getActiveProducts } from '../lib/content';
-import { AN_DONG, KG_QUY_CACH, HET_HANG_MO, NHAN_DAT_MO, HIEU_LUC, NGAY_KHO } from '../data/bao-gia-mo-boi-tron';
+import { AN_DONG, KG_QUY_CACH, HET_HANG_MO, NHAN_DAT_MO, HIEU_LUC } from '../data/bao-gia-mo-boi-tron';
 import { Content as Dau, compiledContent as htmlDau } from '../content-nhap/bao-gia-mo-cong-nghiep-dau.md';
 import { Content, getHeadings, compiledContent } from '../content-nhap/bao-gia-mo-cong-nghiep.md';
 
@@ -202,13 +201,7 @@ const schemaData = [
         <section class="khung-gia">
           <h2 id="bang-gia">{H2_BANG}</h2>
           <p>Chúng tôi thiết kế bảng báo giá giúp bạn xem và chọn nhanh theo mục đích sử dụng, giá mỗi kg, độ đặc NLGI, hãng và quy cách. Hãy bấm menu "Chọn theo" và "Xem theo" ngay dưới đây.</p>
-          <ul class="chu-thich-mau" aria-label="Chú thích màu tình trạng hàng">
-            <li><span class="cm cm--bg">Báo giá</span> Còn hàng. Bấm để gửi yêu cầu báo giá.</li>
-            <li><span class="cm cm--het">Hết hàng</span> Tạm hết. Gọi để hỏi ngày hàng về.</li>
-            <li><span class="cm cm--dat">Gửi yêu cầu</span> Nhận đặt theo yêu cầu. Bấm để gửi qua biểu mẫu báo giá.</li>
-            <li><strong>Cách sắp xếp:</strong> bảng đang xếp theo mục đích sử dụng. Bấm "Giá mỗi kg" để xem từ rẻ đến đắt, hoặc "Độ đặc NLGI" để xem từ mềm đến cứng. Trong mỗi nhóm, mã rẻ hơn đứng trước. Dùng "Xem theo" để lọc phuy, xô, hàng nhập khẩu, trong nước hoặc từng hãng.</li>
-          </ul>
-          {TON_SO_MAU && <p class="cap-nhat-kho">Kho xác nhận gần nhất ngày <time datetime={NGAY_KHO}>{fmtNgay(NGAY_KHO)}</time>. Hãy gọi để biết số lượng hôm nay.</p>}
+          <p class="cach-xep"><strong>Cách sắp xếp:</strong> bảng đang xếp theo mục đích sử dụng. Bấm "Giá mỗi kg" để xem từ rẻ đến đắt, hoặc "Độ đặc NLGI" để xem từ mềm đến cứng. Trong mỗi nhóm, mã rẻ hơn đứng trước. Dùng "Xem theo" để lọc phuy, xô, hàng nhập khẩu, trong nước hoặc từng hãng.</p>
           <BangGiaMo {rows} mucDich={tenMucDich} {mucDichCua} {hrefSp} {khoaTds} {hetHang} {nhanDat} gomVat={!!cauHinh.gom_vat} category="mo-boi-tron-cong-nghiep" />
           <p class="mua-nhanh">Mọi đơn đều có hóa đơn VAT, giao miễn phí trong 80 km tính từ kho có hàng gần nhất. Xem <a href="#mua-hang">giao hàng, chứng từ và đổi trả</a>.</p>
           <details class="mo-rong" id="tai-tds">
@@ -410,9 +403,7 @@ const schemaData = [
   .ds-tds__nut button { background: var(--color-primary); color: #fff; }
   @media (min-width: 701px) { .blog-post { padding-inline: 30px; } }
   @media (max-width: 640px) { .ds-tds__nut button, .ds-tds__nut a { padding-block: 10px; } }
-  .markdown-body .chu-thich-mau { list-style: none; display: grid; gap: 3px; margin: 0 0 12px; padding: 6px 10px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; font-size: .8rem; line-height: 1.45; }
-  .markdown-body .chu-thich-mau li { margin: 0; }
-  .cap-nhat-kho { font-size: .85rem !important; line-height: 1.5 !important; margin-bottom: 12px; }
+  .khung-gia > p.cach-xep { font-size: .85rem; line-height: 1.5; margin-bottom: 12px; }
   .markdown-body .ve-ht p, .markdown-body .ve-ht ul { margin-bottom: 12px; }
   .markdown-body .ve-ht li { margin-bottom: 4px; }
   .markdown-body :global(.luoi-anh) { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0 24px; }
