@@ -14,6 +14,7 @@ import MucLucBen from '../components/MucLucBen.astro';
 import DanhGiaGoogle from '../components/DanhGiaGoogle.astro';
 import BangGiaMo from '../components/BangGiaMo.astro';
 import HopTds from '../components/HopTds.astro';
+import { TON_SO_MAU } from '../lib/ton-kho-mo';
 import SoSanhDau from '../components/SoSanhDau.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { COT_MO, dsThongSo, TDS_NGAY_XEM, TDS_LINK_BO_SUNG, dsSoSanhMo, tdsNhanhMo, khoaTdsMo } from '../lib/so-sanh-mo';
@@ -196,14 +197,14 @@ const schemaData = [
 
         <section class="khung-gia">
           <h2 id="bang-gia">{H2_BANG}</h2>
-          <p>Bấm "Xem TDS" để xem thông số và tải tài liệu của hãng ngay trên trang. Tích ô "So sánh" ở từ 2 mã trở lên để đặt giá mỗi kg và thông số cạnh nhau.</p>
+          <p>Chúng tôi thiết kế bảng báo giá giúp bạn xem và chọn nhanh theo mục đích sử dụng, giá mỗi kg, độ đặc NLGI, hãng và quy cách. Hãy bấm menu "Chọn theo" và "Xem theo" ngay dưới đây.</p>
           <ul class="chu-thich-mau" aria-label="Chú thích màu tình trạng hàng">
             <li><span class="cm cm--bg">Báo giá</span> Còn hàng. Bấm để gửi yêu cầu báo giá.</li>
             <li><span class="cm cm--het">Hết hàng</span> Tạm hết. Gọi để hỏi ngày hàng về.</li>
             <li><span class="cm cm--dat">Gửi yêu cầu</span> Nhận đặt theo yêu cầu. Bấm để gửi qua biểu mẫu báo giá.</li>
-            <li><strong>Cách sắp xếp:</strong> bảng đang xếp theo mục đích sử dụng. Bấm "Giá mỗi kg" để xem từ rẻ đến đắt, hoặc "Độ đặc NLGI" để xem từ mềm đến cứng. Trong mỗi nhóm, mã rẻ hơn đứng trước. Dùng "Chỉ xem" để lọc phuy, xô, hàng nhập khẩu hoặc trong nước.</li>
+            <li><strong>Cách sắp xếp:</strong> bảng đang xếp theo mục đích sử dụng. Bấm "Giá mỗi kg" để xem từ rẻ đến đắt, hoặc "Độ đặc NLGI" để xem từ mềm đến cứng. Trong mỗi nhóm, mã rẻ hơn đứng trước. Dùng "Xem theo" để lọc phuy, xô, hàng nhập khẩu, trong nước hoặc từng hãng.</li>
           </ul>
-          <p class="cap-nhat-kho">Kho xác nhận gần nhất ngày <time datetime={NGAY_KHO}>{fmtNgay(NGAY_KHO)}</time>. Hãy gọi để biết số lượng hôm nay.</p>
+          {TON_SO_MAU && <p class="cap-nhat-kho">Kho xác nhận gần nhất ngày <time datetime={NGAY_KHO}>{fmtNgay(NGAY_KHO)}</time>. Hãy gọi để biết số lượng hôm nay.</p>}
           <BangGiaMo {rows} mucDich={tenMucDich} {mucDichCua} {hrefSp} {khoaTds} {hetHang} {nhanDat} gomVat={!!cauHinh.gom_vat} category="mo-boi-tron-cong-nghiep" />
           <details class="mo-rong" id="tai-tds">
             <summary>Tải TDS theo mã ({dsTds.length} loại mỡ)</summary>
