@@ -1,4 +1,4 @@
-**Giá mỡ bôi trơn (mỡ bò) tháng 12/2026 tại kho HT VINA dao động từ 36.900 đến 215.600 đ/kg** (chưa VAT, xác nhận chính thức qua văn bản khi đặt hàng). Vì các hãng đóng xô 15, 17 hoặc 18 kg khác nhau nên việc nhìn giá nguyên xô rất dễ gây nhầm lẫn về chi phí.
+**Giá mỡ bôi trơn (mỡ bò) bao nhiêu một kg?** Theo bảng giá công bố tháng 12/2026 của Dầu Công Nghiệp HP (HT VINA), giá mỗi kg mỡ bôi trơn dao động **từ 36.900 đến 215.600 đồng**, chưa bao gồm VAT. Giá thay đổi theo chủng loại sản phẩm, hãng và thời điểm đặt hàng. Lưu ý: mỗi hãng đóng gói một khác, cùng là xô hoặc phuy nhưng số kg có thể không giống nhau. Bạn cần xem kỹ số kg trên bao bì để tránh hiểu nhầm về chi phí.
 
 Bảng dưới đây quy đổi toàn bộ sang đơn giá mỗi kg và phân nhóm theo từng ứng dụng máy, giúp bạn chọn đúng loại mỡ và tính đúng ngân sách ngay từ đầu.
 
