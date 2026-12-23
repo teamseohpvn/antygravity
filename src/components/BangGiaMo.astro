@@ -101,7 +101,7 @@ const loc = [['tat-ca', 'Tất cả', rows.length], ['phuy', 'Phuy 180 kg', dem(
             <td class="o-kg">{r.thap_don_vi ? <>{fmtKhoang(r.thap_don_vi, r.cao_don_vi)} đ/kg</> : '–'}</td>
             <td class="o-kho">
               {(() => { const t = tonKhoMo(r.ten, r.quy_cach); return t
-                ? <><span class="o-kho__nhan">Có sẵn tại kho ({donVi(r)})</span><ul>{t.map((k) => <li class:list={[{ 'o-kho--het': !k.so }]}><span>{k.kho}</span> <strong>{k.so || 'Hết'}</strong></li>)}</ul></>
+                ? <><span class="o-kho__nhan">Có sẵn tại kho ({donVi(r)})</span><ul>{t.map((k) => <li class:list={[{ 'o-kho--het': !k.so }]}><span>{k.kho}</span> <strong>{k.so || 'Hết'}</strong></li>)}</ul><small class="o-kho__gio">Cập nhật {TON_CAP_NHAT_CHU}{TON_SO_MAU && <b> (số mẫu)</b>}</small></>
                 : 'Hỏi kho'; })()}
             </td>
             <td class="o-bg">
@@ -174,7 +174,8 @@ const loc = [['tat-ca', 'Tất cả', rows.length], ['phuy', 'Phuy 180 kg', dem(
   thead th:nth-child(6) { width: 16%; }
   thead th:nth-child(7) { width: 12%; text-align: center; }
   .kho-gio { display: block; font-size: .75rem; font-weight: 400; color: var(--color-text-light); }
-  .kho-gio b, .kho-di-dong b { color: #b91c1c; }
+  .o-kho__gio { display: block; margin-top: 3px; font-size: .75rem; line-height: 1.35; color: var(--color-text-light); }
+  .kho-gio b, .kho-di-dong b, .o-kho__gio b { color: #b91c1c; }
   .kho-di-dong, .o-kho__nhan { display: none; }
   .o-kho ul { list-style: none; margin: 0; padding: 0; font-size: .82rem; }
   .o-kho li { display: flex; justify-content: space-between; gap: 6px; margin: 0; }
