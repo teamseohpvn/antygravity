@@ -28,7 +28,7 @@ const IMAGE = '/images/danh-muc/mo-boi-tron-cong-nghiep.webp';
 const NGAY_DANG = '2026-09-21';
 const title = 'Mỡ Bôi Trơn Công Nghiệp (Mỡ Bò): Cẩm Nang Chọn, Tra Mỡ & Bảng TDS';
 const seoTitle = 'Mỡ Bôi Trơn (Mỡ Bò) Độ Đặc NLGI 0 - 4 | Cách Chọn & TDS';
-const description = 'Cách chọn mỡ bôi trơn (mỡ bò) theo độ đặc NLGI, nhiệt độ, vị trí làm việc, tải và loại máy. TDS từng mã Shell, Sinopec, ENEOS, VHP. Kho Hải Phòng.';
+const description = 'Cách chọn mỡ bôi trơn (mỡ bò) theo độ đặc NLGI, nhiệt độ, vị trí làm việc, tải và loại máy. TDS từng loại mỡ Shell, Sinopec, ENEOS, VHP. Kho Hải Phòng.';
 const tacGia = timNhanSu('nguyen-thi-hong')!;
 const reviewer = timNhanSu('vu-minh-toan')!;
 const NGAY = '2026-11-21';
@@ -194,7 +194,7 @@ const schemaData = [
             </article>
           ))}
         </div>
-        <p class="loc-trong" id="loc-trong" hidden>Chưa có mã khớp với lựa chọn này. Bạn hãy bỏ bớt bộ lọc hoặc gọi <a href="tel:0901511313">0901 511 313</a> để chúng tôi kiểm tra.</p>
+        <p class="loc-trong" id="loc-trong" hidden>Chưa có loại mỡ khớp với lựa chọn này. Bạn hãy bỏ bớt bộ lọc hoặc gọi <a href="tel:0901511313">0901 511 313</a> để chúng tôi kiểm tra.</p>
         <button type="button" class="xem-them" id="xem-them-mo" aria-controls="luoi-mo" aria-expanded="false" hidden>Xem thêm</button>
         <script is:inline>
           // Đặt ngay sau lưới để thu gọn trước khi trang hiện, không gây giật bố cục. Không có JavaScript thì vẫn thấy đủ các thẻ.
@@ -224,7 +224,7 @@ const schemaData = [
               trong.hidden = con > 0;
               // Khi đang lọc thì hiện đủ các mã khớp, không cần nút.
               nut.hidden = dangLoc || cacThe.length <= gon;
-              nut.textContent = moRong ? 'Thu gọn' : `Xem thêm ${cacThe.length - gon} mã mỡ`;
+              nut.textContent = moRong ? 'Thu gọn' : `Xem thêm ${cacThe.length - gon} loại mỡ`;
               nut.setAttribute('aria-expanded', String(moRong));
             };
             loc.addEventListener('click', (e) => {
@@ -247,7 +247,7 @@ const schemaData = [
             <li>Gối đỡ tải thường, vỏ ổ dưới 90 °C: mỡ bôi trơn gốc lithium-canxi là đủ.</li>
             <li>Vỏ ổ 90–100 °C, tải thường: mỡ có TDS ghi tới 120 °C. Vỏ ổ 100–120 °C: mỡ lithium complex.</li>
             <li>Tải nặng, va đập: mỡ công bố phụ gia cực áp (EP).</li>
-            <li><strong>Vòng bi động cơ điện: kho chưa có mã chuyên</strong>, hãy gửi mã vòng bi và tốc độ để chúng tôi tính.</li>
+            <li><strong>Vòng bi động cơ điện: kho chưa có loại mỡ chuyên</strong>, hãy gửi mã vòng bi và tốc độ để chúng tôi tính.</li>
             <li>Bơm theo công thức, không bơm theo cảm giác. Không trộn mỡ khi chưa kiểm tra tương thích.</li>
           </ul>
         </blockquote>
@@ -257,7 +257,7 @@ const schemaData = [
         <h2 id="so-sanh">Bảng so sánh thông số (TDS) và tình trạng kho các loại mỡ</h2>
         <p>Số trong bảng là giá trị điển hình hoặc cam kết ghi trên TDS, có thể dao động nhẹ giữa các lô. Ô "–" là TDS không ghi chỉ tiêu đó. Cột cuối là tình trạng kho theo từng độ đặc/độ sệt NLGI và quy cách. Bạn vẫn nên hỏi lại số lượng trước khi đặt.</p>
         <div class="bang"><table class="the-dt">
-          <thead><tr><th>Mã mỡ</th><th>Chất làm đặc</th><th>Độ đặc/độ sệt NLGI</th><th>Độ nhớt dầu gốc ở 40 °C</th><th>Điểm nhỏ giọt</th><th>Nhiệt độ làm việc</th><th>Tải hàn dính 4 bi</th><th>Tình trạng kho</th><th>TDS</th></tr></thead>
+          <thead><tr><th>Tên mỡ</th><th>Chất làm đặc</th><th>Độ đặc/độ sệt NLGI</th><th>Độ nhớt dầu gốc ở 40 °C</th><th>Điểm nhỏ giọt</th><th>Nhiệt độ làm việc</th><th>Tải hàn dính 4 bi</th><th>Tình trạng kho</th><th>TDS</th></tr></thead>
           <tbody>{BANG.map((d) => <tr>
             <td class="the-ten"><a href={d.link}>{d.ten}</a></td><td data-nhan="Chất làm đặc">{d.lam_dac}</td><td data-nhan="Độ đặc/độ sệt NLGI">{d.cap}</td><td data-nhan="Độ nhớt dầu gốc ở 40 °C">{d.dau40}</td><td data-nhan="Điểm nhỏ giọt">{d.nho_giot}</td><td data-nhan="Nhiệt độ làm việc">{d.lam_viec}</td><td data-nhan="Tải hàn dính 4 bi">{d.hbi}</td>
             <td class="the-kho" data-nhan="Tình trạng kho"><div>{d.ghi_chu === 'cho' ? <span class="cho">{d.co_san}</span> : <><strong>Có sẵn:</strong> {d.co_san}</>}{d.nhan_dat && <><br /><strong>Nhận đặt:</strong> {d.nhan_dat}</>}</div></td>
@@ -283,7 +283,7 @@ const schemaData = [
 
         <CachVietBai tacGia={tacGia} nguoiDuyet={reviewer} chucDanhDuyet="kỹ sư Công nghệ ô tô, 6 năm phụ trách dầu làm mát và bôi trơn tại nhà máy (2009–2015)" ngayGia={NGAY_GIA} ngayCapNhat={NGAY}>
             <p slot="kiem-duyet"><strong>Kiểm duyệt chuyên môn bởi <a href={personUrl(reviewer)}>Vũ Minh Toàn</a>.</strong> Anh Toàn là kỹ sư Công nghệ ô tô (Trường Đại học Công nghiệp Hà Nội, 2009); từ 2009 đến 2015, trước khi thành lập HT VINA, anh phụ trách dầu làm mát và dầu mỡ bôi trơn tại nhà máy chế tạo thiết bị làm mát và điều nhiệt 玉鼎電機實業有限公司 (Taichung, Taiwan). Toàn bộ thông số độ nhớt dầu gốc, điểm nhỏ giọt và giới hạn nhiệt độ trong bài được đối chiếu trực tiếp với tài liệu kỹ thuật (TDS) mới nhất của hãng (mục 5, Nguồn số liệu) và kinh nghiệm xử lý bôi trơn thực tế cho hệ thống vòng bi, gối đỡ, máy nghiền của đội ngũ kỹ thuật HT VINA.</p>
-            <p slot="nguon">Trang này chưa liệt kê phê duyệt của hãng sản xuất máy, vì chúng tôi chưa đối chiếu đủ tài liệu của từng mã.</p>
+            <p slot="nguon">Trang này chưa liệt kê phê duyệt của hãng sản xuất máy, vì chúng tôi chưa đối chiếu đủ tài liệu của từng loại.</p>
             <div class="bang" slot="nguon"><table>
               <thead><tr><th>Tài liệu</th><th>Bản hoặc ngày phát hành</th><th>Ngày tra cứu</th><th>Liên kết</th></tr></thead>
               <tbody>{TDS.map((t) => <tr><td>{t.ten}</td><td>{t.ban}</td><td>{t.tra}</td><td>{t.url ? <a href={t.url} rel="nofollow noopener">Mở tài liệu</a> : '–'}</td></tr>)}</tbody>

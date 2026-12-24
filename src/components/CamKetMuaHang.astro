@@ -29,9 +29,9 @@ const CUTOFF = PROMO.sameDayCutoff;
     <>
       <h3>Chúng tôi lập bảng giá như thế nào?</h3>
       <ul>
-        <li><strong>Nguồn giá:</strong> lấy từ giá bán các mã {nhom} chúng tôi đang kinh doanh, ghi thành khoảng từ giá kho đến giá kho cộng 15%, {gomVat ? 'đã gồm' : 'chưa gồm'} VAT.</li>
+        <li><strong>Nguồn giá:</strong> lấy từ giá bán các loại {nhom} chúng tôi đang kinh doanh, ghi thành khoảng từ giá kho đến giá kho cộng 15%, {gomVat ? 'đã gồm' : 'chưa gồm'} VAT.</li>
         <li><strong>Người làm:</strong> <a href={personUrl(lapGia)}>{displayName(lapGia)}</a> lập giá, <a href={personUrl(duyetGia)}>{displayName(duyetGia)}</a> duyệt. Lần rà soát gần nhất: <time datetime={ngayGia}>{fmtNgay(ngayGia)}</time>.</li>
-        <li><strong>Mục đích thương mại:</strong> bảng giá dùng để giới thiệu hàng chúng tôi bán, không phải khảo sát giá độc lập của thị trường. Giá chính thức ghi trong báo giá gửi riêng cho bạn, tùy mã, số lượng và nơi giao.{bangGiaHref && <> Xem <a href={bangGiaHref}>bảng giá chi tiết</a>.</>}</li>
+        <li><strong>Mục đích thương mại:</strong> bảng giá dùng để giới thiệu hàng chúng tôi bán, không phải khảo sát giá độc lập của thị trường. Giá chính thức ghi trong báo giá gửi riêng cho bạn, tùy sản phẩm, số lượng và nơi giao.{bangGiaHref && <> Xem <a href={bangGiaHref}>bảng giá chi tiết</a>.</>}</li>
       </ul>
     </>
   )}
@@ -40,7 +40,7 @@ const CUTOFF = PROMO.sameDayCutoff;
   <ul>
     <li><strong>Hàng chính hãng:</strong> cam kết này được ghi thành một điều khoản trong hợp đồng đặt hàng.</li>
     <li><strong>Hóa đơn:</strong> hóa đơn VAT điện tử theo thông tin doanh nghiệp bạn cung cấp, kèm phiếu giao hàng ghi tên hàng, quy cách, số lượng.</li>
-    <li><strong>CO, CQ:</strong> CO (chứng nhận xuất xứ), CQ (chứng nhận chất lượng) giao kèm theo lô với các hãng có cấp. Nếu hồ sơ của bạn bắt buộc có CO/CQ, hãy báo trước để chúng tôi xác nhận mã nào có. TDS (bảng thông số) và SDS (phiếu an toàn) gửi kèm khi bạn yêu cầu.</li>
+    <li><strong>CO, CQ:</strong> CO (chứng nhận xuất xứ), CQ (chứng nhận chất lượng) giao kèm theo lô với các hãng có cấp. Nếu hồ sơ của bạn bắt buộc có CO/CQ, hãy báo trước để chúng tôi xác nhận sản phẩm nào có. TDS (bảng thông số) và SDS (phiếu an toàn) gửi kèm khi bạn yêu cầu.</li>
   </ul>
 
   <h3>Miễn phí vận chuyển, giao nhanh</h3>

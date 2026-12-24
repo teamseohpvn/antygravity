@@ -45,15 +45,15 @@ Mỡ là dầu gốc được giữ trong một "bọt biển" chất làm đặ
 
 **Chất làm đặc** quyết định mỡ chịu nhiệt, chịu nước tới đâu và có trộn được với mỡ cũ không. Mỡ lithium là loại phổ biến nhất cho vòng bi đa dụng; ổ bi nóng liên tục trên 120–130 °C thì phải chuyển sang [mỡ chịu nhiệt](/mo-chiu-nhiet) gốc lithium complex hoặc loại khác. Đổi sang mỡ khác chất làm đặc thì phải đẩy hết mỡ cũ ra, vì không phải loại nào cũng trộn được với nhau.
 
-Các mã mỡ dùng cho vòng bi đang có tại kho của chúng tôi:
+Các loại mỡ dùng cho vòng bi đang có tại kho của chúng tôi:
 
-| Mã | Chất làm đặc | NLGI | Dầu gốc ở 40 °C | Nhiệt độ làm việc | Hợp với vòng bi nào | Nguồn |
+| Tên mỡ | Chất làm đặc | NLGI | Dầu gốc ở 40 °C | Nhiệt độ làm việc | Hợp với vòng bi nào | Nguồn |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [VHP Lithium Grease L4](/mo-boi-tron-cong-nghiep/vhp-lithium-grease) | Lithium | 4 (L3: 3) | 220 cSt | −10 đến 120 °C | Ổ bi lớn tốc độ chậm, chỗ rung, dễ chảy mỡ (L4); vòng bi động cơ, quạt (L3, nhận đặt) | [TDS VHP (06/2023)](https://hoadauvhp.com/lithiumgrease-nid24.html) |
 | [ENEOS Epnoc Grease AP(N) 2](/mo-boi-tron-cong-nghiep/eneos-epnoc-ap) | Lithium, có phụ gia EP | 2 (có 0, 1, 3) | Ở 100 °C: 13,3 mm²/s | −20 đến 125 °C | Vòng bi, ổ trượt chịu tải, va đập; bơm bằng súng tay | [TDS ENEOS (02/2023)](https://www.eneos.co.jp/english/products/lubricants/pdf/grs-7037-2507e.pdf) |
 | [Shell Gadus S2 V220 2](/mo-boi-tron-cong-nghiep/shell-gadus-s2-v220-2) | Lithium, có phụ gia EP | 2 | 220 cSt | −20 đến 130 °C | Ổ bi băng tải, sàng rung, máy nghiền, môi trường ẩm | [TDS Shell Việt Nam (07/2016)](/tai-lieu/tds/shell-gadus-s2-v220-2.pdf) |
 
-Khoảng giá theo kg của các mã trên có ở [bảng giá mỡ bôi trơn](/bao-gia-mo-boi-tron); giá chính thức xác nhận khi đặt hàng.
+Khoảng giá theo kg của các loại mỡ trên có ở [bảng giá mỡ bôi trơn](/bao-gia-mo-boi-tron); giá chính thức xác nhận khi đặt hàng.
 
 <img src="/images/blog/kho-ht-vina-15-11-thung-mo-vhp.webp" alt="Các thùng mỡ VHP ghi NLGI 3 xếp trong kho HT VINA, cạnh xô dầu Amer và thùng dầu ENEOS" width="440" height="800" loading="lazy" decoding="async" style="max-width:320px;width:100%;height:auto" />
 
@@ -174,7 +174,7 @@ Noria khuyên bơm **nửa sau của lượng mỡ thật chậm** và dừng ng
 
 ### Bước 6: Ghi sổ
 
-Ghi ngày bơm, số gam, mã mỡ, nhiệt độ vòng bi trước và sau khi bơm. Sổ này giúp bạn biết vòng bi nào nóng lên sau mỗi lần bơm (dấu hiệu bơm thừa) và chỉnh lại khoảng cách cho đúng với thực tế của xưởng.
+Ghi ngày bơm, số gam, loại mỡ, nhiệt độ vòng bi trước và sau khi bơm. Sổ này giúp bạn biết vòng bi nào nóng lên sau mỗi lần bơm (dấu hiệu bơm thừa) và chỉnh lại khoảng cách cho đúng với thực tế của xưởng.
 
 ## Bơm thừa mỡ: lỗi làm hỏng vòng bi hay gặp nhất {#bom-thua}
 

@@ -21,7 +21,7 @@ updated: "2026-10-06"
 
 | Nhiệt độ dầu tối đa của hệ thống | Loại dầu | Ghi chú |
 | :--- | :--- | :--- |
-| **Tới khoảng 300 °C** | Dầu gốc khoáng tinh chế | Phổ biến và kinh tế nhất. Giới hạn cụ thể ghi trên TDS (một số mã tới khoảng 320 °C) |
+| **Tới khoảng 300 °C** | Dầu gốc khoáng tinh chế | Phổ biến và kinh tế nhất. Giới hạn cụ thể ghi trên TDS (một số loại dầu tới khoảng 320 °C) |
 | **Khoảng 300 – 350 °C** | Dầu tổng hợp (gốc thơm tổng hợp) | Bền nhiệt hơn, giá cao hơn |
 | **Trên 350 °C** | Dầu tổng hợp đặc chủng | Theo thiết kế của nhà sản xuất lò |
 

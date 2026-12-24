@@ -93,7 +93,7 @@ Hai cấp **SAE 90** (can 18 L, phuy 200 L) và **80W-90** (đóng thùng) **có
 
 [EMI Gear EP GL-5](/dau-cau-hop-so/emi-gear-ep-gl-5) cùng cấp API GL-5, có sẵn cấp 80W-90 xô 18 L và 85W-140 tại kho. ENEOS có TDS công bố đủ độ nhớt, chỉ số độ nhớt, điểm chớp cháy; EMI chưa gửi TDS.
 
-> **Nhận định của HT VINA:** Đội xe đang dùng ENEOS thì đặt tiếp đúng mã. Cần dầu cầu GL-5 ngay thì dùng EMI có sẵn, thay toàn bộ dầu cầu thay vì đổ lẫn.
+> **Nhận định của HT VINA:** Đội xe đang dùng ENEOS thì đặt tiếp đúng loại. Cần dầu cầu GL-5 ngay thì dùng EMI có sẵn, thay toàn bộ dầu cầu thay vì đổ lẫn.
 
 ## SAE 90 sản xuất theo TCCS 09:2014 của ENEOS Việt Nam {#tccs}
 
@@ -129,7 +129,7 @@ Hàm lượng lưu huỳnh khoảng 2% trong TCCS chính là phụ gia cực áp
 | Hộp số tay có đồng tốc, hướng dẫn sử dụng ghi GL-4 | **Không.** Dùng [PV Transmission EP_GL4](/dau-cau-hop-so/pv-transmission-ep-gl4). |
 | Hướng dẫn sử dụng ghi "GL-4 hoặc GL-5" | Được, nhưng nếu vào số nặng hơn sau khi thay, hãy đổi về GL-4. |
 
-ENEOS chưa công bố kết quả thử ăn mòn tấm đồng (ASTM D130) cho mã này, nên chúng tôi không khẳng định dầu "an toàn cho đồng thau". Khi chưa có số liệu, đi theo đúng cấp API ghi trong hướng dẫn sử dụng là cách chắc chắn nhất.
+ENEOS chưa công bố kết quả thử ăn mòn tấm đồng (ASTM D130) cho sản phẩm này, nên chúng tôi không khẳng định dầu "an toàn cho đồng thau". Khi chưa có số liệu, đi theo đúng cấp API ghi trong hướng dẫn sử dụng là cách chắc chắn nhất.
 
 ## Khi nào cần thay dầu?
 

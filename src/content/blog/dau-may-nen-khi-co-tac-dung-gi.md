@@ -107,9 +107,9 @@ Cột cuối dựa trên STLE: nhiều hướng dẫn sử dụng máy pít-tôn
 
 ## Dầu máy nén khí trong kho HT VINA và các tác dụng trên {#ma-trong-kho}
 
-Các tác dụng trên được thể hiện qua vài con số trong bảng thông số (TDS) của từng mã. Đây là những số liên quan trực tiếp, lấy từ TDS của hãng:
+Các tác dụng trên được thể hiện qua vài con số trong bảng thông số (TDS) của từng loại. Đây là những số liên quan trực tiếp, lấy từ TDS của hãng:
 
-| Mã dầu | Chỉ tiêu liên quan | Giá trị theo TDS | Tác dụng | Nguồn |
+| Tên dầu | Chỉ tiêu liên quan | Giá trị theo TDS | Tác dụng | Nguồn |
 | :--- | :--- | :--- | :--- | :--- |
 | [Idemitsu Daphne Super Screw 32, 46](/dau-may-nen-khi/idemitsu-daphne-super-screw) | Độ bền oxy hóa RBOT (ASTM D2272) | VG 32: 1.920 phút; VG 46: 1.860 phút | Giữ máy sạch cặn | [TDS Idemitsu 07/2023](https://ilti.idemitsu.com/media/file/originals/post/2023/07/13/tds_super-screw.pdf) |
 | Idemitsu Daphne Super Screw 32, 46 | Ăn mòn tấm đồng (ASTM D130) | 1 (1B) | Chống ăn mòn chi tiết đồng | TDS Idemitsu 07/2023 |
@@ -117,7 +117,7 @@ Các tác dụng trên được thể hiện qua vài con số trong bảng thô
 | ENEOS Faircol RA 32 | Thử gỉ với nước cất, 60 °C, 24 giờ | Không gỉ | Chống gỉ | TDS ENEOS 08/2017 |
 | ENEOS Faircol RA 32 | Chỉ số độ nhớt | 131 | Độ nhớt ít thay đổi khi nóng lên, giữ khả năng làm kín | TDS ENEOS 08/2017 |
 
-[VHP Rosia CPR 32, 46](/dau-may-nen-khi/vhp-rosia-cpr) chưa có trong bảng vì chúng tôi chưa có TDS chính thức của VHP. Khoảng giá của ba mã và các loại dầu nhận đặt có ở trang [dầu máy nén khí](/dau-may-nen-khi).
+[VHP Rosia CPR 32, 46](/dau-may-nen-khi/vhp-rosia-cpr) chưa có trong bảng vì chúng tôi chưa có TDS chính thức của VHP. Khoảng giá của ba loại dầu và các loại dầu nhận đặt có ở trang [dầu máy nén khí](/dau-may-nen-khi).
 
 ## Dấu hiệu dầu không còn làm tốt các việc trên {#dau-hieu}
 
@@ -127,7 +127,7 @@ Các tác dụng trên được thể hiện qua vài con số trong bảng thô
 4. **Hao dầu nhiều, khí nén ra có dầu:** lõi lọc tách dầu bị bẩn, hỏng hoặc dầu tạo bọt nhiều.
 5. **Chênh áp qua lọc dầu tăng:** Ingersoll Rand khuyên theo dõi chênh áp này và thay lọc khi cần, vì lọc tắc sớm thường đi kèm dầu đã xuống cấp.
 
-Theo Precision Lubrication, ba chỉ tiêu nên kiểm tra định kỳ là độ nhớt (lệch quá ±10% so với dầu mới), trị số axit (tăng thêm 0,2 mgKOH/g là mức cảnh báo) và nước. Mức cụ thể cho từng mã trong kho có ở mục [kiểm tra dầu đang chạy](/dau-may-nen-khi#kiem-tra-dau); cách lấy mẫu và đo tại xưởng có trong [hướng dẫn kiểm tra chất lượng dầu](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau).
+Theo Precision Lubrication, ba chỉ tiêu nên kiểm tra định kỳ là độ nhớt (lệch quá ±10% so với dầu mới), trị số axit (tăng thêm 0,2 mgKOH/g là mức cảnh báo) và nước. Mức cụ thể cho từng loại trong kho có ở mục [kiểm tra dầu đang chạy](/dau-may-nen-khi#kiem-tra-dau); cách lấy mẫu và đo tại xưởng có trong [hướng dẫn kiểm tra chất lượng dầu](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau).
 
 ## Câu hỏi thường gặp {#hoi-dap}
 

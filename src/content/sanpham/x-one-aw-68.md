@@ -90,11 +90,11 @@ Giá tham khảo theo [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc) (t
 
 Tính theo lít, phuy X-One thấp hơn ENEOS khoảng 23%. ENEOS công bố thêm DIN 51524-2 và tiêu chuẩn cơ sở, nên dễ đối chiếu với hướng dẫn sử dụng của máy hơn.
 
-> **Nhận định của HT VINA:** Chọn X-One AW 68 khi hướng dẫn sử dụng chỉ ghi ISO VG 68 loại HM/AW và bạn cần một mã có giá hợp lý cho máy chạy nhiều ca. Máy Nhật đang dùng sẵn ENEOS, hoặc cần giấy tờ tiêu chuẩn để nộp kiểm tra, thì giữ ENEOS.
+> **Nhận định của HT VINA:** Chọn X-One AW 68 khi hướng dẫn sử dụng chỉ ghi ISO VG 68 loại HM/AW và bạn cần một loại dầu có giá hợp lý cho máy chạy nhiều ca. Máy Nhật đang dùng sẵn ENEOS, hoặc cần giấy tờ tiêu chuẩn để nộp kiểm tra, thì giữ ENEOS.
 
 ## Máy ép chạy ba ca: nhiệt độ thùng dầu quyết định tuổi dầu {#nhiet-do}
 
-X-One AW 68 thường được chọn cho máy ép, máy đùn chạy nhiều ca vì giá theo lít thấp hơn các mã nhập khẩu. Với nhóm máy này, yếu tố làm dầu hỏng nhanh nhất không phải nhãn hiệu mà là **nhiệt độ thùng dầu**.
+X-One AW 68 thường được chọn cho máy ép, máy đùn chạy nhiều ca vì giá theo lít thấp hơn các loại dầu nhập khẩu. Với nhóm máy này, yếu tố làm dầu hỏng nhanh nhất không phải nhãn hiệu mà là **nhiệt độ thùng dầu**.
 
 **Căn cứ kỹ thuật.** Trong [bài viết trên tạp chí TLT](https://stle.org/files/TLTArchives/2009/11_November/Worldwide.aspx) của Hiệp hội Kỹ sư Ma sát và Bôi trơn Hoa Kỳ (STLE, 11/2009), tác giả R. David Whitby giải thích phản ứng oxy hóa dầu nhanh gấp 2–3 lần khi nhiệt độ tăng mỗi 10 °C. Ông đưa ví dụ: một dầu thủy lực dùng được khoảng **4 năm** nếu nhiệt độ thùng trung bình 70 °C, thì chỉ còn khoảng **2 năm** ở 80 °C, **1 năm** ở 90 °C và **6 tháng** ở 100 °C. Đây là quy tắc ước lượng; một bài xã luận của STLE năm 2021 lưu ý hệ số thực tế tùy loại phản ứng và có thể thấp hơn mức gấp đôi.
 
@@ -104,7 +104,7 @@ X-One AW 68 thường được chọn cho máy ép, máy đùn chạy nhiều ca
 | Khoảng 70 °C | Mốc 4 năm của ví dụ | Kiểm tra két làm mát, quạt, mức dầu |
 | 80 °C trở lên | Còn khoảng một nửa | Tìm nguyên nhân nóng trước khi thay dầu mới |
 
-**Lời khuyên của chúng tôi:** dán một nhiệt kế dán (miếng đổi màu theo nhiệt) lên thành thùng dầu, ghi nhiệt độ cuối mỗi ca trong một tuần. Thùng thường xuyên trên 70 °C thì dầu nào cũng xuống cấp nhanh, X-One hay mã nhập khẩu cũng vậy. Khi đó, tiền sửa két làm mát hoặc thêm quạt sẽ tiết kiệm hơn đổi sang dầu đắt hơn.
+**Lời khuyên của chúng tôi:** dán một nhiệt kế dán (miếng đổi màu theo nhiệt) lên thành thùng dầu, ghi nhiệt độ cuối mỗi ca trong một tuần. Thùng thường xuyên trên 70 °C thì dầu nào cũng xuống cấp nhanh, X-One hay loại nhập khẩu cũng vậy. Khi đó, tiền sửa két làm mát hoặc thêm quạt sẽ tiết kiệm hơn đổi sang dầu đắt hơn.
 
 TDS của X-One không ghi số liệu bền oxy hóa. Cách chắc chắn nhất là lấy mẫu dầu sau 3 tháng đầu, đo [trị số axit TAN](/thiet-bi-kiem-tra-dau/bo-kit-test-tan-biolab-tlb) và so với dầu mới cùng lô (TDS ghi TAN tiêu biểu 0,23 mg KOH/g).
 
@@ -126,7 +126,7 @@ Cách lấy mẫu và đọc kết quả xem bài [hướng dẫn kiểm tra ch�
 Theo kết quả đo, không theo lịch cố định: độ nhớt ở 40 °C lệch quá ±10% so với dầu mới cùng lô, TAN tăng thêm 0,2 mg KOH/g, hoặc nước trên 0,05%. Bảng mức cho phép và dụng cụ đo ở mục "Khi nào cần thay dầu?" phía trên.
 
 ### Thêm X-One AW 68 vào máy đang dùng dầu hãng khác được không?
-Hai dầu cùng cấp VG 68 loại AW gốc khoáng thường trộn được khi thêm dầu bổ sung một lượng nhỏ. Khi đổi hẳn sang mã mới, nên xả hết dầu cũ và thay lọc để dễ theo dõi chất lượng dầu. Cách làm xem [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc).
+Hai dầu cùng cấp VG 68 loại AW gốc khoáng thường trộn được khi thêm dầu bổ sung một lượng nhỏ. Khi đổi hẳn sang loại dầu mới, nên xả hết dầu cũ và thay lọc để dễ theo dõi chất lượng dầu. Cách làm xem [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc).
 
 ### Xô 18 L X-One tính theo lít cao hơn phuy bao nhiêu?
 Theo báo giá ngày 15/11/2026, xô 18 L giá 1.000.000 đ (khoảng 55.600 đ/L), còn phuy 10.000.000 đ (50.000 đ/L), tức xô cao hơn phuy khoảng 11% mỗi lít. Mức giá xô có thể thay đổi theo lô nhập; hãy [gửi yêu cầu báo giá](/bao-gia?sp=X-One%20AW%2068) để có giá đúng tại thời điểm mua.

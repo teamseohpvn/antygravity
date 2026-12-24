@@ -53,7 +53,7 @@ Bảng dưới gộp hai bảng công khai: bảng của [Machinery Lubrication]
 | Polyurea | Không hợp; riêng loại bền cắt được xếp là hợp (Machinery Lubrication) | Hai nguồn khác nhau: không hợp (Machinery Lubrication), giáp ranh (LE); riêng loại bền cắt được xếp là hợp (Machinery Lubrication) |
 | Đất sét bentonite | Không hợp | Không hợp |
 
-"Giáp ranh" nghĩa là hỗn hợp có thể dùng được hoặc không, tùy vị trí làm việc. Chúng tôi lưu ý thêm ba điều khi áp bảng này vào các mã trên trang:
+"Giáp ranh" nghĩa là hỗn hợp có thể dùng được hoặc không, tùy vị trí làm việc. Chúng tôi lưu ý thêm ba điều khi áp bảng này vào các loại mỡ trên trang:
 
 - **Mỡ lithium-canxi** (VHP Caxilium, VHP Licas, VHP Opal) không có mặt trong hai bảng, nên chúng tôi không suy ra kết quả cho nhóm này. Khi đổi sang hoặc đổi từ nhóm này, bạn hãy tháo ổ và làm sạch.
 - **Calix Ceno, Sinopec Golden và PV Grease** cũng nên làm như vậy, vì tài liệu của hãng chỉ ghi "canxi tổng hợp", "xà phòng kim loại" hoặc chưa công bố chất làm đặc, không đủ để tra bảng.
@@ -89,7 +89,7 @@ Các bước dưới đây theo [hướng dẫn của Timken](https://www.timken
 
 ## Thợ máy chia sẻ: trộn mỡ, bơm mỡ máy xúc, chọn mỡ theo màu {#kinh-nghiem}
 
-Các ý dưới đây là chia sẻ công khai của người dùng trên mạng, không phải khảo sát và không phải về riêng một mã trong kho của chúng tôi.
+Các ý dưới đây là chia sẻ công khai của người dùng trên mạng, không phải khảo sát và không phải về riêng một loại mỡ trong kho của chúng tôi.
 
 **Trộn mỡ: nặng hay nhẹ tùy vị trí.** Trong [bình luận một video về trộn mỡ](https://www.youtube.com/watch?v=A4DaSUiKWEw), một thợ điều hòa thương mại kể đã thấy mỡ polyurea hóa lỏng và vòng bi hỏng sau khi bơm mỡ lithium vào động cơ quạt 40 HP. Một người tự nhận làm bảo dưỡng xe gần 40 năm lại cho biết chưa thấy hỏng hàng loạt, dù chính người đó nói đây chỉ là quan sát. Một thợ cơ khí lắp máy thì phân biệt: có vị trí tuyệt đối không được trộn, còn chỗ chạy chậm, dung sai không khắt khe thường ổn.
 
@@ -105,7 +105,7 @@ Các ý dưới đây là chia sẻ công khai của người dùng trên mạng
 
 **Mỡ cho chốt máy xúc.** Trên [Heavy Equipment Forums](https://www.heavyequipmentforums.com/threads/excavator-grease.78019/), một chủ máy kể mỡ đang dùng "như biến mất" khỏi chốt. Nhiều người trong nghề khuyên dùng mỡ NLGI 2 có molybden, đồng thời lưu ý loại này không hợp ổ tốc độ cao; [ở một luồng khác](https://www.heavyequipmentforums.com/threads/what-grease-are-you-guys-using-for-bucket-pins-pivots-etc.86813/) có người lại dùng cho cả ổ dao quay nhanh mà chưa gặp vấn đề.
 
-**Lời khuyên của chúng tôi:** Với chốt, hãy làm theo yêu cầu của hãng máy. Các mã trong bảng so sánh của chúng tôi không công bố có molybden. Nếu máy cần loại này, bạn báo trước để chúng tôi kiểm tra nguồn hàng.
+**Lời khuyên của chúng tôi:** Với chốt, hãy làm theo yêu cầu của hãng máy. Các loại mỡ trong bảng so sánh của chúng tôi không công bố có molybden. Nếu máy cần loại này, bạn báo trước để chúng tôi kiểm tra nguồn hàng.
 
 **Dầu nổi trên mỡ, súng bơm rỉ dầu.** Trên [BobIsTheOilGuy](https://bobistheoilguy.com/forums/threads/why-grease-must-separate-bleed.249844/), một người phân biệt mỡ nhả dầu khi làm việc với tuýp mỡ để lâu chảy thành vũng. Một người khác kể từ khi kéo lùi pít-tông súng bơm lúc cất, súng không còn rỉ dầu. Ở [một luồng khác](https://bobistheoilguy.com/forums/threads/lucus-red-n-tacky-or-mobil-1.339395/page-2), người dùng vẫn tranh luận tách dầu là tốt hay xấu.
 

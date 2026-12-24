@@ -14,7 +14,7 @@ Trang này mô tả cách Công ty Cổ phần Thương mại Dịch vụ HT VIN
 ## 1. Ai chịu trách nhiệm nội dung
 
 - **Trang sản phẩm, trang danh mục, bài hướng dẫn và phần kỹ thuật của bảng giá:** [Cộng Tác Viên Mr Lập](/author/nguyen-thiet-lap), người có chuyên môn về cơ khí và các thiết bị bôi trơn.
-- **Bảng giá:** [Nguyễn Thị Hồng](/about#nguyen-thi-hong), quản lý bán hàng, đứng tên và rà soát giá; phần chọn mã và tiêu chuẩn do MR Lập kiểm duyệt.
+- **Bảng giá:** [Nguyễn Thị Hồng](/about#nguyen-thi-hong), quản lý bán hàng, đứng tên và rà soát giá; phần chọn sản phẩm và tiêu chuẩn do MR Lập kiểm duyệt.
 
 Mỗi trang ghi tên tác giả và người duyệt nội dung ở đầu trang, kèm liên kết tới hồ sơ.
 
@@ -22,7 +22,7 @@ Mỗi trang ghi tên tác giả và người duyệt nội dung ở đầu trang
 
 - Thông số sản phẩm chép từ bảng thông số kỹ thuật (TDS) hoặc catalog bản mới nhất của hãng. Trang sản phẩm ghi rõ phương pháp thử của từng chỉ tiêu.
 - Phương pháp thử được đối chiếu với công bố gốc của ASTM, ISO và tiêu chuẩn TCVN tương đương (tra trên cổng tiêu chuẩn quốc gia VSQI).
-- Mã nào chưa có TDS công khai thì trang ghi rõ và gửi TDS kèm báo giá, không tự điền thông số.
+- Sản phẩm nào chưa có TDS công khai thì trang ghi rõ và gửi TDS kèm báo giá, không tự điền thông số.
 - Khuyến cáo trong sổ tay thiết bị và của nhà sản xuất dầu được ưu tiên hơn nội dung trên website.
 
 ## 3. Cách lập bảng giá

@@ -63,7 +63,7 @@ HT VINA là **đại lý dầu mỡ VHP**. Hàng có sẵn **xô 18 L** tại kh
 | Hướng dẫn sử dụng ghi 85W-140, xe chạy mùa đông vùng núi | Chọn đa cấp: [Shell Spirax S2 A 85W-140](/dau-cau-hop-so/shell-spirax-s2-a) hoặc [EMI Gear EP GL-5](/dau-cau-hop-so/emi-gear-ep-gl-5). |
 | Hộp số tự động, trợ lực lái | Không. Dùng dầu ATF. |
 
-Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của VHP cho mã này, nên trang chưa có bảng chỉ tiêu và chưa ghi cấp API.
+Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của VHP cho sản phẩm này, nên trang chưa có bảng chỉ tiêu và chưa ghi cấp API.
 
 ## Dầu cầu 140 hay 85W-140?
 
@@ -77,7 +77,7 @@ VHP chưa gửi TDS cho P140, nên chúng tôi chưa biết dầu đạt cấp A
 
 | Bộ phận | Cần cấp nào | Dùng P140 khi chưa rõ cấp API? |
 | :--- | :--- | :--- |
-| Cầu sau hypoid xe tải, xe ben | Thường là GL-5 | Chỉ khi xe đời cũ, hướng dẫn sử dụng ghi "dầu cầu 140" không kèm cấp API. Xe ghi GL-5 thì chọn mã có công bố GL-5. |
+| Cầu sau hypoid xe tải, xe ben | Thường là GL-5 | Chỉ khi xe đời cũ, hướng dẫn sử dụng ghi "dầu cầu 140" không kèm cấp API. Xe ghi GL-5 thì chọn loại dầu có công bố GL-5. |
 | Hộp số tay có bộ đồng tốc bằng đồng | Thường là GL-4 | Chưa nên, vì nếu là GL-5 thì phụ gia cực áp có thể làm đồng tốc ăn kém (xem [phân tích ở trang ENEOS Gear GL-5](/dau-cau-hop-so/eneos-gear-gl-5#dong-thau)). |
 | Bánh răng hở, hộp giảm tốc cũ bảo trì theo thói quen | Theo hướng dẫn sử dụng; nhiều máy công nghiệp cần dầu bánh răng công nghiệp theo ISO VG | Được nếu máy đã quen dùng; máy mới nên dùng [dầu bánh răng công nghiệp](/dau-banh-rang/vhp-rosia-ep) đúng cấp ISO VG. |
 

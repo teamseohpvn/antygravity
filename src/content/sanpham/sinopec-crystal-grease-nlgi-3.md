@@ -71,7 +71,7 @@ updated: "2026-11-05"
 
 **Sinopec Crystal Grease NLGI 3** là [mỡ bôi trơn](/mo-boi-tron-cong-nghiep) đa dụng gốc lithium của Sinopec, pha từ dầu khoáng tinh chế với phụ gia chống ô xy hóa và chống gỉ. Mỡ dùng cho vòng bi, trục lăn và ổ trượt của ô tô, thiết bị cơ khí công nghiệp không có yêu cầu chịu tải cao, làm việc từ -20 °C đến 120 °C.
 
-Mã này **có sẵn tại kho** theo **xô 17 kg** và **phuy 180 kg**, nhãn xô ghi sản xuất tại Singapore. Có CO/CQ theo lô khi khách yêu cầu và hóa đơn VAT. Nếu cần mỡ đặc hơn, xem [Crystal Grease T3](/mo-boi-tron-cong-nghiep/sinopec-crystal-grease-t3).
+Sản phẩm này **có sẵn tại kho** theo **xô 17 kg** và **phuy 180 kg**, nhãn xô ghi sản xuất tại Singapore. Có CO/CQ theo lô khi khách yêu cầu và hóa đơn VAT. Nếu cần mỡ đặc hơn, xem [Crystal Grease T3](/mo-boi-tron-cong-nghiep/sinopec-crystal-grease-t3).
 
 ## Crystal Grease NLGI 3 có hợp với điểm bôi trơn của bạn không? {#phu-hop}
 
@@ -93,7 +93,7 @@ Mã này **có sẵn tại kho** theo **xô 17 kg** và **phuy 180 kg**, nhãn x
 - **Rửa trôi 1 % ở 79 °C.** Phép thử dùng nước khá nóng, phù hợp điểm có hơi ẩm. Con số này không so trực tiếp được với mỡ thử ở 38 °C như [Golden Grease](/mo-boi-tron-cong-nghiep/sinopec-golden-grease).
 - **Tạp chất từ 75 µm trở lên bằng 0 hạt/cm³.** Theo TDS, dòng Crystal được Ningbo Shenying Bearing chấp thuận cho ổ bi độ ồn thấp. TDS không nói việc chấp thuận này áp dụng riêng cho loại nào.
 
-Theo cách phân nhóm của chúng tôi, Crystal không thuộc nhóm mỡ chịu nhiệt: nhóm đó cần chất làm đặc complex, polyurea hoặc bentonite và nhiệt độ nhỏ giọt từ 230 °C. Nhiệt độ nhỏ giọt cũng không phải nhiệt độ làm việc. Ở mã này, TDS ghi nhỏ giọt tối thiểu 180 °C nhưng chỉ khuyên dùng tới 120 °C.
+Theo cách phân nhóm của chúng tôi, Crystal không thuộc nhóm mỡ chịu nhiệt: nhóm đó cần chất làm đặc complex, polyurea hoặc bentonite và nhiệt độ nhỏ giọt từ 230 °C. Nhiệt độ nhỏ giọt cũng không phải nhiệt độ làm việc. Ở sản phẩm này, TDS ghi nhỏ giọt tối thiểu 180 °C nhưng chỉ khuyên dùng tới 120 °C.
 
 ## Crystal NLGI 3 hay Crystal T3, Golden Grease? {#so-sanh-sinopec}
 
@@ -105,11 +105,11 @@ Theo cách phân nhóm của chúng tôi, Crystal không thuộc nhóm mỡ ch�
 | Nhiệt độ làm việc | -20 đến 120 °C | -20 đến 120 °C | -20 đến 110 °C |
 | Có sẵn | Xô 17 kg, phuy 180 kg | Xô 17 kg, phuy 180 kg | Xô 17 kg, phuy 180 kg |
 
-Giá theo kg của ba mã Sinopec này xếp cạnh nhau trong [báo giá mỡ bôi trơn](/bao-gia-mo-boi-tron).
+Giá theo kg của ba loại mỡ Sinopec này xếp cạnh nhau trong [báo giá mỡ bôi trơn](/bao-gia-mo-boi-tron).
 
-Hai mã Crystal đo nhiệt độ nhỏ giọt bằng ASTM D566, còn Golden Grease đo bằng ASTM D2265, nên chênh lệch chỉ để tham khảo.
+Hai loại mỡ Crystal đo nhiệt độ nhỏ giọt bằng ASTM D566, còn Golden Grease đo bằng ASTM D2265, nên chênh lệch chỉ để tham khảo.
 
-> **Nhận định của HT VINA:** Vòng bi trong nhà máy mà ít khi nóng quá 100 °C thì Crystal NLGI 3 là lựa chọn đơn giản nhất trong ba mã. Golden Grease hợp với thiết bị tốc độ thấp như TDS của nó ghi. Crystal T3 chỉ nên chọn khi NLGI 3 vẫn chảy khỏi ổ.
+> **Nhận định của HT VINA:** Vòng bi trong nhà máy mà ít khi nóng quá 100 °C thì Crystal NLGI 3 là lựa chọn đơn giản nhất trong ba loại mỡ. Golden Grease hợp với thiết bị tốc độ thấp như TDS của nó ghi. Crystal T3 chỉ nên chọn khi NLGI 3 vẫn chảy khỏi ổ.
 
 ## Crystal NLGI 3 hay mỡ lithium VHP? {#so-sanh-vhp}
 
@@ -119,7 +119,7 @@ Khác biệt rõ nhất là nhiệt độ thấp: Crystal ghi làm việc từ -
 
 ## Kinh nghiệm từ người sử dụng {#kinh-nghiem}
 
-Chúng tôi **chưa tìm thấy ý kiến công khai đáng tin về đúng mã Crystal Grease NLGI 3**, và chưa có hồ sơ phản hồi của khách HT VINA về mã này. Các ý dưới đây nói về mỡ cùng nhóm, không phải đánh giá riêng sản phẩm.
+Chúng tôi **chưa tìm thấy ý kiến công khai đáng tin về đúng sản phẩm Crystal Grease NLGI 3**, và chưa có hồ sơ phản hồi của khách HT VINA về sản phẩm này. Các ý dưới đây nói về mỡ cùng nhóm, không phải đánh giá riêng sản phẩm.
 
 **Chọn độ đặc.** Trên diễn đàn xe cổ For B Bodies Only, một người dùng cho rằng [NLGI 2 là độ đặc thường dùng cho vòng bi bánh xe ô tô](https://www.forbbodiesonly.com/moparforum/threads/what-wheel-bearing-grease-to-use-ngli-2-or-3.269678/). Theo người này, NLGI 3 đặc hơn, khó chảy về đường lăn, hợp vòng bi lớn của xe nặng hơn.
 
@@ -151,7 +151,7 @@ Không có một mốc chung cho mọi máy. Bạn hãy bắt đầu từ chu k�
 TDS phát hành 10/2012 ghi mỡ mịn, đồng nhất, màu nâu. Trong khi đó, nhãn xô lô năm 2026 có dòng "Transparent appearance" (bề ngoài trong suốt). Hai tài liệu không khớp nhau, nên bạn đừng dùng màu để phân biệt thật giả. Hãy kiểm tra nhãn, số lô và chứng từ của lô hàng.
 
 ### Crystal Grease NLGI 3 có dùng cho máy thực phẩm được không?
-TDS không ghi chứng nhận cấp thực phẩm. Điểm bôi trơn có thể tiếp xúc với thực phẩm thì không nên dùng mã này khi chưa có giấy xác nhận phù hợp từ hãng.
+TDS không ghi chứng nhận cấp thực phẩm. Điểm bôi trơn có thể tiếp xúc với thực phẩm thì không nên dùng sản phẩm này khi chưa có giấy xác nhận phù hợp từ hãng.
 
 ### Crystal Grease NLGI 3 có trộn với mỡ khác được không?
 Chỉ nên thêm mỡ cùng gốc lithium. Với mỡ khác gốc, hãy làm sạch ổ trước khi đổi, vì mỡ có thể chảy lỏng hoặc vón cục.

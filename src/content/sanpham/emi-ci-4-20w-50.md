@@ -37,7 +37,7 @@ images:
   - { src: "/images/san-pham/emi-ci-4-20w-50-xo.webp", alt: "Xô dầu động cơ diesel EMI CI-4 20W-50 tại kho Hải Phòng" }
   - { src: "/images/san-pham/emi-ci-4-20w-50-nhan.webp", alt: "Nhãn xô EMI CI-4 20W-50 ghi cấp API và SAE" }
 
-doc_gia: "Trang này dành cho chủ xe, đội máy công trình nhiều đời máy cần một mã dầu diesel CI-4 20W-50 đóng xô."
+doc_gia: "Trang này dành cho chủ xe, đội máy công trình nhiều đời máy cần một loại dầu diesel CI-4 20W-50 đóng xô."
 tom_tat:
   - "**Dùng được** cho động cơ diesel có EGR và cả máy cũ yêu cầu CF-4, CH-4 (CI-4 dùng thay được cho các cấp cũ)."
   - "**Không dùng** cho xe có bộ lọc hạt DPF hoặc hướng dẫn sử dụng ghi API CK-4."
@@ -62,13 +62,13 @@ Hàng có sẵn tại kho TP Hải Phòng (Hải Dương cũ): **xô**, có hóa
 | Xe có bộ lọc hạt DPF, API CK-4, ACEA E6, E9 | Không. |
 | Hướng dẫn sử dụng ghi 15W-40, chạy mùa đông vùng núi | Dùng đúng 15W-40, ví dụ [ENEOS DEO CI-4 15W-40](/dau-dong-co-diesel/eneos-deo-ci-4). |
 
-Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của EMI cho mã này, nên trang chưa có bảng chỉ tiêu.
+Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của EMI cho sản phẩm này, nên trang chưa có bảng chỉ tiêu.
 
 ## CI-4 khác CF-4 thế nào khi máy chạy?
 
-Động cơ có EGR đưa khí xả trở lại buồng đốt, sinh nhiều muội than. Dầu CI-4 pha chế để giữ muội lơ lửng, hạn chế đặc dầu và mòn. Vì vậy một mã CI-4 dùng được cho cả máy mới lẫn máy cũ, giảm nhầm lẫn khi thay dầu cho đội xe nhiều đời.
+Động cơ có EGR đưa khí xả trở lại buồng đốt, sinh nhiều muội than. Dầu CI-4 pha chế để giữ muội lơ lửng, hạn chế đặc dầu và mòn. Vì vậy một loại dầu CI-4 dùng được cho cả máy mới lẫn máy cũ, giảm nhầm lẫn khi thay dầu cho đội xe nhiều đời.
 
-> **Nhận định của HT VINA:** Đội xe có cả máy có EGR và máy cũ thì gom về một mã CI-4. Đội xe chỉ toàn máy cũ thì [EMI CF-4 20W-50](/dau-dong-co-diesel/emi-cf-4-20w-50) theo phuy là đủ.
+> **Nhận định của HT VINA:** Đội xe có cả máy có EGR và máy cũ thì gom về một loại dầu CI-4. Đội xe chỉ toàn máy cũ thì [EMI CF-4 20W-50](/dau-dong-co-diesel/emi-cf-4-20w-50) theo phuy là đủ.
 
 ## EMI CI-4 hay ENEOS DEO CI-4?
 
@@ -79,7 +79,7 @@ Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của EMI cho mã n�
 | Quy cách có sẵn | Xô | Can 18 L; phuy 200 L (20W-50) |
 | Số liệu TDS | Chưa có | Có: độ nhớt, VI, điểm chớp cháy, TBN |
 
-> **Nhận định của HT VINA:** Cần phuy cho đội xe lớn thì xem ENEOS DEO CI-4 (phuy 200 L cấp 20W-50) hoặc [Castrol CRB Turbomax CI-4](/dau-dong-co-diesel/castrol-crb-turbomax). Cần số liệu TBN để theo dõi dầu thì chọn mã có TDS.
+> **Nhận định của HT VINA:** Cần phuy cho đội xe lớn thì xem ENEOS DEO CI-4 (phuy 200 L cấp 20W-50) hoặc [Castrol CRB Turbomax CI-4](/dau-dong-co-diesel/castrol-crb-turbomax). Cần số liệu TBN để theo dõi dầu thì chọn loại có TDS.
 
 ## Khi nào cần thay dầu?
 

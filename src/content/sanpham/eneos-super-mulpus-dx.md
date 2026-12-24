@@ -36,7 +36,7 @@ packaging:
   - { name: "Phuy 200 L (cấp 68)", sku: "DX68" }
   - { name: "Phuy 200 L (cấp 46)", sku: "DX46" }
 stock_status: "co-san"
-so_sanh_chon_khi: "Muốn một mã dầu chung cho hệ thủy lực, hộp giảm tốc tải vừa, ổ đỡ và rãnh trượt máy công cụ."
+so_sanh_chon_khi: "Muốn một loại dầu chung cho hệ thủy lực, hộp giảm tốc tải vừa, ổ đỡ và rãnh trượt máy công cụ."
 
 applications:
   - "Hệ thủy lực của máy công cụ, máy ép, máy dập tải vừa"
@@ -57,9 +57,9 @@ images:
   - { src: "/images/san-pham/eneos-super-mulpus-dx-46-phuy-200l.webp", alt: "Phuy 200 lít ENEOS Super Mulpus DX 46" }
   - { src: "/images/san-pham/eneos-super-mulpus-dx-nhan.webp", alt: "Nhãn phuy ENEOS Super Mulpus DX ghi cấp độ nhớt ISO VG" }
 
-doc_gia: "Trang này dành cho xưởng cơ khí muốn gom dầu thủy lực, hộp số, ổ đỡ và rãnh trượt của máy công cụ về một mã dầu."
+doc_gia: "Trang này dành cho xưởng cơ khí muốn gom dầu thủy lực, hộp số, ổ đỡ và rãnh trượt của máy công cụ về một loại dầu."
 tom_tat:
-  - "**Một mã dầu cho bốn chỗ**: hệ thủy lực, hộp giảm tốc tải vừa, ổ đỡ và rãnh trượt máy công cụ thông dụng."
+  - "**Một loại dầu cho bốn chỗ**: hệ thủy lực, hộp giảm tốc tải vừa, ổ đỡ và rãnh trượt máy công cụ thông dụng."
   - "**Cấp 46** cho máy công cụ, ụ trục chính; **cấp 68** cho máy ép, hộp giảm tốc, thùng dầu nóng."
   - "**Máy chỉ có hệ thủy lực** thì ENEOS Super Hyrando 68 (có sẵn) là lựa chọn đơn giản hơn."
   - "**Có sẵn tại kho** (phuy 200 L)."
@@ -68,7 +68,7 @@ date: "2026-10-12"
 updated: "2026-10-14"
 ---
 
-**ENEOS Super Mulpus DX** là dầu đa dụng cho máy công nghiệp của ENEOS. Một loại dầu dùng được cho hệ thủy lực, hộp số, ổ đỡ và rãnh trượt. Xưởng có nhiều loại máy có thể dùng chung một mã dầu, giảm nhầm lẫn khi thêm dầu. Dầu pha từ dầu gốc paraffin tinh chế cao, phụ gia chống mài mòn và cực áp gốc lưu huỳnh – phốt pho.
+**ENEOS Super Mulpus DX** là dầu đa dụng cho máy công nghiệp của ENEOS. Một loại dầu dùng được cho hệ thủy lực, hộp số, ổ đỡ và rãnh trượt. Xưởng có nhiều loại máy có thể dùng chung một loại dầu, giảm nhầm lẫn khi thêm dầu. Dầu pha từ dầu gốc paraffin tinh chế cao, phụ gia chống mài mòn và cực áp gốc lưu huỳnh – phốt pho.
 
 Cấp **68** và cấp **46** **có sẵn tại kho**, đều là phuy 200 L, có CO/CQ và hóa đơn VAT. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
 
@@ -76,7 +76,7 @@ Cấp **68** và cấp **46** **có sẵn tại kho**, đều là phuy 200 L, c�
 
 | Tình huống | Dùng Super Mulpus DX được không? |
 | :--- | :--- |
-| Máy tiện, máy phay có hệ thủy lực, hộp số và rãnh trượt riêng, muốn dùng một mã | **Được.** Đây là mục đích chính của dòng này. |
+| Máy tiện, máy phay có hệ thủy lực, hộp số và rãnh trượt riêng, muốn dùng một loại dầu | **Được.** Đây là mục đích chính của dòng này. |
 | Hộp giảm tốc tải vừa trên máy công cụ | **Được.** Từ cấp 46 trở lên đạt tải FZG trên cấp 12. |
 | Rãnh trượt máy công cụ thông dụng | **Được**, theo ENEOS. Rãnh trượt dài, tải nặng thì dùng [dầu rãnh trượt](/dau-ranh-truot) riêng. |
 | Máy chỉ có hệ thủy lực áp cao, chạy liên tục | Dùng được, nhưng [ENEOS Super Hyrando 68](/dau-thuy-luc/eneos-super-hyrando-68) đơn giản hơn và có sẵn. |
@@ -98,7 +98,7 @@ Cấp **68** và cấp **46** **có sẵn tại kho**, đều là phuy 200 L, c�
 | Super Mulpus DX 46 | 46,5 mm²/s | 104 | -32,5 °C | Hệ thủy lực máy công cụ, ụ trục chính, ổ đỡ tốc độ vừa |
 | Super Mulpus DX 68 | 68,2 mm²/s | 103 | -27,5 °C | Máy ép, hộp giảm tốc tải vừa, rãnh trượt, thùng dầu nóng |
 
-Luôn theo cấp độ nhớt ghi trong tài liệu hướng dẫn sử dụng kèm theo máy. Cách chọn chi tiết xem bài [hướng dẫn chọn độ nhớt](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau). Các mã [dầu thủy lực 46](/dau-thuy-luc/dau-thuy-luc-46) khác đang có ở kho được tổng hợp ở trang riêng.
+Luôn theo cấp độ nhớt ghi trong tài liệu hướng dẫn sử dụng kèm theo máy. Cách chọn chi tiết xem bài [hướng dẫn chọn độ nhớt](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau). Các loại [dầu thủy lực 46](/dau-thuy-luc/dau-thuy-luc-46) khác đang có ở kho được tổng hợp ở trang riêng.
 
 ## Super Mulpus DX hay Super Hyrando 68?
 
@@ -111,7 +111,7 @@ Luôn theo cấp độ nhớt ghi trong tài liệu hướng dẫn sử dụng k
 | Điểm đông đặc | −27,5 °C | −25 °C |
 | Tình trạng kho tháng 10/2026 | Có sẵn | Có sẵn phuy 200 L |
 
-> **Nhận định của HT VINA:** Chọn Super Mulpus DX khi một máy có cả hệ thủy lực, hộp số và rãnh trượt, hoặc khi xưởng muốn gom nhiều mã dầu về một mã. Nếu máy chỉ có hệ thủy lực, Super Hyrando 68 là lựa chọn đơn giản hơn.
+> **Nhận định của HT VINA:** Chọn Super Mulpus DX khi một máy có cả hệ thủy lực, hộp số và rãnh trượt, hoặc khi xưởng muốn gom nhiều loại dầu về một loại. Nếu máy chỉ có hệ thủy lực, Super Hyrando 68 là lựa chọn đơn giản hơn.
 
 ## Khi nào cần thay dầu?
 

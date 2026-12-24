@@ -49,7 +49,7 @@ images:
   - { src: "/images/san-pham/caltex-delo-silver-multigrade-phuy-208l.webp", alt: "Phuy dầu động cơ Caltex Delo Silver Multigrade SAE 20W-50" }
   - { src: "/images/san-pham/caltex-delo-silver-multigrade-20w50-xo-18l.webp", alt: "Xô 18 lít Caltex Delo Silver SAE 20W-50 Multigrade API CF-4" }
 
-doc_gia: "Trang này dành cho đội xe đang dùng Caltex Delo Silver, hoặc đội xe hỗn hợp máy xăng và máy dầu đời cũ cần một mã dầu chung."
+doc_gia: "Trang này dành cho đội xe đang dùng Caltex Delo Silver, hoặc đội xe hỗn hợp máy xăng và máy dầu đời cũ cần một loại dầu chung."
 tom_tat:
   - "**Dùng được** cho động cơ yêu cầu API CF-4, CF (diesel) hoặc SG (xăng 4 kỳ), cấp nhớt 20W-50."
   - "**Trị số kiềm 10,3 mg KOH/g**, cao trong nhóm dầu CF-4 20W-50."
@@ -62,7 +62,7 @@ updated: "2026-10-30"
 
 **Caltex Delo Silver Multigrade SAE 20W-50** là dầu động cơ diesel tải nặng đa cấp của Chevron, bán dưới thương hiệu Caltex. Dầu dùng cho động cơ yêu cầu cấp **API CF-4, CF hoặc SG**: xe tải, máy công trình, máy kéo, máy phát điện và động cơ diesel trên tàu thuyền. Dầu dùng chung được cho động cơ xăng 4 kỳ trong đội xe hỗn hợp.
 
-Mã này **có sẵn tại kho** theo phuy 208 L, kèm CO/CQ và hóa đơn VAT. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
+Sản phẩm này **có sẵn tại kho** theo phuy 208 L, kèm CO/CQ và hóa đơn VAT. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
 
 ## Delo Silver 20W-50 có hợp với xe, máy của bạn không?
 
@@ -83,7 +83,7 @@ Mã này **có sẵn tại kho** theo phuy 208 L, kèm CO/CQ và hóa đơn VAT.
 - **Giữ công suất máy.** Kiểm soát cặn ở vùng rãnh xéc măng trên cùng, nhất là ở động cơ turbo làm việc nóng.
 - **Chỉ số độ nhớt 125, độ nhớt 19,1 mm²/s ở 100 °C.** Đặc vừa phải cho máy đã mòn, giảm hao dầu.
 
-## Delo Silver hay mã CF-4 20W-50 khác?
+## Delo Silver hay loại dầu CF-4 20W-50 khác?
 
 | Chỉ tiêu (20W-50) | Caltex Delo Silver | [ENEOS DEO CF-4](/dau-dong-co-diesel/eneos-deo-cf-4) | [EMI CF-4](/dau-dong-co-diesel/emi-cf-4-20w-50) |
 | :--- | :--- | :--- | :--- |
@@ -92,7 +92,7 @@ Mã này **có sẵn tại kho** theo phuy 208 L, kèm CO/CQ và hóa đơn VAT.
 | Trị số kiềm tổng | 10,3 mg KOH/g | 8,01 mg KOH/g | Chưa có TDS |
 | Tình trạng kho tháng 10/2026 | Có sẵn phuy 208 L | Có sẵn can 18 L | Có sẵn phuy 200 L |
 
-> **Nhận định của HT VINA:** Đội xe đang dùng Delo Silver, nhất là đội có cả máy xăng, thì đặt tiếp đúng mã. Cần dầu ngay cho máy diesel CF-4 thì dùng mã có sẵn; khi đổi mã nên thay toàn bộ ở lần bảo dưỡng, không đổ lẫn thường xuyên.
+> **Nhận định của HT VINA:** Đội xe đang dùng Delo Silver, nhất là đội có cả máy xăng, thì đặt tiếp đúng loại. Cần dầu ngay cho máy diesel CF-4 thì dùng loại có sẵn; khi đổi loại dầu nên thay toàn bộ ở lần bảo dưỡng, không đổ lẫn thường xuyên.
 
 ## Một loại dầu cho cả đội xe diesel và xăng {#doi-xe}
 
@@ -116,7 +116,7 @@ TDS Delo Silver ghi trị số kiềm tổng (TBN) **10,3 mg KOH/g theo ASTM D28
 | [ASTM D2896](https://www.astm.org/Standards/D2896.htm) | Dùng axit pecloric, mạnh hơn, cho số cao hơn | So sánh dầu mới giữa các hãng (TDS thường ghi theo cách này) |
 | [ASTM D4739](https://www.astm.org/Standards/D4739.htm) | Dùng axit clohydric, cho số thấp hơn | Theo dõi TBN của dầu đã qua sử dụng |
 
-**Lời khuyên của chúng tôi:** khi so TBN của hai mã dầu, chỉ so số đo cùng phương pháp. Khi gửi mẫu dầu đang dùng đi phân tích, hãy dặn phòng thí nghiệm đo theo cùng một phương pháp ở mọi lần lấy mẫu, nếu không đường suy giảm TBN sẽ "nhảy" vô lý.
+**Lời khuyên của chúng tôi:** khi so TBN của hai loại dầu, chỉ so số đo cùng phương pháp. Khi gửi mẫu dầu đang dùng đi phân tích, hãy dặn phòng thí nghiệm đo theo cùng một phương pháp ở mọi lần lấy mẫu, nếu không đường suy giảm TBN sẽ "nhảy" vô lý.
 
 ## Khi nào cần thay dầu?
 

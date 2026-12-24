@@ -67,7 +67,7 @@ Hàng có sẵn theo **chai** tại kho TP Hải Phòng (Hải Dương cũ), có
 | Xe đời mới, hướng dẫn sử dụng ghi 10W-30 hoặc API SL, SN trở lên | Theo đúng tài liệu hướng dẫn sử dụng kèm theo xe. |
 | Xe 2 thì | Không. |
 
-Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của ENEOS cho mã này, nên trang chưa có bảng chỉ tiêu.
+Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của ENEOS cho sản phẩm này, nên trang chưa có bảng chỉ tiêu.
 
 ## Vì sao phải chọn đúng MA hay MB?
 

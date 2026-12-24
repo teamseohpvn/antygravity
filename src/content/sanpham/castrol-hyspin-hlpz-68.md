@@ -66,7 +66,7 @@ updated: "2026-10-30"
 
 **Castrol Hyspin HLP-Z 68** là [dầu thủy lực](/dau-thuy-luc) chống mài mòn gốc khoáng tinh chế, dùng hệ phụ gia chống mài mòn **gốc kẽm** ổn định. Theo Castrol, dầu được phân loại DIN 51502 HLP và ISO 6743-4 HM, đáp ứng DIN 51524 phần 2, ISO 11158 HM và ASTM D6158 HM. Ngoài hệ thủy lực, dầu dùng được cho bánh răng tải nhẹ và hệ dầu tuần hoàn.
 
-Mã này **có sẵn tại kho** theo **xô 20 L**, có CO/CQ và hóa đơn VAT. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
+Sản phẩm này **có sẵn tại kho** theo **xô 20 L**, có CO/CQ và hóa đơn VAT. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
 
 ## Hyspin HLP-Z 68 có hợp với máy của bạn không?
 
@@ -89,7 +89,7 @@ Mã này **có sẵn tại kho** theo **xô 20 L**, có CO/CQ và hóa đơn VAT
 
 ## HLP-Z 68 hay Hyspin AWS 68?
 
-Hai mã cùng hãng, cùng cấp 68 và cùng dùng phụ gia kẽm. Hyspin AWS 68 có sẵn tại kho. Số liệu theo TDS của từng mã:
+Hai loại dầu cùng hãng, cùng cấp 68 và cùng dùng phụ gia kẽm. Hyspin AWS 68 có sẵn tại kho. Số liệu theo TDS của từng loại:
 
 | Thông số | Hyspin HLP-Z 68 | [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68) | [ENEOS Super Hyrando 68](/dau-thuy-luc/eneos-super-hyrando-68) |
 | :--- | :--- | :--- | :--- |
@@ -105,7 +105,7 @@ Hai mã cùng hãng, cùng cấp 68 và cùng dùng phụ gia kẽm. Hyspin AWS 
 
 ## Có kẽm hay không kẽm: chọn thế nào? {#kem}
 
-Chữ "Z" là điểm khác biệt chính của mã này, nên đáng nói kỹ hơn một chút.
+Chữ "Z" là điểm khác biệt chính của sản phẩm này, nên đáng nói kỹ hơn một chút.
 
 | Hệ thủy lực của bạn | Nên chọn |
 | :--- | :--- |
@@ -159,7 +159,7 @@ Dòng HLP-Z dùng phụ gia chống mài mòn gốc kẽm. Castrol có dòng HLP
 Thùng thủy lực máy tiện, máy phay CNC cỡ vừa thường chỉ vài chục lít; dung tích chính xác ghi trong hướng dẫn sử dụng. Khi thay toàn bộ, hãy tính thêm khoảng một xô để súc rửa và thêm dầu trong tháng đầu.
 
 ### HLP-Z 68 có dùng chung được với Hyspin AWS 68 không?
-Hai mã cùng hãng, cùng cấp 68, cùng dùng phụ gia kẽm, nên rủi ro khi thêm lẫn thấp hơn so với trộn khác hãng. Dù vậy, khi thay cả thùng vẫn nên dùng một mã duy nhất để dễ theo dõi chất lượng dầu.
+Hai loại dầu cùng hãng, cùng cấp 68, cùng dùng phụ gia kẽm, nên rủi ro khi thêm lẫn thấp hơn so với trộn khác hãng. Dù vậy, khi thay cả thùng vẫn nên dùng một loại dầu duy nhất để dễ theo dõi chất lượng dầu.
 
 ## Quy cách đóng gói, đơn hàng
 

@@ -23,7 +23,7 @@ export interface TrangBaoGia {
 
 const THUY_LUC: TrangBaoGia = {
   href: '/bao-gia-dau-thuy-luc',
-  chuSanPham: 'Xem báo giá nhiều mã dầu thủy lực khác',
+  chuSanPham: 'Xem báo giá nhiều loại dầu thủy lực khác',
   chuDanhMuc: 'Xem bảng giá dầu thủy lực 68, 46, 32 tại kho',
 };
 const MO: TrangBaoGia = {

@@ -33,7 +33,7 @@ Hết xô mỡ quen dùng, kho chỉ còn một loại khác, và câu hỏi đ�
 - Một nghiên cứu được ASTM dẫn: chỉ khoảng 62% số cặp mỡ được coi là tương thích theo phép giã 100.000 lần, và chỉ khoảng một phần ba theo phép thử lưu ở nhiệt độ cao.
 - Các bảng tương thích hay vênh nhau: Noria so 17 bảng thấy nhiều chỗ ngược nhau; chúng tôi so hai bảng của chính Mobil (2022 và 2024) thì 4 trên 21 cặp ghi khác nhau.
 - Dầu gốc cũng phải hợp: dầu silicone và một số dầu PAG không tan trong dầu khoáng.
-- Trong kho của chúng tôi, 7 mã mỡ lithium đổi qua lại với nhau ít rủi ro nhất; đổi sang mỡ lithium-canxi hay mỡ canxi thì nên đẩy sạch mỡ cũ.
+- Trong kho của chúng tôi, 7 loại mỡ lithium đổi qua lại với nhau ít rủi ro nhất; đổi sang mỡ lithium-canxi hay mỡ canxi thì nên đẩy sạch mỡ cũ.
 
 ## Trộn hai loại mỡ không hợp nhau thì chuyện gì xảy ra? {#tron-mo}
 
@@ -106,9 +106,9 @@ Wurzbach còn lưu ý phép thử của ASTM là thử tĩnh, trong khi một �
 
 ## Mỡ trong kho thuộc nhóm nào, đổi qua lại có rủi ro không {#ma-trong-kho}
 
-Chúng tôi xếp 13 mã [mỡ bôi trơn](/mo-boi-tron-cong-nghiep) đang có tại kho theo chất làm đặc ghi trên TDS, rồi đối chiếu với bảng Mobil 2024:
+Chúng tôi xếp 13 loại [mỡ bôi trơn](/mo-boi-tron-cong-nghiep) đang có tại kho theo chất làm đặc ghi trên TDS, rồi đối chiếu với bảng Mobil 2024:
 
-| Nhóm chất làm đặc | Các mã trong kho | Nguồn |
+| Nhóm chất làm đặc | Các loại mỡ trong kho | Nguồn |
 | :--- | :--- | :--- |
 | **Lithium** | [VHP Lithium Grease](/mo-boi-tron-cong-nghiep/vhp-lithium-grease) (có L4), [VHP MP Grease](/mo-boi-tron-cong-nghiep/vhp-mp-grease), [ENEOS Epnoc Grease AP(N)](/mo-boi-tron-cong-nghiep/eneos-epnoc-ap), [Shell Gadus S2 V220 2](/mo-boi-tron-cong-nghiep/shell-gadus-s2-v220-2) (lithium hydroxystearate), Sinopec Crystal Grease NLGI 3 và T3, PVOIL PV Grease | TDS từng hãng |
 | **Lithium complex** | [Shell Gadus S3 V220C 2](/mo-chiu-nhiet/shell-gadus-s3-v220c-2) | TDS Shell |
@@ -129,7 +129,7 @@ Calix Ceno ghi "canxi tổng hợp", nhiệt độ nhỏ giọt tối thiểu 12
 
 Với nhóm lithium – canxi, bài TLT có một nhận xét thú vị của Waynick: một số bảng ghi lithium và canxi không hợp nhau, nhưng mỡ xà phòng hỗn hợp lithium – canxi lại là dòng bán rất chạy trên thị trường. Điều đó cho thấy bảng chỉ là điểm xuất phát; còn khi đổi mỡ trong một ổ đang chạy, chúng tôi vẫn khuyên làm theo hướng an toàn.
 
-Khoảng giá theo kg của các mã trên có ở [bảng giá mỡ bôi trơn](/bao-gia-mo-boi-tron); giá chính thức xác nhận khi đặt hàng.
+Khoảng giá theo kg của các loại mỡ trên có ở [bảng giá mỡ bôi trơn](/bao-gia-mo-boi-tron); giá chính thức xác nhận khi đặt hàng.
 
 ## Đổi sang mỡ khác loại: 5 bước làm an toàn {#doi-mo}
 

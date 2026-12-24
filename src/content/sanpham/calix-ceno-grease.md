@@ -89,7 +89,7 @@ Kho HT VINA có sẵn Calix Ceno No3 đóng **phuy 180 kg**. Hàng có hóa đơ
 
 ## Calix Ceno No3 hay VHP Licas Grease No3?
 
-Hai mã cùng có sẵn tại kho, cùng độ đặc No3:
+Hai loại mỡ cùng có sẵn tại kho, cùng độ đặc No3:
 
 | Chỉ tiêu | Calix Ceno No3 | [VHP Licas Grease No3](/mo-boi-tron-cong-nghiep/licas-grease) |
 | :--- | :--- | :--- |

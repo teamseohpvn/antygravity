@@ -59,7 +59,7 @@ updated: "2026-10-30"
 
 **Castrol Transmax Axle 85W-140** là dầu cầu đa cấp của Castrol, đạt cấp **API GL-5**. Dầu dùng cho cầu xe, vi sai và hộp số yêu cầu dầu GL-5 cấp nhớt 85W-140, chủ yếu là xe tải nặng, xe ben và máy công trình.
 
-Mã này **có sẵn tại kho** theo phuy 209 L, kèm CO/CQ, hóa đơn VAT. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
+Sản phẩm này **có sẵn tại kho** theo phuy 209 L, kèm CO/CQ, hóa đơn VAT. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
 
 ## Transmax Axle 85W-140 có hợp với xe của bạn không?
 
@@ -91,7 +91,7 @@ Mã này **có sẵn tại kho** theo phuy 209 L, kèm CO/CQ, hóa đơn VAT. H�
 | Điểm chớp cháy | 226 °C | 215 °C |
 | Tình trạng kho tháng 10/2026 | Có sẵn phuy 209 L | Có sẵn xô 20 L |
 
-> **Nhận định của HT VINA:** Hai mã cùng cấp, thông số gần nhau, thay thế được cho nhau trong đa số cầu xe. Đội xe lớn đang dùng Castrol thì đặt phuy. Cần dầu ngay hoặc lượng nhỏ thì dùng xô Shell có sẵn. Cầu đã mòn, kêu hú mà đổi lên 85W-140 chỉ là giải pháp tạm, cần kiểm tra bánh răng và phớt.
+> **Nhận định của HT VINA:** Hai loại dầu cùng cấp, thông số gần nhau, thay thế được cho nhau trong đa số cầu xe. Đội xe lớn đang dùng Castrol thì đặt phuy. Cần dầu ngay hoặc lượng nhỏ thì dùng xô Shell có sẵn. Cầu đã mòn, kêu hú mà đổi lên 85W-140 chỉ là giải pháp tạm, cần kiểm tra bánh răng và phớt.
 
 ## Xe ben, xe công trình lội nước: bảo vệ dầu cầu thế nào? {#loi-nuoc}
 
@@ -135,7 +135,7 @@ Không nên. Nước đã làm hỏng màng dầu và có thể đã làm phụ 
 
 ## Quy cách đóng gói, đơn hàng
 
-- **Quy cách:** phuy 209 L, có sẵn tại kho. Cần lượng nhỏ thì xem mã 85W-140 có xô.
+- **Quy cách:** phuy 209 L, có sẵn tại kho. Cần lượng nhỏ thì xem loại dầu 85W-140 có xô.
 - **Giấy tờ:** hóa đơn VAT cho mỗi lô. CO/CQ cung cấp theo lô khi khách yêu cầu.
 - **Giao hàng:** từ kho tại TP Hải Phòng (Hải Dương cũ) đi các tỉnh miền Bắc.
 - **Giá:** báo theo từng đơn, [gửi yêu cầu báo giá](/bao-gia?sp=Castrol%20Transmax%20Axle%2085W-140) kèm số lượng.

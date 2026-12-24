@@ -51,9 +51,9 @@ Thợ bảo trì mở thùng dầu máy ép ra để thêm dầu, thấy tem phu
 
 ZDDP (kẽm dialkyl dithiophosphat) là sản phẩm phản ứng giữa kẽm oxit và một axit thiophosphoric hữu cơ, theo giải thích của Noria trên [Machinery Lubrication](https://www.machinerylubrication.com/Read/30048/zinc-hydraulic-oils). Khi tải lớn làm màng dầu mỏng đi (chế độ bôi trơn biên), ZDDP tạo một lớp màng hy sinh trên bề mặt kim loại để chịu mòn thay cho chi tiết. Nghiên cứu của Zhang và Spikes ([Imperial College, Tribology Letters 2016](https://spiral.imperial.ac.uk/entities/publication/6d5e3e91-183b-4996-aa96-aed9e46518bd)) mô tả lớp màng này là màng gốc phốt phát dạng thủy tinh, hình thành nhờ ứng suất cắt khi bề mặt trượt lên nhau.
 
-Lý do ZDDP phổ biến khá đơn giản: một chất làm được nhiều việc, vừa chống mòn vừa chống oxy hóa. Noria viết rằng nếu bỏ ZDDP thì phải dùng nhiều loại phụ gia khác nhau, thường ở nồng độ cao hơn và tốn kém hơn. Vì vậy dầu chống mài mòn HM bán phổ biến trên thị trường chủ yếu là dầu gốc kẽm; các mã [dầu thủy lực](/dau-thuy-luc) HM/HLP đang có sẵn trong kho HT VINA đều là dầu gốc kẽm.
+Lý do ZDDP phổ biến khá đơn giản: một chất làm được nhiều việc, vừa chống mòn vừa chống oxy hóa. Noria viết rằng nếu bỏ ZDDP thì phải dùng nhiều loại phụ gia khác nhau, thường ở nồng độ cao hơn và tốn kém hơn. Vì vậy dầu chống mài mòn HM bán phổ biến trên thị trường chủ yếu là dầu gốc kẽm; các loại [dầu thủy lực](/dau-thuy-luc) HM/HLP đang có sẵn trong kho HT VINA đều là dầu gốc kẽm.
 
-Chữ "không tro" (ashless) nghĩa là phụ gia không chứa kim loại, nên khi đốt mẫu dầu không để lại tro kim loại. Báo cáo của [Cơ quan Bảo vệ Môi trường Mỹ (EPA, 2011)](https://19january2021snapshot.epa.gov/sites/static/files/2020-02/documents/vgp_environmentally_acceptable_lubricants1.pdf) về dầu bôi trơn thân thiện môi trường dùng cho tàu thuyền định nghĩa phụ gia không tro là phụ gia không chứa kim loại, trừ canxi, natri, kali và magie. Trên nhãn dầu thủy lực, "ashless" và "zinc-free" thường được dùng để chỉ cùng một nhóm dầu, nhưng hai chữ này không hoàn toàn trùng nghĩa, nên cần đọc bảng thông số kỹ thuật (TDS) của từng mã.
+Chữ "không tro" (ashless) nghĩa là phụ gia không chứa kim loại, nên khi đốt mẫu dầu không để lại tro kim loại. Báo cáo của [Cơ quan Bảo vệ Môi trường Mỹ (EPA, 2011)](https://19january2021snapshot.epa.gov/sites/static/files/2020-02/documents/vgp_environmentally_acceptable_lubricants1.pdf) về dầu bôi trơn thân thiện môi trường dùng cho tàu thuyền định nghĩa phụ gia không tro là phụ gia không chứa kim loại, trừ canxi, natri, kali và magie. Trên nhãn dầu thủy lực, "ashless" và "zinc-free" thường được dùng để chỉ cùng một nhóm dầu, nhưng hai chữ này không hoàn toàn trùng nghĩa, nên cần đọc bảng thông số kỹ thuật (TDS) của từng loại.
 
 ## Khi nào bắt buộc dùng dầu thủy lực không kẽm? {#khi-nao}
 
@@ -91,24 +91,24 @@ Chữ HM, HLP trên nhãn (xem [phân loại dầu thủy lực HM, HV, HG, HS](
 
 Tên thương mại còn dễ nhầm hơn. Bài viết trên Machinery Lubrication nhắc rằng có hãng chỉ dùng **một chữ cái hậu tố** để phân biệt dầu có kẽm và không kẽm. Thêm nữa, chữ "Z" trong tên dầu không có nghĩa là không kẽm:
 
-| Mã dầu | Kẽm | Theo tài liệu của hãng | Tại kho HT VINA |
+| Tên dầu | Kẽm | Theo tài liệu của hãng | Tại kho HT VINA |
 | :--- | :--- | :--- | :--- |
 | [Castrol Hyspin HLP-Z 68](/dau-thuy-luc/castrol-hyspin-hlpz-68) | Có kẽm | Phụ gia chống mài mòn gốc kẽm ổn định | Có sẵn |
 | [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68) | Có kẽm | Phụ gia chống mài mòn gốc kẽm | Có sẵn |
 | Shell Tellus S2 MX | Có kẽm | "Mineral, zinc-based" | Có sẵn |
-| Chevron (Caltex) Rando HDZ | **Có kẽm** | "zinc additized", chữ Z không có nghĩa là không kẽm | Kho không có mã này |
-| Chevron (Texaco) Rando HD | Có kẽm | "zinc based hydraulic oils" | Kho không có mã này |
-| Shell Tellus S3 M | Không kẽm | "Mineral, zinc free" | Kho không có mã này |
+| Chevron (Caltex) Rando HDZ | **Có kẽm** | "zinc additized", chữ Z không có nghĩa là không kẽm | Kho không có sản phẩm này |
+| Chevron (Texaco) Rando HD | Có kẽm | "zinc based hydraulic oils" | Kho không có sản phẩm này |
+| Shell Tellus S3 M | Không kẽm | "Mineral, zinc free" | Kho không có sản phẩm này |
 | ENEOS Super Hyrando SE | Không tro (ashless) | Bản tin ENEOS Nhật (2024) ghi phụ gia không tro (ashless) | Nhận đặt |
 | TotalEnergies Azolla AF | Không kẽm | Không chứa kim loại nặng, kẽm | Kho không bán, chỉ để tra cứu |
 
 Nguồn từng dòng: [TDS Castrol Hyspin HLP-Z](https://msdspds.castrol.com/bpglis/FusionPDS.nsf/Files/7F11F8ABD67B12B8802584BB0056F949/$File/bpxe-bjaedc.pdf); bảng dòng Tellus của Shell; [tài liệu Rando HDZ của Chevron](https://www.chevronlubricants.com/content/dam/external/industrial/en_us/sales-material/brochures/RNDHDZHO_01-12.pdf) và [trang Rando HD của Texaco](https://www.texacolubricants.com/en_uk/home/products/rando-hd.html); [bản tin Super Hyrando SE của ENEOS](https://www.eneos.co.jp/english/products/lubricants/pdf/ind-4016-2405e.pdf); [danh mục TotalEnergies](https://lubricants.catalog.totalenergies.com/corporate/fr_FR/jez_azolla-af-100).
 
-Mã nào không ghi rõ trên TDS thì có thể đo. Phép thử ASTM D4628 (hấp thụ nguyên tử) và [ASTM D4951](https://store.astm.org/d4951-14r19.html) (ICP) đo hàm lượng kẽm, phốt pho trong dầu mới. Ví dụ, phiếu kiểm nghiệm của X-One AW 68 ghi kẽm **148 ppm** theo ASTM D4628, tức là dầu có kẽm.
+Loại dầu nào không ghi rõ trên TDS thì có thể đo. Phép thử ASTM D4628 (hấp thụ nguyên tử) và [ASTM D4951](https://store.astm.org/d4951-14r19.html) (ICP) đo hàm lượng kẽm, phốt pho trong dầu mới. Ví dụ, phiếu kiểm nghiệm của X-One AW 68 ghi kẽm **148 ppm** theo ASTM D4628, tức là dầu có kẽm.
 
-Với các mã dầu thủy lực đang có sẵn tại kho chúng tôi, thông tin về kẽm như sau. Mã nào tài liệu không ghi thì chúng tôi để "không ghi", không đoán:
+Với các loại dầu thủy lực đang có sẵn tại kho chúng tôi, thông tin về kẽm như sau. Loại dầu nào tài liệu không ghi thì chúng tôi để "không ghi", không đoán:
 
-| Mã có sẵn tại kho | Kẽm | Căn cứ |
+| Loại dầu có sẵn tại kho | Kẽm | Căn cứ |
 | :--- | :--- | :--- |
 | [X-One AW 68](/dau-thuy-luc/x-one-aw-68) | Có kẽm, 148 ppm | Phiếu kiểm nghiệm, ASTM D4628 |
 | [EMI AW 68](/dau-thuy-luc/emi-aw-68) | Gốc kẽm | Theo nhà cung cấp, chưa có TDS |
@@ -117,7 +117,7 @@ Với các mã dầu thủy lực đang có sẵn tại kho chúng tôi, thông 
 | [Caltex Hydraulic Oil AW 68](/dau-thuy-luc/caltex-hydraulic-aw-68) | Không ghi | TDS Chevron chỉ ghi dầu chống mài mòn |
 | [ENEOS Super Mulpus DX 68, 46](/dau-thuy-luc/eneos-super-mulpus-dx) | Không ghi | TDS ENEOS ghi phụ gia gốc lưu huỳnh – phốt pho (S-P) |
 
-Mã "không ghi" thì đừng tự coi là dầu không kẽm. Máy bắt buộc dùng dầu không kẽm thì chọn mã mà hãng dầu ghi rõ "không kẽm" hoặc "zinc-free" trên TDS, như bản SE ở bảng trên. Khoảng giá các mã có sẵn nằm trong [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc); dầu không kẽm thì báo giá theo từng đơn.
+Loại dầu "không ghi" thì đừng tự coi là dầu không kẽm. Máy bắt buộc dùng dầu không kẽm thì chọn loại mà hãng dầu ghi rõ "không kẽm" hoặc "zinc-free" trên TDS, như bản SE ở bảng trên. Khoảng giá các loại dầu có sẵn nằm trong [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc); dầu không kẽm thì báo giá theo từng đơn.
 
 ## Đổi từ dầu có kẽm sang không kẽm (hoặc ngược lại) thế nào? {#doi-dau}
 
@@ -143,7 +143,7 @@ Bạn không nên thêm, vì OELCHECK và Danfoss đều khuyên không trộn h
 
 ### Dầu không kẽm có chống mòn kém hơn dầu có kẽm không? {#chong-mon}
 
-Không nhất thiết, vì dầu không kẽm tốt như Shell Tellus S3 M vẫn đạt yêu cầu HF-0 của Parker (Denison) và phép thử bơm Eaton 35VQ25. Khác biệt lớn nhất là giá và nguồn hàng: dầu không kẽm ít mã hơn và thường phải đặt trước.
+Không nhất thiết, vì dầu không kẽm tốt như Shell Tellus S3 M vẫn đạt yêu cầu HF-0 của Parker (Denison) và phép thử bơm Eaton 35VQ25. Khác biệt lớn nhất là giá và nguồn hàng: dầu không kẽm ít loại hơn và thường phải đặt trước.
 
 ### Chữ "Z" trong tên dầu có nghĩa là không kẽm? {#chu-z}
 
@@ -151,4 +151,4 @@ Không, các hãng không có quy ước chung nào cả: Castrol Hyspin HLP-Z v
 
 ### Máy ép nhựa trong xưởng có cần dầu không kẽm không? {#may-ep-nhua}
 
-Phần lớn máy ép nhựa không cần, trừ khi hướng dẫn của máy ép hoặc hãng bơm ghi khác. Máy ép nhựa thông thường dùng dầu HM/HLP cấp 46 hoặc 68 gốc kẽm là đủ. Nếu dầu hay lẫn nước từ hệ làm mát khuôn, bạn nên ưu tiên mã có kết quả bền thủy phân (ASTM D2619) tốt trong TDS và xử lý chỗ rò nước trước khi tính chuyện đổi loại dầu. Cách chọn cấp nhớt có trong bài [chọn dầu thủy lực 32, 46 hay 68](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau).
+Phần lớn máy ép nhựa không cần, trừ khi hướng dẫn của máy ép hoặc hãng bơm ghi khác. Máy ép nhựa thông thường dùng dầu HM/HLP cấp 46 hoặc 68 gốc kẽm là đủ. Nếu dầu hay lẫn nước từ hệ làm mát khuôn, bạn nên ưu tiên loại có kết quả bền thủy phân (ASTM D2619) tốt trong TDS và xử lý chỗ rò nước trước khi tính chuyện đổi loại dầu. Cách chọn cấp nhớt có trong bài [chọn dầu thủy lực 32, 46 hay 68](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau).

@@ -39,14 +39,14 @@ doc_gia: "Trang này dành cho tổ bảo trì và người mua hàng đang tìm
 tom_tat:
   - "**Dùng được** cho máy mà hướng dẫn sử dụng chỉ ghi \"dầu thủy lực 68\", không ghi yêu cầu hãng bơm chấp thuận."
   - "**Hợp nhất** với máy cũ, máy hay rò rỉ phải thêm dầu thường xuyên."
-  - "**Chọn mã được hãng bơm chấp thuận** như Castrol Hyspin AWS 68 cho bơm đời mới, áp rất cao hoặc đang bảo hành."
+  - "**Chọn loại dầu được hãng bơm chấp thuận** như Castrol Hyspin AWS 68 cho bơm đời mới, áp rất cao hoặc đang bảo hành."
   - "**Chưa có TDS** của Quốc Trung: trang chưa có bảng thông số, nên đo độ nhớt lô đầu tiên làm mốc."
 tags: ["iso-vg-68", "gia-kinh-te", "quoc-trung"]
 date: "2026-10-12"
 updated: "2026-11-17"
 ---
 
-**APEX TL 68** là [dầu thủy lực](/dau-thuy-luc) cấp **ISO VG 68** do Quốc Trung sản xuất trong nước. Dầu truyền năng lượng và bôi trơn cho hệ thủy lực công nghiệp, máy ép, máy đùn và máy công trình chịu áp lực cao. Trong nhóm dầu thủy lực 68 có sẵn tại kho HT VINA, đây là mã có giá theo lít thấp nhất.
+**APEX TL 68** là [dầu thủy lực](/dau-thuy-luc) cấp **ISO VG 68** do Quốc Trung sản xuất trong nước. Dầu truyền năng lượng và bôi trơn cho hệ thủy lực công nghiệp, máy ép, máy đùn và máy công trình chịu áp lực cao. Trong nhóm dầu thủy lực 68 có sẵn tại kho HT VINA, đây là loại có giá theo lít thấp nhất.
 
 Hàng có sẵn tại kho TP Hải Phòng (Hải Dương cũ): **phuy 200 L**, có hóa đơn VAT.
 
@@ -55,12 +55,12 @@ Hàng có sẵn tại kho TP Hải Phòng (Hải Dương cũ): **phuy 200 L**, c
 | Tài liệu hướng dẫn sử dụng kèm theo máy ghi | Dùng APEX TL 68 được không? |
 | :--- | :--- |
 | "Dầu thủy lực 68", ISO VG 68, không ghi yêu cầu hãng bơm chấp thuận | **Được.** |
-| Máy cũ, hay rò rỉ, phải thêm dầu hằng tuần | **Được.** Đây là trường hợp mã này tiết kiệm nhiều nhất. |
+| Máy cũ, hay rò rỉ, phải thêm dầu hằng tuần | **Được.** Đây là trường hợp sản phẩm này tiết kiệm nhiều nhất. |
 | Bắt buộc dầu được Parker Denison, Eaton, Bosch Rexroth chấp thuận | Không. Chọn [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68). |
-| Bơm đời mới, áp rất cao, máy đang trong thời gian bảo hành | Nên chọn mã có TDS và được hãng bơm chấp thuận. |
+| Bơm đời mới, áp rất cao, máy đang trong thời gian bảo hành | Nên chọn loại dầu có TDS và được hãng bơm chấp thuận. |
 | ISO VG 46 hoặc 32 | Không. Dùng đúng cấp ghi trong hướng dẫn sử dụng. |
 
-Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của Quốc Trung cho mã này, nên trang chưa có bảng chỉ tiêu và chưa ghi tiêu chuẩn mà dầu đạt.
+Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của Quốc Trung cho sản phẩm này, nên trang chưa có bảng chỉ tiêu và chưa ghi tiêu chuẩn mà dầu đạt.
 
 ## APEX TL 68 hay EMI AW 68?
 
@@ -73,9 +73,9 @@ Cả hai là dầu thủy lực 68 sản xuất trong nước, có sẵn phuy 20
 | Phụ gia công bố | Chưa có TDS | Chống mài mòn gốc kẽm (theo nhà cung cấp) |
 | Xô nhỏ | Không | Có |
 
-Với thùng 200 L, chênh lệch giữa hai mã khoảng 4–5 triệu đồng mỗi lần thay. Máy rò rỉ phải thêm vài chục lít mỗi tháng thì khoản chênh này cộng dồn đáng kể.
+Với thùng 200 L, chênh lệch giữa hai loại dầu khoảng 4–5 triệu đồng mỗi lần thay. Máy rò rỉ phải thêm vài chục lít mỗi tháng thì khoản chênh này cộng dồn đáng kể.
 
-> **Nhận định của HT VINA:** Khi chưa có TDS, chúng tôi chỉ khuyên dùng APEX TL 68 cho máy mà hướng dẫn sử dụng chỉ ghi cấp 68, không ghi loại HM/HLP hay yêu cầu hãng bơm chấp thuận. Máy ép nhựa chạy ba ca, áp cao, nên dùng mã công bố rõ phụ gia chống mài mòn như EMI AW 68 hoặc mã có TDS đầy đủ.
+> **Nhận định của HT VINA:** Khi chưa có TDS, chúng tôi chỉ khuyên dùng APEX TL 68 cho máy mà hướng dẫn sử dụng chỉ ghi cấp 68, không ghi loại HM/HLP hay yêu cầu hãng bơm chấp thuận. Máy ép nhựa chạy ba ca, áp cao, nên dùng loại dầu công bố rõ phụ gia chống mài mòn như EMI AW 68 hoặc loại dầu có TDS đầy đủ.
 
 ## Máy rò rỉ dầu: tính đúng chi phí trước khi chọn dầu rẻ {#chi-phi}
 
@@ -123,7 +123,7 @@ Không có mốc giờ chạy đúng cho mọi máy. Thay khi kết quả đo v�
 Dầu đúng cấp độ nhớt và có phụ gia chống mài mòn thì dùng được cho máy thông dụng. Quan trọng là thay lọc đúng hạn, giữ thùng sạch và thay dầu khi dầu đổi màu hoặc lẫn nước. Hãy so thông số trên TDS với yêu cầu của máy trước khi đổi.
 
 ### Đổi từ dầu đang dùng sang APEX TL 68 có cần súc rửa không?
-Nên xả hết dầu cũ và thay lõi lọc, không đổ lẫn hai mã trong cùng một thùng. Cách làm từng bước xem [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc).
+Nên xả hết dầu cũ và thay lõi lọc, không đổ lẫn hai loại trong cùng một thùng. Cách làm từng bước xem [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc).
 
 ### Vì sao APEX TL 68 rẻ hơn nhiều so với dầu nhập khẩu?
 Dầu sản xuất trong nước không mất thuế nhập khẩu và chi phí vận chuyển xa. Chúng tôi chưa có TDS nên chưa so được chất lượng phụ gia với dầu nhập khẩu. Đó là lý do trang này chỉ khuyên dùng cho máy không đòi phê duyệt của hãng bơm.

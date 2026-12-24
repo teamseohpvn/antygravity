@@ -4,7 +4,7 @@ active: true
 loai: "kien-thuc"
 title: "Mỡ bôi trơn bị chảy, khô cứng, tách dầu: nguyên nhân và cách xử lý theo từng triệu chứng"
 seo_title: "Mỡ Bôi Trơn Bị Chảy, Khô Cứng, Tách Dầu: Nguyên Nhân, Cách Xử Lý"
-description: "Vì sao mỡ bò chảy loãng khỏi ổ bi, khô cứng thành bánh hay tách dầu trong xô? Nguyên nhân theo SKF, Noria, cách xử lý và nhiệt độ nhỏ giọt các mã mỡ trong kho."
+description: "Vì sao mỡ bò chảy loãng khỏi ổ bi, khô cứng thành bánh hay tách dầu trong xô? Nguyên nhân theo SKF, Noria, cách xử lý và nhiệt độ nhỏ giọt của mỡ trong kho."
 keywords: ["mỡ bò bị chảy", "mỡ bôi trơn bị chảy", "mỡ bị khô cứng", "mỡ tách dầu", "mỡ bò tách dầu", "nhiệt độ nhỏ giọt", "mỡ chịu nhiệt", "mỡ vòng bi bị chảy", "tuổi thọ mỡ bôi trơn"]
 category: "mo-boi-tron-cong-nghiep"
 related_products: ["vhp-lithium-grease", "eneos-epnoc-ap", "shell-gadus-s3-v220c-2"]
@@ -17,7 +17,7 @@ citations:
   - "https://store.astm.org/d6184-14.html"
 date: "2026-11-22"
 image: "/images/blog/mo-boi-tron-bi-chay-kho-tach-dau-og.webp"
-image_alt: "Bảng nhiệt độ nhỏ giọt và nhiệt độ làm việc của các mã mỡ bôi trơn trong kho: VHP Lithium Grease, ENEOS Epnoc AP, Shell Gadus, Sinopec, Licas"
+image_alt: "Bảng nhiệt độ nhỏ giọt và nhiệt độ làm việc của các loại mỡ bôi trơn trong kho: VHP Lithium Grease, ENEOS Epnoc AP, Shell Gadus, Sinopec, Licas"
 tags: ["mỡ bôi trơn", "nhiệt độ nhỏ giọt", "tách dầu", "sự cố bôi trơn"]
 ---
 
@@ -108,7 +108,7 @@ TDS mỡ thường có một dòng "tách dầu" tính bằng % khối lượng,
 
 Vì vậy chỉ so số % tách dầu giữa các mỡ đo **cùng một phương pháp, cùng điều kiện**. Mỡ trong kho của chúng tôi:
 
-| Mã mỡ | Tách dầu (TDS) | Phương pháp, điều kiện ghi trên TDS |
+| Tên mỡ | Tách dầu (TDS) | Phương pháp, điều kiện ghi trên TDS |
 | :--- | :--- | :--- |
 | [VHP Lithium Grease](/mo-boi-tron-cong-nghiep/vhp-lithium-grease) L3 / L4 | 2,5% / 2,0% | ASTM D1742 |
 | [VHP Licas Grease](/mo-boi-tron-cong-nghiep/licas-grease) | 5,0% | ASTM D1742 |
@@ -122,9 +122,9 @@ Giữa VHP Lithium L4 (2,0%) và VHP Licas (5,0%) thì so được vì cùng đo
 
 ## Nhiệt độ nhỏ giọt và nhiệt độ làm việc của mỡ trong kho {#nhiet-do-nho-giot}
 
-Bảng dưới đây lấy từ TDS các mã [mỡ bôi trơn](/mo-boi-tron-cong-nghiep) đang có tại kho. Cột cuối là khoảng cách giữa nhiệt độ nhỏ giọt và nhiệt độ làm việc tối đa, do chúng tôi tự tính.
+Bảng dưới đây lấy từ TDS các loại [mỡ bôi trơn](/mo-boi-tron-cong-nghiep) đang có tại kho. Cột cuối là khoảng cách giữa nhiệt độ nhỏ giọt và nhiệt độ làm việc tối đa, do chúng tôi tự tính.
 
-| Mã mỡ | Chất làm đặc | Nhiệt độ nhỏ giọt | Nhiệt độ làm việc tối đa | Khoảng cách | Nguồn |
+| Tên mỡ | Chất làm đặc | Nhiệt độ nhỏ giọt | Nhiệt độ làm việc tối đa | Khoảng cách | Nguồn |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Shell Gadus S3 V220C 2](/mo-chiu-nhiet/shell-gadus-s3-v220c-2) | Lithium complex | 240 °C | 140 °C (đỉnh 150 °C) | 100 °C | TDS Shell; [số tự tính](#cach-tinh) |
 | ENEOS Epnoc Grease AP(N) NLGI 2 | Lithium | 200 °C | khoảng 125 °C | 75 °C | TDS ENEOS; [số tự tính](#cach-tinh) |
@@ -143,7 +143,7 @@ Hai điều rút ra từ bảng:
 - **Đừng chọn mỡ theo nhiệt độ nhỏ giọt.** Chọn theo nhiệt độ làm việc, và để dư ra một khoảng so với nhiệt độ ổ đo được. Ổ chạy thường xuyên trên khoảng 110 °C thì nhóm mỡ lithium – canxi và mỡ canxi trong bảng đã ở sát giới hạn; nên chuyển sang [mỡ chịu nhiệt](/mo-chiu-nhiet) gốc lithium complex.
 - Nhiệt độ nhỏ giọt trên các TDS đo theo nhiều phương pháp khác nhau (ASTM D566, ASTM D2265, IP 396, GOST 6793), nên chênh nhau vài độ giữa các hãng không nói lên mỡ nào tốt hơn.
 
-Khoảng giá theo kg của các mã trên có ở [bảng giá mỡ bôi trơn](/bao-gia-mo-boi-tron).
+Khoảng giá theo kg của các loại mỡ trên có ở [bảng giá mỡ bôi trơn](/bao-gia-mo-boi-tron).
 
 ## Xử lý theo từng triệu chứng {#xu-ly}
 
@@ -163,7 +163,7 @@ Noria khuyên lấy mẫu mỡ cũ ở khay hứng hoặc cửa xả để phân
 ## Cách chúng tôi tính {#cach-tinh}
 
 - **Tuổi thọ mỡ theo nhiệt độ:** dùng đúng quy tắc của SKF (giảm một nửa mỗi 15 °C), tính tỷ lệ còn lại bằng 2 mũ (−ΔT/15). Với ΔT = 10 °C được khoảng 0,63; 30 °C được 0,25; 45 °C được khoảng 0,13. Đây là quy tắc kinh nghiệm, chỉ áp dụng trong giới hạn nhiệt độ an toàn của mỡ, không phải phép tính tuổi thọ chính xác cho một ổ cụ thể.
-- **Khoảng cách nhỏ giọt – làm việc:** lấy nhiệt độ nhỏ giọt trừ nhiệt độ làm việc tối đa ghi trên TDS (không dùng mức "ngắn hạn" hay "đỉnh"). Với mã ghi "tối thiểu" thì dùng chính số tối thiểu đó. ENEOS ghi nhiệt độ làm việc là "xấp xỉ", chúng tôi giữ nguyên chữ "khoảng".
+- **Khoảng cách nhỏ giọt – làm việc:** lấy nhiệt độ nhỏ giọt trừ nhiệt độ làm việc tối đa ghi trên TDS (không dùng mức "ngắn hạn" hay "đỉnh"). Với loại mỡ ghi "tối thiểu" thì dùng chính số tối thiểu đó. ENEOS ghi nhiệt độ làm việc là "xấp xỉ", chúng tôi giữ nguyên chữ "khoảng".
 - **Tách dầu Epnoc AP:** 20,3 / 0,4 ≈ 51 lần, làm tròn "khoảng 50 lần".
 
 ## Câu hỏi thường gặp {#hoi-dap}

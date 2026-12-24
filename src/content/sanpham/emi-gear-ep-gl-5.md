@@ -62,7 +62,7 @@ Hàng có sẵn tại kho TP Hải Phòng (Hải Dương cũ): **xô** cho cả 
 | Hộp số tay có đồng tốc bằng đồng, hãng chỉ ghi GL-4 | Không. Dùng [PV Transmission EP_GL4](/dau-cau-hop-so/pv-transmission-ep-gl4). |
 | Hộp số tự động | Không. Dùng dầu ATF. |
 
-Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của EMI cho mã này, nên trang chưa có bảng chỉ tiêu.
+Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của EMI cho sản phẩm này, nên trang chưa có bảng chỉ tiêu.
 
 ## Nên chọn 85W-140 hay 80W-90?
 

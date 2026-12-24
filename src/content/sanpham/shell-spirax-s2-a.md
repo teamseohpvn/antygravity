@@ -94,7 +94,7 @@ Hàng có sẵn **xô 20 L**, kèm CO/CQ, hóa đơn VAT, giao từ kho TP Hải
 | Điểm chớp cháy | 215 °C | 226 °C |
 | Quy cách | Xô 20 L (có sẵn) | Phuy 209 L (có sẵn) |
 
-Hai mã cùng cấp, thông số gần nhau, thay thế được cho nhau trong đa số cầu xe.
+Hai loại dầu cùng cấp, thông số gần nhau, thay thế được cho nhau trong đa số cầu xe.
 
 > **Nhận định của HT VINA:** Chọn theo lượng dùng: xô 20 L tiện cho gara và đội xe ít đầu xe, không để dầu mở nắp lâu. Đội xe lớn dùng nhiều thì đặt phuy. Cầu dùng 80W-90 theo hướng dẫn sử dụng thì không tự ý đổi lên 85W-140.
 

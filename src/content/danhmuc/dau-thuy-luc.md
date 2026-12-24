@@ -6,7 +6,7 @@ order: 1
 summary: "Máy ép nhựa, máy công trình, hệ thống thủy lực"
 mo_ta_the: "Dầu thủy lực ISO VG 32, 46, 68 cho máy ép nhựa, máy công trình và hệ thống thủy lực nhà máy. Castrol, ENEOS, Caltex, VHP, có CO/CQ."
 seo_title: "Tìm hiểu dầu thủy lực 68, 46, 32: Phân loại & cách chọn"
-description: "Danh mục dầu thủy lực 68, 46, 32 phổ biến. So sánh dầu theo thông số TDS, hướng dẫn chọn mã tương đương theo máy, bơm và cách kiểm tra, nhận biết dầu cần thay."
+description: "Danh mục dầu thủy lực 68, 46, 32 phổ biến. So sánh dầu theo thông số TDS, hướng dẫn chọn dầu tương đương theo máy, bơm và cách kiểm tra, nhận biết dầu cần thay."
 keywords: ["dầu thủy lực", "dầu nhớt thủy lực", "nhớt thủy lực", "dầu thủy lực 68", "dầu thủy lực 46", "dầu thủy lực 32", "dầu thủy lực AW 68", "nhớt thủy lực 68", "dầu thủy lực vg 68", "dầu thủy lực shell", "dầu thủy lực castrol", "shell tellus s2 mx 68", "shell tellus s2 mx 46", "castrol hyspin aws 68"]
 tags: ["dau-thuy-luc", "shell-tellus", "castrol-hyspin", "iso-vg-68", "iso-vg-46", "iso-vg-32"]
 image: "/images/danh-muc/dau-thuy-luc-kho.webp"
@@ -19,7 +19,7 @@ reviewed_by: "nguyen-thiet-lap"
 
 **Dầu thủy lực** hay **dầu nhớt thủy lực** vừa truyền áp lực từ bơm tới van và xi-lanh, vừa bôi trơn, làm mát và bảo vệ các chi tiết chuyển động bên trong máy. Vì hệ thống thường xuyên vận hành ở áp suất và nhiệt độ cao, chọn lệch độ nhớt hoặc sai loại phụ gia rất dễ khiến máy yếu khi nóng dầu, nhanh xước bơm hoặc kẹt van.
 
-Trong bài này, chúng tôi đi thẳng vào những gì người vận hành và kỹ thuật xưởng cần: cách phân loại dầu, cách đọc bảng thông số TDS, chọn đúng mã theo từng loại máy, loại bơm và nhận biết dầu đã tới lúc phải thay. Xét nhanh theo từng nhóm máy: máy ép trong xưởng thường dùng **dầu thủy lực 68**, máy xúc, máy đào dùng **dầu thủy lực 46**, còn máy CNC dùng **dầu 32**.
+Trong bài này, chúng tôi đi thẳng vào những gì người vận hành và kỹ thuật xưởng cần: cách phân loại dầu, cách đọc bảng thông số TDS, chọn đúng dầu theo từng loại máy, loại bơm và nhận biết dầu đã tới lúc phải thay. Xét nhanh theo từng nhóm máy: máy ép trong xưởng thường dùng **dầu thủy lực 68**, máy xúc, máy đào dùng **dầu thủy lực 46**, còn máy CNC dùng **dầu 32**.
 
 <div class="tom-tat-bai">
 <p class="tom-tat-bai__tieu-de">Tóm tắt nội dung bài</p>
@@ -27,7 +27,7 @@ Trong bài này, chúng tôi đi thẳng vào những gì người vận hành v
 <li><a href="#cong-dung"><strong>Vai trò, nhiệm vụ của dầu thủy lực</strong></a>: dầu gốc khoáng nhóm I, nhóm II cộng gói phụ gia; truyền áp lực, bôi trơn, làm mát, chống mài mòn.</li>
 <li><a href="#phan-loai"><strong>Các loại dầu thủy lực</strong></a>: theo độ nhớt ISO VG 32, 46, 68; theo tiêu chuẩn HM (AW), HV; có kẽm, không kẽm.</li>
 <li><a href="#chon-dau"><strong>Chọn dầu theo máy</strong></a> và <a href="#bom"><strong>theo loại bơm</strong></a>: pít-tông, cánh gạt, bánh răng; theo điều kiện làm việc thực tế.</li>
-<li><a href="#so-sanh-tds"><strong>So sánh thông số theo TDS</strong></a> và <a href="#ma-tuong-duong"><strong>mã tương đương Shell, Mobil</strong></a>: đọc TDS, đối chiếu 2 mã dầu khác nhau.</li>
+<li><a href="#so-sanh-tds"><strong>So sánh thông số theo TDS</strong></a> và <a href="#ma-tuong-duong"><strong>loại dầu tương đương Shell, Mobil</strong></a>: đọc TDS, đối chiếu 2 loại dầu khác nhau.</li>
 <li><a href="#su-co"><strong>Sự cố do dầu thủy lực</strong></a>, <a href="#dau-can-thay"><strong>dầu thế nào thì phải thay</strong></a> (3 ca thực tế có ảnh) và <a href="#lich-kiem-tra"><strong>lịch kiểm tra, thay dầu</strong></a>.</li>
 </ul>
 </div>
@@ -133,21 +133,21 @@ Dưới góc độ chuyên môn kỹ thuật và thực tế sử dụng, có th
 
 Theo Brendan Casey, dầu mới lấy từ phuy thường có độ sạch khoảng [23/21/18](https://www.powermotiontech.com/hydraulics-at-work/article/21886633/how-to-add-hydraulic-oil-without-the-dirt), bẩn hơn nhiều so với mức bơm pít-tông cần, nên máy có bơm pít-tông nên bơm dầu mới qua lọc trước khi nạp. Mỗi dòng trong bảng đều ghi nguồn ở bài [các loại bơm thủy lực](/ho-tro-ky-thuat/cac-loai-bom-thuy-luc); còn mã 23/21/18 đọc thế nào thì xem [độ sạch dầu thủy lực ISO 4406](/ho-tro-ky-thuat/do-sach-dau-thuy-luc-iso-4406-nas-1638).
 
-## So sánh thông số các mã dầu 68 theo TDS {#so-sanh-tds}
+## So sánh thông số các loại dầu 68 theo TDS {#so-sanh-tds}
 
-Bảng dưới đặt 17 mã dầu thủy lực 68 cạnh nhau, lọc được theo cấp độ nhớt, loại máy, thương hiệu, và so sánh nhanh 2 mã bất kỳ. Mọi con số lấy từ bảng thông số kỹ thuật (TDS) do hãng công bố; nút **Tải TDS** dưới tên mã mở đúng tài liệu gốc, kèm tên hãng và ngày phát hành. Ô "–" nghĩa là TDS không ghi. Số điển hình đo trên mẫu đại diện, từng lô có thể lệch một chút. Thông số trong bảng là của cấp 68; cột "Cấp độ nhớt" cho biết dòng dầu đó có những cấp nào. Cột "Các loại máy phù hợp" lấy theo ứng dụng hãng ghi trên TDS. EMI AW 68, EMER LAW 68, APEX TL 68 và Maxima 68 chưa có TDS công bố đủ chỉ tiêu.
+Bảng dưới đặt 17 loại dầu thủy lực 68 cạnh nhau, lọc được theo cấp độ nhớt, loại máy, thương hiệu, và so sánh nhanh 2 loại dầu bất kỳ. Mọi con số lấy từ bảng thông số kỹ thuật (TDS) do hãng công bố; nút **Tải TDS** dưới tên dầu mở đúng tài liệu gốc, kèm tên hãng và ngày phát hành. Ô "–" nghĩa là TDS không ghi. Số điển hình đo trên mẫu đại diện, từng lô có thể lệch một chút. Thông số trong bảng là của cấp 68; cột "Cấp độ nhớt" cho biết dòng dầu đó có những cấp nào. Cột "Các loại máy phù hợp" lấy theo ứng dụng hãng ghi trên TDS. EMI AW 68, EMER LAW 68, APEX TL 68 và Maxima 68 chưa có TDS công bố đủ chỉ tiêu.
 
 <!-- chen -->
 
 **Hướng dẫn đọc nhanh bảng thông số trên:**
 
-- **Chứng nhận hãng bơm (OEM approval) là chỗ khác nhau rõ nhất.** Castrol Hyspin AWS 68, Shell Tellus S2 MX 68, Mobil DTE 26 Ultra, TotalEnergies Azolla ZS 68 và Caltex Rando HD 68 đều đạt chứng nhận Denison, Eaton; Cosmo Hydro AW 68 được hãng công bố là tương đương. Máy không đòi hỏi chứng nhận riêng của hãng bơm thì các mã HM 68 còn lại đều dùng được.
-- **Độ nhớt và VI:** 12 trong 13 mã nằm trong khoảng 61,2–74,8 mm²/s của cấp VG 68; VI phần lớn 93–110, đúng mức dầu HM. Riêng X-One AW 68 ghi 75,1 mm²/s và VI 147, gần mức dầu HV.
-- **Điểm chớp cháy** của mọi mã từ 200 °C trở lên, cao hơn nhiều so với nhiệt độ dầu khi máy chạy, nên không quyết định chọn mã nào.
+- **Chứng nhận hãng bơm (OEM approval) là chỗ khác nhau rõ nhất.** Castrol Hyspin AWS 68, Shell Tellus S2 MX 68, Mobil DTE 26 Ultra, TotalEnergies Azolla ZS 68 và Caltex Rando HD 68 đều đạt chứng nhận Denison, Eaton; Cosmo Hydro AW 68 được hãng công bố là tương đương. Máy không đòi hỏi chứng nhận riêng của hãng bơm thì các loại dầu HM 68 còn lại đều dùng được.
+- **Độ nhớt và VI:** 12 trong 13 loại dầu nằm trong khoảng 61,2–74,8 mm²/s của cấp VG 68; VI phần lớn 93–110, đúng mức dầu HM. Riêng X-One AW 68 ghi 75,1 mm²/s và VI 147, gần mức dầu HV.
+- **Điểm chớp cháy** của mọi loại dầu từ 200 °C trở lên, cao hơn nhiều so với nhiệt độ dầu khi máy chạy, nên không quyết định chọn loại nào.
 
-## Đổi từ Shell, Mobil sang mã khác: mã nào thay được mã nào? {#ma-tuong-duong}
+## Đổi từ Shell, Mobil sang dầu khác: loại nào thay được loại nào? {#ma-tuong-duong}
 
-Trường hợp hay gặp: máy nhập khẩu được nạp sẵn Shell Tellus S2 MX 68 hoặc Mobil DTE 26, đến kỳ thay dầu thì muốn chuyển sang mã khác dễ tìm hơn. Mỗi hãng đặt tên riêng, nhưng dòng chống mài mòn (HM / HLP) và dòng chỉ số độ nhớt cao (HV / HVLP) của các hãng lớn thay được cho nhau nếu cùng cấp VG.
+Trường hợp hay gặp: máy nhập khẩu được nạp sẵn Shell Tellus S2 MX 68 hoặc Mobil DTE 26, đến kỳ thay dầu thì muốn chuyển sang loại khác dễ tìm hơn. Mỗi hãng đặt tên riêng, nhưng dòng chống mài mòn (HM / HLP) và dòng chỉ số độ nhớt cao (HV / HVLP) của các hãng lớn thay được cho nhau nếu cùng cấp VG.
 
 | Hãng | Dòng chống mài mòn (HM / HLP) | Dòng chỉ số độ nhớt cao (HV / HVLP) |
 | :--- | :--- | :--- |
@@ -159,7 +159,7 @@ Trường hợp hay gặp: máy nhập khẩu được nạp sẵn Shell Tellus 
 | ENEOS | Super Hyrando 32 / 46 / 68; Super Mulpus DX 46 / 68 | – |
 | VHP, AIO, X-One, EMI, EMER, APEX, Maxima | AW / HM 68; AIO có thêm HM 46 | – |
 
-Mobil đang thay DTE 24 / 25 / 26 bằng bản **Ultra**; trên [trang của Mobil](https://www.mobil.com/en/sap/our-products/product-series/mobil-dte-20-ultra-series), DTE 26 bản cũ được ghi là sắp ngừng. Hai mã cùng hàng trong bảng có cùng loại tiêu chuẩn, nhưng **không phải lúc nào cũng đạt cùng chứng nhận hãng bơm**. Khi đổi mã: đọc lại yêu cầu của máy, đối chiếu [bảng so sánh TDS](#so-sanh-tds) ở mục trên, xả và nạp theo [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc), rồi theo dõi nhiệt độ, bọt, màu dầu trong những tuần đầu.
+Mobil đang thay DTE 24 / 25 / 26 bằng bản **Ultra**; trên [trang của Mobil](https://www.mobil.com/en/sap/our-products/product-series/mobil-dte-20-ultra-series), DTE 26 bản cũ được ghi là sắp ngừng. Hai sản phẩm cùng hàng trong bảng có cùng loại tiêu chuẩn, nhưng **không phải lúc nào cũng đạt cùng chứng nhận hãng bơm**. Khi đổi loại dầu: đọc lại yêu cầu của máy, đối chiếu [bảng so sánh TDS](#so-sanh-tds) ở mục trên, xả và nạp theo [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc), rồi theo dõi nhiệt độ, bọt, màu dầu trong những tuần đầu.
 
 ## Đổ lẫn hai loại dầu có sao không? {#do-lan}
 
@@ -175,7 +175,7 @@ Có ba trường hợp không nên lẫn:
 
 ## Dấu hiệu sự cố do dầu thủy lực: nhìn dầu thế nào thì phải thay? {#su-co}
 
-Cách kiểm tra nhanh nhất tại xưởng là lấy mẫu dầu từ thùng vào cốc nhựa trong, đặt cạnh một cốc dầu mới cùng mã rồi so dưới ánh sáng ban ngày. Dầu còn tốt thì trong, màu vàng nhạt đến vàng hổ phách, nhìn xuyên qua được.
+Cách kiểm tra nhanh nhất tại xưởng là lấy mẫu dầu từ thùng vào cốc nhựa trong, đặt cạnh một cốc dầu mới cùng loại rồi so dưới ánh sáng ban ngày. Dầu còn tốt thì trong, màu vàng nhạt đến vàng hổ phách, nhìn xuyên qua được.
 
 ### Bảng tra nhanh dấu hiệu máy và màu dầu
 
@@ -362,7 +362,7 @@ Không khác, đây là hai cách gọi của cùng một loại dầu. Miền N
 
 ### Dầu thủy lực AW 68 và HM 68 có giống nhau không?
 
-Về cơ bản là cùng một nhóm dầu. AW (anti-wear) là cách gọi thông dụng của dầu có phụ gia chống mài mòn, gần tương đương loại HM theo ISO 6743-4 và HLP theo DIN 51524-2. Tuy vậy, chữ AW trên nhãn không phải tiêu chuẩn, nên muốn chắc chắn hãy xem dòng tiêu chuẩn đạt được trên TDS của mã dầu. Bảng ký hiệu đầy đủ ở mục [phân loại theo tính năng](#phan-loai).
+Về cơ bản là cùng một nhóm dầu. AW (anti-wear) là cách gọi thông dụng của dầu có phụ gia chống mài mòn, gần tương đương loại HM theo ISO 6743-4 và HLP theo DIN 51524-2. Tuy vậy, chữ AW trên nhãn không phải tiêu chuẩn, nên muốn chắc chắn hãy xem dòng tiêu chuẩn đạt được trên TDS của loại dầu. Bảng ký hiệu đầy đủ ở mục [phân loại theo tính năng](#phan-loai).
 
 ### Máy cũ, bơm đã mòn có nên tăng độ nhớt từ 46 lên 68 không?
 

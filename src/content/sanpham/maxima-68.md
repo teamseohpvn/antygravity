@@ -60,13 +60,13 @@ Hàng có sẵn tại kho TP Hải Phòng (Hải Dương cũ), có hóa đơn VA
 | Bắt buộc dầu được Parker Denison, Eaton chấp thuận | Không. Chọn [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68). |
 | Thay cả thùng từ 100 L trở lên | Nên mua phuy 200 L để giảm giá theo lít. |
 
-Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của hãng cho mã này, nên trang chưa có bảng chỉ tiêu.
+Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của hãng cho sản phẩm này, nên trang chưa có bảng chỉ tiêu.
 
 ## Maxima 68 xô hay dầu 68 dạng phuy?
 
 Giá tham khảo theo [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc) (theo báo giá ngày 15/11/2026, chưa VAT):
 
-| Mã | Quy cách | Quy ra mỗi lít |
+| Tên dầu | Quy cách | Quy ra mỗi lít |
 | :--- | :--- | :--- |
 | Maxima 68 | Xô 18 L: 950.000 đ | khoảng 52.800 đ |
 | Maxima 68 | Phuy 200 L: 9,00 triệu đ | 45.000 đ |
@@ -111,7 +111,7 @@ Cách lấy mẫu và đọc kết quả xem bài [hướng dẫn kiểm tra ch�
 Theo kết quả đo, không theo lịch cố định: độ nhớt ở 40 °C ra ngoài khoảng 61,2–74,8 mm²/s, TAN tăng thêm 0,2 mg KOH/g, hoặc nước trên 0,05%. Bảng mức cho phép và dụng cụ đo ở mục "Khi nào cần thay dầu?" phía trên.
 
 ### Thêm Maxima 68 vào máy đang dùng dầu thủy lực 68 khác được không?
-Thêm một lượng nhỏ dầu cùng cấp, cùng loại gốc khoáng thường không gây vấn đề. Khi đổi hẳn sang mã khác, nên xả dầu cũ và thay lọc.
+Thêm một lượng nhỏ dầu cùng cấp, cùng loại gốc khoáng thường không gây vấn đề. Khi đổi hẳn sang loại dầu khác, nên xả dầu cũ và thay lọc.
 
 ### Maxima 68 có phải dầu Maxima Racing Oils (Mỹ) không?
 File kho của nhà cung cấp ghi tên hãng là Maxima Racing Oils. Chúng tôi chưa tìm thấy TDS dầu thủy lực công nghiệp cấp 68 trên trang của hãng này, nên đang xin xác nhận từ nhà cung cấp và sẽ cập nhật khi có giấy tờ. Hiện trang chỉ ghi "Maxima".

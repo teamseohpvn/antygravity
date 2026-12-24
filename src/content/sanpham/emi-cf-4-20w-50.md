@@ -63,7 +63,7 @@ Hàng có sẵn tại kho TP Hải Phòng (Hải Dương cũ): **phuy 200 L**, c
 | Hướng dẫn sử dụng ghi 15W-40, xe chạy mùa đông vùng núi | Nên dùng đúng 15W-40, ví dụ [ENEOS DEO CF-4 15W-40](/dau-dong-co-diesel/eneos-deo-cf-4). |
 | Xe có bộ lọc hạt DPF | Không. |
 
-Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của EMI cho mã này, nên trang chưa có bảng chỉ tiêu (TBN, độ nhớt, điểm chớp cháy).
+Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của EMI cho sản phẩm này, nên trang chưa có bảng chỉ tiêu (TBN, độ nhớt, điểm chớp cháy).
 
 ## Vì sao chọn 20W-50 cho máy cũ?
 

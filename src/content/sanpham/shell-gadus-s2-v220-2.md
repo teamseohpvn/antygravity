@@ -45,7 +45,7 @@ warnings:
 storage: "Để xô trong nhà, đậy kín nắp, tránh bụi và nước lọt vào."
 
 images:
-  - { src: "/images/san-pham/shell-gadus-s2-v220-2-xo-18kg.webp", alt: "Xô 18 kg mỡ bò Shell Gadus S2 V220 2, nhãn vàng ghi rõ tên mã và khối lượng 18 kg" }
+  - { src: "/images/san-pham/shell-gadus-s2-v220-2-xo-18kg.webp", alt: "Xô 18 kg mỡ bò Shell Gadus S2 V220 2, nhãn vàng ghi rõ tên mỡ và khối lượng 18 kg" }
   - { src: "/images/san-pham/shell-gadus-s2-v220-2-nhan.webp", alt: "Nhãn xô Shell Gadus S2 V220 2 ghi NLGI 2" }
   - { src: "/images/san-pham/shell-gadus-s2-v220-2-mau-mo.webp", alt: "Màu và độ đặc của mỡ Shell Gadus S2 V220 2 khi mở nắp xô" }
 
@@ -62,7 +62,7 @@ updated: "2026-10-30"
 
 **Shell Gadus S2 V220 2** là [mỡ bôi trơn](/mo-boi-tron-cong-nghiep) đa dụng chịu cực áp (EP) của Shell. Mỡ pha từ dầu gốc khoáng chỉ số độ nhớt cao, làm đặc bằng xà phòng lithium hydroxystearate. Mỡ dùng cho vòng bi, ổ trượt, bản lề và bề mặt trượt trong hầu hết các ngành công nghiệp và vận tải. Tên cũ của dòng này là Shell Alvania EP(LF) 2 và Shell Retinax EP 2.
 
-Mã này **có sẵn tại kho** theo **xô 18 kg**, có CO/CQ và hóa đơn VAT. Hàng giao từ ba kho của HT VINA ở Thanh Bình (Hải Dương cũ), Kiến An (TP Hải Phòng) và Như Quỳnh (Hưng Yên).
+Sản phẩm này **có sẵn tại kho** theo **xô 18 kg**, có CO/CQ và hóa đơn VAT. Hàng giao từ ba kho của HT VINA ở Thanh Bình (Hải Dương cũ), Kiến An (TP Hải Phòng) và Như Quỳnh (Hưng Yên).
 
 ## Gadus S2 V220 2 có hợp với điểm bôi trơn của bạn không?
 
@@ -92,7 +92,7 @@ Mã này **có sẵn tại kho** theo **xô 18 kg**, có CO/CQ và hóa đơn VA
 | Nhiệt độ làm việc | -20 đến 130 °C | -20 đến 140 °C (đỉnh 150 °C) |
 | Dùng cho | Ổ bi, ổ trượt đa dụng | Ổ bi nóng, tải nặng, rung mạnh |
 
-Hai mã Shell chênh nhau bao nhiêu mỗi kg, bạn xem ở [báo giá mỡ bôi trơn](/bao-gia-mo-boi-tron).
+Hai loại mỡ Shell chênh nhau bao nhiêu mỗi kg, bạn xem ở [báo giá mỡ bôi trơn](/bao-gia-mo-boi-tron).
 
 > **Nhận định của HT VINA:** Ổ bi dưới khoảng 120 °C thì Gadus S2 là đủ và tiết kiệm hơn. Ổ bi quạt lò, con lăn lò sấy chạy nóng liên tục thì dùng Gadus S3.
 

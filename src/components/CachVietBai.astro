@@ -24,8 +24,8 @@ const coNguon = Astro.slots.has('nguon');
   <p><strong>Người viết:</strong> <a href={personUrl(tacGia)}>{viet}</a>, {tacGia.role.toLowerCase()} HT VINA. <strong>Người duyệt:</strong> <a href={personUrl(nguoiDuyet)}>{duyet}</a>, {nguoiDuyet.role.toLowerCase()} HT VINA{chucDanhDuyet && `, ${chucDanhDuyet}`}. Mọi thay đổi về thông số và giá đều qua người duyệt trước khi lên trang.</p>
   {Astro.slots.has('kiem-duyet') && <div class="cvb-kiem-duyet"><slot name="kiem-duyet" /></div>}
   <ul>
-    <li><strong>Giá:</strong> rà soát toàn bộ <strong>mỗi tuần một lần</strong>. Ngoài kỳ rà soát, chỉ cần <strong>một mã bất kỳ đổi giá</strong> là chúng tôi cập nhật ngay trong ngày.{ngayGia && <> Lần rà soát gần nhất: <time datetime={ngayGia}>{fmtNgay(ngayGia)}</time>.</>}</li>
-    <li><strong>Thông số kỹ thuật:</strong> chỉ cần hãng sửa <strong>một thông số bất kỳ của một mã</strong> (phát hành TDS mới), chúng tôi sửa bài ngay khi nhận được TDS đó.</li>
+    <li><strong>Giá:</strong> rà soát toàn bộ <strong>mỗi tuần một lần</strong>. Ngoài kỳ rà soát, chỉ cần <strong>một sản phẩm bất kỳ đổi giá</strong> là chúng tôi cập nhật ngay trong ngày.{ngayGia && <> Lần rà soát gần nhất: <time datetime={ngayGia}>{fmtNgay(ngayGia)}</time>.</>}</li>
+    <li><strong>Thông số kỹ thuật:</strong> chỉ cần hãng sửa <strong>một thông số bất kỳ của một sản phẩm</strong> (phát hành TDS mới), chúng tôi sửa bài ngay khi nhận được TDS đó.</li>
     <li><strong>Nội dung bài:</strong> sửa lần gần nhất ngày <time datetime={ngayCapNhat}>{fmtNgay(ngayCapNhat)}</time>.</li>
   </ul>
   <details>
@@ -33,8 +33,8 @@ const coNguon = Astro.slots.has('nguon');
 
     <h3>1. Quy trình biên tập một bài</h3>
     <ol>
-      <li><strong>Thu thập tài liệu ({viet}).</strong> Lấy TDS (bảng thông số kỹ thuật) mới nhất của từng mã từ hãng hoặc nhà phân phối, ghi lại bản phát hành và ngày tra cứu.</li>
-      <li><strong>Nhập thông số ({viet}).</strong> Chép số từ TDS vào trang này và trang sản phẩm. Số nào TDS không ghi thì để trống hoặc ghi "TDS không ghi", không tự điền theo mã tương tự.</li>
+      <li><strong>Thu thập tài liệu ({viet}).</strong> Lấy TDS (bảng thông số kỹ thuật) mới nhất của từng sản phẩm từ hãng hoặc nhà phân phối, ghi lại bản phát hành và ngày tra cứu.</li>
+      <li><strong>Nhập thông số ({viet}).</strong> Chép số từ TDS vào trang này và trang sản phẩm. Số nào TDS không ghi thì để trống hoặc ghi "TDS không ghi", không tự điền theo sản phẩm tương tự.</li>
       <li><strong>Viết hướng dẫn ({viet}).</strong> Phần hướng dẫn chọn và dùng sản phẩm dựa trên tài liệu của hãng dầu mỡ và nhà sản xuất thiết bị, có link nguồn ngay trong câu. Ý kiến người dùng lấy từ chia sẻ công khai, ghi rõ nguồn và không coi là khảo sát.</li>
       <li><strong>Lập khoảng giá ({viet}).</strong> Giá lấy từ bảng giá kho của HT VINA. Trang chỉ công bố khoảng giá, từ giá kho đến mức cao hơn giá kho 15%, chưa gồm VAT, vì giá thực tế còn tùy số lượng, quy cách và lô hàng.</li>
       <li><strong>Duyệt ({duyet}).</strong> Đối chiếu từng thông số với TDS, kiểm tra lời khuyên kỹ thuật và duyệt khoảng giá. Phần nào chưa đủ căn cứ thì trả lại để sửa, chưa đăng.</li>
@@ -45,11 +45,11 @@ const coNguon = Astro.slots.has('nguon');
     <div class="cvb__bang"><table>
       <thead><tr><th>Việc</th><th>Khi nào</th><th>Sửa những gì trên trang</th><th>Ai làm</th></tr></thead>
       <tbody>
-        <tr><td>Rà soát giá định kỳ</td><td data-nhan="Khi nào">Mỗi tuần một lần, kể cả khi không mã nào đổi giá</td><td data-nhan="Sửa những gì">Kiểm tra lại giá kho của mọi mã; đổi ngày rà soát giá. Nếu không có giá nào đổi thì chỉ đổi ngày rà soát.</td><td data-nhan="Ai làm">{viet} rà soát, {duyet} duyệt</td></tr>
-        <tr><td>Một mã bất kỳ đổi giá</td><td data-nhan="Khi nào">Ngay trong ngày hãng hoặc nhà phân phối báo giá mới, không chờ kỳ rà soát tuần</td><td data-nhan="Sửa những gì">Giá của mã đó trên trang này, trên trang sản phẩm và các trang báo giá có mã đó; ngày rà soát giá</td><td data-nhan="Ai làm">{viet} cập nhật, {duyet} duyệt</td></tr>
-        <tr><td>Một mã bất kỳ đổi thông số</td><td data-nhan="Khi nào">Ngay khi nhận được TDS mới của hãng, dù chỉ đổi một con số</td><td data-nhan="Sửa những gì">Thông số của mã đó trên trang này và trang sản phẩm; bản phát hành và ngày tra cứu TDS; lời khuyên nào dựa trên số cũ thì viết lại</td><td data-nhan="Ai làm">{viet} sửa, {duyet} đối chiếu với TDS và duyệt</td></tr>
-        <tr><td>Kho đổi hàng hoặc quy cách</td><td data-nhan="Khi nào">Khi một mã hết hàng, có hàng lại, hoặc lô mới đổi quy cách</td><td data-nhan="Sửa những gì">Trạng thái có sẵn hay nhận đặt, quy cách xô, phuy</td><td data-nhan="Ai làm">{viet}</td></tr>
-        <tr><td>Thêm hoặc ngừng bán một mã</td><td data-nhan="Khi nào">Khi HT VINA bắt đầu hoặc ngừng nhập mã đó</td><td data-nhan="Sửa những gì">Danh sách sản phẩm, bảng giá, bảng thông số và nguồn TDS</td><td data-nhan="Ai làm">{viet} sửa, {duyet} duyệt</td></tr>
+        <tr><td>Rà soát giá định kỳ</td><td data-nhan="Khi nào">Mỗi tuần một lần, kể cả khi không sản phẩm nào đổi giá</td><td data-nhan="Sửa những gì">Kiểm tra lại giá kho của mọi sản phẩm; đổi ngày rà soát giá. Nếu không có giá nào đổi thì chỉ đổi ngày rà soát.</td><td data-nhan="Ai làm">{viet} rà soát, {duyet} duyệt</td></tr>
+        <tr><td>Một sản phẩm bất kỳ đổi giá</td><td data-nhan="Khi nào">Ngay trong ngày hãng hoặc nhà phân phối báo giá mới, không chờ kỳ rà soát tuần</td><td data-nhan="Sửa những gì">Giá của sản phẩm đó trên trang này, trên trang sản phẩm và các trang báo giá có sản phẩm đó; ngày rà soát giá</td><td data-nhan="Ai làm">{viet} cập nhật, {duyet} duyệt</td></tr>
+        <tr><td>Một sản phẩm bất kỳ đổi thông số</td><td data-nhan="Khi nào">Ngay khi nhận được TDS mới của hãng, dù chỉ đổi một con số</td><td data-nhan="Sửa những gì">Thông số của sản phẩm đó trên trang này và trang sản phẩm; bản phát hành và ngày tra cứu TDS; lời khuyên nào dựa trên số cũ thì viết lại</td><td data-nhan="Ai làm">{viet} sửa, {duyet} đối chiếu với TDS và duyệt</td></tr>
+        <tr><td>Kho đổi hàng hoặc quy cách</td><td data-nhan="Khi nào">Khi một sản phẩm hết hàng, có hàng lại, hoặc lô mới đổi quy cách</td><td data-nhan="Sửa những gì">Trạng thái có sẵn hay nhận đặt, quy cách xô, phuy</td><td data-nhan="Ai làm">{viet}</td></tr>
+        <tr><td>Thêm hoặc ngừng bán một sản phẩm</td><td data-nhan="Khi nào">Khi HT VINA bắt đầu hoặc ngừng nhập sản phẩm đó</td><td data-nhan="Sửa những gì">Danh sách sản phẩm, bảng giá, bảng thông số và nguồn TDS</td><td data-nhan="Ai làm">{viet} sửa, {duyet} duyệt</td></tr>
         <tr><td>Có người báo sai sót</td><td data-nhan="Khi nào">Ngay khi nhận được báo</td><td data-nhan="Sửa những gì">Kiểm tra lại với TDS hoặc bảng giá kho; sai ở đâu sửa ở đó</td><td data-nhan="Ai làm">{viet} kiểm tra, {duyet} duyệt</td></tr>
         <tr><td>Hướng dẫn kỹ thuật cần bổ sung</td><td data-nhan="Khi nào">Khi tài liệu tham khảo đổi khuyến nghị, hoặc khách hỏi một vấn đề bài chưa có</td><td data-nhan="Sửa những gì">Thêm hoặc sửa đoạn hướng dẫn, mục câu hỏi thường gặp, kèm link nguồn</td><td data-nhan="Ai làm">{viet} viết, {duyet} duyệt</td></tr>
       </tbody>
@@ -57,7 +57,7 @@ const coNguon = Astro.slots.has('nguon');
 
     <h3>3. Cách ghi ngày</h3>
     <ul>
-      <li><strong>Ngày rà soát giá</strong> đổi sau mỗi lần rà soát hằng tuần và mỗi lần một mã đổi giá.</li>
+      <li><strong>Ngày rà soát giá</strong> đổi sau mỗi lần rà soát hằng tuần và mỗi lần một sản phẩm đổi giá.</li>
       <li><strong>Ngày "Cập nhật" ở đầu bài</strong> chỉ đổi khi nội dung bài thật sự thay đổi: thông số, giá, kho, hướng dẫn. Tuần nào rà soát mà không có gì đổi thì giữ nguyên ngày này.</li>
       <li><strong>Ngày tra cứu TDS</strong> ghi ngày chúng tôi mở lại tài liệu của hãng gần nhất.</li>
     </ul>

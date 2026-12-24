@@ -59,10 +59,10 @@ Khoảng cách tính từ kho có hàng gần điểm giao nhất. Không áp d�
 ## Nên chọn ENEOS, AIO hay APEX cho máy ở Quảng Ninh? {#ba-lua-chon}
 
 - **Máy xúc mỏ, cẩu cảng Cái Lân, Cẩm Phả:** [ENEOS Super Hyrando 68](/dau-thuy-luc/eneos-super-hyrando-68) (công bố chống gỉ với nước biển nhân tạo) hoặc [AIO HM 68](/dau-thuy-luc/aio-hm-68) (tách nước 15 phút, không gỉ sau 24 giờ theo TDS). AIO là thương hiệu của chính HT VINA, chúng tôi nói rõ để bạn tự cân nhắc.
-- **Máy hầm lò hay bị nước lọt vào dầu:** chọn mã nào cũng phải có số tách nước trên TDS; chưa có TDS thì khó biết dầu chịu nước tới đâu.
+- **Máy hầm lò hay bị nước lọt vào dầu:** chọn loại nào cũng phải có số tách nước trên TDS; chưa có TDS thì khó biết dầu chịu nước tới đâu.
 - **Máy cũ ở bãi, hay rò rỉ:** [APEX TL 68](/dau-thuy-luc/apex-tl-68) giá thấp nhất kho; vì chưa có TDS, nên kiểm tra nước trong dầu thường xuyên hơn.
 
-Bảng đối chiếu 13 mã dầu thủy lực 68 theo TDS (có cả Shell, Mobil, TotalEnergies để tra cứu) nằm ở [danh mục dầu thủy lực](/dau-thuy-luc). Khác nhau giữa HM và AW xem bài [phân biệt dầu thủy lực HM, HV, HG, HS](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs). Giá phuy, can cập nhật hằng tuần ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc).
+Bảng đối chiếu 13 loại dầu thủy lực 68 theo TDS (có cả Shell, Mobil, TotalEnergies để tra cứu) nằm ở [danh mục dầu thủy lực](/dau-thuy-luc). Khác nhau giữa HM và AW xem bài [phân biệt dầu thủy lực HM, HV, HG, HS](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs). Giá phuy, can cập nhật hằng tuần ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc).
 
 ## Đặt dầu thủy lực từ Quảng Ninh thế nào {#dat-hang}
 

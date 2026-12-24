@@ -56,7 +56,7 @@ images:
 doc_gia: "Trang này dành cho kỹ thuật viên và người mua hàng cần đối chiếu tài liệu hướng dẫn sử dụng kèm theo máy và yêu cầu của hãng bơm trước khi chọn dầu thủy lực 68."
 tom_tat:
   - "**Dùng được** cho hệ thủy lực công nghiệp yêu cầu dầu HM, HLP, AW cấp 68 với bơm bánh răng, cánh gạt, pít-tông."
-  - "**Chọn mã này khi** hướng dẫn sử dụng của máy hoặc hãng bơm yêu cầu dầu được Parker Denison (HF-0/HF-1/HF-2) hay Eaton chấp thuận."
+  - "**Chọn sản phẩm này khi** hướng dẫn sử dụng của máy hoặc hãng bơm yêu cầu dầu được Parker Denison (HF-0/HF-1/HF-2) hay Eaton chấp thuận."
   - "**Không dùng** cho bơm yêu cầu dầu không kẽm, hoặc máy ngoài trời lạnh cần dầu HV."
   - "**Thay dầu theo kết quả đo** (độ nhớt, trị số axit, nước). Mức cụ thể ở mục \"Khi nào cần thay dầu?\"."
 related_posts: ["dau-thuy-luc-32-46-68-khac-nhau"]
@@ -107,11 +107,11 @@ Chọn cấp 68 khi hướng dẫn sử dụng của máy yêu cầu ISO VG 68, 
 
 > **Nhận định của HT VINA:** Trường hợp hay gặp nhất ở miền Bắc là máy ép nhựa và máy ép thủy lực chạy hai, ba ca trong nhà xưởng, và với những máy này thì cấp 68 hợp hơn. Cách chọn chi tiết có trong bài [hướng dẫn chọn độ nhớt](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau).
 
-Nếu máy của bạn dùng cấp 46, trang [dầu thủy lực 46](/dau-thuy-luc/dau-thuy-luc-46) liệt kê các mã cấp 46 đang có ở kho, kèm loại máy hay dùng.
+Nếu máy của bạn dùng cấp 46, trang [dầu thủy lực 46](/dau-thuy-luc/dau-thuy-luc-46) liệt kê các loại dầu cấp 46 đang có ở kho, kèm loại máy hay dùng.
 
 ## Hyspin AWS 68 hay ENEOS Super Hyrando 68?
 
-Hai mã cùng loại HM, cùng cấp 68 và đều có sẵn tại kho HT VINA. Số liệu dưới đây lấy từ TDS của hai hãng, còn giá tham khảo theo [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc) (rà soát 02/10/2026).
+Hai sản phẩm cùng loại HM, cùng cấp 68 và đều có sẵn tại kho HT VINA. Số liệu dưới đây lấy từ TDS của hai hãng, còn giá tham khảo theo [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc) (rà soát 02/10/2026).
 
 | Chỉ tiêu | Castrol Hyspin AWS 68 (TDS 01/2023) | [ENEOS Super Hyrando 68](/dau-thuy-luc/eneos-super-hyrando-68) (TDS ENEOS Việt Nam) |
 | :--- | :--- | :--- |
@@ -129,7 +129,7 @@ Hai mã cùng loại HM, cùng cấp 68 và đều có sẵn tại kho HT VINA. 
 - **"Không công bố" không có nghĩa là kém.** ENEOS không đưa TOST, FZG hay danh sách hãng bơm chấp thuận vào TDS, nên không có số để so.
 - **ENEOS có khoảng nhiệt độ làm việc rộng hơn** ở hai chỉ tiêu cả hai hãng đều công bố: điểm chớp cháy và điểm đông đặc.
 
-> **Nhận định của HT VINA:** Nên chọn **Hyspin AWS 68** khi hướng dẫn sử dụng của máy hoặc hãng bơm yêu cầu dầu được Parker Denison, Eaton chấp thuận, hoặc khi bạn cần số liệu tuổi thọ dầu để lập kế hoạch bảo trì. Còn máy chỉ ghi HM, ISO VG 68 và đang dùng sẵn ENEOS thì cứ giữ ENEOS, không phải súc rửa khi đổi mã.
+> **Nhận định của HT VINA:** Nên chọn **Hyspin AWS 68** khi hướng dẫn sử dụng của máy hoặc hãng bơm yêu cầu dầu được Parker Denison, Eaton chấp thuận, hoặc khi bạn cần số liệu tuổi thọ dầu để lập kế hoạch bảo trì. Còn máy chỉ ghi HM, ISO VG 68 và đang dùng sẵn ENEOS thì cứ giữ ENEOS, không phải súc rửa khi đổi loại dầu.
 
 ## Khi nào cần thay dầu?
 

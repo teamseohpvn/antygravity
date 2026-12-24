@@ -20,7 +20,7 @@ packaging:
   - { name: "CPR 32 – Xô 18 L", sku: "ROSIA CPR32" }
   - { name: "CPR 46 – Xô 18 L", sku: "ROSIA can" }
 stock_status: "co-san"
-so_sanh_chon_khi: "Muốn một mã dùng chung cho máy trục vít và máy pít-tông, cấp VG 32 hoặc 46."
+so_sanh_chon_khi: "Muốn một loại dầu dùng chung cho máy trục vít và máy pít-tông, cấp VG 32 hoặc 46."
 
 applications:
   - "Máy nén khí trục vít ngâm dầu"
@@ -63,7 +63,7 @@ HT VINA là **đại lý dầu mỡ VHP**. Hàng có sẵn **xô 18 L** cho cả
 | Máy còn bảo hành, hãng bắt buộc dầu tổng hợp riêng | Không. Dùng dầu hãng chỉ định cho tới hết bảo hành. |
 | Máy nén lạnh (điều hòa, kho lạnh) | Không. Dùng dầu máy lạnh. |
 
-Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của VHP cho mã này, nên trang chưa có bảng chỉ tiêu.
+Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của VHP cho sản phẩm này, nên trang chưa có bảng chỉ tiêu.
 
 ## Nên chọn CPR 32 hay CPR 46?
 

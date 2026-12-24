@@ -26,7 +26,7 @@ tags: ["dầu thủy lực", "Hưng Yên", "giao hàng"]
 
 **Mua dầu thủy lực tại Hưng Yên, bạn có thể đặt hàng từ kho Như Quỳnh của HT VINA (TT Như Quỳnh cũ), nằm trên trục QL5.** Đơn chốt trước 16:00 từ thứ Hai đến thứ Sáu được giao trong ngày tới KCN Phố Nối; các KCN Thăng Long II, Minh Đức, Minh Quang, Yên Mỹ và khu dọc QL5 nằm trong phạm vi miễn phí vận chuyển 80 km. Kho có sẵn dầu thủy lực 68, 46 của ENEOS, AIO, APEX và các hãng khác trong [danh mục dầu thủy lực](/dau-thuy-luc).
 
-Bài này dành cho các nhà máy điện tử, linh kiện, ép nhựa, cơ khí ở Văn Lâm, Mỹ Hào, Yên Mỹ, Văn Giang: chọn mã theo tầm giá, giấy tờ cho hồ sơ nhà máy FDI, đặt và nhận hàng.
+Bài này dành cho các nhà máy điện tử, linh kiện, ép nhựa, cơ khí ở Văn Lâm, Mỹ Hào, Yên Mỹ, Văn Giang: chọn loại dầu theo tầm giá, giấy tờ cho hồ sơ nhà máy FDI, đặt và nhận hàng.
 
 > **Tóm tắt**
 > - Kho Như Quỳnh nằm trên QL5, giao trong ngày tới KCN Phố Nối khi chốt trước 16:00; hai kho còn lại (Hải Dương cũ, Kiến An) cùng nằm dọc QL5 nên bổ sung hàng nhanh.
@@ -36,7 +36,7 @@ Bài này dành cho các nhà máy điện tử, linh kiện, ép nhựa, cơ kh
 
 ## Kho Như Quỳnh và tuyến giao hàng dọc QL5 {#giao-hang}
 
-Hưng Yên (đã hợp nhất với Thái Bình từ 01/07/2025) có các KCN tập trung dọc QL5 và QL39. Kho Như Quỳnh đặt ngay trên trục này, cùng hai kho khác của chúng tôi ở Hải Dương cũ và Kiến An, nên khi kho Như Quỳnh thiếu một mã, hàng được chuyển bổ sung theo cùng tuyến.
+Hưng Yên (đã hợp nhất với Thái Bình từ 01/07/2025) có các KCN tập trung dọc QL5 và QL39. Kho Như Quỳnh đặt ngay trên trục này, cùng hai kho khác của chúng tôi ở Hải Dương cũ và Kiến An, nên khi kho Như Quỳnh thiếu một loại dầu, hàng được chuyển bổ sung theo cùng tuyến.
 
 | Kho | Địa chỉ | KCN giao trong ngày (chốt đơn trước 16:00, thứ Hai đến thứ Sáu) |
 |---|---|---|
@@ -55,9 +55,9 @@ Phần lớn khách ở các KCN Hưng Yên là nhà máy có vốn nước ngo�
 
 Máy ép nhựa chạy 3 ca liên tục, xem thêm [chỉ số độ nhớt VI khi máy chạy 24/7](/ho-tro-ky-thuat/chi-so-do-nhot-vi-dau-thuy-luc) và [độ sạch dầu ISO 4406 cho van servo, van tỷ lệ](/ho-tro-ky-thuat/do-sach-dau-thuy-luc-iso-4406-nas-1638).
 
-## So kỹ hơn các mã dầu thủy lực trước khi đặt {#ba-lua-chon}
+## So kỹ hơn các loại dầu thủy lực trước khi đặt {#ba-lua-chon}
 
-Bảng đối chiếu 13 mã dầu thủy lực 68 theo TDS (có cả Shell, Mobil, TotalEnergies để tra cứu) nằm ở [danh mục dầu thủy lực](/dau-thuy-luc). Khác nhau giữa HM và AW xem bài [phân biệt dầu thủy lực HM, HV, HG, HS](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs). Giá phuy, can cập nhật hằng tuần ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc).
+Bảng đối chiếu 13 loại dầu thủy lực 68 theo TDS (có cả Shell, Mobil, TotalEnergies để tra cứu) nằm ở [danh mục dầu thủy lực](/dau-thuy-luc). Khác nhau giữa HM và AW xem bài [phân biệt dầu thủy lực HM, HV, HG, HS](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs). Giá phuy, can cập nhật hằng tuần ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc).
 
 ## Đặt dầu thủy lực ở Hưng Yên thế nào cho nhanh {#dat-hang}
 
@@ -80,6 +80,6 @@ Không, nếu trong 80 km tính từ kho gần nhất; hai khu này nằm trong 
 
 Phần lớn dầu ghi "AW 68" là dầu loại HM theo ISO 6743-4, nên dùng thay nhau được nếu cùng cấp 68 và máy không yêu cầu tiêu chuẩn riêng. Khi đổi nên xả hết dầu cũ, không trộn hai hãng.
 
-### Nhà máy cần SDS bản tiếng Việt thì chọn mã nào?
+### Nhà máy cần SDS bản tiếng Việt thì chọn loại dầu nào?
 
 AIO HM 46 và HM 68 có SDS 16 mục bản tiếng Việt tải được trên aioil.vn; các hãng khác chúng tôi gửi theo tài liệu hãng cấp khi bạn yêu cầu.

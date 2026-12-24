@@ -38,7 +38,7 @@ nhom_so_sanh: "dau-truyen-dong-to"   # chỉ có 1 mã cùng công dụng trên 
 applications:
   - "Hộp số powershift, bộ biến mô của xe nâng, máy xúc lật, máy ủi khi hãng yêu cầu dầu SAE 10W"
   - "Hệ thủy lực của máy công trình, máy khai thác mỏ, máy nông nghiệp dùng dầu động cơ cấp 10W"
-  - "Đội xe nâng, xe công trình muốn dùng chung một mã dầu cho hộp số và thủy lực"
+  - "Đội xe nâng, xe công trình muốn dùng chung một loại dầu cho hộp số và thủy lực"
 not_for:
   - "Bôi trơn động cơ xe đời mới (dùng dầu động cơ diesel đa cấp đúng chuẩn)"
   - "Cầu xe, vi sai bánh răng hypoid (dùng dầu cầu GL-5)"
@@ -56,7 +56,7 @@ images:
 doc_gia: "Trang này dành cho đội xe nâng, máy xúc lật, máy ủi có hướng dẫn sử dụng ghi dầu SAE 10W cho hộp số powershift, biến mô và thủy lực."
 tom_tat:
   - "**Dùng được** cho hộp số powershift, bộ biến mô, hệ thủy lực máy công trình khi hãng yêu cầu dầu SAE 10W hoặc Caterpillar TO-2."
-  - "**Một mã cho nhiều cụm**: đội xe nâng, xe công trình chỉ cần dự trữ một loại."
+  - "**Một loại dầu cho nhiều cụm**: đội xe nâng, xe công trình chỉ cần dự trữ một loại."
   - "**Không dùng** cho cầu xe, động cơ xe đời mới, hộp số tự động ô tô con; không thay dầu thủy lực VG 68 khi chưa hỏi hãng."
   - "**Có sẵn tại kho**. HT VINA là đại lý dầu mỡ VHP."
 tags: ["sae-10w", "caterpillar-to-2", "dau-truyen-dong", "xe-nang", "vhp"]
@@ -87,7 +87,7 @@ HT VINA là **đại lý dầu mỡ VHP**. Phuy 200 L và xô 18 L **có sẵn t
 - **Chảy tốt khi lạnh.** Điểm rót chảy −30 °C, máy khởi động sáng mùa đông vẫn bơm dầu nhanh.
 - **Độ nhớt 34,5 cSt ở 40 °C.** Gần với dầu thủy lực VG 32, loãng hơn nhiều so với VG 68.
 
-> **Nhận định của HT VINA:** Vì độ nhớt gần VG 32, không đổ Hymatran 10W vào hệ thủy lực đang dùng VG 68 khi chưa hỏi hãng máy. Đội xe nâng có hướng dẫn sử dụng ghi chung SAE 10W cho hộp số và thủy lực thì dùng một mã này cho cả hai, đỡ nhầm khi thêm dầu.
+> **Nhận định của HT VINA:** Vì độ nhớt gần VG 32, không đổ Hymatran 10W vào hệ thủy lực đang dùng VG 68 khi chưa hỏi hãng máy. Đội xe nâng có hướng dẫn sử dụng ghi chung SAE 10W cho hộp số và thủy lực thì dùng một loại dầu này cho cả hai, đỡ nhầm khi thêm dầu.
 
 ## Hộp số xe nâng, máy xúc bị trượt khi nóng: dầu hay ly hợp? {#truot-so}
 

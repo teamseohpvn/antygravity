@@ -106,7 +106,7 @@ Máy đo điện môi là loại máy số có đầu dò nhúng thẳng vào m�
 
 Theo Machinery Lubrication, dầu bôi trơn gốc hydrocacbon có hằng số điện môi khoảng **2,1–2,4**, còn nước ở nhiệt độ phòng khoảng **70** ([nguồn](https://www.machinerylubrication.com/Read/226/dielectric-constant-oil-analysis)). Vì chênh lệch lớn như vậy, chỉ một ít nước cũng làm hằng số điện môi của dầu thay đổi rõ, và máy quy sự thay đổi đó ra lượng nước.
 
-Điểm mạnh của máy là đo trong vài giây, không tốn thuốc thử, đi một vòng có thể rà cả dàn máy ép. Điểm yếu là kết quả chỉ là **ước tính**: dầu bị oxy hóa, lẫn mạt kim loại hay đổi sang mã dầu khác cũng làm hằng số điện môi thay đổi. Máy cần được chỉnh theo đúng loại dầu đang dùng, và khi máy báo có nước thì nên đo lại bằng kit áp suất trước khi quyết định.
+Điểm mạnh của máy là đo trong vài giây, không tốn thuốc thử, đi một vòng có thể rà cả dàn máy ép. Điểm yếu là kết quả chỉ là **ước tính**: dầu bị oxy hóa, lẫn mạt kim loại hay đổi sang loại dầu khác cũng làm hằng số điện môi thay đổi. Máy cần được chỉnh theo đúng loại dầu đang dùng, và khi máy báo có nước thì nên đo lại bằng kit áp suất trước khi quyết định.
 
 ## Kem thử nước {#kem-thu-nuoc}
 

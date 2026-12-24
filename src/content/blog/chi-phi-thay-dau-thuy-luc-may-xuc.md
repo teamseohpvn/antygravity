@@ -48,17 +48,17 @@ Tài liệu của hãng máy thường ghi hai con số: **thùng dầu thủy l
 
 ## Thay dầu một lần hết bao nhiêu tiền dầu? {#mot-lan}
 
-**Tiền dầu một lần thay = số lít × giá mỗi lít.** Bảng dưới tính cho hai mức thùng dầu 135 lít và 160 lít, với ba mã [dầu thủy lực HM cấp 68](/dau-thuy-luc) đóng phuy đang có sẵn tại kho. Giá tính từ giá kho đến mức cao hơn giá kho 15%, chưa VAT. Giá chính thức được xác nhận khi đặt hàng, xem [chính sách kiểm chứng giá và tồn kho](/bao-gia-dau-thuy-luc#cach-viet-bai).
+**Tiền dầu một lần thay = số lít × giá mỗi lít.** Bảng dưới tính cho hai mức thùng dầu 135 lít và 160 lít, với ba loại [dầu thủy lực HM cấp 68](/dau-thuy-luc) đóng phuy đang có sẵn tại kho. Giá tính từ giá kho đến mức cao hơn giá kho 15%, chưa VAT. Giá chính thức được xác nhận khi đặt hàng, xem [chính sách kiểm chứng giá và tồn kho](/bao-gia-dau-thuy-luc#cach-viet-bai).
 
-| Mã dầu (phuy 200–209 L) | Giá mỗi lít (đ) | Thùng 135 L (đ) | Thùng 160 L (đ) |
+| Tên dầu (phuy 200–209 L) | Giá mỗi lít (đ) | Thùng 135 L (đ) | Thùng 160 L (đ) |
 | :--- | :--- | :--- | :--- |
 | [VHP Spinax AW Super 68](/dau-thuy-luc/vhp-spinax-aw) (dầu gốc nhóm II) | 50.000 – 57.500 | 6.750.000 – 7.762.500 | 8.000.000 – 9.200.000 |
 | [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68) | 57.400 – 66.000 | 7.749.000 – 8.910.000 | 9.184.000 – 10.560.000 |
 | [ENEOS Super Hyrando 68](/dau-thuy-luc/eneos-super-hyrando-68) | 65.000 – 74.800 | 8.775.000 – 10.098.000 | 10.400.000 – 11.968.000 |
 
-Thực tế bạn sẽ mua nguyên phuy chứ không mua lẻ 135 lít, nên số tiền bỏ ra một lần là giá một phuy: khoảng 10 – 15 triệu đồng tùy mã. Phần dư 40–65 lít không mất đi, bạn giữ lại để thêm dầu giữa hai lần thay, miễn là phuy đậy kín và để nơi có mái che. Nếu đội máy có hai xe cùng cỡ, hai phuy đủ thay cho cả hai xe và còn dư khoảng 80–130 lít.
+Thực tế bạn sẽ mua nguyên phuy chứ không mua lẻ 135 lít, nên số tiền bỏ ra một lần là giá một phuy: khoảng 10 – 15 triệu đồng tùy loại dầu. Phần dư 40–65 lít không mất đi, bạn giữ lại để thêm dầu giữa hai lần thay, miễn là phuy đậy kín và để nơi có mái che. Nếu đội máy có hai xe cùng cỡ, hai phuy đủ thay cho cả hai xe và còn dư khoảng 80–130 lít.
 
-**Máy ghi dầu cấp 46 thì sao?** Phần lớn máy xúc Nhật, Hàn ghi dầu thủy lực cấp ISO VG 46, chỉ chuyển sang 68 khi bảng dầu của hãng máy cho phép với trời nóng, như phân tích trong bài [chọn dầu thủy lực cho máy xúc](/ho-tro-ky-thuat/dau-thuy-luc-may-xuc#46-hay-68). Ở cấp 46, kho hiện có sẵn dầu HM đóng phuy như [Castrol Hyspin AWS 46](/dau-thuy-luc/castrol-hyspin-aws-68), khoảng 62.200 – 71.500 đ/lít, và [ENEOS Super Hyrando 46](/dau-thuy-luc/eneos-super-hyrando-68), khoảng 70.000 – 80.500 đ/lít, tức khoảng 8,4 – 10,9 triệu đồng cho thùng 135 lít. Giá các mã cấp 46 khác có trên [bảng giá dầu thủy lực 46](/bao-gia-dau-thuy-luc#bang-gia-46).
+**Máy ghi dầu cấp 46 thì sao?** Phần lớn máy xúc Nhật, Hàn ghi dầu thủy lực cấp ISO VG 46, chỉ chuyển sang 68 khi bảng dầu của hãng máy cho phép với trời nóng, như phân tích trong bài [chọn dầu thủy lực cho máy xúc](/ho-tro-ky-thuat/dau-thuy-luc-may-xuc#46-hay-68). Ở cấp 46, kho hiện có sẵn dầu HM đóng phuy như [Castrol Hyspin AWS 46](/dau-thuy-luc/castrol-hyspin-aws-68), khoảng 62.200 – 71.500 đ/lít, và [ENEOS Super Hyrando 46](/dau-thuy-luc/eneos-super-hyrando-68), khoảng 70.000 – 80.500 đ/lít, tức khoảng 8,4 – 10,9 triệu đồng cho thùng 135 lít. Giá các loại dầu cấp 46 khác có trên [bảng giá dầu thủy lực 46](/bao-gia-dau-thuy-luc#bang-gia-46).
 
 Vận chuyển: miễn phí 80 km từ kho 108 đường Thanh Bình, P. Lê Thanh Nghị.
 
@@ -72,7 +72,7 @@ Hãng máy và hãng dầu ghi những chu kỳ thay rất khác nhau:
 
 - [Tờ giới thiệu Komatsu PC200LC-8](https://www.smsequipment.com/getmedia/5851b684-fbd1-440a-ad00-0546717a027c/PC200LC_8_AESS748-02_lores_87194.pdf) ghi thay dầu thủy lực sau **5.000 giờ** và lõi lọc dầu thủy lực sau **1.000 giờ**. Mốc này đi kèm dầu chính hãng của Komatsu.
 - [Hitachi](https://www.hitachicm.com/us/en/support/lubricants/lubricant-hydraulic-oil/) ghi dầu chính hãng Super EX 46HN dùng được tới **5.000 giờ**.
-- Với dầu thủy lực HM thông dụng khi không phân tích dầu, bảng tư vấn mã dầu ENEOS trong tài liệu nội bộ của chúng tôi, dẫn trong [bài chọn dầu cho máy xúc](/ho-tro-ky-thuat/dau-thuy-luc-may-xuc#bang-eneos), ghi **1.500–2.000 giờ**.
+- Với dầu thủy lực HM thông dụng khi không phân tích dầu, bảng tư vấn loại dầu ENEOS trong tài liệu nội bộ của chúng tôi, dẫn trong [bài chọn dầu cho máy xúc](/ho-tro-ky-thuat/dau-thuy-luc-may-xuc#bang-eneos), ghi **1.500–2.000 giờ**.
 
 Tính cho thùng 135 lít:
 
@@ -104,7 +104,7 @@ Các bước thay dầu, súc rửa và lưu ý an toàn có trong bài [hướn
 
 - **Giữ dầu sạch:** đậy kín nắp thùng, thay lọc thông hơi đúng hạn, dùng phễu và can sạch khi thêm dầu. Dầu sạch là dầu dùng được lâu, và đây là cách giảm tiền dầu mỗi giờ rẻ nhất.
 - **Đo dầu trước khi thay:** nếu độ nhớt còn trong khoảng ±10% so với dầu mới, không có nước, máy chưa tới mốc của hãng thì chưa cần thay.
-- **So giá theo lít giữa phuy và xô trước khi đặt:** một phuy đủ thay thùng dầu cho một máy và còn dư để thêm dầu, nhưng có mã đóng xô lại rẻ hơn khi tính theo lít. Hãy xem cả hai quy cách trên [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc#bang-gia).
+- **So giá theo lít giữa phuy và xô trước khi đặt:** một phuy đủ thay thùng dầu cho một máy và còn dư để thêm dầu, nhưng có loại đóng xô lại rẻ hơn khi tính theo lít. Hãy xem cả hai quy cách trên [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc#bang-gia).
 - **Không trộn hai hãng dầu khi thêm dầu.** Hyundai dặn rõ điều này trong hướng dẫn sử dụng của máy\*. Hãy dùng phần dư của chính phuy đã thay.
 
 ## Câu hỏi thường gặp {#hoi-dap}
@@ -119,6 +119,6 @@ Komatsu và Hitachi ghi 5.000 giờ với dầu chính hãng của họ. Với d
 
 ### Giá dầu thủy lực máy xúc bao nhiêu?
 
-Dầu thủy lực HM cấp 68 đóng phuy tại kho HT VINA hiện khoảng 50.000 – 74.800 đ/lít với ba mã trong bài, chưa VAT, rà soát ngày 15/11/2026. Giá đủ các mã có trên bảng giá dầu thủy lực.
+Dầu thủy lực HM cấp 68 đóng phuy tại kho HT VINA hiện khoảng 50.000 – 74.800 đ/lít với ba loại dầu trong bài, chưa VAT, rà soát ngày 15/11/2026. Giá đủ các loại dầu có trên bảng giá dầu thủy lực.
 
 <p id="chu-thich-hdsd"><small>* Hướng dẫn sử dụng của máy là gì? Là tài liệu hãng máy giao kèm theo máy, thường ở dạng sách, bìa, giấy, đôi khi kèm theo cả file PDF. Bạn có thể tìm tài liệu này trên trang chủ của mỗi hãng máy, hoặc liên hệ đại lý của hãng máy đang sử dụng để xin lại nếu bị mất.</small></p>

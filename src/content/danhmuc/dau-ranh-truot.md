@@ -59,7 +59,7 @@ Dầu rãnh trượt chảy xuống thùng dung dịch tưới nguội. Dầu t�
 
 ## Quy cách và báo giá
 
-- **Quy cách:** xô 18–20 lít, phuy 208–209 lít. Quy cách tùy mã hàng.
+- **Quy cách:** xô 18–20 lít, phuy 208–209 lít. Quy cách tùy loại hàng.
 - **Giấy tờ:** CO/CQ theo lô, hóa đơn VAT, TDS và SDS.
 - **Giao hàng:** kho tại TP Hải Phòng (Hải Dương cũ), giao nhanh KCN Đại An, Nam Sách, Phúc Điền; giao thêm KCN Quế Võ, VSIP Bắc Ninh, Tràng Duệ, Đình Vũ (Hải Phòng), Phố Nối (Hưng Yên) và các cụm cơ khí miền Bắc.
 

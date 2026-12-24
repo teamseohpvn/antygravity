@@ -65,21 +65,21 @@ Mobil nói tương tự: trừ khi động cơ lắp sao cho vòng bi chịu l�
 
 ## Mỡ trong kho so với tiêu chí mỡ động cơ {#ma-trong-kho}
 
-Chúng tôi đặt các mã [mỡ bôi trơn](/mo-boi-tron-cong-nghiep) đang có tại kho cạnh tiêu chí ở trên. Số liệu lấy từ TDS của từng hãng:
+Chúng tôi đặt các loại [mỡ bôi trơn](/mo-boi-tron-cong-nghiep) đang có tại kho cạnh tiêu chí ở trên. Số liệu lấy từ TDS của từng hãng:
 
-| Mã | NLGI | Dầu gốc ở 40 °C | Nhỏ giọt | Phụ gia EP | Đạt bao nhiêu tiêu chí | Nguồn |
+| Tên mỡ | NLGI | Dầu gốc ở 40 °C | Nhỏ giọt | Phụ gia EP | Đạt bao nhiêu tiêu chí | Nguồn |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [VHP MP Grease](/mo-boi-tron-cong-nghiep/vhp-mp-grease) L2, L3 | 2, 3 | 150 cSt | Tối thiểu 180 °C | Không (TDS không xếp vào nhóm chịu cực áp) | Đạt NLGI, dầu gốc, không EP; nhỏ giọt thấp hơn mức 204 °C | TDS VHP |
 | [Shell Gadus S3 V220C 2](/mo-chiu-nhiet/shell-gadus-s3-v220c-2) | 2 | 220 cSt | 240 °C | Có | Đạt NLGI, nhỏ giọt, chất làm đặc lithium complex; dầu gốc đặc hơn mức khuyên dùng, có EP | TDS Shell |
 | [VHP Lithium Grease](/mo-boi-tron-cong-nghiep/vhp-lithium-grease) L3 | 3 | 220 cSt | Tối thiểu 190 °C | TDS không ghi | Đạt NLGI; dầu gốc đặc hơn, nhỏ giọt thấp hơn mức khuyên dùng | [TDS VHP (06/2023)](https://hoadauvhp.com/lithiumgrease-nid24.html) |
 
-Nói thẳng là **kho của chúng tôi hiện chưa có mã mỡ chuyên cho động cơ điện** đạt đủ mọi tiêu chí (ví dụ mỡ polyurea dầu gốc 100–150). Theo bảng trên:
+Nói thẳng là **kho của chúng tôi hiện chưa có loại mỡ chuyên cho động cơ điện** đạt đủ mọi tiêu chí (ví dụ mỡ polyurea dầu gốc 100–150). Theo bảng trên:
 
-- Động cơ chạy trong khoảng nhiệt độ làm việc mà TDS của VHP MP Grease ghi (tới 120 °C ở 75% tốc độ tối đa của vòng bi), không chịu lực dọc trục: **VHP MP Grease L2 hoặc L3** là mã gần tiêu chí nhất, nhờ dầu gốc 150 cSt và không có phụ gia cực áp.
+- Động cơ chạy trong khoảng nhiệt độ làm việc mà TDS của VHP MP Grease ghi (tới 120 °C ở 75% tốc độ tối đa của vòng bi), không chịu lực dọc trục: **VHP MP Grease L2 hoặc L3** là loại mỡ gần tiêu chí nhất, nhờ dầu gốc 150 cSt và không có phụ gia cực áp.
 - Động cơ nóng, gần lò, máy sấy: **Shell Gadus S3 V220C 2** chịu nhiệt tốt hơn hẳn nhờ chất làm đặc lithium complex, nhưng dầu gốc đặc hơn mức khuyên dùng cho động cơ quay nhanh.
-- Động cơ đang dùng mỡ polyurea theo nhãn: nên tiếp tục dùng đúng loại polyurea hãng động cơ ghi. Nếu muốn đổi sang các mã trên, phải làm theo mục [đổi loại mỡ](#doi-mo).
+- Động cơ đang dùng mỡ polyurea theo nhãn: nên tiếp tục dùng đúng loại polyurea hãng động cơ ghi. Nếu muốn đổi sang các loại mỡ trên, phải làm theo mục [đổi loại mỡ](#doi-mo).
 
-Khoảng giá theo kg của từng mã có ở [bảng giá mỡ bôi trơn](/bao-gia-mo-boi-tron); giá chính thức xác nhận khi đặt hàng.
+Khoảng giá theo kg của từng loại có ở [bảng giá mỡ bôi trơn](/bao-gia-mo-boi-tron); giá chính thức xác nhận khi đặt hàng.
 
 ## Đổi từ mỡ polyurea sang mỡ lithium: phải đẩy sạch mỡ cũ {#doi-mo}
 
@@ -176,7 +176,7 @@ Mùa nồm ở miền Bắc, kho để động cơ dự phòng rất dễ ẩm, 
 
 ### Mỡ bôi trơn động cơ điện nên chọn loại nào?
 
-Trước hết là loại ghi trên nhãn hoặc trong hướng dẫn của hãng động cơ. Nếu nhãn không ghi, chọn mỡ NLGI 2 hoặc 3, dầu gốc khoảng ISO VG 100–150, nhiệt độ nhỏ giọt cao và không có phụ gia cực áp, theo tiêu chí của Noria và Mobil. Trong kho của chúng tôi, mã gần tiêu chí nhất là [VHP MP Grease](/mo-boi-tron-cong-nghiep/vhp-mp-grease) L2, L3; động cơ nóng thì xem [Shell Gadus S3 V220C 2](/mo-chiu-nhiet/shell-gadus-s3-v220c-2).
+Trước hết là loại ghi trên nhãn hoặc trong hướng dẫn của hãng động cơ. Nếu nhãn không ghi, chọn mỡ NLGI 2 hoặc 3, dầu gốc khoảng ISO VG 100–150, nhiệt độ nhỏ giọt cao và không có phụ gia cực áp, theo tiêu chí của Noria và Mobil. Trong kho của chúng tôi, loại mỡ gần tiêu chí nhất là [VHP MP Grease](/mo-boi-tron-cong-nghiep/vhp-mp-grease) L2, L3; động cơ nóng thì xem [Shell Gadus S3 V220C 2](/mo-chiu-nhiet/shell-gadus-s3-v220c-2).
 
 ### Có nên bơm mỡ khi động cơ đang chạy không?
 

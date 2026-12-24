@@ -96,11 +96,11 @@ updated: "2026-10-14"
 
 > **Nhận định của HT VINA:** Spinax AW 68 hợp với máy ép, máy dập chạy tải thường. Spinax AW Super 68 dùng dầu gốc nhóm II, hợp hơn khi máy chạy nhiều ca và muốn dầu bền lâu. Máy ép nhựa áp cao chạy liên tục thì xem VHP Isonas AW, đạt thêm DIN 51524-2 HLP.
 
-## Spinax AW 68 hay một mã dầu thủy lực 68 khác?
+## Spinax AW 68 hay một loại dầu thủy lực 68 khác?
 
-Ngoài Spinax AW, kho còn có sẵn các mã dầu thủy lực HM 68 khác gồm [ENEOS Super Hyrando 68](/dau-thuy-luc/eneos-super-hyrando-68), [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68), [EMI AW 68](/dau-thuy-luc/emi-aw-68) và [X-One AW 68](/dau-thuy-luc/x-one-aw-68). Khoảng giá theo lít của từng mã ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc).
+Ngoài Spinax AW, kho còn có sẵn các loại dầu thủy lực HM 68 khác gồm [ENEOS Super Hyrando 68](/dau-thuy-luc/eneos-super-hyrando-68), [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68), [EMI AW 68](/dau-thuy-luc/emi-aw-68) và [X-One AW 68](/dau-thuy-luc/x-one-aw-68). Khoảng giá theo lít của từng loại ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc).
 
-> **Nhận định của HT VINA:** Máy đang dùng Spinax AW và chạy ổn thì đặt tiếp đúng mã. Đổi sang mã khác thì xả hết dầu cũ và thay lọc, không trộn dầu khác hãng.
+> **Nhận định của HT VINA:** Máy đang dùng Spinax AW và chạy ổn thì đặt tiếp đúng loại. Đổi sang loại dầu khác thì xả hết dầu cũ và thay lọc, không trộn dầu khác hãng.
 
 ## Khi nào cần thay dầu?
 

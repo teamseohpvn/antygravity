@@ -37,11 +37,11 @@ images:
   - { src: "/images/san-pham/emer-law-68-phuy-kho.webp", alt: "Nắp phuy Amer LAW68 cạnh danh thiếp Dầu Công Nghiệp HP" }
   - { src: "/images/san-pham/emer-law-68-xo.webp", alt: "Xô dầu nhớt Amer Lubricant" }
 
-doc_gia: "Trang này dành cho người phụ trách bảo trì xe nâng, bàn nâng, máy ép cần một mã dầu thủy lực 68 dùng chung cho nhiều máy."
+doc_gia: "Trang này dành cho người phụ trách bảo trì xe nâng, bàn nâng, máy ép cần một loại dầu thủy lực 68 dùng chung cho nhiều máy."
 tom_tat:
   - "**Dùng được** cho hệ thủy lực nâng hạ, máy ép và máy cơ giới yêu cầu dầu chống mài mòn cấp 68."
   - "**Có cả phuy 200 L và xô 18 L**: phuy để thay cả thùng, xô để thêm dầu bổ sung tại máy."
-  - "**Chọn mã được hãng bơm chấp thuận** như Castrol Hyspin AWS 68 nếu hãng bơm yêu cầu."
+  - "**Chọn loại dầu được hãng bơm chấp thuận** như Castrol Hyspin AWS 68 nếu hãng bơm yêu cầu."
   - "**Chưa có TDS** của hãng: trang chưa có bảng thông số, nên đo độ nhớt lô đầu tiên làm mốc."
 tags: ["iso-vg-68", "chong-mai-mon", "emer"]
 date: "2026-10-12"
@@ -61,11 +61,11 @@ Hàng có sẵn tại kho TP Hải Phòng (Hải Dương cũ): **phuy 200 L** v�
 | Bắt buộc dầu được Parker Denison, Eaton chấp thuận | Không. Chọn [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68). |
 | Xe nâng làm việc trong kho lạnh, hướng dẫn sử dụng ghi 32 hoặc 46 | Không. Dùng đúng cấp ghi trong hướng dẫn sử dụng. |
 
-Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của hãng cho mã này, nên trang chưa có bảng chỉ tiêu và chưa ghi tiêu chuẩn mà dầu đạt.
+Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của hãng cho sản phẩm này, nên trang chưa có bảng chỉ tiêu và chưa ghi tiêu chuẩn mà dầu đạt.
 
 ## Phuy 200 L hay xô 18 L?
 
-EMER LAW 68 là một trong số ít mã dầu thủy lực 68 tại kho có cả hai quy cách. Giá tham khảo theo [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc) (theo báo giá ngày 15/11/2026, chưa VAT):
+EMER LAW 68 là một trong số ít loại dầu thủy lực 68 tại kho có cả hai quy cách. Giá tham khảo theo [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc) (theo báo giá ngày 15/11/2026, chưa VAT):
 
 | Quy cách | Giá | Quy ra mỗi lít |
 | :--- | :--- | :--- |
@@ -78,9 +78,9 @@ Tính theo lít, xô cao hơn phuy khoảng 59%. Xô bù lại ở chỗ dễ ma
 
 ## EMER LAW 68 hay EMI AW 68?
 
-Hai mã cùng cấp 68, cùng sản xuất trong nước và cùng có phuy, xô tại kho. Theo báo giá ngày 15/11/2026, phuy EMI AW 68 có giá theo lít 55.000–60.000 đ, cao hơn phuy EMER LAW 68 (52.500 đ/L) khoảng 5–14%. Cả hai hãng đều chưa gửi TDS, nên chưa có số liệu để so chất lượng.
+Hai loại dầu cùng cấp 68, cùng sản xuất trong nước và cùng có phuy, xô tại kho. Theo báo giá ngày 15/11/2026, phuy EMI AW 68 có giá theo lít 55.000–60.000 đ, cao hơn phuy EMER LAW 68 (52.500 đ/L) khoảng 5–14%. Cả hai hãng đều chưa gửi TDS, nên chưa có số liệu để so chất lượng.
 
-> **Nhận định của HT VINA:** Nếu đội máy đang dùng sẵn EMER LAW 68 và chạy ổn, giữ nguyên mã để không phải súc rửa khi đổi. Mua mới cho máy không yêu cầu dầu được hãng bơm chấp thuận thì có thể so thêm [EMI AW 68](/dau-thuy-luc/emi-aw-68) hoặc [X-One AW 68](/dau-thuy-luc/x-one-aw-68).
+> **Nhận định của HT VINA:** Nếu đội máy đang dùng sẵn EMER LAW 68 và chạy ổn, giữ nguyên loại dầu để không phải súc rửa khi đổi. Mua mới cho máy không yêu cầu dầu được hãng bơm chấp thuận thì có thể so thêm [EMI AW 68](/dau-thuy-luc/emi-aw-68) hoặc [X-One AW 68](/dau-thuy-luc/x-one-aw-68).
 
 ## Xe nâng, bàn nâng chạy chậm khi nóng: lỗi dầu hay lỗi bơm? {#xe-nang}
 

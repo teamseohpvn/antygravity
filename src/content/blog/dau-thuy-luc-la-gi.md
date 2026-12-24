@@ -47,7 +47,7 @@ Mở nắp một phuy dầu thủy lực 200 lít, gần như toàn bộ chất 
 > **Tóm tắt**
 > - Theo phiếu an toàn hóa chất của AIO HM 46/68, dầu gốc chiếm 98,9–99,3% khối lượng, phụ gia 0,7–1,1%. Chúng tôi tính ra: trong một phuy 200 lít có khoảng **198 lít là dầu gốc nhập khẩu**.
 > - Dầu gốc chia 5 nhóm theo API 1509: nhóm I tinh chế bằng dung môi, nhóm II và III xử lý bằng hydro, nhóm IV là PAO tổng hợp, nhóm V là các loại còn lại.
-> - IARC xếp dầu khoáng **chưa xử lý hoặc xử lý nhẹ** vào nhóm 1 (gây ung thư cho người); dầu khoáng **tinh chế cao** thì không xếp được vào nhóm gây ung thư. Muốn biết một mã dầu dùng gốc tinh chế cao hay không, xem mục 3 và mục 11 trong SDS của hãng.
+> - IARC xếp dầu khoáng **chưa xử lý hoặc xử lý nhẹ** vào nhóm 1 (gây ung thư cho người); dầu khoáng **tinh chế cao** thì không xếp được vào nhóm gây ung thư. Muốn biết một loại dầu dùng gốc tinh chế cao hay không, xem mục 3 và mục 11 trong SDS của hãng.
 > - Năm 2025, thế giới có khoảng **65,1 triệu tấn/năm** công suất dầu gốc; nhóm II chiếm khoảng 43%. Ở châu Á, Trung Quốc làm ra 41% sản lượng dầu gốc, Hàn Quốc 19%, Singapore 10%, Ấn Độ 6%.
 > - Việt Nam nhập hơn 243.000 tấn dầu gốc năm 2023; tháng 9/2023, hơn 90% lượng nhập đến từ Hàn Quốc và Singapore.
 
@@ -89,7 +89,7 @@ Một mẫu dầu thủy lực chống mài mòn HM thông dụng gồm hai ph�
 
 <small style="color:#64748b">Nguồn: [SDS AIO HM 46 / HM 68, mục 3](https://aioil.vn/tai-lieu/msds-aio-hm-46-hm-68.pdf), HT VINA công bố 26/10/2026.</small>
 
-**Con số chúng tôi tự tính:** một phuy 200 lít AIO HM 68 có khoảng 200 × 98,9% ≈ **198 lít dầu gốc** (tính theo mức thấp của khoảng ghi trong SDS, coi tỷ trọng dầu gốc và phụ gia gần bằng nhau). Lượng dầu gốc và phụ gia này gần như toàn bộ là hàng nhập khẩu, vì các nhà máy lọc hóa dầu Việt Nam chưa có phân xưởng làm ra chúng (xem [mục Việt Nam](#viet-nam)). Tỷ lệ cụ thể khác nhau theo từng hãng và từng mã, nhưng các dầu thủy lực HM có kẽm thường cùng một khung như vậy: gốc là chính, phụ gia là phần nhỏ nhưng quyết định dầu đạt tiêu chuẩn nào.
+**Con số chúng tôi tự tính:** một phuy 200 lít AIO HM 68 có khoảng 200 × 98,9% ≈ **198 lít dầu gốc** (tính theo mức thấp của khoảng ghi trong SDS, coi tỷ trọng dầu gốc và phụ gia gần bằng nhau). Lượng dầu gốc và phụ gia này gần như toàn bộ là hàng nhập khẩu, vì các nhà máy lọc hóa dầu Việt Nam chưa có phân xưởng làm ra chúng (xem [mục Việt Nam](#viet-nam)). Tỷ lệ cụ thể khác nhau theo từng hãng và từng loại, nhưng các dầu thủy lực HM có kẽm thường cùng một khung như vậy: gốc là chính, phụ gia là phần nhỏ nhưng quyết định dầu đạt tiêu chuẩn nào.
 
 Các phụ gia thường có trong dầu thủy lực chống mài mòn và việc chúng làm trong máy:
 
@@ -108,7 +108,7 @@ Các phụ gia thường có trong dầu thủy lực chống mài mòn và vi�
 
 Dầu thủy lực khoáng ngày nay **ít độc khi tiếp xúc thông thường**, nhưng không phải vô hại. Có bốn điểm cần tách bạch: ung thư, tiếp xúc da và mắt, nuốt phải, và chấn thương do dầu phun áp cao. Cái nguy hiểm nhất ở xưởng lại là cái thứ tư.
 
-**Về ung thư, mức tinh chế của dầu gốc là chỗ khác nhau.** Cơ quan Nghiên cứu Ung thư Quốc tế (IARC, thuộc WHO) xếp dầu khoáng **chưa xử lý hoặc chỉ xử lý nhẹ** vào **nhóm 1**, tức có đủ bằng chứng gây ung thư ở người (chủ yếu ung thư da ở thợ tiếp xúc lâu năm với dầu cắt gọt, dầu máy đời cũ). Còn dầu khoáng **tinh chế cao** thì IARC đánh giá là **không xếp loại được** về khả năng gây ung thư (nhóm 3). Thủ phạm là các hợp chất thơm đa vòng (PAH) còn sót lại trong dầu tinh chế kém. Ở châu Âu, quy định CLP (Chú thích L) cho phép không phân loại dầu gốc là chất gây ung thư nếu chứng minh được phần chiết bằng DMSO **dưới 3%** theo phương pháp IP 346. Khi đọc SDS của một mã dầu thủy lực, hãy tìm dòng này ở mục 3 hoặc mục 11.
+**Về ung thư, mức tinh chế của dầu gốc là chỗ khác nhau.** Cơ quan Nghiên cứu Ung thư Quốc tế (IARC, thuộc WHO) xếp dầu khoáng **chưa xử lý hoặc chỉ xử lý nhẹ** vào **nhóm 1**, tức có đủ bằng chứng gây ung thư ở người (chủ yếu ung thư da ở thợ tiếp xúc lâu năm với dầu cắt gọt, dầu máy đời cũ). Còn dầu khoáng **tinh chế cao** thì IARC đánh giá là **không xếp loại được** về khả năng gây ung thư (nhóm 3). Thủ phạm là các hợp chất thơm đa vòng (PAH) còn sót lại trong dầu tinh chế kém. Ở châu Âu, quy định CLP (Chú thích L) cho phép không phân loại dầu gốc là chất gây ung thư nếu chứng minh được phần chiết bằng DMSO **dưới 3%** theo phương pháp IP 346. Khi đọc SDS của một loại dầu thủy lực, hãy tìm dòng này ở mục 3 hoặc mục 11.
 
 <small style="color:#64748b">Nguồn: IARC, [Mineral Oils, Supplement 7 (1987)](https://www.inchem.org/documents/iarc/suppl7/mineraloils.html) và [Monograph 100F (2012)](https://publications.iarc.who.int/Book-And-Report-Series/Iarc-Monographs-On-The-Identification-Of-Carcinogenic-Hazards-To-Humans/Chemical-Agents-And-Related-Occupations-2012); Concawe, [báo cáo 6/16 về IP 346 và khả năng gây ung thư da](https://www.concawe.eu/wp-content/uploads/report-6-16-final-version-3.pdf); Chú thích L, Phụ lục VI Quy định (EC) số 1272/2008.</small>
 
@@ -190,7 +190,7 @@ Số liệu hải quan mà Base Oil News tổng hợp cho thấy Việt Nam nh�
 
 Dưới đây là một số thương hiệu dầu thủy lực pha chế trong nước mà chúng tôi có tài liệu kiểm chứng. Các thương hiệu này đều dùng dầu gốc và phụ gia nhập khẩu.
 
-| Thương hiệu | Doanh nghiệp | Mã dầu thủy lực tiêu biểu | Dầu gốc theo tài liệu hãng | Nguồn |
+| Thương hiệu | Doanh nghiệp | Tên dầu thủy lực tiêu biểu | Dầu gốc theo tài liệu hãng | Nguồn |
 |---|---|---|---|---|
 | PLC (Petrolimex) | Tổng công ty Hóa dầu Petrolimex, nhà máy dầu nhờn Thượng Lý (Hải Phòng) và Nhà Bè (TP Hồ Chí Minh) | Hydroil HL, Hydroil HM, AW Hydroil | Website hãng không ghi nhóm dầu gốc | [plc.petrolimex.com.vn](https://plc.petrolimex.com.vn/linh-vuc-kinh-doanh/dau-mo-nhon-petrolimex/dau-cong-nghiep.html) |
 | PVOIL | Công ty CP Dầu nhờn PVOIL (thuộc Tổng công ty Dầu Việt Nam) | PV Hydraulic VG 46M, 68M | Website hãng không ghi | [pvoillube.vn](https://pvoillube.vn/san-pham/san-pham-dan-dung/dau-thuy-luc-da-dung/pv-hydraulic-vg-46m-dau-thuy-luc-chat-luong-cao/) |
@@ -206,7 +206,7 @@ Ngoài các thương hiệu Việt, nhiều hãng nước ngoài cũng pha chế
 
 > **Vì sao dầu "sản xuất tại Việt Nam" vẫn chịu giá dầu thế giới?** Vì gần như toàn bộ một phuy dầu là dầu gốc nhập khẩu, giá dầu thủy lực trong nước đi theo giá dầu gốc nhóm II ở châu Á và tỷ giá. Từ tháng 3/2026, khi eo biển Hormuz bị đóng làm gián đoạn dầu thô, giá dầu gốc nhóm I và II trên thị trường Trung Quốc từng tăng gấp đôi, nhóm III tăng gấp ba (theo ICIS, dẫn trong [Lubes'N'Greases 04/08/2026](https://www.lubesngreases.com/lubereport-americas/11_31/china-base-oil-exports-grow-as-domestic-supply-expands/)). Diễn biến giá theo tháng có ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc).
 
-So sánh chi tiết giá, dầu gốc, TDS và SDS của từng thương hiệu pha chế trong nước có ở bài [dầu thủy lực sản xuất tại Việt Nam: ENEOS, PVOIL, VHP, Quốc Trung, AIO](/dau-thuy-luc-viet-nam). Muốn so với dầu nhập khẩu như Castrol, Shell, Caltex, xem [danh mục dầu thủy lực](/dau-thuy-luc) và bài [các hãng dầu thủy lực phổ biến](/top-6-dau-thuy-luc-2026); giá từng mã theo phuy, xô xem ở [bảng giá dầu thủy lực 68, 46](/bao-gia-dau-thuy-luc).
+So sánh chi tiết giá, dầu gốc, TDS và SDS của từng thương hiệu pha chế trong nước có ở bài [dầu thủy lực sản xuất tại Việt Nam: ENEOS, PVOIL, VHP, Quốc Trung, AIO](/dau-thuy-luc-viet-nam). Muốn so với dầu nhập khẩu như Castrol, Shell, Caltex, xem [danh mục dầu thủy lực](/dau-thuy-luc) và bài [các hãng dầu thủy lực phổ biến](/top-6-dau-thuy-luc-2026); giá từng loại theo phuy, xô xem ở [bảng giá dầu thủy lực 68, 46](/bao-gia-dau-thuy-luc).
 
 ## Câu hỏi thường gặp {#hoi-dap}
 
@@ -224,7 +224,7 @@ Dính ngắn rồi rửa sạch thì thường chỉ khô da, kích ứng nhẹ.
 
 ### Dầu gốc nhóm II có tốt hơn nhóm I không? {#nhom-2-hay-1}
 
-Với dầu thủy lực, dầu gốc nhóm II thường bền ô xy hóa hơn vì ít lưu huỳnh và hợp chất thơm, nên dầu chạy lâu hơn trước khi tạo cặn. Nhưng chất lượng cuối cùng còn phụ thuộc gói phụ gia. Hai mã cùng nhóm dầu gốc có thể khác nhau khá nhiều, nên hãy so TDS chứ không chỉ so nhóm gốc.
+Với dầu thủy lực, dầu gốc nhóm II thường bền ô xy hóa hơn vì ít lưu huỳnh và hợp chất thơm, nên dầu chạy lâu hơn trước khi tạo cặn. Nhưng chất lượng cuối cùng còn phụ thuộc gói phụ gia. Hai loại cùng nhóm dầu gốc có thể khác nhau khá nhiều, nên hãy so TDS chứ không chỉ so nhóm gốc.
 
 ### Việt Nam có nhà máy dầu gốc chưa? {#nha-may-dau-goc}
 

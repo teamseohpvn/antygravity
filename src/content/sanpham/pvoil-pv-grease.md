@@ -98,9 +98,9 @@ Loại **No2** và **No3** đóng **phuy** **có sẵn tại kho**, có hóa đ�
 | Điểm nhỏ giọt | Tối thiểu 140 °C | Tối thiểu 130 °C | ≥ 120 °C |
 | Tình trạng kho tháng 10/2026 | Có sẵn phuy | Có sẵn ống 400 g | Có sẵn phuy 180 kg |
 
-Cả ba mã đều có khoảng giá theo kg trên [báo giá mỡ bôi trơn](/bao-gia-mo-boi-tron), nên đổi mã nào cũng dễ ước chi phí.
+Cả ba loại mỡ đều có khoảng giá theo kg trên [báo giá mỡ bôi trơn](/bao-gia-mo-boi-tron), nên đổi loại nào cũng dễ ước chi phí.
 
-> **Nhận định của HT VINA:** Ba mã cùng nhóm mỡ đa dụng NLGI 3. Xưởng đang dùng PV Grease thì đặt tiếp; cần mỡ ngay thì dùng mã có sẵn, nhưng nên đẩy hết mỡ cũ ra khi đổi loại.
+> **Nhận định của HT VINA:** Ba loại cùng nhóm mỡ đa dụng NLGI 3. Xưởng đang dùng PV Grease thì đặt tiếp; cần mỡ ngay thì dùng loại có sẵn, nhưng nên đẩy hết mỡ cũ ra khi đổi loại.
 
 ## Khi nào cần bơm bù hoặc thay mỡ?
 

@@ -63,7 +63,7 @@ updated: "2026-10-30"
 
 **Shell Gadus S3 V220C 2** là mỡ chịu nhiệt, chịu cực áp cao cấp của Shell. Mỡ pha từ dầu gốc khoáng chỉ số độ nhớt cao, làm đặc bằng xà phòng **lithium complex**, có **màu đỏ**. Nhiệt độ nhỏ giọt là **240 °C**. Mỡ làm việc liên tục tới **140 °C**, đỉnh tới 150 °C, nên dùng cho các ổ bi chạy nóng, tải nặng và rung mạnh. Tên cũ của dòng này là Shell Albida EP 2 và Shell Retinax LX 2.
 
-Mã này **có sẵn tại kho** theo **xô 18 kg**, có CO/CQ và hóa đơn VAT. Hàng giao từ ba kho của HT VINA ở Thanh Bình (Hải Dương cũ), Kiến An (TP Hải Phòng) và Như Quỳnh (Hưng Yên).
+Sản phẩm này **có sẵn tại kho** theo **xô 18 kg**, có CO/CQ và hóa đơn VAT. Hàng giao từ ba kho của HT VINA ở Thanh Bình (Hải Dương cũ), Kiến An (TP Hải Phòng) và Như Quỳnh (Hưng Yên).
 
 ## Gadus S3 V220C 2 có hợp với điểm bôi trơn của bạn không?
 
@@ -100,7 +100,7 @@ Không. Nhiều nơi quảng cáo mỡ "chịu nhiệt 300 °C" hay "500 °C" d�
 | Nhiệt độ nhỏ giọt | 180 °C | 240 °C |
 | Nhiệt độ làm việc | −20 đến 130 °C | −20 đến 140 °C (đỉnh 150 °C) |
 
-Hai mã Shell này chênh nhau bao nhiêu mỗi kg, bạn xem ở [bảng giá mỡ chịu nhiệt và mỡ bôi trơn](/bao-gia-mo-boi-tron).
+Hai loại mỡ Shell này chênh nhau bao nhiêu mỗi kg, bạn xem ở [bảng giá mỡ chịu nhiệt và mỡ bôi trơn](/bao-gia-mo-boi-tron).
 
 > **Nhận định của HT VINA:** Mỡ lithium complex và mỡ lithium thường trộn lẫn với nhau khá ổn. Dù vậy, khi chuyển hẳn sang Gadus S3 cho ổ bi nóng, nên đẩy hết mỡ cũ ra để có đủ khả năng chịu nhiệt.
 

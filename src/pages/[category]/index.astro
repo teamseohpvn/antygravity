@@ -119,12 +119,12 @@ const vaiTroToan = tacGia?.id === 'vu-minh-toan' && reviewer?.id === 'vu-minh-to
 // 3 việc hỗ trợ theo nhóm hàng; danh mục không khai báo dùng mặc định trong VeChungToi.
 const GIUP: Record<string, string[]> = {
   'dau-dong-co-diesel': [
-    'tra nhớt theo đời xe, đời máy, mức khí thải và sổ bảo dưỡng; tìm mã thay thế khi đổi hãng;',
-    'đọc TDS, so cấp API, ACEA và độ nhớt SAE giữa các mã trước khi mua;',
+    'tra nhớt theo đời xe, đời máy, mức khí thải và sổ bảo dưỡng; tìm loại dầu thay thế khi đổi hãng;',
+    'đọc TDS, so cấp API, ACEA và độ nhớt SAE giữa các loại dầu trước khi mua;',
     'giao phuy, xô từ ba kho ở Hải Dương cũ, Kiến An (Hải Phòng) và Như Quỳnh (Hưng Yên), có hóa đơn VAT và TDS khi hãng có phát hành.',
   ],
   'dau-may-nen-khi': [
-    'tra dầu theo hãng, đời máy nén khí trục vít, piston và tìm mã thay thế khi đổi hãng;',
+    'tra dầu theo hãng, đời máy nén khí trục vít, piston và tìm loại thay thế khi đổi hãng;',
     'xem mẫu dầu, tìm nguyên nhân dầu đổi màu, máy báo nhiệt độ cao;',
     'giao hàng từ ba kho ở Hải Dương cũ, Kiến An (Hải Phòng) và Như Quỳnh (Hưng Yên), có hóa đơn VAT và TDS khi hãng có phát hành.',
   ],
@@ -246,7 +246,7 @@ const schemaData = [
       )}
 
       <div class="products-area">
-        {products.length > 0 && <h2 class="tieu-de-luoi">{bang_gia ? `Các mã ${(nav_label ?? title).toLowerCase()} có tại kho` : `Sản phẩm ${(nav_label ?? title).toLowerCase()}`}</h2>}
+        {products.length > 0 && <h2 class="tieu-de-luoi">{bang_gia ? `Các loại ${(nav_label ?? title).toLowerCase()} có tại kho` : `Sản phẩm ${(nav_label ?? title).toLowerCase()}`}</h2>}
         {products.length > 0 ? (
           <div class="grid" id="product-grid">
             {products.map((product) => (
@@ -272,7 +272,7 @@ const schemaData = [
         ) : !hasStock && (
           <div class="empty-state">
             <p><strong>Danh sách sản phẩm {(nav_label ?? title).toLowerCase()} đang được cập nhật.</strong></p>
-            <p>Các mã hàng phổ biến và sản phẩm tương đương được liệt kê trong phần nội dung bên dưới. Gửi yêu cầu để nhận báo giá và kiểm tra tồn kho.</p>
+            <p>Các loại hàng phổ biến và sản phẩm tương đương được liệt kê trong phần nội dung bên dưới. Gửi yêu cầu để nhận báo giá và kiểm tra tồn kho.</p>
             <QuoteCta item={nav_label ?? title} danhMuc={category} compact />
           </div>
         )}

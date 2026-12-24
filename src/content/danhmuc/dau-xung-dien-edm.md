@@ -53,7 +53,7 @@ Máy **cắt dây** (wire EDM) phần lớn dùng **nước khử ion** làm ch�
 
 ## Quy cách và báo giá
 
-- **Quy cách:** xô 20 lít, phuy 200–209 lít. Quy cách tùy mã hàng.
+- **Quy cách:** xô 20 lít, phuy 200–209 lít. Quy cách tùy loại hàng.
 - **Giấy tờ:** CO/CQ theo lô, hóa đơn VAT, TDS và SDS.
 - **Giao hàng:** xưởng khuôn mẫu tại Hải Phòng, Hải Dương cũ, Bắc Ninh, Hưng Yên, Vĩnh Phúc, Hà Nội.
 

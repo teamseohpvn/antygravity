@@ -64,7 +64,7 @@ updated: "2026-10-30"
 
 **Castrol CRB CF-4** là dầu động cơ diesel đa dụng cho xe và máy tải nặng, đạt cấp **API CF-4**. Dầu dùng được cho động cơ diesel hút khí tự nhiên và động cơ có turbo tăng áp, kể cả khi chạy bằng nhiên liệu diesel chất lượng không đều. Dòng này có hai cấp **20W-50** và **15W-40**. Ngoài thị trường, nhiều người vẫn gọi dòng này là "CRB Turbo".
 
-Mã này **có sẵn tại kho**: phuy 209 L (20W-50 hoặc 15W-40) và xô 18 L (20W-50). Khi đặt phuy, hãy báo rõ cấp nhớt. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
+Sản phẩm này **có sẵn tại kho**: phuy 209 L (20W-50 hoặc 15W-40) và xô 18 L (20W-50). Khi đặt phuy, hãy báo rõ cấp nhớt. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
 
 ## CRB CF-4 có hợp với xe, máy của bạn không?
 

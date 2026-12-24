@@ -44,7 +44,7 @@ images:
   - { src: "/images/san-pham/emi-aw-68-xo-18l-can-t12-2026.webp", alt: "Cận cảnh xô 18 lít dầu thủy lực chống mài mòn Emi Oil Hydra AW tại kho HT VINA, tháng 12/2026" }
   - { src: "/images/san-pham/emi-aw-68-phuy-200l-kho-t12-2026.webp", alt: "Phuy 200 lít dầu Emi Oil bọc màng co trong kho HT VINA, ảnh chụp tháng 12/2026" }
 
-doc_gia: "Trang này dành cho người mua hàng và tổ bảo trì cần một mã dầu thủy lực 68 giá vừa phải cho nhiều máy không yêu cầu dầu được hãng bơm chấp thuận."
+doc_gia: "Trang này dành cho người mua hàng và tổ bảo trì cần một loại dầu thủy lực 68 giá vừa phải cho nhiều máy không yêu cầu dầu được hãng bơm chấp thuận."
 tom_tat:
   - "**Dùng được** cho máy yêu cầu dầu thủy lực AW/HM cấp 68: máy ép, máy dập, máy công trình, xe nâng."
   - "**Phụ gia chống mài mòn gốc kẽm** (theo nhà cung cấp), nên **không dùng** cho bơm yêu cầu dầu không kẽm."
@@ -69,11 +69,11 @@ Hàng có sẵn tại kho TP Hải Phòng (Hải Dương cũ): **phuy 200 L** v�
 | Bắt buộc dầu được Parker Denison, Eaton chấp thuận | Không. Chọn [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68). |
 | ISO VG 46 | Dùng EMI AW 46 (có sẵn tại kho). |
 
-Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của EMI cho mã này, nên trang chưa có bảng chỉ tiêu.
+Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của EMI cho sản phẩm này, nên trang chưa có bảng chỉ tiêu.
 
 ## EMI AW 68 hay Castrol Hyspin AWS 68?
 
-Hai mã cùng cấp 68, cùng dùng phụ gia chống mài mòn gốc kẽm. Giá tham khảo theo [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc) (theo báo giá ngày 15/11/2026, chưa VAT):
+Hai loại dầu cùng cấp 68, cùng dùng phụ gia chống mài mòn gốc kẽm. Giá tham khảo theo [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc) (theo báo giá ngày 15/11/2026, chưa VAT):
 
 | | EMI AW 68 | [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68) |
 | :--- | :--- | :--- |
