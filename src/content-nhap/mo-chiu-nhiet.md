@@ -2,7 +2,7 @@
 
 Hãy đo nhiệt độ ở vỏ gối đỡ khi máy chạy ổn định, rồi mới chọn mỡ. Bên trong vòng bi thường nóng hơn ngoài vỏ, nên cần chừa khoảng 20 °C so với giới hạn ghi trên bảng thông số của hãng (TDS).
 
-| Máy, vị trí | Nên ưu tiên | Loại để tham khảo trong bảng giá |
+| Máy, vị trí | Nên ưu tiên | Loại để tham khảo trong bảng trên |
 | :--- | :--- | :--- |
 | Động cơ điện, quạt công nghiệp | Mỡ polyurea, dầu gốc loãng vừa (khoảng 100 mm²/s) | Mobil Polyrex EM, SKF LGHP 2, Shell Gadus S3 T100 2 |
 | Moay-ơ xe tải, ổ bi rung và có nước | Lithium complex, dầu gốc 220 mm²/s, có phụ gia chịu cực áp | Shell Gadus S3 V220C 2, Mobilgrease XHP 222, Caltex Starplex EP 2 |
@@ -42,7 +42,7 @@ Nhiều thợ cũng nghi ngờ các con số trên bao bì. Trong phần bình l
 
 Lượng mỡ cho từng cỡ vòng bi có ở bài [mỡ bôi trơn vòng bi](/ho-tro-ky-thuat/mo-boi-tron-vong-bi). Nếu mỡ đã hỏng, xem thêm bài [mỡ bị chảy, khô, tách dầu](/ho-tro-ky-thuat/mo-boi-tron-bi-chay-kho-tach-dau).
 
-## Vì sao giá mỡ chịu nhiệt chênh nhau nhiều? {#vi-sao-chenh}
+## Vì sao có loại mỡ chịu nhiệt đắt gấp nhiều lần? {#vi-sao-chenh}
 
 - **Dầu gốc:** dầu khoáng rẻ nhất, dầu tổng hợp đắt hơn, dầu gốc flo đắt nhất.
 - **Chất làm đặc:** lithium complex phổ biến và dễ mua. Polyurea bền ở nhiệt độ cao. PTFE dành cho vị trí rất nóng.

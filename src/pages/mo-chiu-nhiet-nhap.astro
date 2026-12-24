@@ -1,5 +1,5 @@
 ---
-// NHÁP 24/12/2026: /mo-chiu-nhiet viết lại thành trang báo giá. noindex, không vào sitemap, không có link nội bộ trỏ tới.
+// NHÁP 24/12/2026: /mo-chiu-nhiet viết lại thành trang bán hàng có bảng sản phẩm. Title, H1, H2 không dùng chữ "báo giá" (chủ site, 24/12/2026) để khỏi tranh từ khóa với /bao-gia-mo-boi-tron. noindex, không vào sitemap, không có link nội bộ trỏ tới.
 // Khi duyệt: thay giá thật ở src/data/mo-chiu-nhiet-demo.ts, chuyển nội dung sang URL /mo-chiu-nhiet.
 import Layout from '../layouts/Layout.astro';
 import ContentBody from '../components/ContentBody.astro';
@@ -25,9 +25,9 @@ export const prerender = true;
 declare const __BAN_CHINH__: boolean;
 
 const path = '/mo-chiu-nhiet-nhap';
-const title = 'Báo Giá Mỡ Chịu Nhiệt (Mỡ Bò Chịu Nhiệt) Tháng 12/2026';
-const seoTitle = 'Báo Giá Mỡ Chịu Nhiệt (Mỡ Bò Chịu Nhiệt) 12/2026';
-const description = 'Bảng giá mỡ bò chịu nhiệt Shell, Mobil, SKF, Caltex theo nhiệt độ làm việc từ 140 đến 260 °C. Cách chọn theo máy, xem TDS và so giá mỗi kg.';
+const title = 'Mỡ Chịu Nhiệt (Mỡ Bò Chịu Nhiệt) Cho Máy Công Nghiệp';
+const seoTitle = 'Mỡ Chịu Nhiệt (Mỡ Bò Chịu Nhiệt) Công Nghiệp 140–288 °C';
+const description = 'Các loại mỡ chịu nhiệt, mỡ bò chịu nhiệt Shell, Mobil, SKF, Caltex xếp theo nhiệt độ làm việc từ 140 đến 288 °C. Cách chọn theo máy, xem TDS và so sánh từng loại.';
 
 // Shell Gadus S3 V220C 2: giá và thông số đọc từ dữ liệu thật của site.
 const TRANG_S3 = 'shell-gadus-s3-v220c-2';
@@ -72,9 +72,9 @@ const soSanh: DongSoSanh[] = DS.map((m) => {
   return { ten: m.ten, hang: m.hang, nguon: 'Nhập khẩu', vg: m.nlgi, url: link(m) || undefined, phuy: gia((q) => /phuy/i.test(q)), xo: gia((q) => !/phuy/i.test(q)), so: COT.map(([, re]) => soCua(m, re)), tds: m.tds, xemNhanh: m.khoa };
 });
 
-const H2_BANG = 'Bảng giá mỡ chịu nhiệt theo nhiệt độ làm việc';
-const items = mucLuc([{ depth: 2, slug: 'bang-gia', text: H2_BANG }, { depth: 3, slug: 'gui-yeu-cau', text: 'Gửi yêu cầu báo giá' }, ...getHeadings().filter((h) => h.depth === 2)]);
-const crumbs = [{ name: 'Trang chủ', href: '/' }, { name: 'Mỡ bôi trơn (mỡ bò)', href: '/mo-boi-tron-cong-nghiep' }, { name: 'Báo giá mỡ chịu nhiệt (nháp)', href: path }];
+const H2_BANG = 'Các loại mỡ chịu nhiệt theo nhiệt độ làm việc';
+const items = mucLuc([{ depth: 2, slug: 'bang-gia', text: H2_BANG }, { depth: 3, slug: 'gui-yeu-cau', text: 'Hỏi mua mỡ chịu nhiệt' }, ...getHeadings().filter((h) => h.depth === 2)]);
+const crumbs = [{ name: 'Trang chủ', href: '/' }, { name: 'Mỡ bôi trơn (mỡ bò)', href: '/mo-boi-tron-cong-nghiep' }, { name: 'Mỡ chịu nhiệt (nháp)', href: path }];
 ---
 
 <Layout {title} {seoTitle} {description} image="/images/san-pham/shell-gadus-s3-v220c-2-xo.webp" noindex schemaData={[breadcrumbSchema(crumbs)]}>
@@ -107,7 +107,7 @@ const crumbs = [{ name: 'Trang chủ', href: '/' }, { name: 'Mỡ bôi trơn (m�
           <p class="ghi-bang"><em>Giá {giaSite.cauHinh.gom_vat ? 'đã gồm VAT' : 'chưa VAT'}. Giá mỗi kg bằng giá cả gói chia cho khối lượng mỡ. Nhiệt độ làm việc lấy từ tài liệu của hãng, xem ngày {fmtNgay(NGAY_XEM_TDS)}. Nhóm nhiệt độ là cách xếp của chúng tôi.</em></p>
           <p><strong>Độ đặc NLGI</strong> (còn gọi là độ sệt) cho biết mỡ mềm hay cứng, đo theo <a href="https://www.astm.org/Standards/D217.htm" target="_blank" rel="nofollow noopener">ASTM D217</a>. Phần lớn vòng bi dùng NLGI 2. Độ đặc không cho biết mỡ chịu được bao nhiêu độ.</p>
           <details class="mo-rong gui-yeu-cau" id="gui-yeu-cau">
-            <summary>Gửi yêu cầu báo giá mỡ chịu nhiệt</summary>
+            <summary>Hỏi mua mỡ chịu nhiệt</summary>
             <p>Bấm "Báo giá" ở dòng nào thì loại mỡ đó được điền sẵn vào đây. Ghi thêm nhiệt độ đo được, loại máy và số lượng cần mua.</p>
             <QuoteForm mo />
           </details>
