@@ -20,6 +20,8 @@ Lập ngày 08/11/2026. Áp dụng cho danh mục, sản phẩm, bài hướng d
 5. **Chỉ link khi người đọc cần trang đó:** ví dụ bài nói tới chỉ tiêu nước trong dầu thì link bài test nước, không link sản phẩm cho có.
 6. **Không nói quá:** không gắn nhãn "bán chạy", "được đánh giá cao" khi chưa có số liệu thật (đơn hàng, đánh giá Google). Phân khúc giá chỉ dựa trên giá công khai.
 
+**Link ra web khác (24/12/2026):** mọi link trỏ sang tên miền khác đều là `nofollow`, không để dofollow, kể cả nguồn TDS, ASTM/ISO, TCVN, báo chí, Zalo, Google Maps, mạng xã hội. Link nội bộ giữ nguyên, không gắn nofollow. Site tự gắn khi build và khi render trang giá (`src/lib/link-ngoai.mjs`), nên trong bài chỉ cần viết `[chữ link](https://...)` như thường.
+
 ## 3. Khung link cố định trên trang sản phẩm (template, tự áp dụng cho mọi sản phẩm)
 
 | Vị trí | Link | Ghi chú |

@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import headingIdNgan from './src/lib/heading-id-ngan.mjs';
 import bangMarkdown from './src/lib/bang-markdown.mjs';
+import { themNofollow } from './src/lib/link-ngoai.mjs';
 
 // Domain chính thức: đặt PUBLIC_SITE_URL khi build production (https://daucongnghiephp.com.vn).
 const SITE = (process.env.PUBLIC_SITE_URL || 'https://daucongnghiephp.com.vn').replace(/\/+$/, '');
@@ -103,6 +104,28 @@ function imageCacheBust() {
   };
 }
 
+// Link ra web khác: gắn rel="nofollow" vào HTML đã build (quy tắc và cách nhận link ngoài: src/lib/link-ngoai.mjs).
+function nofollowLinkNgoai() {
+  let clientDir;
+  return {
+    name: 'nofollow-link-ngoai',
+    hooks: {
+      'astro:config:done': ({ config }) => { clientDir = fileURLToPath(config.build.client); },
+      'astro:build:done': () => {
+        let files = 0;
+        for (const f of readdirSync(clientDir, { recursive: true })) {
+          if (!String(f).endsWith('.html')) continue;
+          const file = path.join(clientDir, String(f));
+          const html = readFileSync(file, 'utf8');
+          const out = themNofollow(html);
+          if (out !== html) { writeFileSync(file, out); files++; }
+        }
+        console.log(`[nofollow-link-ngoai] gắn nofollow cho link ngoài trong ${files} trang`);
+      },
+    },
+  };
+}
+
 // https://astro.build/config
 export default defineConfig({
   site: SITE,
@@ -141,5 +164,6 @@ export default defineConfig({
     }),
     react(),
     imageCacheBust(),
+    nofollowLinkNgoai(),
   ],
 });
