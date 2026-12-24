@@ -31,12 +31,12 @@ thong_so_cuoi: true   # Bảng thông số TDS đặt sau phần phân tích
 packaging:
   - { name: "Phuy 200 L", sku: "TOTAL 15W40" }
 stock_status: "co-san"
-so_sanh_chon_khi: "Đội xe nhiều hiệu Âu – Mỹ đời Euro 3 trở về trước, muốn dùng ít mã dầu."
+so_sanh_chon_khi: "Đội xe nhiều hiệu Âu – Mỹ đời Euro 3 trở về trước, muốn dùng ít loại dầu."
 
 applications:
   - "Xe tải, xe khách, đầu kéo động cơ diesel chạy đường bộ"
   - "Động cơ đạt khí thải Euro 3 trở về trước của hầu hết hãng châu Âu và Mỹ"
-  - "Đội xe nhiều hiệu Âu – Mỹ cần ít mã dầu"
+  - "Đội xe nhiều hiệu Âu – Mỹ cần ít loại dầu"
 not_for:
   - "Động cơ có bộ lọc hạt DPF hoặc yêu cầu dầu ít tro"
   - "Động cơ Euro 5 khi nhà sản xuất không cho phép dầu cấp E7 hoặc yêu cầu chu kỳ thay dài"
@@ -61,14 +61,14 @@ updated: "2026-10-14"
 
 **TotalEnergies Rubia TIR 7400 15W-40** là dầu động cơ diesel gốc khoáng cho xe chạy đường bộ, đạt **ACEA E7 và API CI-4**. Dầu được Cummins, Mack, Renault Trucks, Volvo và Daimler Truck (DTFR 15B110) chấp thuận. Hãng khuyên dùng cho động cơ Euro 3 trở về trước của hầu hết nhà sản xuất châu Âu và Mỹ.
 
-Mã này **có sẵn tại kho** theo phuy 200 L, kèm CO/CQ và hóa đơn VAT. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
+Sản phẩm này **có sẵn tại kho** theo phuy 200 L, kèm CO/CQ và hóa đơn VAT. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
 
 ## Rubia TIR 7400 có hợp với xe của bạn không?
 
 | Tình huống | Dùng Rubia TIR 7400 được không? |
 | :--- | :--- |
 | Xe tải, xe khách, đầu kéo yêu cầu ACEA E7 hoặc API CI-4 | **Được.** |
-| Đội xe nhiều hiệu Âu – Mỹ cần ít mã dầu | **Được.** |
+| Đội xe nhiều hiệu Âu – Mỹ cần ít loại dầu | **Được.** |
 | Động cơ Euro 4, Euro 5 | Kiểm tra hướng dẫn sử dụng: chỉ dùng khi nhà sản xuất chấp nhận ACEA E7 và chu kỳ thay phù hợp. |
 | Xe có bộ lọc hạt DPF, yêu cầu dầu ít tro | Không. |
 

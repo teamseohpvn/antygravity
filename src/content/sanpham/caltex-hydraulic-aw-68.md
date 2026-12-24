@@ -62,7 +62,7 @@ updated: "2026-10-30"
 
 **Caltex Hydraulic Oil AW 68** là [dầu thủy lực](/dau-thuy-luc) chống mài mòn của Chevron, bán dưới thương hiệu Caltex. Dầu dùng cho hệ thủy lực cố định và hệ thủy lực trên máy di động. Mục tiêu của dòng này là bảo vệ tốt với chi phí hợp lý.
 
-Mã này **có sẵn tại kho** theo phuy 208 lít, có CO/CQ và hóa đơn VAT. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
+Sản phẩm này **có sẵn tại kho** theo phuy 208 lít, có CO/CQ và hóa đơn VAT. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
 
 ## Caltex AW 68 có hợp với máy của bạn không?
 
@@ -73,7 +73,7 @@ Chevron định vị Hydraulic Oil AW là dầu cho hệ thống **tiêu hao d�
 | Hướng dẫn sử dụng ghi dầu thủy lực chống mài mòn cấp 68 | **Được.** |
 | Máy ép nhựa đời cũ, máy công trình hay rò rỉ, xưởng phải thêm dầu hằng tuần | **Được.** Đây là trường hợp hãng nhắm tới. |
 | Hãng bơm Denison, Eaton yêu cầu dầu phải được họ chấp thuận | Không. Chọn [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68). |
-| Máy chạy nóng liên tục, muốn kéo dài thời gian thay dầu | Nên chọn mã có số liệu bền oxy hóa cao hơn. |
+| Máy chạy nóng liên tục, muốn kéo dài thời gian thay dầu | Nên chọn loại dầu có số liệu bền oxy hóa cao hơn. |
 | Máy xúc, máy đào | Được nếu hướng dẫn sử dụng ghi cấp 68. Nhiều máy đào dùng cấp 46, hãy kiểm tra trước. |
 
 ## Thông số này có ý nghĩa gì khi máy chạy?
@@ -98,7 +98,7 @@ ENEOS Super Hyrando 68 cùng cấp, cùng loại chống mài mòn và có sẵn
 | Điểm đông đặc | −21 °C | −25 °C |
 | Tình trạng kho tháng 10/2026 | Có sẵn | Có sẵn phuy 200 L |
 
-> **Nhận định của HT VINA:** Máy đang dùng Caltex AW 68 và chạy ổn thì đặt tiếp đúng mã để khỏi súc rửa. Cần dầu ngay, hoặc máy chạy nóng liên tục, thì ENEOS Super Hyrando 68 có sẵn và có chỉ số độ nhớt, điểm chớp cháy cao hơn. Khi đổi mã, xả hết dầu cũ và thay lọc.
+> **Nhận định của HT VINA:** Máy đang dùng Caltex AW 68 và chạy ổn thì đặt tiếp đúng loại để khỏi súc rửa. Cần dầu ngay, hoặc máy chạy nóng liên tục, thì ENEOS Super Hyrando 68 có sẵn và có chỉ số độ nhớt, điểm chớp cháy cao hơn. Khi đổi loại dầu, xả hết dầu cũ và thay lọc.
 
 ## Hydraulic Oil AW khác Rando HD thế nào? {#rando-hd}
 
@@ -112,7 +112,7 @@ Chevron bán hai dòng dầu thủy lực chống mài mòn ở châu Á. Chính
 
 Nguyên văn TDS: Hydraulic Oil AW dành cho hệ thống "có mức tiêu hao cao do rò rỉ, hỏng phớt hoặc vỡ ống, nơi dầu không cần chứng minh chu kỳ thay kéo dài". Nếu máy chạy ở nhiệt độ cao, cần thay thưa hoặc cần đầy đủ phê duyệt của hãng máy, Chevron khuyên xem xét Rando HD.
 
-> **Nhận định của HT VINA:** Đây là điểm ít người bán nói ra. Caltex AW 68 không phải dầu kém, nhưng nó được thiết kế cho máy "uống dầu": thùng dầu được thêm mới liên tục nên dầu ít khi phải sống lâu. Máy kín, ít rò rỉ, chạy 3 ca và muốn thay dầu thưa thì chúng tôi khuyên chọn mã có số liệu bền oxy hóa và phê duyệt hãng bơm, như [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68).
+> **Nhận định của HT VINA:** Đây là điểm ít người bán nói ra. Caltex AW 68 không phải dầu kém, nhưng nó được thiết kế cho máy "uống dầu": thùng dầu được thêm mới liên tục nên dầu ít khi phải sống lâu. Máy kín, ít rò rỉ, chạy 3 ca và muốn thay dầu thưa thì chúng tôi khuyên chọn loại có số liệu bền oxy hóa và phê duyệt hãng bơm, như [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68).
 
 ## Chọn cấp 32, 46, 68 hay 100 trong dòng Caltex AW {#chon-cap}
 
@@ -131,7 +131,7 @@ Cả bốn cấp có chỉ số độ nhớt tối thiểu 95, tức độ nhớ
 
 **"Dầu nào ghi 68 cũng như nhau?"** Trên diễn đàn kỹ sư [CR4 (GlobalSpec)](https://cr4.globalspec.com/thread/35117/AW-68-Hydraulic-Oil-vs-Rando-HD-68-Hydraulic-Oil), một xưởng có máy ép thủy lực 150 tấn, áp làm việc 210 bar, hỏi AW 68 và Rando HD 68 khác nhau ra sao (03/2009). Một thành viên trả lời rằng anh đã dùng bất kỳ dầu thủy lực nào ghi "68", kể cả Rando HD 68, ở các nước nhiệt đới. Người trả lời còn lại khuyên hỏi thẳng nhà sản xuất máy ép.
 
-**Lời khuyên của chúng tôi:** cùng cấp 68 chỉ có nghĩa là cùng độ nhớt ở 40 °C. Như bảng so sánh ở trên, chính Chevron tách hai dòng theo độ bền và phê duyệt. Với máy ép 210 bar còn bảo hành, hãy xem hướng dẫn sử dụng có đòi phê duyệt hãng bơm hay không trước khi chọn mã kinh tế.
+**Lời khuyên của chúng tôi:** cùng cấp 68 chỉ có nghĩa là cùng độ nhớt ở 40 °C. Như bảng so sánh ở trên, chính Chevron tách hai dòng theo độ bền và phê duyệt. Với máy ép 210 bar còn bảo hành, hãy xem hướng dẫn sử dụng có đòi phê duyệt hãng bơm hay không trước khi chọn loại dầu kinh tế.
 
 **Máy công trình làm việc ngoài trời ẩm.** TDS ghi Hydraulic Oil AW dùng cho "thủy lực máy di động và máy công trình cần dầu tách nước", và đạt thử gỉ nước biển ASTM D665B. Chúng tôi khuyên với máy hay để ngoài mưa: kiểm tra nắp lỗ thở và xả nước đọng đáy thùng định kỳ, vì dầu tách nước tốt thì nước sẽ lắng xuống đáy chứ không tự biến mất. Cách kiểm tra xem [kiểm tra nước trong dầu tại hiện trường](/ho-tro-ky-thuat/test-nuoc-trong-dau-tai-hien-truong).
 
@@ -159,10 +159,10 @@ Có. Caltex là thương hiệu của Chevron, dùng tại châu Á – Thái B�
 Cấp ISO VG 68 cho phép độ nhớt ở 40 °C nằm trong khoảng 61,2–74,8 mm²/s. Con số 65 là giá trị điển hình của lô sản xuất, vẫn đúng cấp 68.
 
 ### Caltex AW 68 có dùng cho máy ép nhựa được không?
-Được. TDS Chevron liệt kê máy ép nhựa trong danh sách ứng dụng. Máy ép nhựa đời mới chạy liên tục, thùng dầu nóng, thì nên cân nhắc mã có số liệu bền oxy hóa và phê duyệt hãng bơm như đã nêu ở mục [Hydraulic Oil AW khác Rando HD thế nào?](#rando-hd).
+Được. TDS Chevron liệt kê máy ép nhựa trong danh sách ứng dụng. Máy ép nhựa đời mới chạy liên tục, thùng dầu nóng, thì nên cân nhắc loại có số liệu bền oxy hóa và phê duyệt hãng bơm như đã nêu ở mục [Hydraulic Oil AW khác Rando HD thế nào?](#rando-hd).
 
 ### Caltex AW 68 có phê duyệt của Denison, Eaton hay Bosch Rexroth không?
-Không. Mục phê duyệt trong TDS ghi "N/A". Nếu hướng dẫn sử dụng máy bắt buộc phê duyệt, hãy chọn mã có phê duyệt.
+Không. Mục phê duyệt trong TDS ghi "N/A". Nếu hướng dẫn sử dụng máy bắt buộc phê duyệt, hãy chọn loại dầu có phê duyệt.
 
 ## Quy cách đóng gói, đơn hàng
 

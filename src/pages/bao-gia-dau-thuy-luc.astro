@@ -354,7 +354,7 @@ const ANH_KHO_1511 = [
 ];
 
 const quyTrinh = [
-  { buoc: 'Đặt hàng', viec: 'Gửi mã dầu đang dùng (hoặc loại máy), quy cách, số lượng và nơi giao qua điện thoại, Zalo hay form. Mã hết hàng hoặc giá cao thì được đề xuất mã cùng cấp ISO VG và tiêu chuẩn.', nguoi: nguoiGia },
+  { buoc: 'Đặt hàng', viec: 'Gửi tên dầu đang dùng (hoặc loại máy), quy cách, số lượng và nơi giao qua điện thoại, Zalo hay form. Loại dầu hết hàng hoặc giá cao thì được đề xuất loại dầu cùng cấp ISO VG và tiêu chuẩn.', nguoi: nguoiGia },
   { buoc: 'Chốt giá', viec: 'Nhận báo giá ghi rõ giá trước thuế, tiền thuế, phí giao và thời hạn hiệu lực. Đơn được xác nhận khi bạn đồng ý qua tin nhắn, email hoặc đơn đặt hàng (PO).', nguoi: nguoiGia },
   { buoc: 'Lập hóa đơn', viec: 'Cung cấp tên công ty, mã số thuế, địa chỉ và email nhận hóa đơn. Hóa đơn VAT điện tử được gửi qua email.', nguoi: nguoiGia },
   { buoc: 'Giao kho', viec: 'Xuất hàng tại kho theo đơn đã xác nhận, kèm phiếu giao hàng và chứng từ của lô.', nguoi: nguoiKho },
@@ -411,24 +411,24 @@ const FAQ: { hoi: string; dap: string }[] = [
   ...(coGia && phuyRe && phuyDat ? [
     {
       hoi: 'Dầu thủy lực giá bao nhiêu 1 lít?',
-      dap: `Dầu thủy lực 68 mua theo phuy giá khoảng ${khoangLit(phuy)} (${vat}), tùy mã, theo bảng giá rà soát ngày ${ngay}.${xo.length ? ` Mua ${dungTich(xo, 'xô')} giá khoảng ${khoangLit(xo)}, đắt hơn phuy cùng mã.` : ''} Giá theo lít của từng mã ghi ở cột "Quy đổi" trong <a href="#bang-gia">bảng giá phuy</a>.`,
+      dap: `Dầu thủy lực 68 mua theo phuy giá khoảng ${khoangLit(phuy)} (${vat}), tùy loại dầu, theo bảng giá rà soát ngày ${ngay}.${xo.length ? ` Mua ${dungTich(xo, 'xô')} giá khoảng ${khoangLit(xo)}, đắt hơn phuy cùng loại.` : ''} Giá theo lít của từng loại ghi ở cột "Quy đổi" trong <a href="#bang-gia">bảng giá phuy</a>.`,
     },
     {
       hoi: 'Giá dầu thủy lực 68 bao nhiêu một phuy?',
-      dap: `${dungTich(phuy, 'Phuy')} dầu thủy lực 68 giá ${fmtVnd(phuyThap!)} – ${fmtVnd(phuyCao!)} đ (${vat}), tùy mã. Thấp nhất là ${trangSp(phuyRe)} (${giaDong(phuyRe)}), cao nhất là ${trangSp(phuyDat)} (${giaDong(phuyDat)}). Đơn từ 3 phuy được miễn phí vận chuyển tới 150 km. Giá từng mã xem ở <a href="#bang-gia">bảng giá phuy dầu 68</a>.`,
+      dap: `${dungTich(phuy, 'Phuy')} dầu thủy lực 68 giá ${fmtVnd(phuyThap!)} – ${fmtVnd(phuyCao!)} đ (${vat}), tùy loại dầu. Thấp nhất là ${trangSp(phuyRe)} (${giaDong(phuyRe)}), cao nhất là ${trangSp(phuyDat)} (${giaDong(phuyDat)}). Đơn từ 3 phuy được miễn phí vận chuyển tới 150 km. Giá từng loại xem ở <a href="#bang-gia">bảng giá phuy dầu 68</a>.`,
     },
   ] : []),
   ...(phuy46.length ? [{
     hoi: 'Dầu thủy lực 46 giá bao nhiêu?',
-    dap: `${dungTich(phuy46, 'Phuy')} dầu thủy lực 46 giá ${khoangGia(phuy46)} (${vat}), tùy mã, quy đổi khoảng ${khoangLit(phuy46)}. Hiện ${new Set(phuy46.map((r) => r.ten)).size} mã cấp 46 có sẵn tại kho${xo46.length ? `, xô giá ${khoangGia(xo46)}` : ''}. Giá từng mã xem ở <a href="#bang-gia-46">bảng giá dầu 46</a>.`,
+    dap: `${dungTich(phuy46, 'Phuy')} dầu thủy lực 46 giá ${khoangGia(phuy46)} (${vat}), tùy loại, quy đổi khoảng ${khoangLit(phuy46)}. Hiện ${new Set(phuy46.map((r) => r.ten)).size} loại dầu cấp 46 có sẵn tại kho${xo46.length ? `, xô giá ${khoangGia(xo46)}` : ''}. Giá từng loại xem ở <a href="#bang-gia-46">bảng giá dầu 46</a>.`,
   }] : []),
   ...(hangQuocTe.length ? [{
     hoi: 'Dầu thủy lực Castrol 68, ENEOS 68 giá bao nhiêu?',
-    dap: `Giá ${vat} tại kho HT VINA ngày ${ngay}: ${hangQuocTe.map((r) => `${trangSp(r)} ${quyCachNho(r)} ${giaDong(r)}`).join('; ')}. Đây là các hãng nhập khẩu; giá xô xem ở <a href="#bang-gia-xo">bảng giá xô</a>. Nếu máy không bắt buộc đúng hãng, các mã cùng cấp ISO VG 68 giá thấp hơn có ở <a href="#bang-gia">bảng giá phuy</a>.`,
+    dap: `Giá ${vat} tại kho HT VINA ngày ${ngay}: ${hangQuocTe.map((r) => `${trangSp(r)} ${quyCachNho(r)} ${giaDong(r)}`).join('; ')}. Đây là các hãng nhập khẩu; giá xô xem ở <a href="#bang-gia-xo">bảng giá xô</a>. Nếu máy không bắt buộc đúng hãng, các loại dầu cùng cấp ISO VG 68 giá thấp hơn có ở <a href="#bang-gia">bảng giá phuy</a>.`,
   }] : []),
   ...(phuyRe ? [{
     hoi: 'Dầu thủy lực giá rẻ có nên mua không?',
-    dap: `Nên mua nếu mã đó đạt đúng cấp độ nhớt và tiêu chuẩn máy yêu cầu, không nên chọn chỉ vì giá. Mã rẻ nhất đang có sẵn tại kho là ${trangSp(phuyRe)}, ${quyCachNho(phuyRe)} giá ${giaDong(phuyRe)} (${vat}). Trước khi mua, xem trên TDS cấp ISO VG, chỉ số độ nhớt và tiêu chuẩn đạt (ISO 11158 HM, DIN 51524-2 HLP). TDS của từng mã có ở trang sản phẩm.`,
+    dap: `Nên mua nếu loại dầu đó đạt đúng cấp độ nhớt và tiêu chuẩn máy yêu cầu, không nên chọn chỉ vì giá. Loại dầu rẻ nhất đang có sẵn tại kho là ${trangSp(phuyRe)}, ${quyCachNho(phuyRe)} giá ${giaDong(phuyRe)} (${vat}). Trước khi mua, xem trên TDS cấp ISO VG, chỉ số độ nhớt và tiêu chuẩn đạt (ISO 11158 HM, DIN 51524-2 HLP). TDS của từng loại có ở trang sản phẩm.`,
   }] : []),
   {
     hoi: 'Có giao dầu thủy lực tới các KCN ở Hải Phòng, Hải Dương, Hưng Yên không?',
@@ -464,11 +464,11 @@ const FAQ: { hoi: string; dap: string }[] = [
   },
   {
     hoi: 'Máy đang dùng dầu 46, có dùng dầu 68 cho rẻ được không?',
-    dap: 'Không nên. Cấp độ nhớt theo yêu cầu của máy và nhiệt độ làm việc, không theo giá. Các mã có cấp 46 có <a href="#bang-gia-46">bảng giá riêng</a>, dầu 32 vẫn nhận đặt; xem <a href="/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau">hướng dẫn chọn độ nhớt</a> để biết khi nào được đổi cấp.',
+    dap: 'Không nên. Cấp độ nhớt theo yêu cầu của máy và nhiệt độ làm việc, không theo giá. Các loại dầu có cấp 46 có <a href="#bang-gia-46">bảng giá riêng</a>, dầu 32 vẫn nhận đặt; xem <a href="/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau">hướng dẫn chọn độ nhớt</a> để biết khi nào được đổi cấp.',
   },
   {
     hoi: 'Bảng giá cập nhật khi nào?',
-    dap: 'Bảng được rà soát toàn bộ mỗi tuần một lần. Ngoài kỳ rà soát, chỉ cần một mã bất kỳ đổi giá là chúng tôi cập nhật ngay trong ngày. Ngày rà soát gần nhất ghi ở đầu trang.',
+    dap: 'Bảng được rà soát toàn bộ mỗi tuần một lần. Ngoài kỳ rà soát, chỉ cần một loại dầu bất kỳ đổi giá là chúng tôi cập nhật ngay trong ngày. Ngày rà soát gần nhất ghi ở đầu trang.',
   },
 ];
 const boThe = (html: string) => html.replace(/<[^>]+>/g, '');
@@ -585,8 +585,8 @@ const schemaData = [
     <header class="price-hero">
       <h1>{title}</h1>
       {/* 04/12/2026 (người dùng yêu cầu): theo cấu trúc sapo bản nháp báo giá mỡ (PR #206), không ghi số tiền để không trùng khối Tóm tắt. */}
-      <p class="sapo"><strong>Giá dầu thủy lực{thang ? ` tháng ${thang}` : ''} tại kho HT VINA thay đổi theo mã dầu, độ nhớt 68 hay 46, quy cách phuy hay xô</strong> ({vat}, giá chính thức được xác nhận bằng văn bản khi đặt hàng). Vì các hãng đóng phuy 200, 208 hoặc 209 lít và xô 18 hoặc 20 lít, nếu chỉ nhìn giá nguyên phuy hay nguyên xô thì rất dễ so nhầm.</p>
-      <p class="sapo">Bảng dưới đây quy đổi về đơn giá mỗi lít, ghi rõ máy nên dùng và tình trạng hàng của từng mã, giúp bạn chọn đúng dầu và tính đúng ngân sách ngay từ đầu.</p>
+      <p class="sapo"><strong>Giá dầu thủy lực{thang ? ` tháng ${thang}` : ''} tại kho HT VINA thay đổi theo loại dầu, độ nhớt 68 hay 46, quy cách phuy hay xô</strong> ({vat}, giá chính thức được xác nhận bằng văn bản khi đặt hàng). Vì các hãng đóng phuy 200, 208 hoặc 209 lít và xô 18 hoặc 20 lít, nếu chỉ nhìn giá nguyên phuy hay nguyên xô thì rất dễ so nhầm.</p>
+      <p class="sapo">Bảng dưới đây quy đổi về đơn giá mỗi lít, ghi rõ máy nên dùng và tình trạng hàng của từng loại, giúp bạn chọn đúng dầu và tính đúng ngân sách ngay từ đầu.</p>
       <div class="doc-wrap">
       {/* Thu gọn còn dòng tóm tắt, vẫn giữ tên người viết, người duyệt và ngày. Toàn bộ khối luôn nằm trong HTML. */}
       <script is:inline>document.currentScript.parentElement.classList.add('co-thu-gon', 'is-thu-gon');</script>
@@ -635,13 +635,13 @@ const schemaData = [
           {/* 04/12/2026 (người dùng yêu cầu): mỗi dòng ứng với một mục H2, đúng thứ tự trên trang; nhãn là link tới mục đó.
               Google đang lấy dòng tóm tắt làm đoạn mô tả, nên dòng đầu phải là giá phuy và ghi rõ dung tích. */}
           <ul>
-            {phuyThap && <li><a href="#bang-gia">Dầu 68 phuy</a><span>{dungTich(phuy, 'Phuy')} dầu thủy lực 68: <strong>{fmtVnd(phuyThap)} – {fmtVnd(phuyCao)} đ</strong> ({vat}), tùy mã. {soMa} mã ISO VG 68 có hàng: {hangs.join(', ')}.</span></li>}
-            {phuy46.length > 0 && <li><a href="#bang-gia-46">Dầu 46 phuy</a><span>{dungTich(phuy46, 'Phuy')} dầu thủy lực 46: <strong>{khoangGia(phuy46)}</strong> ({vat}), {rows46.length} mã có sẵn.</span></li>}
+            {phuyThap && <li><a href="#bang-gia">Dầu 68 phuy</a><span>{dungTich(phuy, 'Phuy')} dầu thủy lực 68: <strong>{fmtVnd(phuyThap)} – {fmtVnd(phuyCao)} đ</strong> ({vat}), tùy loại dầu. {soMa} loại dầu ISO VG 68 có hàng: {hangs.join(', ')}.</span></li>}
+            {phuy46.length > 0 && <li><a href="#bang-gia-46">Dầu 46 phuy</a><span>{dungTich(phuy46, 'Phuy')} dầu thủy lực 46: <strong>{khoangGia(phuy46)}</strong> ({vat}), {rows46.length} loại dầu có sẵn.</span></li>}
             {xoThap && xoCao && <li><a href="#bang-gia-xo">Dầu xô</a><span>{dungTich(xo, 'Xô')} dầu thủy lực 68: <strong>{fmtVnd(xoThap)} – {fmtVnd(xoCao)} đ</strong>{xo46.length > 0 && <>, dầu 46: <strong>{khoangGia(xo46)}</strong></>} ({vat}).{litThap && <> Quy đổi cả phuy và xô 68: <strong>{fmtVnd(litThap)} – {fmtVnd(litCao)} đ/lít</strong>.</>}</span></li>}
             <li><a href="#dat-bao-nhieu">Lượng cần mua</a><span>Nhập số máy và dung tích thùng để tính số phuy, số xô cần đặt.</span></li>
             <li><a href="#giao-hang">Giao hàng</a><span><strong>Miễn phí vận chuyển 80 km</strong> từ 3 kho {BA_KHO}. Giao trong ngày các KCN gần kho khi chốt đơn trước {PROMO.sameDayCutoff}, thứ Hai đến thứ Sáu.</span></li>
             <li><a href="#cam-ket">Chính hãng</a><span>Cam kết ghi trong hợp đồng đặt hàng. Có hóa đơn VAT, CO/CQ theo lô với hãng có cấp.</span></li>
-            <li><a href="#doi-chieu">Đổi từ hãng khác</a><span>Đang dùng Shell, Mobil hay Total: đối chiếu sang mã có tại kho theo TDS.</span></li>
+            <li><a href="#doi-chieu">Đổi từ hãng khác</a><span>Đang dùng Shell, Mobil hay Total: đối chiếu sang loại dầu có tại kho theo TDS.</span></li>
             <li><a href="#vi-sao-chenh">Vì sao chênh giá</a><span>Do thương hiệu, phê duyệt hãng bơm, quy cách, số lượng và giá dầu gốc.</span></li>
             <li><a href="#giu-gia">Giữ giá</a><span>Đặt cọc chốt giá đầu tháng, lấy hàng chia đợt.</span></li>
           </ul>
@@ -660,7 +660,7 @@ const schemaData = [
     <section class="price-body" id="bang-gia">
       <h2>Bảng giá dầu thủy lực 68 phuy tại kho HT VINA</h2>
       {/* 02/12/2026 (người dùng yêu cầu): chú thích chữ nhỏ cột Tình trạng, đặt một lần trên cùng, dùng chung cho cả 4 bảng. */}
-      <p class="chu-thich-kho"><strong>Cột Tình trạng:</strong> <span class="ck ck--co">Có sẵn</span> = hàng đang có trong kho HT VINA, giao được ngay. <span class="ck ck--het">Tạm hết hàng</span> = kho đang hết, vẫn nhận đặt trước, gọi để hỏi ngày về hàng. <span class="ck ck--dat">Nhận đặt</span> = mã không có trong bảng, đặt theo đơn, báo giá và thời gian giao khi bạn gửi yêu cầu. <strong>Cột Máy nên dùng</strong> là gợi ý; cấp dầu ghi trong hướng dẫn sử dụng của máy* luôn được ưu tiên.</p>
+      <p class="chu-thich-kho"><strong>Cột Tình trạng:</strong> <span class="ck ck--co">Có sẵn</span> = hàng đang có trong kho HT VINA, giao được ngay. <span class="ck ck--het">Tạm hết hàng</span> = kho đang hết, vẫn nhận đặt trước, gọi để hỏi ngày về hàng. <span class="ck ck--dat">Nhận đặt</span> = loại dầu không có trong bảng, đặt theo đơn, báo giá và thời gian giao khi bạn gửi yêu cầu. <strong>Cột Máy nên dùng</strong> là gợi ý; cấp dầu ghi trong hướng dẫn sử dụng của máy* luôn được ưu tiên.</p>
 
       {coGia ? (
         <>
@@ -678,13 +678,13 @@ const schemaData = [
         <li>Cấp 46 và hàng xô 18 L có bảng giá riêng ngay bên dưới. Khi hỏi giá, hãy ghi rõ cấp 68 hay 46, phuy hay xô.</li>
         <li>Cột "Quy đổi" chia khoảng giá cho số lít trong phuy hoặc xô, để so sánh hai quy cách với nhau.</li>
         <li>"Có sẵn" không phải số tồn kho trực tiếp{TON_KHO_CAP_NHAT ? `, cập nhật ngày ${fmtNgay(TON_KHO_CAP_NHAT)}` : ''}. Hãy gọi xác nhận kho và số lượng trước khi chốt đơn.</li>
-        <li>Mã không có trong bảng vẫn nhận đặt hàng. Gửi tên mã đang dùng, chúng tôi báo giá mã đó hoặc mã tương đương cùng cấp ISO VG.</li>
+        <li>Loại dầu không có trong bảng vẫn nhận đặt hàng. Gửi tên dầu đang dùng, chúng tôi báo giá loại đó hoặc loại tương đương cùng cấp ISO VG.</li>
       </ul>
 
       {coGia && rows46.length > 0 && (
         <>
           <h2 id="bang-gia-46">Bảng giá dầu thủy lực 46 phuy</h2>
-          <p>Dầu thủy lực 46 dùng cho máy xúc, máy đào, xe nâng và hệ thống thủy lực tải trung bình. Các mã dưới đây là cấp ISO VG 46 của cùng dòng dầu ở bảng 68, đóng phuy.</p>
+          <p>Dầu thủy lực 46 dùng cho máy xúc, máy đào, xe nâng và hệ thống thủy lực tải trung bình. Các loại dầu dưới đây là cấp ISO VG 46 của cùng dòng dầu ở bảng 68, đóng phuy.</p>
           <PriceTable rows={rows46} anCap {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} khoCuaDong={kho46} {congDung} gon />
           <ul class="notes">
             <li>Cấp 46 có sẵn tại kho, phuy. Gọi xác nhận kho và số lượng trước khi chốt.</li>
@@ -697,7 +697,7 @@ const schemaData = [
         <>
           <h2 id="bang-gia-xo">Bảng giá dầu thủy lực 68, 46 xô 18 L</h2>
           <h3 id="bang-gia-xo-68">Dầu thủy lực 68 xô 18 L</h3>
-          <p>Xô 18 L hợp với xưởng ít máy, cần dầu để thêm hằng tháng hoặc chỗ không có xe nâng để hạ phuy. Tính theo lít, xô đắt hơn phuy cùng mã, so ở cột "Quy đổi".</p>
+          <p>Xô 18 L hợp với xưởng ít máy, cần dầu để thêm hằng tháng hoặc chỗ không có xe nâng để hạ phuy. Tính theo lít, xô đắt hơn phuy cùng loại, so ở cột "Quy đổi".</p>
           <PriceTable rows={rowsXo68} anCap {xemNhanh} {activePages} category={CATEGORY} gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} {khoCuaDong} {hetHang} {congDung} gon />
         </>
       )}
@@ -716,13 +716,13 @@ const schemaData = [
       <details class="gui-yeu-cau" id="gui-yeu-cau">
         <summary>
           <span class="gui-yeu-cau__tieu-de">Gửi yêu cầu báo giá dầu thủy lực</span>
-          <span class="gui-yeu-cau__goi-y">Điền mã, quy cách và số lượng. Doanh nghiệp cần chiết khấu hoặc giá linh hoạt thì ghi thêm sản lượng mỗi tháng, số điểm giao và thời hạn thanh toán.</span>
+          <span class="gui-yeu-cau__goi-y">Điền tên dầu, quy cách và số lượng. Doanh nghiệp cần chiết khấu hoặc giá linh hoạt thì ghi thêm sản lượng mỗi tháng, số điểm giao và thời hạn thanh toán.</span>
           <span class="gui-yeu-cau__nut" aria-hidden="true"><span class="mo">Mở mẫu gửi yêu cầu ▾</span><span class="dong">Thu gọn ▴</span></span>
         </summary>
-        <p>Bấm "Báo giá" ở dòng nào trong bảng, mã đó được điền sẵn vào form dưới đây; bấm thêm dòng khác để hỏi nhiều mã một lần. Nhân viên kinh doanh gọi lại hoặc nhắn Zalo trong giờ làm việc.</p>
+        <p>Bấm "Báo giá" ở dòng nào trong bảng, loại đó được điền sẵn vào form dưới đây; bấm thêm dòng khác để hỏi nhiều loại dầu một lần. Nhân viên kinh doanh gọi lại hoặc nhắn Zalo trong giờ làm việc.</p>
         <p>Cần chiết khấu hoặc chính sách giá riêng, gửi kèm các ý sau để nhận mức sát nhất ngay lần đầu:</p>
         <ul class="gui-yeu-cau__kem">
-          <li>Mã dầu và sản lượng dự kiến mỗi tháng hoặc mỗi quý.</li>
+          <li>Loại dầu và sản lượng dự kiến mỗi tháng hoặc mỗi quý.</li>
           <li>Số điểm giao và lịch giao mong muốn.</li>
           <li>Thời hạn thanh toán đề nghị, tên công ty và mã số thuế.</li>
         </ul>
@@ -758,12 +758,12 @@ const schemaData = [
 
     <section class="price-body" id="dat-bao-nhieu">
       <h2>Chọn dầu, tính lượng cần mua và bảo quản</h2>
-      <p>Trước khi đặt dầu, hãy trả lời bốn câu hỏi dưới đây. Đủ bốn ý này, công cụ bên dưới sẽ gợi ý mã dầu và số phuy, số xô cần mua.</p>
+      <p>Trước khi đặt dầu, hãy trả lời bốn câu hỏi dưới đây. Đủ bốn ý này, công cụ bên dưới sẽ gợi ý loại dầu và số phuy, số xô cần mua.</p>
       <ol class="hd-chon">
-        <li><strong>Máy của bạn là gì, đang dùng dầu nào?</strong> Ghi loại máy, hãng và đời máy, tên mã dầu trên nhãn phuy đang dùng, cấp độ nhớt (ISO VG 32, 46, 68) và yêu cầu đặc biệt nếu có: dầu có kẽm hay bắt buộc không kẽm, phê duyệt của hãng bơm. Cách phân biệt xem ở <a href="#ghi-chu-ky-thuat">ghi chú kỹ thuật 46, 68 và kẽm</a>; thông số từng mã xem bằng nút "Xem &amp; tải TDS" trong bảng giá.</li>
+        <li><strong>Máy của bạn là gì, đang dùng dầu nào?</strong> Ghi loại máy, hãng và đời máy, tên dầu trên nhãn phuy đang dùng, cấp độ nhớt (ISO VG 32, 46, 68) và yêu cầu đặc biệt nếu có: dầu có kẽm hay bắt buộc không kẽm, phê duyệt của hãng bơm. Cách phân biệt xem ở <a href="#ghi-chu-ky-thuat">ghi chú kỹ thuật 46, 68 và kẽm</a>; thông số từng loại xem bằng nút "Xem &amp; tải TDS" trong bảng giá.</li>
         <li><strong>Máy dùng loại bơm thủy lực nào?</strong> Bơm bánh răng, cánh gạt hay pít-tông, mỗi loại và mỗi hãng bơm yêu cầu một khoảng độ nhớt khác nhau khi chạy, ví dụ bơm pít-tông Bosch 32–65 mm²/s, bơm cánh gạt Parker T1 10–400 mm²/s (<a href="https://www.stle.org/images/pdf/STLE_ORG/BOK/OM_OA/Base%20Oils/Hydraulic%20Systems_Selecting%20the%20Correct%20Lubricant_tlt%20article_Nov08.pdf" rel="noopener">STLE, 2008</a>).</li>
         <li><strong>Máy tiêu hao bao nhiêu dầu?</strong> Lượng dầu thêm gần nhất theo tuần hoặc theo tháng, dung tích thùng dầu và lịch thay dầu sắp tới. Số càng sát thực tế thì số phuy, số xô tính ra càng đúng.</li>
-        <li><strong>Bạn muốn tối ưu điều gì?</strong> Chọn mã <strong>tương đương nhưng giá rẻ hơn</strong>, hay <strong>giữ nguyên chi phí và chọn mã có thông số tốt hơn</strong> trong cùng tầm giá. Mức chênh giữa hàng nội địa và nhập khẩu xem ở <a href="#noi-dia-nhap-khau">bảng so sánh</a>.</li>
+        <li><strong>Bạn muốn tối ưu điều gì?</strong> Chọn loại dầu <strong>tương đương nhưng giá rẻ hơn</strong>, hay <strong>giữ nguyên chi phí và chọn loại dầu có thông số tốt hơn</strong> trong cùng tầm giá. Mức chênh giữa hàng nội địa và nhập khẩu xem ở <a href="#noi-dia-nhap-khau">bảng so sánh</a>.</li>
       </ol>
       <h3>Nên đặt bao nhiêu dầu?</h3>
       <p>Mua ít quá thì máy dừng chờ dầu, lại phải mua lẻ từng xô với giá tính theo lít cao hơn phuy (xem cột "Quy đổi" ở bảng trên). Mua nhiều quá thì tiền nằm trong kho, chiếm chỗ, và phuy đã mở để lâu dễ hút ẩm. Số lượng hợp lý tính từ hai nhu cầu khác nhau của máy:</p>
@@ -774,9 +774,9 @@ const schemaData = [
           <label>Cấp độ nhớt máy yêu cầu
             <select name="cap"><option value="68">ISO VG 68</option><option value="46">ISO VG 46</option></select>
           </label>
-          <label>Mã dầu đang dùng
+          <label>Dầu đang dùng
             <select name="maDangDung">
-              <option value="">Chưa rõ hoặc mã khác</option>
+              <option value="">Chưa rõ hoặc loại dầu khác</option>
               {DS_CHON.map((m) => <option value={m.ten} data-cap={m.cap} hidden={m.cap !== '68'}>{m.ten}</option>)}
             </select>
           </label>
@@ -807,14 +807,14 @@ const schemaData = [
           <p>Nên mua: <strong id="tinh-mua">{moTaMua(kqMacDinh)}</strong></p>
           <p class="small" id="tinh-du">Dư {fmtLit(kqMacDinh.du)} L, đủ thêm dầu khoảng {fmtLit(kqMacDinh.thangDu ?? 0)} tháng.</p>
           <div class="goi-y" id="goi-y-dau">
-            <p class="goi-y__tieu-de">Mã dầu gợi ý</p>
+            <p class="goi-y__tieu-de">Loại dầu gợi ý</p>
             <p class="small" id="goi-y-ly-do"></p>
             <ol id="goi-y-ds"></ol>
           </div>
         </div>
         <script type="application/json" id="du-lieu-chon" set:html={JSON.stringify(DS_CHON).replace(/</g, '\\u003c')} />
         <a id="tinh-gui" href={FORM} data-sp={yeuCauTinh(moTaMua(kqMacDinh), kqMacDinh.tong)} class="btn-primary" data-track="click_tinh_dau_gui_yeu_cau">Gửi yêu cầu giá cho số lượng này</a>
-        <p class="small">Kết quả là ước lượng theo phuy {LIT_PHUY} L và xô {LIT_XO} L, chi phí tính theo khoảng giá {vat} trong bảng trên. Gợi ý chỉ lọc theo cấp độ nhớt, giá, phê duyệt và chỉ số độ nhớt (VI) trên TDS; trước khi đổi mã, hãy đối chiếu hướng dẫn sử dụng của máy* hoặc gửi yêu cầu để chúng tôi kiểm tra lại.</p>
+        <p class="small">Kết quả là ước lượng theo phuy {LIT_PHUY} L và xô {LIT_XO} L, chi phí tính theo khoảng giá {vat} trong bảng trên. Gợi ý chỉ lọc theo cấp độ nhớt, giá, phê duyệt và chỉ số độ nhớt (VI) trên TDS; trước khi đổi loại dầu, hãy đối chiếu hướng dẫn sử dụng của máy* hoặc gửi yêu cầu để chúng tôi kiểm tra lại.</p>
       </form>
 
       <div class="table-wrap">
@@ -964,7 +964,7 @@ const schemaData = [
       <ul>
         <li><strong>Ghi vào hợp đồng.</strong> Khi bạn đặt hàng, cam kết hàng chính hãng là một điều khoản trong hợp đồng đặt hàng.</li>
         <li><strong>Có chứng từ.</strong> Mọi đơn có hóa đơn VAT. Hãng nào cấp CO (chứng nhận xuất xứ) và CQ (chứng nhận chất lượng) thì hàng giao kèm CO/CQ theo lô. TDS và SDS gửi khi bạn yêu cầu.</li>
-        <li><strong>Tự kiểm được khi nhận.</strong> Đối chiếu tên mã, cấp độ nhớt, nắp và niêm phong với đơn hàng trước khi ký nhận. Đổi trả trong 7 ngày theo <a href="/chinh-sach-doi-tra">chính sách đổi trả</a>.</li>
+        <li><strong>Tự kiểm được khi nhận.</strong> Đối chiếu tên dầu, cấp độ nhớt, nắp và niêm phong với đơn hàng trước khi ký nhận. Đổi trả trong 7 ngày theo <a href="/chinh-sach-doi-tra">chính sách đổi trả</a>.</li>
         <li><strong>Chịu trách nhiệm trước pháp luật.</strong> HT VINA cam kết tuân thủ và chịu trách nhiệm trước pháp luật về mọi quyết định của mình khi bán hàng. Tìm hiểu thêm: <a href="https://thuvienphapluat.vn/phap-luat/phat-hien-hang-gia-nguoi-tieu-dung-co-duoc-boi-thuong-thiet-hai-khi-da-su-dung-trach-nhiem-boi-thuo-678347-269416.html" target="_blank" rel="noopener">quy định về trách nhiệm bồi thường khi bán hàng giả trên Thư viện Pháp luật</a>.</li>
       </ul>
     </section>
@@ -974,13 +974,13 @@ const schemaData = [
     </section>
 
     <section class="price-body" id="doi-chieu">
-      <h2>Đổi từ Shell, Mobil, Total: đối chiếu mã và hướng dẫn sử dụng của máy</h2>
-      <h3>Đối chiếu theo mã dầu tại kho HT VINA</h3>
-      <p>Ba mã dưới đây kho không bán, chỉ nêu để tra cứu. Chúng cùng cấp ISO VG 68 và cùng nhóm dầu với các mã bên cột phải theo tài liệu của hãng, và hai mã tại kho đều công bố đạt DIN 51524-2. Cùng nhóm không có nghĩa là thay thế được trong mọi trường hợp, nên hãy đối chiếu với yêu cầu trong hướng dẫn sử dụng của máy*.</p>
+      <h2>Đổi từ Shell, Mobil, Total: đối chiếu loại dầu và hướng dẫn sử dụng của máy</h2>
+      <h3>Đối chiếu theo loại dầu tại kho HT VINA</h3>
+      <p>Ba loại dầu dưới đây kho không bán, chỉ nêu để tra cứu. Chúng cùng cấp ISO VG 68 và cùng nhóm dầu với các loại bên cột phải theo tài liệu của hãng, và hai loại tại kho đều công bố đạt DIN 51524-2. Cùng nhóm không có nghĩa là thay thế được trong mọi trường hợp, nên hãy đối chiếu với yêu cầu trong hướng dẫn sử dụng của máy*.</p>
       <div class="table-wrap">
         <table class="match">
           <thead>
-            <tr><th scope="col">Mã đang dùng</th><th scope="col">Hãng công bố</th><th scope="col">Mã cùng nhóm tại kho</th></tr>
+            <tr><th scope="col">Dầu đang dùng</th><th scope="col">Hãng công bố</th><th scope="col">Dầu cùng nhóm tại kho</th></tr>
           </thead>
           <tbody>
             <tr><td>Shell Tellus S2 MX 68</td><td><a href="https://www.shell.us/business-customers/lubricants-for-business/products/shellandwhitmore/shell-tellus-s2-mx.html" rel="noopener">ISO 11158 HM, DIN 51524-2 HLP</a></td><td><a href="/dau-thuy-luc/eneos-super-hyrando-68">ENEOS Super Hyrando 68</a>, <a href="/dau-thuy-luc/castrol-hyspin-aws-68">Castrol Hyspin AWS 68</a></td></tr>
@@ -989,20 +989,20 @@ const schemaData = [
           </tbody>
         </table>
       </div>
-      <p>Nếu máy của bạn bắt buộc phải tuân thủ loại dầu khuyến nghị trong hướng dẫn sử dụng của nhà sản xuất, hãy kiểm tra yêu cầu đó trên TDS của mã mới. Trước khi đổi hãng, hỏi chúng tôi về việc thêm dầu mới vào dầu cũ hay súc rửa, vì câu trả lời phụ thuộc tình trạng dầu đang có trong máy. Các bước làm có trong <a href="/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc">hướng dẫn thay dầu thủy lực</a>.</p>
+      <p>Nếu máy của bạn bắt buộc phải tuân thủ loại dầu khuyến nghị trong hướng dẫn sử dụng của nhà sản xuất, hãy kiểm tra yêu cầu đó trên TDS của loại dầu mới. Trước khi đổi hãng, hỏi chúng tôi về việc thêm dầu mới vào dầu cũ hay súc rửa, vì câu trả lời phụ thuộc tình trạng dầu đang có trong máy. Các bước làm có trong <a href="/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc">hướng dẫn thay dầu thủy lực</a>.</p>
 
       <div class="muc-con" id="truoc-khi-so-gia">
       <h3>Trước khi so giá: đối chiếu hướng dẫn sử dụng của máy</h3>
-      <p>Mã rẻ nhất trong bảng chỉ có lợi khi nó đúng loại máy cần. Mở hướng dẫn sử dụng của máy* (hoặc nhãn trên thùng dầu) và xem ba thông tin: <strong>cấp độ nhớt</strong>, <strong>loại dầu</strong> và <strong>phê duyệt của hãng bơm</strong>.</p>
+      <p>Loại dầu rẻ nhất trong bảng chỉ có lợi khi nó đúng loại máy cần. Mở hướng dẫn sử dụng của máy* (hoặc nhãn trên thùng dầu) và xem ba thông tin: <strong>cấp độ nhớt</strong>, <strong>loại dầu</strong> và <strong>phê duyệt của hãng bơm</strong>.</p>
       <div class="table-wrap">
         <table class="match">
           <thead>
-            <tr><th scope="col">Hướng dẫn sử dụng của máy* ghi</th><th scope="col">Mã nên xem trong bảng</th></tr>
+            <tr><th scope="col">Hướng dẫn sử dụng của máy* ghi</th><th scope="col">Dầu nên xem trong bảng</th></tr>
           </thead>
           <tbody>
             <tr>
               <td>ISO VG 68, HM, HLP 68, AW 68, DIN 51524-2</td>
-              <td>Các mã trong bảng đều là dầu thủy lực chống mài mòn cấp 68. <a href="/dau-thuy-luc/eneos-super-hyrando-68">ENEOS Super Hyrando 68</a> và <a href="/dau-thuy-luc/castrol-hyspin-aws-68">Castrol Hyspin AWS 68</a> có TDS công bố đạt DIN 51524-2; mã khác chúng tôi gửi TDS kèm báo giá để bạn đối chiếu.</td>
+              <td>Các loại dầu trong bảng đều là dầu thủy lực chống mài mòn cấp 68. <a href="/dau-thuy-luc/eneos-super-hyrando-68">ENEOS Super Hyrando 68</a> và <a href="/dau-thuy-luc/castrol-hyspin-aws-68">Castrol Hyspin AWS 68</a> có TDS công bố đạt DIN 51524-2; loại dầu khác chúng tôi gửi TDS kèm báo giá để bạn đối chiếu.</td>
             </tr>
             <tr>
               <td>Bắt buộc phê duyệt Parker Denison HF-0/HF-1/HF-2 hoặc Eaton</td>
@@ -1010,7 +1010,7 @@ const schemaData = [
             </tr>
             <tr>
               <td>ISO VG 46 hoặc VG 32</td>
-              <td>Không thay bằng 68. Cấp 46 xem <a href="#bang-gia-46">bảng giá dầu 46</a> ở trên; mã 32 nhận đặt theo yêu cầu. Chưa chắc cấp nào thì đọc <a href="/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau">dầu thủy lực 32, 46, 68 khác nhau thế nào</a>.</td>
+              <td>Không thay bằng 68. Cấp 46 xem <a href="#bang-gia-46">bảng giá dầu 46</a> ở trên; dầu 32 nhận đặt theo yêu cầu. Chưa chắc cấp nào thì đọc <a href="/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau">dầu thủy lực 32, 46, 68 khác nhau thế nào</a>.</td>
             </tr>
             <tr>
               <td>Không còn hướng dẫn sử dụng của máy*</td>
@@ -1047,7 +1047,7 @@ const schemaData = [
     <section class="price-body" id="vi-sao-chenh">
       <h2>Vì sao cùng dầu thủy lực 68 mà giá chênh nhau</h2>
       <ul>
-        <li><strong>Thương hiệu và phê duyệt.</strong> Các mã thương hiệu quốc tế (ENEOS, Castrol) thường cao hơn mã thương hiệu trong nước (EMER, X-One, EMI, APEX), như bạn thấy ở bảng trên. Phần chênh đáng trả khi hướng dẫn sử dụng của máy* bắt buộc phê duyệt hãng bơm; máy ép, máy dập chỉ ghi HM hoặc HLP thì không cần trả thêm cho phê duyệt mình không dùng tới.</li>
+        <li><strong>Thương hiệu và phê duyệt.</strong> Các loại dầu thương hiệu quốc tế (ENEOS, Castrol) thường cao hơn loại dầu thương hiệu trong nước (EMER, X-One, EMI, APEX), như bạn thấy ở bảng trên. Phần chênh đáng trả khi hướng dẫn sử dụng của máy* bắt buộc phê duyệt hãng bơm; máy ép, máy dập chỉ ghi HM hoặc HLP thì không cần trả thêm cho phê duyệt mình không dùng tới.</li>
         <li><strong>Quy cách.</strong> Tính theo lít, phuy 200–209 L rẻ hơn xô 18 L. So ở cột "Quy đổi".</li>
         <li><strong>Số lượng và hợp đồng.</strong> Đơn nhiều phuy hoặc hợp đồng cung cấp định kỳ được báo giá riêng.</li>
         <li><strong>Giá dầu gốc.</strong> Khi giá dầu gốc thế giới thay đổi, các hãng điều chỉnh giá bán và bảng này được rà lại.</li>
@@ -1057,7 +1057,7 @@ const schemaData = [
         <table class="match so-sanh-nguon">
           <thead><tr><th scope="col">Tiêu chí</th><th scope="col">Hàng nội địa</th><th scope="col">Hàng nhập khẩu</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Mã có sẵn (phuy 68)</th><td>{noiDia.soMa} mã: {noiDia.hang.join(', ')}</td><td>{ngoai.soMa} mã: {ngoai.hang.map((h) => h === 'EMI' ? 'EMI*' : h).join(', ')}</td></tr>
+            <tr><th scope="row">Loại dầu có sẵn (phuy 68)</th><td>{noiDia.soMa} loại: {noiDia.hang.join(', ')}</td><td>{ngoai.soMa} loại: {ngoai.hang.map((h) => h === 'EMI' ? 'EMI*' : h).join(', ')}</td></tr>
             <tr><th scope="row">Giá phuy ({vat})</th><td>{noiDia.gia}</td><td>{ngoai.gia}</td></tr>
             <tr><th scope="row">Quy đổi theo lít</th><td>{noiDia.lit}{noiDia.binhQuan && <>, bình quân khoảng {fmtVnd(noiDia.binhQuan)} đ/lít</>}</td><td>{ngoai.lit}{ngoai.binhQuan && <>, bình quân khoảng {fmtVnd(ngoai.binhQuan)} đ/lít</>}</td></tr>
             <tr><th scope="row">TDS</th><td>{noiDia.coTds}/{noiDia.soTrang} trang sản phẩm có TDS; X-One, AIO có phiếu kiểm nghiệm lô</td><td>{ngoai.coTds}/{ngoai.soTrang} trang sản phẩm có TDS của hãng</td></tr>
@@ -1066,7 +1066,7 @@ const schemaData = [
           </tbody>
         </table>
       </div>
-      <p class="small">Số trong bảng do HT VINA tự tính từ bảng giá phuy 68 ở trên; bình quân là trung bình giữa khoảng giá của từng mã. * EMI: nhà cung cấp cho biết hàng nhập khẩu từ Dubai, chúng tôi đang chờ nhãn và TDS để xác nhận. Shell, Mobil, Total báo giá theo đơn, xem <a href="#doi-chieu">đối chiếu mã</a>.</p>
+      <p class="small">Số trong bảng do HT VINA tự tính từ bảng giá phuy 68 ở trên; bình quân là trung bình giữa khoảng giá của từng loại. * EMI: nhà cung cấp cho biết hàng nhập khẩu từ Dubai, chúng tôi đang chờ nhãn và TDS để xác nhận. Shell, Mobil, Total báo giá theo đơn, xem <a href="#doi-chieu">đối chiếu loại dầu</a>.</p>
     </section>
 
     <section class="price-body" id="giu-gia">
@@ -1079,7 +1079,7 @@ const schemaData = [
       </ol>
       <h3>Hợp đồng giữ giá nên ghi rõ những gì</h3>
       <ul>
-        <li>Mã dầu, quy cách, tổng số lượng và giá chốt (trước thuế, tiền thuế).</li>
+        <li>Loại dầu, quy cách, tổng số lượng và giá chốt (trước thuế, tiền thuế).</li>
         <li>Mức đặt cọc và thời hạn lấy hết hàng.</li>
         <li>Lịch giao từng đợt và cách báo lấy hàng.</li>
         <li>Cách xử lý khi lấy không hết số lượng trong thời hạn, và khi giá thị trường giảm mạnh trong kỳ.</li>
@@ -1090,7 +1090,7 @@ const schemaData = [
         <p class="tin-tieu-de" id={TIN_MOI.id}><strong>{TIN_MOI.tieuDe}</strong></p>
         <p class="tin-gio">Cập nhật lúc <time datetime={TIN_MOI.capNhatLuc}>{TIN_MOI.capNhatLuc.slice(11, 16)}, {fmtNgay(TIN_MOI.capNhatLuc)}</time> (giờ Việt Nam)</p>
         <p class="tin-lien-quan"><strong>Vì sao giá dầu thô liên quan tới giá dầu thủy lực:</strong> dầu thủy lực gốc khoáng có thành phần chính là dầu gốc nhóm I, nhóm II, mà dầu gốc được tinh chế từ dầu thô. Vì vậy giá dầu thô đi trước, giá dầu gốc thường theo sau vài tuần, rồi mới tới giá dầu thành phẩm của các hãng.</p>
-        <p class="tin-tom-tat">Brent chốt 92,94 USD/thùng phiên 03/12. Tháng 11 Brent giảm khoảng 19%, nhưng dầu gốc mới chỉ giảm ở nhóm II, nhóm I vẫn tăng. Bảng giá tháng 12 ở trên theo báo giá ký ngày 01/12/2026, chỉ mã AIO đổi giá so với giữa tháng 11.</p>
+        <p class="tin-tom-tat">Brent chốt 92,94 USD/thùng phiên 03/12. Tháng 11 Brent giảm khoảng 19%, nhưng dầu gốc mới chỉ giảm ở nhóm II, nhóm I vẫn tăng. Bảng giá tháng 12 ở trên theo báo giá ký ngày 01/12/2026, chỉ dầu AIO đổi giá so với giữa tháng 11.</p>
         <details class="tin-chi-tiet">
           <summary data-track="click_tin_gia_dau">Đọc chi tiết: số liệu, biểu đồ Brent và dự báo</summary>
         <ul>
@@ -1165,7 +1165,7 @@ const schemaData = [
         <div><dt>Trụ sở, kho chính</dt><dd>{ADDRESS_TEXT} (Hải Dương cũ). Kho phụ: {KHO_GIAO_HANG.map((k) => k.name.replace('Kho ', '')).join(', ')}</dd></div>
         <div><dt>Liên hệ, báo sai sót</dt><dd><a href={`tel:${BUSINESS.phone}`} data-track="click_tel">{BUSINESS.phoneDisplay}</a> (gọi, Zalo) · <a href={`mailto:${BUSINESS.email}`} data-track="click_email">{BUSINESS.email}</a></dd></div>
         <div id="cach-viet-bai"><dt>Người viết, duyệt</dt><dd><a href={personUrl(nguoiGia)}>{displayName(nguoiGia)}</a>, {nguoiGia.role.toLowerCase()}, lập giá. <a href={personUrl(nguoiDuyet)}>{displayName(nguoiDuyet)}</a>, giám đốc và người đại diện HT VINA, duyệt trước khi lên trang.</dd></div>
-        <div><dt>Cách lập giá</dt><dd>Lấy từ giá bán tại kho; khoảng giá rộng hay hẹp tùy số lượng, quy cách và điểm giao. Rà soát toàn bộ mỗi tuần, sửa trong ngày khi có mã đổi giá.{cauHinh.ngay_ra_soat && <> Lần rà soát gần nhất: <time datetime={cauHinh.ngay_ra_soat}>{fmtNgay(cauHinh.ngay_ra_soat)}</time>.</>} Thông số lấy theo TDS mới nhất của hãng.</dd></div>
+        <div><dt>Cách lập giá</dt><dd>Lấy từ giá bán tại kho; khoảng giá rộng hay hẹp tùy số lượng, quy cách và điểm giao. Rà soát toàn bộ mỗi tuần, sửa trong ngày khi có loại dầu đổi giá.{cauHinh.ngay_ra_soat && <> Lần rà soát gần nhất: <time datetime={cauHinh.ngay_ra_soat}>{fmtNgay(cauHinh.ngay_ra_soat)}</time>.</>} Thông số lấy theo TDS mới nhất của hãng.</dd></div>
         <div><dt>Hiệu lực</dt><dd>Giá để tham khảo tại thời điểm cập nhật. Giá chính thức và tồn kho được xác nhận khi bạn gửi <a href={FORM} data-sp="Dầu thủy lực 68">yêu cầu báo giá</a>; đơn hàng chỉ có hiệu lực khi {LEGAL_SHORT} xác nhận bằng văn bản.</dd></div>
       </dl>
     </section>
@@ -1350,20 +1350,20 @@ const schemaData = [
       let lyDo = '';
       if (yeuCau === 'khong-kem') {
         ds = [];
-        lyDo = 'Các mã có sẵn tại kho chưa có mã nào được hãng ghi rõ là không kẽm. Dầu không kẽm (ví dụ ENEOS Super Hyrando SE) nhận đặt theo đơn: hãy gửi yêu cầu để nhận giá.';
+        lyDo = 'Các loại dầu có sẵn tại kho chưa có loại nào được hãng ghi rõ là không kẽm. Dầu không kẽm (ví dụ ENEOS Super Hyrando SE) nhận đặt theo đơn: hãy gửi yêu cầu để nhận giá.';
       } else if (yeuCau === 'phe-duyet') {
         ds = ds.filter((m) => m.pheDuyet);
-        lyDo = 'Chỉ giữ mã có TDS công bố phê duyệt Parker Denison và Eaton.';
+        lyDo = 'Chỉ giữ loại dầu có TDS công bố phê duyệt Parker Denison và Eaton.';
       } else if (mucTieu === 're') {
         if (dangDung) ds = ds.filter((m) => m.lit < dangDung.lit);
         // "Tương đương" cần TDS để đối chiếu: mã có TDS lên trước, mã chưa có TDS xếp sau.
         ds.sort((a, b) => Number(!a.tds) - Number(!b.tds) || a.lit - b.lit);
-        lyDo = `Mã cùng cấp${dangDung ? ` có giá theo lít thấp hơn ${dangDung.ten}` : ''}, mã có TDS để đối chiếu lên trước, trong đó rẻ nhất lên trước.`;
+        lyDo = `Loại dầu cùng cấp${dangDung ? ` có giá theo lít thấp hơn ${dangDung.ten}` : ''}, loại dầu có TDS để đối chiếu lên trước, trong đó rẻ nhất lên trước.`;
       } else {
         const tran = dangDung ? dangDung.lit * 1.05 : Infinity;
         ds = ds.filter((m) => m.tds && m.lit <= tran);
         ds.sort((a, b) => (b.vi ?? 0) - (a.vi ?? 0) || a.lit - b.lit);
-        lyDo = `Mã có TDS${dangDung ? `, giá theo lít không quá ${dangDung.ten} 5%` : ''}, xếp theo chỉ số độ nhớt (VI) trên TDS: VI cao giữ độ nhớt ổn định hơn khi thùng dầu nóng.`;
+        lyDo = `Loại dầu có TDS${dangDung ? `, giá theo lít không quá ${dangDung.ten} 5%` : ''}, xếp theo chỉ số độ nhớt (VI) trên TDS: VI cao giữ độ nhớt ổn định hơn khi thùng dầu nóng.`;
       }
       const ol = el('goi-y-ds');
       // Chỉ vẽ lại khi kết quả đổi: sự kiện change lúc rời ô nhập không được thay mất nút người dùng đang bấm.
@@ -1385,7 +1385,7 @@ const schemaData = [
         }
         return li;
       }));
-      if (!ds.length && yeuCau !== 'khong-kem') el('goi-y-ly-do').textContent = `${lyDo} Không có mã nào khớp, hãy gửi yêu cầu để chúng tôi tư vấn.`;
+      if (!ds.length && yeuCau !== 'khong-kem') el('goi-y-ly-do').textContent = `${lyDo} Không có loại dầu nào khớp, hãy gửi yêu cầu để chúng tôi tư vấn.`;
       return ds[0];
     };
     form.addEventListener('change', () => capNhat());

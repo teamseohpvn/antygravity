@@ -34,7 +34,7 @@ Cách dùng từng thiết bị và ngưỡng nào thì nên thay dầu được
 
 ## Lưu ý khi tự kiểm tra dầu
 
-- Kết quả đo nhanh dùng để **so sánh với chính dầu mới cùng mã**, không thay được phiếu kết quả của phòng thí nghiệm khi cần giám định hoặc khiếu nại chất lượng.
+- Kết quả đo nhanh dùng để **so sánh với chính dầu mới cùng loại**, không thay được phiếu kết quả của phòng thí nghiệm khi cần giám định hoặc khiếu nại chất lượng.
 - Luôn giữ một chai **mẫu dầu mới** của lô đang dùng để đo đối chứng.
 - Lấy mẫu khi máy đang chạy hoặc vừa dừng, ở đường hồi hoặc giữa thùng, không lấy ở đáy thùng (trừ khi muốn tìm nước tự do).
 

@@ -93,7 +93,7 @@ Theo khuyến cáo của nhà sản xuất máy nén khí. Phần lớn máy tr�
 
 [ENEOS Faircol RA 32](/dau-may-nen-khi/eneos-faircol-ra) là dầu máy nén trục vít của Nhật, có sẵn tại kho. Daphne Super Screw có thêm cấp VG 46 và được Idemitsu nhấn mạnh khả năng chịu sương dầu cắt gọt.
 
-> **Nhận định của HT VINA:** Xưởng đang dùng Daphne thì đặt tiếp đúng mã và đúng cấp. Máy yêu cầu VG 32 cần dầu ngay thì dùng Faircol RA 32; khi đổi mã, xả hết dầu cũ, thay lọc dầu và lọc tách.
+> **Nhận định của HT VINA:** Xưởng đang dùng Daphne thì đặt tiếp đúng loại và đúng cấp. Máy yêu cầu VG 32 cần dầu ngay thì dùng Faircol RA 32; khi đổi loại dầu, xả hết dầu cũ, thay lọc dầu và lọc tách.
 
 ## Vì sao chỉ số RBOT quan trọng với máy trục vít? {#vecni}
 
@@ -122,7 +122,7 @@ Theo mốc giờ chạy của hãng máy nén, nhưng nên điều chỉnh theo 
 | Độ nhớt ở 40 °C | Lệch quá ±10%. VG 32: ngoài 29,2–35,8 mm²/s. VG 46: ngoài 40,8–49,8 mm²/s |
 | Nước ngưng | Nhiều nước ở đáy bình tách: kiểm tra nhiệt độ làm việc, van xả |
 
-Khi thay dầu, thay luôn lọc dầu và lọc tách. Cách kiểm tra xem [hướng dẫn kiểm tra chất lượng dầu tại xưởng](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau). Vì sao dầu máy trục vít xuống cấp nhanh khi máy chạy nóng hoặc chạy quá mát, xem bài [dầu máy nén khí có tác dụng gì](/ho-tro-ky-thuat/dau-may-nen-khi-co-tac-dung-gi). Khoảng giá của Daphne Super Screw đặt cạnh hai mã còn lại ở [bảng giá dầu máy nén khí](/dau-may-nen-khi#bang-gia).
+Khi thay dầu, thay luôn lọc dầu và lọc tách. Cách kiểm tra xem [hướng dẫn kiểm tra chất lượng dầu tại xưởng](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau). Vì sao dầu máy trục vít xuống cấp nhanh khi máy chạy nóng hoặc chạy quá mát, xem bài [dầu máy nén khí có tác dụng gì](/ho-tro-ky-thuat/dau-may-nen-khi-co-tac-dung-gi). Khoảng giá của Daphne Super Screw đặt cạnh hai loại dầu còn lại ở [bảng giá dầu máy nén khí](/dau-may-nen-khi#bang-gia).
 
 ## Câu hỏi thường gặp
 

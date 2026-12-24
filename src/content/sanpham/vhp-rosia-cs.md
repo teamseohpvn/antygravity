@@ -88,7 +88,7 @@ Cấp **46** dạng phuy 200 L **có sẵn tại kho**. HT VINA là đại lý d
 | :--- | :--- | :--- |
 | Loại dầu | Dầu tuần hoàn chống gỉ, chống oxy hóa (CL) | Dầu thủy lực chống mài mòn (HM/HLP) |
 | Phụ gia chống mài mòn | Không | Có |
-| Thử oxy hóa TOST | 1.500+ giờ | Theo từng mã |
+| Thử oxy hóa TOST | 1.500+ giờ | Theo từng loại |
 | Hợp nhất với | Hệ tuần hoàn, ổ đỡ, hộp số tải nhẹ | Bơm thủy lực áp trung bình và cao |
 
 > **Nhận định của HT VINA:** Chọn Rosia CS 46 khi hướng dẫn sử dụng của máy ghi dầu loại C/CL hoặc dầu tuần hoàn không EP cấp 46. Không thấy chữ C, CL trong hướng dẫn sử dụng mà chỉ ghi "dầu 46" thì hỏi lại: máy có bơm thủy lực áp cao phải dùng dầu AW.

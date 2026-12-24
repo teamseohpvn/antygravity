@@ -15,7 +15,7 @@ updated: "2026-11-21"
 tags: ["phân tích dầu", "thay dầu", "bảo trì"]
 ---
 
-**Bao lâu thì thay dầu?** Câu này không có một con số đúng cho mọi máy. Cùng một mã [dầu thủy lực](/dau-thuy-luc), nhưng máy ép nhựa chạy ba ca trong xưởng nóng ẩm sẽ làm dầu xuống cấp nhanh hơn nhiều so với máy chạy một ca trong xưởng sạch, mát. Muốn trả lời cho đúng thì phải **kiểm tra chính dầu đang dùng** rồi so với dầu mới. Với hầu hết dầu công nghiệp, chỉ cần ba chỉ tiêu là đủ để quyết định: **độ nhớt**, **trị số axit (TAN)** và **hàm lượng nước**, cả ba đều đo được ngay cạnh máy bằng dụng cụ cầm tay, mỗi lần đo chỉ mất vài phút.
+**Bao lâu thì thay dầu?** Câu này không có một con số đúng cho mọi máy. Cùng một loại [dầu thủy lực](/dau-thuy-luc), nhưng máy ép nhựa chạy ba ca trong xưởng nóng ẩm sẽ làm dầu xuống cấp nhanh hơn nhiều so với máy chạy một ca trong xưởng sạch, mát. Muốn trả lời cho đúng thì phải **kiểm tra chính dầu đang dùng** rồi so với dầu mới. Với hầu hết dầu công nghiệp, chỉ cần ba chỉ tiêu là đủ để quyết định: **độ nhớt**, **trị số axit (TAN)** và **hàm lượng nước**, cả ba đều đo được ngay cạnh máy bằng dụng cụ cầm tay, mỗi lần đo chỉ mất vài phút.
 
 Bài này chỉ nói về những phép thử nhanh làm được tại hiện trường. Các phân tích phải làm trong phòng thí nghiệm (quang phổ kim loại, đếm hạt ISO 4406, độ bền oxy hóa RPVOT…) được nhắc ở cuối bài để bạn biết lúc nào nên gửi mẫu.
 
@@ -63,7 +63,7 @@ Riêng độ nhớt, trong nghề bảo trì người ta thường lấy mốc c
 ## Chuẩn bị trước khi đo
 
 ### Giữ mẫu dầu mới làm mốc
-Mọi kết quả đều phải đọc **theo mức thay đổi so với dầu mới cùng mã, cùng lô**. Vì vậy, khi nhận phuy dầu mới, bạn nên rót ra một chai 250–500 ml, ghi tên dầu, số lô, ngày nhận rồi cất ở chỗ mát. Không giữ mẫu mốc thì vẫn có thể so với số trên bảng thông số kỹ thuật (TDS), chỉ có điều sai số sẽ lớn hơn. Trang sản phẩm nào trên web cũng có TDS của hãng, ví dụ [ENEOS Super Hyrando 68](/dau-thuy-luc/eneos-super-hyrando-68) hay [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68).
+Mọi kết quả đều phải đọc **theo mức thay đổi so với dầu mới cùng loại, cùng lô**. Vì vậy, khi nhận phuy dầu mới, bạn nên rót ra một chai 250–500 ml, ghi tên dầu, số lô, ngày nhận rồi cất ở chỗ mát. Không giữ mẫu mốc thì vẫn có thể so với số trên bảng thông số kỹ thuật (TDS), chỉ có điều sai số sẽ lớn hơn. Trang sản phẩm nào trên web cũng có TDS của hãng, ví dụ [ENEOS Super Hyrando 68](/dau-thuy-luc/eneos-super-hyrando-68) hay [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68).
 
 ### Lấy mẫu đúng cách
 - Lấy khi máy **đang chạy hoặc vừa dừng chưa quá 30 phút**, lúc dầu còn được khuấy đều.

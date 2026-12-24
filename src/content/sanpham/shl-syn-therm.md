@@ -57,7 +57,7 @@ updated: "2026-10-14"
 
 **SHL Syn Therm 32L** là dầu truyền nhiệt **tổng hợp gốc alkyl benzene** của SHL, thương hiệu dầu nhờn Hàn Quốc kế thừa Samhwa Lube Oil. Dòng sản phẩm được SHL ASEAN sản xuất tại KCN Mỹ Xuân, Việt Nam. Khác với dầu truyền nhiệt gốc khoáng, Syn Therm 32L có điểm đông đặc rất thấp, dưới −35 °C, và được hãng xếp vào nhóm ít bay hơi, hiệu suất truyền nhiệt cao.
 
-Mã này **có sẵn tại kho** theo **xô 20 L**, có CO/CQ và hóa đơn VAT. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
+Sản phẩm này **có sẵn tại kho** theo **xô 20 L**, có CO/CQ và hóa đơn VAT. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
 
 ## Syn Therm 32L có hợp với hệ của bạn không?
 

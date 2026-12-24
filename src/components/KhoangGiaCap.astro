@@ -12,7 +12,7 @@ const TIEU_BIEU = {
 };
 const ds = TIEU_BIEU[cap].map((ten) => {
   const m = g.danhSach.find((x) => x.ten === ten);
-  if (!m) throw new Error(`KhoangGiaCap: ${ten} hết hàng hoặc không có trong bảng giá, chọn mã khác`);
+  if (!m) throw new Error(`KhoangGiaCap: ${ten} hết hàng hoặc không có trong bảng giá, chọn loại dầu khác`);
   return m;
 });
 const neo = (chiXo: boolean) => `/bao-gia-dau-thuy-luc#${chiXo ? `bang-gia-xo-${cap}` : cap === '46' ? 'bang-gia-46' : 'bang-gia'}`;

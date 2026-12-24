@@ -62,7 +62,7 @@ ENEOS Super Hyrando 68 công bố **đạt thử chống gỉ với nước bi�
 - **Máy ép, máy đúc trong KCN cần hồ sơ nhập kho:** [AIO HM 68](/dau-thuy-luc/aio-hm-68), có TDS 15 chỉ tiêu, SDS và COA theo lô. AIO là thương hiệu của chính HT VINA, chúng tôi nói rõ để bạn tự cân nhắc.
 - **Máy cũ, hay rò rỉ, hướng dẫn sử dụng chỉ ghi "dầu thủy lực 68":** [APEX TL 68](/dau-thuy-luc/apex-tl-68), giá thấp nhất kho nhưng chưa có TDS để đối chiếu.
 
-Bảng đối chiếu 13 mã dầu thủy lực 68 theo TDS (có cả Shell, Mobil, TotalEnergies để tra cứu) nằm ở [danh mục dầu thủy lực](/dau-thuy-luc). Khác nhau giữa HM và AW xem bài [phân biệt dầu thủy lực HM, HV, HG, HS](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs). Giá phuy, can cập nhật hằng tuần ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc).
+Bảng đối chiếu 13 loại dầu thủy lực 68 theo TDS (có cả Shell, Mobil, TotalEnergies để tra cứu) nằm ở [danh mục dầu thủy lực](/dau-thuy-luc). Khác nhau giữa HM và AW xem bài [phân biệt dầu thủy lực HM, HV, HG, HS](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs). Giá phuy, can cập nhật hằng tuần ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc).
 
 ## Đặt dầu thủy lực ở Hải Phòng thế nào cho nhanh {#dat-hang}
 

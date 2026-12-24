@@ -52,7 +52,7 @@ images:
   - { src: "/images/san-pham/eneos-deo-ci-4-20w50-can-18l.webp", alt: "Can 18 lít dầu động cơ diesel ENEOS CI-4 20W-50" }
   - { src: "/images/san-pham/eneos-deo-ci-4-nhan.webp", alt: "Nhãn can ENEOS CI-4/SL ghi cấp API và cấp độ nhớt SAE" }
 
-doc_gia: "Trang này dành cho người quản lý đội xe, máy công trình có cả máy đời mới (EGR) lẫn đời cũ, cần một mã dầu diesel dùng chung."
+doc_gia: "Trang này dành cho người quản lý đội xe, máy công trình có cả máy đời mới (EGR) lẫn đời cũ, cần một loại dầu diesel dùng chung."
 tom_tat:
   - "**Dùng được** cho động cơ diesel yêu cầu API CI-4 trở xuống, kể cả động cơ có EGR; cấp SL dùng chung được cho động cơ xăng."
   - "**Không dùng** cho xe có bộ lọc hạt DPF hoặc hướng dẫn sử dụng ghi API CK-4, ACEA E6, E9."

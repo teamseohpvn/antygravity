@@ -56,7 +56,7 @@ updated: "2026-10-30"
 
 **SHL EDM 32** là dầu điện môi cho **máy xung điện (EDM)**, của SHL, thương hiệu dầu nhờn Hàn Quốc. Dòng sản phẩm được SHL ASEAN sản xuất tại KCN Mỹ Xuân, Việt Nam. Dầu rất loãng, độ nhớt 2,0 cSt ở 40 °C, **không chứa clo**, điểm chớp cháy từ 80 °C.
 
-Mã này **có sẵn tại kho** theo phuy 200 L, có CO/CQ và hóa đơn VAT. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
+Sản phẩm này **có sẵn tại kho** theo phuy 200 L, có CO/CQ và hóa đơn VAT. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
 
 ## SHL EDM 32 có hợp với máy của bạn không?
 

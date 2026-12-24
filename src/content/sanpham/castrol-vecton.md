@@ -112,13 +112,13 @@ Trang này trước đây viết về Vecton 15W-40 CI-4/E7. Hàng mới về kh
 [Bảng thông số kỹ thuật](#thong-so-ky-thuat) ở cuối bài là giá trị điển hình theo PDS Castrol Việt Nam ngày 13/01/2026.
 
 - **Độ nhớt 15,1 mm²/s ở 100 °C, chỉ số độ nhớt 138.** Dầu giữ màng đủ dày khi máy nóng mà không quá đặc lúc nổ máy sáng sớm, nhất là khi điểm rót chảy xuống tới -42 °C.
-- **Phần dự trữ chống dầu xuống cấp.** Castrol cho biết công nghệ System Pro tạo thêm tới 45% phần dự trữ chống dầu xuống cấp so với mức yêu cầu của tiêu chuẩn ngành. Đây là số liệu thử của hãng, đo trên các mã Vecton chiếm 81% sản lượng dòng này, chưa có bên thứ ba kiểm chứng.
+- **Phần dự trữ chống dầu xuống cấp.** Castrol cho biết công nghệ System Pro tạo thêm tới 45% phần dự trữ chống dầu xuống cấp so với mức yêu cầu của tiêu chuẩn ngành. Đây là số liệu thử của hãng, đo trên các loại dầu Vecton chiếm 81% sản lượng dòng này, chưa có bên thứ ba kiểm chứng.
 - **Tro 1,0%.** Ít tro hơn nghĩa là bộ lọc DPF lâu tắc hơn, xe ít phải tái sinh lọc cưỡng bức giữa đường.
 - **Chịu được động cơ mô-men xoắn lớn.** Nhãn sau xô ghi dầu pha cho động cơ đời mới chạy ở mô-men xoắn, nhiệt độ và áp suất cao hơn đời cũ, chống mất độ nhớt do nhiệt.
 
 ## Vecton CK-4/E9 hay CRB Turbomax 15W-40 CK-4/E11? {#so-voi-turbomax}
 
-Hai mã cùng của Castrol, cùng cấp API CK-4, cùng xô 18 L tại kho. Số liệu theo PDS từng mã:
+Hai loại dầu cùng của Castrol, cùng cấp API CK-4, cùng xô 18 L tại kho. Số liệu theo PDS từng loại:
 
 | Chỉ tiêu | Vecton 15W-40 CK-4/E9 | [CRB Turbomax 15W-40 CK-4/E11](/dau-dong-co-diesel/castrol-crb-turbomax) |
 | :--- | :--- | :--- |
@@ -129,7 +129,7 @@ Hai mã cùng của Castrol, cùng cấp API CK-4, cùng xô 18 L tại kho. S�
 | Trị số kiềm tổng (TBN) | 9,8 mg KOH/g | Chưa có trong bản PDS chúng tôi trích được |
 | Thông điệp trên nhãn | Kéo dài thời gian thay dầu | Kéo dài tuổi thọ động cơ |
 
-> **Nhận định của HT VINA:** Theo số liệu hai bên công bố, hai mã gần như cùng mức tiêu chuẩn. Vecton là dòng Castrol định vị cho đội xe đường dài muốn thay dầu thưa hơn, có chuẩn ACEA E9 mà nhiều xe tải châu Âu ghi trong hướng dẫn sử dụng. CRB Turbomax CK-4/E11 hợp với đội xe, máy công trình thay dầu theo mốc thông thường. Khi hướng dẫn sử dụng chỉ ghi API CK-4, hãy [nhận báo giá cả hai mã](/bao-gia?sp=Castrol%20Vecton%2015W-40) rồi so theo lít.
+> **Nhận định của HT VINA:** Theo số liệu hai bên công bố, hai loại dầu gần như cùng mức tiêu chuẩn. Vecton là dòng Castrol định vị cho đội xe đường dài muốn thay dầu thưa hơn, có chuẩn ACEA E9 mà nhiều xe tải châu Âu ghi trong hướng dẫn sử dụng. CRB Turbomax CK-4/E11 hợp với đội xe, máy công trình thay dầu theo mốc thông thường. Khi hướng dẫn sử dụng chỉ ghi API CK-4, hãy [nhận báo giá cả hai loại dầu](/bao-gia?sp=Castrol%20Vecton%2015W-40) rồi so theo lít.
 
 ## Thay dầu thưa hơn với Vecton: làm thế nào cho an toàn? {#keo-dai}
 

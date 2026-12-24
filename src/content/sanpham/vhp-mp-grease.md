@@ -110,7 +110,7 @@ HT VINA là **đại lý dầu mỡ VHP**. Hàng **có sẵn tại kho** gồm *
 | Nhiệt độ làm việc | -10 đến 120 °C | -10 đến 120 °C | -10 đến 110 °C | -20 đến 130 °C |
 | Tải 4 bi | 200 kg | 200 kg | 180 kg | Có phụ gia cực áp (TDS không ghi số) |
 
-Cả bốn mã đều có khoảng giá theo kg trên [báo giá mỡ bôi trơn](/bao-gia-mo-boi-tron); riêng MP Grease có đủ L2, L3 và L4.
+Cả bốn loại mỡ đều có khoảng giá theo kg trên [báo giá mỡ bôi trơn](/bao-gia-mo-boi-tron); riêng MP Grease có đủ L2, L3 và L4.
 
 Nhiệt độ nhỏ giọt của Shell đo theo phương pháp khác nên chỉ để tham khảo. Khi chọn mỡ, bạn nên dựa vào nhiệt độ làm việc do từng hãng khuyến nghị.
 
@@ -118,7 +118,7 @@ Nhiệt độ nhỏ giọt của Shell đo theo phương pháp khác nên chỉ 
 
 ## Kinh nghiệm từ người sử dụng {#kinh-nghiem}
 
-Chúng tôi **chưa tìm thấy ý kiến công khai đáng tin về đúng mã MP Grease**, và chưa có hồ sơ phản hồi của khách HT VINA về mã này. Các ý dưới đây nói về mỡ nói chung, không phải đánh giá riêng sản phẩm.
+Chúng tôi **chưa tìm thấy ý kiến công khai đáng tin về đúng sản phẩm MP Grease**, và chưa có hồ sơ phản hồi của khách HT VINA về sản phẩm này. Các ý dưới đây nói về mỡ nói chung, không phải đánh giá riêng sản phẩm.
 
 **Trộn mỡ khác gốc.** Trong [bình luận của một video YouTube](https://www.youtube.com/watch?v=A4DaSUiKWEw), một thợ điều hòa thương mại kể đã thấy mỡ lithium bơm vào ổ động cơ quạt 40 HP đang dùng mỡ polyurea, mỡ hóa lỏng và vòng bi hỏng. Đây là lời kể một trường hợp, không có phân tích hỏng. **Chúng tôi khuyên** bạn xác định gốc mỡ đang dùng trước khi đổi sang MP Grease.
 

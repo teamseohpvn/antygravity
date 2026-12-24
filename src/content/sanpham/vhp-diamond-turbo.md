@@ -93,7 +93,7 @@ HT VINA là **đại lý dầu mỡ VHP**. Cấp **20W-50 phuy 200 L** **có s�
 
 VHP ghi giá trị tối thiểu, các hãng khác ghi giá trị điển hình, nên so trực tiếp chỉ mang tính tham khảo.
 
-> **Nhận định của HT VINA:** Độ nhớt và trị số kiềm của Diamond Turbo ngang các mã CF-4 nhập khẩu cùng cấp. Hợp với đội xe, máy công trình cần dầu CF-4 có nguồn hàng gần. Cần dầu ngay thì dùng ENEOS DEO CF-4 hoặc [EMI CF-4 20W-50](/dau-dong-co-diesel/emi-cf-4-20w-50) có sẵn.
+> **Nhận định của HT VINA:** Độ nhớt và trị số kiềm của Diamond Turbo ngang các loại dầu CF-4 nhập khẩu cùng cấp. Hợp với đội xe, máy công trình cần dầu CF-4 có nguồn hàng gần. Cần dầu ngay thì dùng ENEOS DEO CF-4 hoặc [EMI CF-4 20W-50](/dau-dong-co-diesel/emi-cf-4-20w-50) có sẵn.
 
 ## Khi nào cần thay dầu?
 

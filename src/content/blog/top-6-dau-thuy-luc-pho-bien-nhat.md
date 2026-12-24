@@ -150,7 +150,7 @@ Sau khi đã dùng, cách kiểm tra dầu còn tốt hay không ngay tại xư�
 
 Để bạn tự đánh giá mức khách quan của bài: HT VINA là đơn vị bán dầu công nghiệp. Trong 6 hãng ở trên, kho của chúng tôi hiện chỉ có **Castrol Hyspin AWS 68** (phuy 209 L). Chúng tôi **không** bán Shell Tellus, Mobil DTE, Total Azolla, Caltex Rando hay PLC, nên thứ hạng trong bài không gắn với hàng chúng tôi bán.
 
-Ngoài ra kho có sẵn [ENEOS Super Hyrando 68](/dau-thuy-luc/eneos-super-hyrando-68), dòng HM đạt DIN 51524-2 của ENEOS (Nhật Bản), không nằm trong top 6. Với máy ép, máy dập không đòi phê duyệt riêng, đây là lựa chọn thay cho Shell Tellus S2 MX 68 hoặc Castrol Hyspin AWS 68. Khoảng giá các mã có ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc); nếu cần báo giá theo số phuy và nơi giao, bạn gửi qua [mẫu yêu cầu báo giá](/bao-gia?sp=D%E1%BA%A7u%20th%E1%BB%A7y%20l%E1%BB%B1c).
+Ngoài ra kho có sẵn [ENEOS Super Hyrando 68](/dau-thuy-luc/eneos-super-hyrando-68), dòng HM đạt DIN 51524-2 của ENEOS (Nhật Bản), không nằm trong top 6. Với máy ép, máy dập không đòi phê duyệt riêng, đây là lựa chọn thay cho Shell Tellus S2 MX 68 hoặc Castrol Hyspin AWS 68. Khoảng giá các loại dầu có ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc); nếu cần báo giá theo số phuy và nơi giao, bạn gửi qua [mẫu yêu cầu báo giá](/bao-gia?sp=D%E1%BA%A7u%20th%E1%BB%A7y%20l%E1%BB%B1c).
 
 ## Câu hỏi thường gặp
 

@@ -27,7 +27,7 @@ tags: ["dầu thủy lực", "máy công trình", "máy xúc"]
 
 **Máy xúc dùng dầu thủy lực gì?** Hãy chọn theo ký hiệu ghi trong tài liệu hướng dẫn sử dụng kèm theo máy, đừng chọn theo thói quen. Phần lớn máy xúc đào của Nhật và Hàn Quốc đang chạy ở Việt Nam ghi **dầu thủy lực chống mài mòn cấp ISO VG 46**: Komatsu ghi HO46-HM, Hitachi ghi Super EX 46HN, Hyundai ghi ISO VG 46. Một số máy xúc lật, máy ủi và máy CAT lại ghi **dầu cấp SAE 10W**. Còn **dầu 68** thì chỉ dùng khi bảng dầu của hãng máy có cấp 68 cho vùng nóng, mà mùa hè miền Bắc thường rơi đúng vào vùng đó.
 
-Phần dưới giải thích từng ký hiệu và dẫn hướng dẫn của từng hãng máy kèm link tài liệu gốc; chúng tôi cũng tính độ nhớt của dầu 46 và 68 khi thùng dầu nóng 70–80 °C, rồi đối chiếu với các mã đang có sẵn tại kho [dầu thủy lực](/dau-thuy-luc) ở Hải Phòng.
+Phần dưới giải thích từng ký hiệu và dẫn hướng dẫn của từng hãng máy kèm link tài liệu gốc; chúng tôi cũng tính độ nhớt của dầu 46 và 68 khi thùng dầu nóng 70–80 °C, rồi đối chiếu với các loại đang có sẵn tại kho [dầu thủy lực](/dau-thuy-luc) ở Hải Phòng.
 
 > **Tóm tắt nhanh**
 > - Đọc ký hiệu dầu ở bảng "dầu theo nhiệt độ môi trường" trong hướng dẫn sử dụng của máy, hoặc trên nắp thùng dầu thủy lực.
@@ -76,9 +76,9 @@ Kobelco và Sumitomo cùng Komatsu, Hitachi và Caterpillar là những hãng th
 
 ### Bảng tư vấn dầu cho vài máy cụ thể {#bang-eneos}
 
-Trong bộ tài liệu tư vấn nội bộ chúng tôi đang lưu có một bảng gợi ý mã dầu ENEOS tương ứng và thời gian thay dầu cho một số máy. Phần hệ thủy lực như sau:
+Trong bộ tài liệu tư vấn nội bộ chúng tôi đang lưu có một bảng gợi ý loại dầu ENEOS tương ứng và thời gian thay dầu cho một số máy. Phần hệ thủy lực như sau:
 
-| Máy | Hãng máy ghi | Mã ENEOS gợi ý | Thời gian thay dầu theo bảng |
+| Máy | Hãng máy ghi | Dầu ENEOS gợi ý | Thời gian thay dầu theo bảng |
 | :--- | :--- | :--- | :--- |
 | Máy xúc lật Komatsu WA450 | 10W | Super Hyrando 68 | 1.500–2.000 giờ |
 | Máy xúc đào bánh xích Hitachi 350 | ISO VG 68 | Super Hyrando 68 | 1.500–2.000 giờ |
@@ -113,7 +113,7 @@ Máy khoan cọc nhồi, máy ép cọc và cẩu dùng nhiều loại bơm khá
 
 Chọn cấp độ nhớt là chọn xem dầu có giữ được độ đặc vừa đủ ở nhiệt độ thùng dầu thật hay không. Lấy ví dụ bơm pít-tông hướng trục A10VSO của Bosch Rexroth, [tài liệu của hãng](https://www.boschrexroth.com/media/57e7b0f4-fd27-41f6-8d13-469a539f590c) ghi độ nhớt làm việc tối ưu là **16–36 mm²/s**; dầu loãng dưới mức này thì màng dầu mỏng, bơm rò trong nhiều hơn, cần và tay gầu chậm đi khi máy nóng.
 
-Chúng tôi tính độ nhớt của hai mã đang có ở kho theo phương pháp [ASTM D341](https://www.astm.org/Standards/D341.htm), từ độ nhớt ở 40 °C và 100 °C ghi trong TDS của ENEOS (Super Mulpus DX bản 05/2024, Super Hyrando bản tiếng Việt 10/2015):
+Chúng tôi tính độ nhớt của hai loại dầu đang có ở kho theo phương pháp [ASTM D341](https://www.astm.org/Standards/D341.htm), từ độ nhớt ở 40 °C và 100 °C ghi trong TDS của ENEOS (Super Mulpus DX bản 05/2024, Super Hyrando bản tiếng Việt 10/2015):
 
 | Nhiệt độ dầu trong thùng | Super Mulpus DX 46 (mm²/s) | Super Hyrando 68 (mm²/s) |
 | ---: | ---: | ---: |
@@ -130,9 +130,9 @@ Người dùng máy công trình cũng tranh luận đúng chuyện này. Trên 
 
 ### Dầu chỉ số độ nhớt cao (HV) có thay được dầu 68 không? {#dau-hv}
 
-Nhiều người nghĩ dầu HV cấp 46 vừa dễ khởi động lúc nguội, vừa đủ đặc khi nóng như dầu 68. Để kiểm tra, chúng tôi tính thêm cho ba mã 46 phổ biến trên thị trường mà kho **không bán**, chỉ dùng để so sánh, bằng cùng phương pháp ASTM D341 và số liệu trong TDS của hãng:
+Nhiều người nghĩ dầu HV cấp 46 vừa dễ khởi động lúc nguội, vừa đủ đặc khi nóng như dầu 68. Để kiểm tra, chúng tôi tính thêm cho ba loại dầu 46 phổ biến trên thị trường mà kho **không bán**, chỉ dùng để so sánh, bằng cùng phương pháp ASTM D341 và số liệu trong TDS của hãng:
 
-| Mã dầu | Loại | Độ nhớt 40 / 100 °C (mm²/s) | Chỉ số độ nhớt | Ở 30 °C | Ở 80 °C | Còn 16 mm²/s tới khoảng | Tại kho |
+| Tên dầu | Loại | Độ nhớt 40 / 100 °C (mm²/s) | Chỉ số độ nhớt | Ở 30 °C | Ở 80 °C | Còn 16 mm²/s tới khoảng | Tại kho |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
 | [Shell Tellus S2 VX 46](http://parsianlub.com/Technical%20Data%20/Tellus/Tellus%20S2%20VX%2046.pdf) | HV | 46 / 7,9 | 143 | 72 | 12,5 | 71 °C | Không bán |
 | [Shell Tellus S2 MX 46](https://shop.sclubricants.com/pub/media/pds/shell/Shell-Tellus-S2-MX-46-datasheet.pdf) | HM | 46 / 6,9 | 105 | 75 | 11,2 | 68 °C | Không bán |
@@ -150,11 +150,11 @@ Nói ngắn gọn, dầu HV hợp với máy phải nổ máy lúc trời lạnh
 - Hãng máy **có cấp VG 68** trong bảng dầu (Hyundai, Putzmeister, hay máy có ghi ISO VG 68 như trong bảng tư vấn ở trên): mùa hè miền Bắc và máy chạy nặng nên chọn dầu 68.
 - Không trộn 46 với 68 để "lấy cấp ở giữa". Cách chọn độ nhớt cho các loại máy khác có trong bài [chọn độ nhớt dầu thủy lực 32, 46 hay 68](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau).
 
-## Các mã dầu thủy lực có sẵn tại kho cho máy công trình {#co-san}
+## Các loại dầu thủy lực có sẵn tại kho cho máy công trình {#co-san}
 
-Mọi số liệu dưới đây lấy từ TDS của hãng dầu. **Không mã nào trong kho của chúng tôi ghi đạt JCMAS HK trên TDS**, nên với máy Hitachi còn bảo hành bắt buộc dùng dầu JCMAS HK, bạn nên dùng dầu chính hãng của Hitachi.
+Mọi số liệu dưới đây lấy từ TDS của hãng dầu. **Không loại dầu nào trong kho của chúng tôi ghi đạt JCMAS HK trên TDS**, nên với máy Hitachi còn bảo hành bắt buộc dùng dầu JCMAS HK, bạn nên dùng dầu chính hãng của Hitachi.
 
-| Mã dầu | Cấp | Tiêu chuẩn, phê duyệt ghi trên TDS | Hợp với máy nào | Tình trạng |
+| Tên dầu | Cấp | Tiêu chuẩn, phê duyệt ghi trên TDS | Hợp với máy nào | Tình trạng |
 | :--- | :--- | :--- | :--- | :--- |
 | [ENEOS Super Hyrando 68](/dau-thuy-luc/eneos-super-hyrando-68) | VG 68, HM | DIN 51524-2 | Máy ghi ISO VG 68, xe bơm bê tông ghi VG 68, máy hết bảo hành chuyển từ 10W sang | Có sẵn, phuy 200 L |
 | [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68) | VG 68, HM | DIN 51524-2, Denison HF-0, Eaton I-286-S và M-2950-S, Rexroth RE90220 | Máy có bơm Rexroth, Denison, Eaton ghi VG 68 | Có sẵn, phuy 209 L |
@@ -167,7 +167,7 @@ Ngày của TDS dùng trong bảng: Super Hyrando bản tiếng Việt 10/2015, 
 
 Mọi lô hàng giao kèm **CO/CQ và hóa đơn VAT**. Giao sai hàng, hàng hỏng do vận chuyển hay lỗi chất lượng của nhà sản xuất được đổi trả trong **7 ngày** theo [chính sách đổi trả](/chinh-sach-doi-tra).
 
-Ngoài ra kho còn có các mã dầu 68 như [Caltex AW 68](/dau-thuy-luc/caltex-hydraulic-aw-68), [Cosmo Hydro AW 68](/dau-thuy-luc/cosmo-hydro-aw-68), [EMI AW 68](/dau-thuy-luc/emi-aw-68), [EMER LAW 68](/dau-thuy-luc/emer-law-68), [X-One AW 68](/dau-thuy-luc/x-one-aw-68). Danh sách đầy đủ có trong danh mục [dầu thủy lực](/dau-thuy-luc), còn khoảng giá từng mã xem ở trang [báo giá dầu thủy lực](/bao-gia-dau-thuy-luc). Vận chuyển miễn phí trong 80 km từ kho có hàng gần điểm giao nhất.
+Ngoài ra kho còn có các loại dầu 68 như [Caltex AW 68](/dau-thuy-luc/caltex-hydraulic-aw-68), [Cosmo Hydro AW 68](/dau-thuy-luc/cosmo-hydro-aw-68), [EMI AW 68](/dau-thuy-luc/emi-aw-68), [EMER LAW 68](/dau-thuy-luc/emer-law-68), [X-One AW 68](/dau-thuy-luc/x-one-aw-68). Danh sách đầy đủ có trong danh mục [dầu thủy lực](/dau-thuy-luc), còn khoảng giá từng loại xem ở trang [báo giá dầu thủy lực](/bao-gia-dau-thuy-luc). Vận chuyển miễn phí trong 80 km từ kho có hàng gần điểm giao nhất.
 
 > **Nhận định của HT VINA**
 >

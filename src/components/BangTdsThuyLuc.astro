@@ -57,16 +57,16 @@ const COT_SO = [
         {hangs.map((h) => <option value={h}>{h}</option>)}
       </select>
     </label>
-    <button type="button" class="bang-tds__nut-ss" data-ss disabled>So sánh 2 mã đã chọn</button>
+    <button type="button" class="bang-tds__nut-ss" data-ss disabled>So sánh 2 loại dầu đã chọn</button>
   </div>
-  <p class="bang-tds__goi-y" data-goi-y>Tích ô ở cột <strong>Chọn</strong> của 2 mã để so sánh nhanh. Bấm tên cột số để sắp xếp.</p>
+  <p class="bang-tds__goi-y" data-goi-y>Tích ô ở cột <strong>Chọn</strong> của 2 loại dầu để so sánh nhanh. Bấm tên cột số để sắp xếp.</p>
 
   <div class="bang-tds__cuon">
     <table>
       <thead>
         <tr>
           <th scope="col">Chọn</th>
-          <th scope="col">Mã dầu</th>
+          <th scope="col">Tên dầu</th>
           <th scope="col">Cấp độ nhớt</th>
           <th scope="col">Các loại máy phù hợp</th>
           <th scope="col">Tiêu chuẩn &amp; chứng nhận hãng bơm</th>
@@ -79,7 +79,7 @@ const COT_SO = [
           <tr data-ma={d.ten} data-hang={d.hang} data-cap={d.cap.join(' ')} data-nhom={d.nhom.join('|')}
             data-nhot={so(d.nhot)} data-vi={so(d.vi)} data-chopchay={so(d.chopChay)} data-dongdac={so(d.dongDac)}>
             <td data-cot="Chọn"><input type="checkbox" aria-label={`Chọn ${d.ten} để so sánh`} data-chon /></td>
-            <th scope="row" data-cot="Mã dầu">
+            <th scope="row" data-cot="Tên dầu">
               {d.href ? <a href={d.href}>{d.ten}</a> : d.ten}
               <small class="bang-tds__hang">{d.hang}</small>
               {d.tds
@@ -99,11 +99,11 @@ const COT_SO = [
       </tbody>
     </table>
   </div>
-  <p class="bang-tds__trong" data-trong hidden>Không có mã nào khớp bộ lọc. Bỏ bớt điều kiện lọc để xem lại.</p>
+  <p class="bang-tds__trong" data-trong hidden>Không có loại dầu nào khớp bộ lọc. Bỏ bớt điều kiện lọc để xem lại.</p>
 
   <section class="bang-tds__ss" data-ket-qua hidden aria-live="polite">
     <div class="bang-tds__ss-dau">
-      <p><strong>So sánh nhanh 2 mã</strong> (ô tô vàng: hai mã khác nhau)</p>
+      <p><strong>So sánh nhanh 2 loại dầu</strong> (ô tô vàng: hai loại dầu khác nhau)</p>
       <button type="button" data-dong-ss>Đóng</button>
     </div>
     <div class="bang-tds__cuon"><table data-bang-ss></table></div>
@@ -137,7 +137,7 @@ const COT_SO = [
     const capNhatNut = () => {
       const n = daChon().length;
       nutSs.disabled = n !== 2;
-      nutSs.textContent = n === 2 ? 'So sánh 2 mã đã chọn' : n > 2 ? 'Chỉ chọn 2 mã' : `So sánh 2 mã đã chọn (${n}/2)`;
+      nutSs.textContent = n === 2 ? 'So sánh 2 loại dầu đã chọn' : n > 2 ? 'Chỉ chọn 2 loại dầu' : `So sánh 2 loại dầu đã chọn (${n}/2)`;
     };
     goc.querySelectorAll('[data-loc]').forEach((el) => el.addEventListener('change', apDungLoc));
     tbody.addEventListener('change', (e) => { if ((e.target as HTMLElement).matches('[data-chon]')) capNhatNut(); });

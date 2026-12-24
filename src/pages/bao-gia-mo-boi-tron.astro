@@ -109,9 +109,9 @@ const seoTitle = 'Báo Giá Mỡ Bôi Trơn (Mỡ Bò) 12/2026: Theo Độ Đặ
 const description = `Báo giá mỡ bôi trơn, mỡ bò tháng 12/2026: ${nghin(tatCa.kgThap)}–${nghin(tatCa.kgCao)} đ/kg ${vat}, theo độ đặc NLGI, phuy 180 kg, xô 17 kg. Vì sao giá chênh, nên mua phuy hay xô.`;
 
 const quyTrinh = [
-  { buoc: 'Gửi yêu cầu', viec: 'Cho chúng tôi biết mã mỡ đang dùng (hoặc chụp nhãn xô, phuy), hoặc loại máy, vị trí bôi trơn và nhiệt độ làm việc. Chúng tôi đối chiếu TDS để gợi ý mã tương đương nếu bạn cần giảm chi phí.', nguoi: nguoiGia },
+  { buoc: 'Gửi yêu cầu', viec: 'Cho chúng tôi biết loại mỡ đang dùng (hoặc chụp nhãn xô, phuy), hoặc loại máy, vị trí bôi trơn và nhiệt độ làm việc. Chúng tôi đối chiếu TDS để gợi ý loại mỡ tương đương nếu bạn cần giảm chi phí.', nguoi: nguoiGia },
   { buoc: 'Nhận báo giá bằng văn bản', viec: 'Báo giá ghi rõ thời hạn hiệu lực, quy cách đóng gói, nơi giao, giá trước thuế, tiền thuế và các khoản phí, nếu có.', nguoi: nguoiGia },
-  { buoc: 'Giao hàng', viec: 'Đơn đặt trước 16h ngày làm việc được giao trong ngày cho các KCN dọc đường 5 cũ nếu mã có sẵn; nơi khác trong 80 km giao theo lịch hẹn, miễn phí vận chuyển.', nguoi: nguoiKho },
+  { buoc: 'Giao hàng', viec: 'Đơn đặt trước 16h ngày làm việc được giao trong ngày cho các KCN dọc đường 5 cũ nếu loại mỡ có sẵn; nơi khác trong 80 km giao theo lịch hẹn, miễn phí vận chuyển.', nguoi: nguoiKho },
   { buoc: 'Bàn giao chứng từ', viec: 'Hàng giao kèm phiếu giao hàng, hóa đơn VAT điện tử và CO/CQ theo lô với các hãng có cấp chứng từ này.', nguoi: nguoiGia },
 ];
 
@@ -199,7 +199,7 @@ const schemaData = [
       </div>
       <p>Để phòng vật tư và ban lãnh đạo nhà máy dễ đối chiếu, HT VINA công khai cách lập bảng giá này:</p>
       <ul>
-        <li><strong>Nguồn giá:</strong> giá bán tại kho của HT VINA vào ngày rà soát {ngay}, không lấy từ giá niêm yết của hãng hay giá của nơi bán khác. Bảng trên trang ghi khoảng giá; giá từng mã theo đơn lẻ có trong <a href="#top-bao-gia">ảnh báo giá văn bản ngày 01/12/2026</a> ở đầu trang (chưa VAT). Đơn nhiều phuy hoặc giao xa được báo giá riêng.</li>
+        <li><strong>Nguồn giá:</strong> giá bán tại kho của HT VINA vào ngày rà soát {ngay}, không lấy từ giá niêm yết của hãng hay giá của nơi bán khác. Bảng trên trang ghi khoảng giá; giá từng loại theo đơn lẻ có trong <a href="#top-bao-gia">ảnh báo giá văn bản ngày 01/12/2026</a> ở đầu trang (chưa VAT). Đơn nhiều phuy hoặc giao xa được báo giá riêng.</li>
         <li><strong>Đơn vị tính:</strong> mỗi mức giá tính cho <strong>một đơn vị đóng gói</strong> (một phuy, một xô hoặc một thùng ống). <strong>Không có đơn tối thiểu</strong>; quy cách nhỏ nhất là thùng 30 ống 400 g.</li>
         <li><strong>Giá công bố không phải giá hợp đồng:</strong> mỡ bôi trơn làm từ dầu gốc và xà phòng kim loại (lithium, canxi), giá nguyên liệu đổi theo thị trường. Giá chính thức được chốt trên báo giá bằng văn bản có thời hạn do HT VINA gửi vào lúc chốt đơn.</li>
       </ul>
@@ -219,25 +219,25 @@ const schemaData = [
 
     <section class="price-body" id="bang-gia">
       <h2>2. Bảng giá mỡ bôi trơn theo độ đặc NLGI</h2>
-      <p>Độ đặc NLGI (còn gọi là độ sệt) cho biết mỡ mềm hay cứng, từ 000 (gần như lỏng) tới 6 (rất cứng), xếp theo độ xuyên kim đo bằng phương pháp <a href="https://www.astm.org/Standards/D217.htm" target="_blank" rel="noopener">ASTM D217</a>. Vòng bi và gối đỡ trong nhà xưởng dùng nhiều nhất là mỡ có độ đặc <strong>NLGI 2</strong> và <strong>NLGI 3</strong>. Bảng dưới xếp từ mềm đến cứng; bấm nút lọc để chỉ xem phuy, xô, hàng nhập khẩu hoặc trong nước. Bấm tên mã để xem thông số, bấm "Tải TDS" hoặc "Xem TDS" để mở bảng thông số kỹ thuật của hãng.</p>
+      <p>Độ đặc NLGI (còn gọi là độ sệt) cho biết mỡ mềm hay cứng, từ 000 (gần như lỏng) tới 6 (rất cứng), xếp theo độ xuyên kim đo bằng phương pháp <a href="https://www.astm.org/Standards/D217.htm" target="_blank" rel="noopener">ASTM D217</a>. Vòng bi và gối đỡ trong nhà xưởng dùng nhiều nhất là mỡ có độ đặc <strong>NLGI 2</strong> và <strong>NLGI 3</strong>. Bảng dưới xếp từ mềm đến cứng; bấm nút lọc để chỉ xem phuy, xô, hàng nhập khẩu hoặc trong nước. Bấm tên mỡ để xem thông số, bấm "Tải TDS" hoặc "Xem TDS" để mở bảng thông số kỹ thuật của hãng.</p>
       <PriceTable rows={rows} {activePages} category="mo-boi-tron-cong-nghiep" gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} {hrefSp} nhanPhuy="Phuy 180 kg" nhanXo="Xô 15–18 kg" boLoc gon />
       <ul class="notes">
         <li>Cột "Quy đổi" là giá cả gói chia cho khối lượng tịnh ghi trên bao bì, làm tròn tới trăm đồng. Thùng 30 ống 400 g được tính là 12 kg.</li>
         <li>NLGI 2 thường dùng cho vòng bi, moay-ơ, gối đỡ; NLGI 3 cho vòng bi trục đứng, chỗ rung lắc; T3 (loại riêng của Sinopec, giữa NLGI 3 và 4) và NLGI 4 cho vòng bi quay chậm, chỗ cần mỡ ít chảy.</li>
-        <li>Mã ghi "NLGI 2, 3" có cùng khoảng giá cho hai độ đặc. Khi hỏi giá, hãy ghi rõ độ đặc cần mua.</li>
-        <li>Mã không có trong bảng vẫn có thể nhận đặt: gửi tên mỡ đang dùng, chúng tôi báo giá mã đó hoặc mã có thông số tương đương.</li>
+        <li>Loại mỡ ghi "NLGI 2, 3" có cùng khoảng giá cho hai độ đặc. Khi hỏi giá, hãy ghi rõ độ đặc cần mua.</li>
+        <li>Loại mỡ không có trong bảng vẫn có thể nhận đặt: gửi tên mỡ đang dùng, chúng tôi báo giá loại đó hoặc loại có thông số tương đương.</li>
       </ul>
       <details class="gui-yeu-cau" id="gui-yeu-cau">
         <summary>
           <span class="gui-yeu-cau__tieu-de">Gửi yêu cầu báo giá mỡ bôi trơn</span>
-          <span class="gui-yeu-cau__goi-y">Điền mã, quy cách và số lượng, nhân viên kinh doanh gọi lại trong giờ làm việc.</span>
+          <span class="gui-yeu-cau__goi-y">Điền tên mỡ, quy cách và số lượng, nhân viên kinh doanh gọi lại trong giờ làm việc.</span>
           <span class="gui-yeu-cau__nut" aria-hidden="true"><span class="mo">Mở mẫu gửi yêu cầu ▾</span><span class="dong">Thu gọn ▴</span></span>
         </summary>
-        <p>Bấm "Báo giá" ở dòng nào trong bảng, mã đó được điền sẵn vào form dưới đây; bấm thêm dòng khác để hỏi nhiều mã một lần. Ghi rõ độ đặc NLGI và số xô, phuy cần mua.</p>
+        <p>Bấm "Báo giá" ở dòng nào trong bảng, loại mỡ đó được điền sẵn vào form dưới đây; bấm thêm dòng khác để hỏi nhiều loại mỡ một lần. Ghi rõ độ đặc NLGI và số xô, phuy cần mua.</p>
         <QuoteForm />
       </details>
       <div class="ghi-chu-nhiet">
-        <p><strong>Về mỡ chịu nhiệt:</strong> chúng tôi chỉ gọi một mã là mỡ chịu nhiệt khi TDS ghi chất làm đặc loại phức hợp (complex), polyurea hoặc bentonite <strong>và</strong> nhiệt độ nhỏ giọt từ 230 °C trở lên. Trong bảng hiện chỉ có <a href="/mo-chiu-nhiet/shell-gadus-s3-v220c-2">Shell Gadus S3 V220C 2</a> đạt (lithium complex, nhỏ giọt 240 °C). Cách chọn theo nhiệt độ vỏ ổ xem ở trang <a href={HUB_NHIET}>mỡ chịu nhiệt</a>.</p>
+        <p><strong>Về mỡ chịu nhiệt:</strong> chúng tôi chỉ gọi một loại là mỡ chịu nhiệt khi TDS ghi chất làm đặc loại phức hợp (complex), polyurea hoặc bentonite <strong>và</strong> nhiệt độ nhỏ giọt từ 230 °C trở lên. Trong bảng hiện chỉ có <a href="/mo-chiu-nhiet/shell-gadus-s3-v220c-2">Shell Gadus S3 V220C 2</a> đạt (lithium complex, nhỏ giọt 240 °C). Cách chọn theo nhiệt độ vỏ ổ xem ở trang <a href={HUB_NHIET}>mỡ chịu nhiệt</a>.</p>
       </div>
       <h3 id="anh-kho-t12">Mỡ bôi trơn trong kho tháng 12/2026</h3>
       <figure class="anh-kho-t12">
@@ -257,7 +257,7 @@ const schemaData = [
         <table class="match">
           <tbody>
             <tr><th scope="row">Thuế VAT</th><td>Toàn bộ giá trong bài là giá <strong>chưa gồm VAT</strong>. Thuế tính theo thuế suất hiện hành và ghi riêng trên hóa đơn VAT điện tử.</td></tr>
-            <tr><th scope="row">Chiết khấu đơn lớn</th><td>Bảng chưa trừ chiết khấu. Đơn nhiều phuy, hợp đồng lấy hàng theo tháng hoặc quý được báo giá riêng theo mã, sản lượng và thời hạn thanh toán.</td></tr>
+            <tr><th scope="row">Chiết khấu đơn lớn</th><td>Bảng chưa trừ chiết khấu. Đơn nhiều phuy, hợp đồng lấy hàng theo tháng hoặc quý được báo giá riêng theo loại mỡ, sản lượng và thời hạn thanh toán.</td></tr>
             <tr><th scope="row">Bốc xếp đặc biệt</th><td>Phuy mỡ nặng khoảng 180 kg cả bì trở lên. Nếu nơi nhận không có xe nâng, lối vào hẹp hoặc cần đưa hàng lên tầng, vui lòng báo trước để chúng tôi bố trí xe và người bốc xếp phù hợp; chi phí, nếu có, ghi trên báo giá.</td></tr>
             <tr><th scope="row">Giao ngoài lịch thường</th><td>Giao gấp, giao ngoài giờ làm việc hoặc theo khung giờ riêng của nhà máy: liên hệ để thống nhất thời gian và chi phí, nếu có.</td></tr>
             <tr><th scope="row">Bảo hiểm hàng hóa</th><td>Chưa gồm. Nếu bạn cần mua bảo hiểm riêng cho đơn hàng, hai bên thỏa thuận trước khi giao.</td></tr>
@@ -273,9 +273,9 @@ const schemaData = [
       <div class="table-wrap">
         <table class="match">
           <tbody>
-            <tr><th scope="row">Giao trong ngày</th><td>Các khu công nghiệp dọc <strong>đường 5 cũ</strong> thuộc địa phận Hà Nội, Hưng Yên và Hải Phòng (ví dụ KCN Đài Tư, Phố Nối A, Nomura, Đình Vũ), nếu đơn được đặt <strong>trước 16h ngày làm việc</strong> và mã có sẵn ở kho.</td></tr>
+            <tr><th scope="row">Giao trong ngày</th><td>Các khu công nghiệp dọc <strong>đường 5 cũ</strong> thuộc địa phận Hà Nội, Hưng Yên và Hải Phòng (ví dụ KCN Đài Tư, Phố Nối A, Nomura, Đình Vũ), nếu đơn được đặt <strong>trước 16h ngày làm việc</strong> và loại mỡ có sẵn ở kho.</td></tr>
             <tr><th scope="row">Miễn phí vận chuyển</th><td><strong>80 km</strong> tính từ kho có hàng gần điểm giao nhất, không yêu cầu số lượng tối thiểu. Đơn từ <strong>3 phuy</strong> trở lên: mở rộng tới <strong>150 km</strong>. Đơn lớn ở xa hơn được xem xét miễn phí theo từng trường hợp; phí, nếu có, ghi rõ trên báo giá.</td></tr>
-            <tr><th scope="row">Kho xuất hàng</th><td>Kho chính {ADDRESS_TEXT} (Hải Dương cũ). {KHO_GIAO_HANG.map((k) => `${k.name}: ${k.addressText}.`).join(' ')} Mỗi mã có thể chỉ có ở một vài kho, hãy hỏi kho gần bạn trước khi chốt đơn.</td></tr>
+            <tr><th scope="row">Kho xuất hàng</th><td>Kho chính {ADDRESS_TEXT} (Hải Dương cũ). {KHO_GIAO_HANG.map((k) => `${k.name}: ${k.addressText}.`).join(' ')} Mỗi loại mỡ có thể chỉ có ở một vài kho, hãy hỏi kho gần bạn trước khi chốt đơn.</td></tr>
             <tr><th scope="row">Khi nhận hàng</th><td>Kiểm tra tên mỡ, độ đặc NLGI trên nhãn, khối lượng tịnh, số lượng, nắp và niêm phong; sai lệch ghi ngay trên phiếu giao hàng.</td></tr>
           </tbody>
         </table>
@@ -313,7 +313,7 @@ const schemaData = [
         <table class="match">
           <thead><tr><th scope="col">Tiêu chí</th><th scope="col">Mua phuy 180 kg</th><th scope="col">Mua xô 15–18 kg</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Giá mỗi kg</th><td>Thấp hơn hoặc bằng xô; phần lớn mã chỉ chênh 0–6%, nhiều nhất khoảng 22% (VHP MP Grease L2)</td><td>Cao hơn ở phần lớn mã; riêng Sinopec Crystal T3 thì xô lại rẻ hơn phuy khoảng 1%</td></tr>
+            <tr><th scope="row">Giá mỗi kg</th><td>Thấp hơn hoặc bằng xô; phần lớn loại mỡ chỉ chênh 0–6%, nhiều nhất khoảng 22% (VHP MP Grease L2)</td><td>Cao hơn ở phần lớn loại mỡ; riêng Sinopec Crystal T3 thì xô lại rẻ hơn phuy khoảng 1%</td></tr>
             <tr><th scope="row">Tiền chi một lần</th><td>Khoảng {fmtVnd(kTrongNuocPhuy.thap)} – {fmtVnd(kNhapPhuy.cao)} đ mỗi phuy</td><td>Khoảng {fmtVnd(kTrongNuocXo.thap)} – {fmtVnd(kNhapXo.cao)} đ mỗi xô</td></tr>
             <tr><th scope="row">Dụng cụ lấy mỡ</th><td>Nên có bơm mỡ đặt trên phuy (bơm tay hoặc bơm khí nén) để lấy mỡ sạch</td><td>Dùng súng bơm mỡ cầm tay hoặc lấy trực tiếp</td></tr>
             <tr><th scope="row">Rủi ro bảo quản</th><td>Phuy mở nắp lâu ngày dễ nhiễm bụi, nước; mỡ để lâu có thể tách dầu</td><td>Dùng hết nhanh, mỡ luôn mới</td></tr>
@@ -321,10 +321,10 @@ const schemaData = [
         </table>
       </div>
 
-      <p>So hai quy cách của <strong>cùng một mã, cùng độ đặc NLGI</strong>, tính ở mức thấp của khoảng giá. Số âm là phuy rẻ hơn xô.</p>
+      <p>So hai quy cách của <strong>cùng một loại mỡ, cùng độ đặc NLGI</strong>, tính ở mức thấp của khoảng giá. Số âm là phuy rẻ hơn xô.</p>
       <div class="table-wrap">
         <table class="match">
-          <thead><tr><th scope="col">Mã</th><th scope="col">Phuy 180 kg (đ/kg)</th><th scope="col">Xô (đ/kg)</th><th scope="col">Phuy so với xô</th></tr></thead>
+          <thead><tr><th scope="col">Tên mỡ</th><th scope="col">Phuy 180 kg (đ/kg)</th><th scope="col">Xô (đ/kg)</th><th scope="col">Phuy so với xô</th></tr></thead>
           <tbody>
             {SO_QC.map((s) => (
               <tr class={s.chenh > 0 ? 'dat-hon' : ''}><td>{s.ten}</td><td class="num">{nghin(s.phuy)}</td><td class="num">{nghin(s.xo)} ({s.xoQc})</td><td class="num">{s.chenh > 0 ? '+' : ''}{s.chenh}%</td></tr>
@@ -339,7 +339,7 @@ const schemaData = [
           <li>Phuy 180 kg: 13.000.000 đ, tức <strong>72.200 đ/kg</strong>.</li>
           <li>Xô 17 kg: 1.250.000 đ, tức <strong>73.500 đ/kg</strong>.</li>
           <li>Mua theo xô đắt hơn mua theo phuy khoảng <strong>2% mỗi kg</strong>.</li>
-          <li>Nếu xưởng dùng đều 180 kg mỡ mỗi năm: mua một phuy hết <strong>13 triệu đồng</strong>; mua lượng tương đương bằng xô 17 kg (khoảng 10,6 xô) hết khoảng <strong>13,24 triệu đồng</strong>. Chênh khoảng <strong>240 nghìn đồng mỗi năm</strong>, nên với mã này nên chọn quy cách theo tốc độ dùng hết và cách bảo quản hơn là theo giá.</li>
+          <li>Nếu xưởng dùng đều 180 kg mỡ mỗi năm: mua một phuy hết <strong>13 triệu đồng</strong>; mua lượng tương đương bằng xô 17 kg (khoảng 10,6 xô) hết khoảng <strong>13,24 triệu đồng</strong>. Chênh khoảng <strong>240 nghìn đồng mỗi năm</strong>, nên với sản phẩm này nên chọn quy cách theo tốc độ dùng hết và cách bảo quản hơn là theo giá.</li>
         </ul>
       </div>
 
@@ -358,7 +358,7 @@ const schemaData = [
 
     <section class="price-body" id="doc-thong-so">
       <h2>7. Đọc thông số kỹ thuật khi xem báo giá</h2>
-      <p>Để bảng giá thành công cụ chọn mỡ đúng, bộ phận mua hàng nên đối chiếu ba thông số sau trước khi chốt mã:</p>
+      <p>Để bảng giá thành công cụ chọn mỡ đúng, bộ phận mua hàng nên đối chiếu ba thông số sau trước khi chốt loại mỡ:</p>
       <ol class="steps">
         <li>
           <strong>Điểm nhỏ giọt không phải nhiệt độ làm việc</strong>
@@ -367,7 +367,7 @@ const schemaData = [
         </li>
         <li>
           <strong>Khả năng chịu cực áp (EP)</strong>
-          <p>Máy nghiền, sàng rung, máy ép có tải va đập mạnh nên ưu tiên mã có TDS công bố khả năng chịu cực áp (EP), như Shell Gadus S2 V220 2. Mỡ không có phụ gia EP, dù cùng độ đặc NLGI 2, dễ bị phá màng bôi trơn khi gặp tải va đập.</p>
+          <p>Máy nghiền, sàng rung, máy ép có tải va đập mạnh nên ưu tiên loại mỡ có TDS công bố khả năng chịu cực áp (EP), như Shell Gadus S2 V220 2. Mỡ không có phụ gia EP, dù cùng độ đặc NLGI 2, dễ bị phá màng bôi trơn khi gặp tải va đập.</p>
         </li>
         <li>
           <strong>Tính tương thích của chất làm đặc</strong>
@@ -396,11 +396,11 @@ const schemaData = [
       <h3>Giá trên bảng đã gồm VAT và cước vận chuyển chưa?</h3>
       <p>Giá trên bảng <strong>chưa gồm VAT</strong>. Cước vận chuyển được miễn trong bán kính 80 km tính từ kho có hàng gần nhất, không yêu cầu số lượng tối thiểu; đơn từ 3 phuy được miễn phí tới 150 km.</p>
       <h3>Nhà máy ở các KCN Hải Phòng đặt hàng bao lâu thì nhận được?</h3>
-      <p>Với các KCN dọc đường 5 cũ, nếu mã có sẵn ở kho và đơn chốt trước 16h ngày làm việc, hàng được giao trong ngày. Các nơi khác chúng tôi hẹn ngày giao khi gửi báo giá.</p>
-      <h3>Vì sao mỗi mã có một khoảng giá chứ không phải một con số?</h3>
-      <p>Giá chốt cho từng đơn phụ thuộc số lượng, nơi giao, thời hạn thanh toán và lô hàng (xem bảng ở mục 1). Mỡ nhập khẩu còn chịu ảnh hưởng của tỷ giá và cước vận chuyển quốc tế. Khoảng giá của Sinopec hẹp hơn các mã khác (khoảng 3–8%) vì do giám đốc chốt riêng. Giá chính xác được xác nhận trên báo giá văn bản vào ngày đặt hàng.</p>
+      <p>Với các KCN dọc đường 5 cũ, nếu loại mỡ có sẵn ở kho và đơn chốt trước 16h ngày làm việc, hàng được giao trong ngày. Các nơi khác chúng tôi hẹn ngày giao khi gửi báo giá.</p>
+      <h3>Vì sao mỗi loại mỡ có một khoảng giá chứ không phải một con số?</h3>
+      <p>Giá chốt cho từng đơn phụ thuộc số lượng, nơi giao, thời hạn thanh toán và lô hàng (xem bảng ở mục 1). Mỡ nhập khẩu còn chịu ảnh hưởng của tỷ giá và cước vận chuyển quốc tế. Khoảng giá của Sinopec hẹp hơn các loại mỡ khác (khoảng 3–8%) vì do giám đốc chốt riêng. Giá chính xác được xác nhận trên báo giá văn bản vào ngày đặt hàng.</p>
       <h3>Mỡ đắt hơn có bền hơn không?</h3>
-      <p>Không chắc, nếu xét ở đúng vị trí của bạn. Mỡ đắt thường có điểm nhỏ giọt cao hơn, chịu tải tốt hơn hoặc đến từ hãng lớn, nhưng nếu vòng bi chỉ chạy ở nhiệt độ thường thì mỡ lithium-canxi giá rẻ vẫn làm tốt việc. Hãy chọn theo nhiệt độ làm việc, tải và môi trường nước của điểm bôi trơn, rồi mới so giá trong nhóm mỡ đạt yêu cầu. Trang <a href={HUB}>mỡ bôi trơn (mỡ bò)</a> có bảng so sánh thông số TDS của các mã đang bán.</p>
+      <p>Không chắc, nếu xét ở đúng vị trí của bạn. Mỡ đắt thường có điểm nhỏ giọt cao hơn, chịu tải tốt hơn hoặc đến từ hãng lớn, nhưng nếu vòng bi chỉ chạy ở nhiệt độ thường thì mỡ lithium-canxi giá rẻ vẫn làm tốt việc. Hãy chọn theo nhiệt độ làm việc, tải và môi trường nước của điểm bôi trơn, rồi mới so giá trong nhóm mỡ đạt yêu cầu. Trang <a href={HUB}>mỡ bôi trơn (mỡ bò)</a> có bảng so sánh thông số TDS của các loại mỡ đang bán.</p>
 
       <details class="hoi-mo-rong" id="lithium-pho-bien">
         <summary><h3>Mỡ lithium còn là lựa chọn phổ biến nhất không?</h3><span class="hoi-mo-rong__goi-y">Bấm để xem số liệu thị trường</span></summary>
@@ -426,7 +426,7 @@ const schemaData = [
             </svg>
             <figcaption>Tỷ lệ sản lượng mỡ toàn cầu năm 2024 theo chất làm đặc. Nguồn: khảo sát NLGI 2024, Lubes'N'Greases tổng hợp (cập nhật 10/02/2026). "Loại khác" gồm mỡ canxi, canxi sulfonate, nhôm phức và các loại còn lại.</figcaption>
           </figure>
-          <p>Con số này giải thích vì sao mỡ lithium dễ mua và có nhiều hãng để so giá: trong bảng giá ở mục 2, phần lớn các mã là mỡ lithium hoặc lithium-canxi. Cũng theo khảo sát đó, sản lượng mỡ canxi sulfonate tăng 7,7% trong năm 2024.</p>
+          <p>Con số này giải thích vì sao mỡ lithium dễ mua và có nhiều hãng để so giá: trong bảng giá ở mục 2, phần lớn các loại là mỡ lithium hoặc lithium-canxi. Cũng theo khảo sát đó, sản lượng mỡ canxi sulfonate tăng 7,7% trong năm 2024.</p>
           <p>Về giá nguyên liệu, tạp chí TLT của Hiệp hội các nhà ma sát học và kỹ sư bôi trơn Hoa Kỳ (STLE) số tháng 12/2024 cho biết giá lithium hydroxide đã giảm mạnh từ cuối năm 2023 và gần về mức trước đại dịch, khiến một số nhà sản xuất chuyển lại sang mỡ lithium (<a href="https://www.stle.org/files/TLTArchives/2024/12_December/Cover_Story.aspx" target="_blank" rel="noopener">STLE, TLT 12/2024</a>). Theo nhận định của chúng tôi, mỡ lithium và lithium-canxi sẽ vẫn là nhóm có nhiều lựa chọn và giá dễ so sánh nhất ở thị trường Việt Nam trong thời gian tới.</p>
         </div>
       </details>

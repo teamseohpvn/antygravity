@@ -30,19 +30,19 @@ updated: "2026-12-21"
 
 **Nhớt xe tải** (còn gọi là nhớt động cơ diesel, nhớt máy dầu) đang có tại kho Dầu Công Nghiệp HP (HT VINA) chủ yếu thuộc hai cấp độ nhớt **15W-40** và **20W-50**, cấp API từ CF-4 đến CK-4, đóng phuy 200–209 L và xô, can 18 L, dùng cho xe tải, xe khách, máy công trình và máy phát điện. Bạn nên chọn cấp API theo hướng dẫn sử dụng của xe<sup><a href="#chu-thich-hdsd" aria-label="Chú thích: hướng dẫn sử dụng của xe, máy">*</a></sup> trước, sau đó mới so giá ở cột quy đổi mỗi lít trong bảng dưới đây.
 
-Hai mã Castrol 15W-40 đóng xô 18 L là **Castrol Vecton 15W-40 CK-4/E9** và **Castrol CRB Turbomax 15W-40 CK-4/E11** đã về kho theo lô mới, nhưng giá đang chờ chốt nên bảng ghi "Liên hệ". Bạn gọi hoặc nhắn Zalo, chúng tôi báo giá ngay trong ngày.
+Hai loại dầu Castrol 15W-40 đóng xô 18 L là **Castrol Vecton 15W-40 CK-4/E9** và **Castrol CRB Turbomax 15W-40 CK-4/E11** đã về kho theo lô mới, nhưng giá đang chờ chốt nên bảng ghi "Liên hệ". Bạn gọi hoặc nhắn Zalo, chúng tôi báo giá ngay trong ngày.
 
-Mọi mã trong bảng là hàng chính hãng, xuất hóa đơn VAT, có CO, CQ theo lô với hãng có cấp, giao miễn phí trong bán kính quy định và giao trong ngày với hàng có sẵn. Điều kiện cụ thể nằm ở mục [cam kết khi bán hàng](#cam-ket) cuối trang.
+Mọi loại dầu trong bảng là hàng chính hãng, xuất hóa đơn VAT, có CO, CQ theo lô với hãng có cấp, giao miễn phí trong bán kính quy định và giao trong ngày với hàng có sẵn. Điều kiện cụ thể nằm ở mục [cam kết khi bán hàng](#cam-ket) cuối trang.
 
 ### Vì sao cùng 15W-40 mà giá chênh nhau nhiều
 
-Giá chênh nhau vì ba lý do. Lý do đầu tiên là **cấp API**: trong cùng một dòng dầu, mã cấp cao thường đắt hơn, chẳng hạn ENEOS DEO CI-4 15W-40 đắt hơn ENEOS DEO CF-4 15W-40 cùng can 18 L. Giữa các dòng khác nhau thì không hẳn như vậy, nên đừng chỉ nhìn cấp API để đoán giá. Lý do thứ hai là **hãng**: cùng cấp API, cùng cấp độ nhớt mà giá phuy của các hãng vẫn chênh khá xa. Lý do thứ ba là **quy cách**, phần này được tính cụ thể ở mục ngay sau.
+Giá chênh nhau vì ba lý do. Lý do đầu tiên là **cấp API**: trong cùng một dòng dầu, loại cấp cao thường đắt hơn, chẳng hạn ENEOS DEO CI-4 15W-40 đắt hơn ENEOS DEO CF-4 15W-40 cùng can 18 L. Giữa các dòng khác nhau thì không hẳn như vậy, nên đừng chỉ nhìn cấp API để đoán giá. Lý do thứ hai là **hãng**: cùng cấp API, cùng cấp độ nhớt mà giá phuy của các hãng vẫn chênh khá xa. Lý do thứ ba là **quy cách**, phần này được tính cụ thể ở mục ngay sau.
 
-Vì vậy, khi so giá bạn hãy nhìn cột quy đổi mỗi lít và chỉ so các mã cùng cấp API. Đặt một phuy CF-4 cạnh một phuy CK-4 rồi kết luận mã nào "rẻ hơn" là không công bằng, vì hai loại dầu này không dùng thay nhau cho mọi động cơ.
+Vì vậy, khi so giá bạn hãy nhìn cột quy đổi mỗi lít và chỉ so các loại dầu cùng cấp API. Đặt một phuy CF-4 cạnh một phuy CK-4 rồi kết luận loại dầu nào "rẻ hơn" là không công bằng, vì hai loại dầu này không dùng thay nhau cho mọi động cơ.
 
 ### Mua phuy hay can, xô 18 L: mỗi lít chênh bao nhiêu
 
-Ở mã ENEOS DEO CI-4 20W-50, mã duy nhất có cả phuy lẫn can trong bảng giá kỳ 01/12/2026, mua phuy rẻ hơn mua can khoảng **14% mỗi lít**:
+Ở dầu ENEOS DEO CI-4 20W-50, loại duy nhất có cả phuy lẫn can trong bảng giá kỳ 01/12/2026, mua phuy rẻ hơn mua can khoảng **14% mỗi lít**:
 
 | Quy cách | Khoảng giá (chưa VAT) | Quy đổi mỗi lít | Nguồn |
 | :--- | :--- | :--- | :--- |
@@ -50,7 +50,7 @@ Vì vậy, khi so giá bạn hãy nhìn cột quy đổi mỗi lít và chỉ so
 | Phuy 200 L | 11.220.000–12.920.000 đ | 56.100–64.600 đ/L | Bảng giá kho HT VINA |
 | Chênh lệch | | 8.900–11.000 đ/L (khoảng 14%) | Tính của chúng tôi |
 
-Quy về cùng 200 L, mua can sẽ tốn hơn mua một phuy khoảng 1,78–2,2 triệu đồng. Với các mã khác, bạn so ở cột quy đổi mỗi lít trong bảng giá. Phuy hợp với đội xe, xưởng sửa chữa hoặc nơi thay dầu đều đặn. Ngược lại, xô hay can 18 L hợp với xe lẻ, máy phát điện dự phòng ít giờ chạy, hoặc nơi không có chỗ để phuy, vì dầu mở nắp để lâu trong phuy dễ hút ẩm và lẫn bụi.
+Quy về cùng 200 L, mua can sẽ tốn hơn mua một phuy khoảng 1,78–2,2 triệu đồng. Với các loại dầu khác, bạn so ở cột quy đổi mỗi lít trong bảng giá. Phuy hợp với đội xe, xưởng sửa chữa hoặc nơi thay dầu đều đặn. Ngược lại, xô hay can 18 L hợp với xe lẻ, máy phát điện dự phòng ít giờ chạy, hoặc nơi không có chỗ để phuy, vì dầu mở nắp để lâu trong phuy dễ hút ẩm và lẫn bụi.
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0">
 <figure style="margin:0">
@@ -68,14 +68,14 @@ Quy về cùng 200 L, mua can sẽ tốn hơn mua một phuy khoảng 1,78–2,2
 
 Bạn tìm dòng giống xe hoặc máy của mình, rồi đối chiếu với cấp API ghi trong hướng dẫn sử dụng. Khi hai bên khác nhau, hãy làm theo hướng dẫn sử dụng.
 
-| Xe, máy | Cấp độ nhớt thường gặp | Cấp API tối thiểu | Mã có tại kho |
+| Xe, máy | Cấp độ nhớt thường gặp | Cấp API tối thiểu | Loại dầu có tại kho |
 | :--- | :--- | :--- | :--- |
 | Xe tải, xe khách, máy đời cũ (hướng dẫn ghi CD, CF-4) | 20W-50 hoặc 15W-40 | CF-4 | [ENEOS DEO CF-4](/dau-dong-co-diesel/eneos-deo-cf-4), [Castrol CRB CF-4](/dau-dong-co-diesel/castrol-crb-cf-4), [Caltex Delo Silver](/dau-dong-co-diesel/caltex-delo-silver-multigrade), [Total Rubia XT](/dau-dong-co-diesel/total-rubia-xt), [VHP Diamond Turbo](/dau-dong-co-diesel/vhp-diamond-turbo); xe Âu, Mỹ đời cũ dùng được [Total Rubia TIR 7400](/dau-dong-co-diesel/total-rubia-tir-7400) (CI-4, E7) |
 | Xe tải đạt khí thải mức 4, không có bộ lọc hạt (hướng dẫn ghi CH-4, CI-4) | 15W-40 hoặc 20W-50 | CI-4 | [Shell Rimula R4 X](/dau-dong-co-diesel/shell-rimula-r4-x), [ENEOS DEO CI-4](/dau-dong-co-diesel/eneos-deo-ci-4), [Castrol CRB Turbomax 20W-50](/dau-dong-co-diesel/castrol-crb-turbomax), Castrol Vecton 15W-40 CI-4 (phuy 209 L) |
 | Xe mới từ 2022 (mức 5), có bộ lọc hạt diesel DPF | Theo hướng dẫn (kho hiện có 15W-40) | CK-4, CJ-4 hoặc ACEA E9, E11 | [Castrol Vecton CK-4/E9](/dau-dong-co-diesel/castrol-vecton) (chỉ bản xô 18 L; phuy 209 L hiện là bản CI-4), [Castrol CRB Turbomax 15W-40 CK-4/E11](/dau-dong-co-diesel/castrol-crb-turbomax) |
 | Máy xúc, máy ủi, xe ben công trình | 15W-40 | Theo hướng dẫn, thường CI-4 trở lên | Shell Rimula R4 X (TDS ghi dùng cho máy công trình chạy địa hình) |
-| Máy phát điện diesel | 15W-40 | Theo hãng động cơ | Chọn mã theo cấp API hãng ghi; máy dự phòng ít chạy thì nên mua xô 18 L |
-| Đội xe có cả máy xăng | 15W-40, 20W-50 | Mã ghi cả cấp xăng, ví dụ CI-4/SL | ENEOS DEO CI-4/SL, Total Rubia XT CF-4/SJ, VHP Diamond Turbo CF-4/SJ |
+| Máy phát điện diesel | 15W-40 | Theo hãng động cơ | Chọn loại dầu theo cấp API hãng ghi; máy dự phòng ít chạy thì nên mua xô 18 L |
+| Đội xe có cả máy xăng | 15W-40, 20W-50 | Loại dầu ghi cả cấp xăng, ví dụ CI-4/SL | ENEOS DEO CI-4/SL, Total Rubia XT CF-4/SJ, VHP Diamond Turbo CF-4/SJ |
 
 Nhớt hộp số và nhớt cầu xe tải có cấp riêng (API GL-4, GL-5), không dùng chung với nhớt máy. Bạn xem ở trang [dầu cầu, dầu hộp số](/dau-cau-hop-so). Còn dầu cho hệ thống thủy lực của máy xúc thì nằm ở trang [dầu thủy lực](/dau-thuy-luc).
 
@@ -98,7 +98,7 @@ Hai phép đo nhiệt độ thấp (CCS, MRV) quyết định số trước ch�
 
 Để biết vùng mình có lạnh tới mức đó không, chúng tôi đã tra dữ liệu nhiệt độ thấp nhất trong ngày giai đoạn 01/01/2015–31/12/2025 từ [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api) (dữ liệu tái phân tích ERA5, theo ô lưới quanh tọa độ trung tâm mỗi nơi; số liệu lưới thường ấm hơn trạm đo vài độ). Kết quả như sau: Hải Phòng thấp nhất 3,9 °C, Hải Dương cũ và Hà Nội cùng 4,3 °C, đều rơi vào ngày rét đậm 24/01/2016. Mộc Châu xuống 0 °C, còn Sa Pa có 10 ngày dưới 0 °C và lạnh nhất −2,1 °C (12/01/2021). Như vậy, ở đồng bằng và trung du, ngay cả ngày lạnh nhất trong 11 năm vẫn cách ngưỡng −15 °C của cấp 20W gần 20 độ, nên bạn không cần chọn 15W vì sợ khó nổ máy buổi sáng. Xe chạy thường xuyên lên vùng núi cao như Sa Pa thì khoảng cách hẹp hơn, khi đó nên theo đúng cấp hướng dẫn sử dụng ghi.
 
-Các mã có tại kho cũng nằm gọn trong hai khoảng SAE ở trên. Theo TDS của hãng, những mã 15W-40 có độ nhớt ở 100 °C (đo theo ASTM D445, tương đương TCVN 3171:2011) từ 13,4 đến 15,1 mm²/s, còn những mã 20W-50 từ 18,47 đến 20,5 mm²/s (xem bảng so sánh bên dưới).
+Các loại dầu có tại kho cũng nằm gọn trong hai khoảng SAE ở trên. Theo TDS của hãng, những loại dầu 15W-40 có độ nhớt ở 100 °C (đo theo ASTM D445, tương đương TCVN 3171:2011) từ 13,4 đến 15,1 mm²/s, còn những loại dầu 20W-50 từ 18,47 đến 20,5 mm²/s (xem bảng so sánh bên dưới).
 
 ### Khi nào nên dùng 20W-50 thay 15W-40
 
@@ -117,7 +117,7 @@ Chữ **C** là dầu dành cho động cơ diesel. Chữ cái đứng sau càng
 | Cấp API | Năm ra đời | Dùng thay được cho | Ghi chú |
 | :--- | :--- | :--- | :--- |
 | **CK-4** | 12/2016 | CJ-4, CI-4, CI-4 PLUS, CH-4 | Cấp mới nhất cho dầu 15W-40 thông thường, ít tro, hợp xe có bộ lọc hạt diesel (DPF) |
-| **CI-4** | 2002 | CH-4, CG-4, CF-4, CE, CD | Cấp có nhiều mã nhất trong bảng giá trên |
+| **CI-4** | 2002 | CH-4, CG-4, CF-4, CE, CD | Cấp có nhiều loại dầu nhất trong bảng giá trên |
 | **CF-4** | 1990 | CE | API đã xếp vào nhóm cấp cũ, chỉ hợp với động cơ đời cũ |
 
 **Quy tắc chọn:** dùng đúng hoặc **cao hơn** cấp API ghi trong hướng dẫn sử dụng của xe. Dầu CI-4 dùng được cho xe yêu cầu CF-4, nhưng chiều ngược lại thì không.
@@ -134,11 +134,11 @@ API lưu ý rằng khi dùng dầu CK-4 với nhiên liệu có hàm lượng l�
 
 ### Đừng nhầm CK-4 với FA-4
 
-Cấp **FA-4** (dầu độ nhớt thấp cho một số động cơ Mỹ đời mới) ra đời cùng năm 2016 với CK-4, nhưng API ghi rõ FA-4 không dùng thay được cho CK-4, CJ-4 hay CI-4. Một số mã còn được hãng động cơ chấp thuận riêng (Cummins, Caterpillar, Volvo…). Khi hướng dẫn sử dụng ghi một trong các chấp thuận này, bạn hãy chọn mã có ghi đúng tên đó trên nhãn hoặc trên TDS.
+Cấp **FA-4** (dầu độ nhớt thấp cho một số động cơ Mỹ đời mới) ra đời cùng năm 2016 với CK-4, nhưng API ghi rõ FA-4 không dùng thay được cho CK-4, CJ-4 hay CI-4. Một số loại dầu còn được hãng động cơ chấp thuận riêng (Cummins, Caterpillar, Volvo…). Khi hướng dẫn sử dụng ghi một trong các chấp thuận này, bạn hãy chọn loại dầu có ghi đúng tên đó trên nhãn hoặc trên TDS.
 
 ### Cấp ACEA E7, E9, E11 trên nhãn nghĩa là gì
 
-ACEA là Hiệp hội các nhà sản xuất ô tô châu Âu. Khác với API chỉ ghi tên cấp, bộ chỉ tiêu [ACEA cho động cơ tải nặng bản 2024](https://www.acea.auto/files/2024-ACEA-oil-sequences-heavy-duty-engines-December-2024-Rev1.pdf) ghi luôn giới hạn số và phép đo. Hai cấp hay gặp trên các mã ở kho so với nhau như sau:
+ACEA là Hiệp hội các nhà sản xuất ô tô châu Âu. Khác với API chỉ ghi tên cấp, bộ chỉ tiêu [ACEA cho động cơ tải nặng bản 2024](https://www.acea.auto/files/2024-ACEA-oil-sequences-heavy-duty-engines-December-2024-Rev1.pdf) ghi luôn giới hạn số và phép đo. Hai cấp hay gặp trên các loại dầu ở kho so với nhau như sau:
 
 | Chỉ tiêu theo ACEA 2024 | E7 | E11 | Phép đo | TCVN tương ứng |
 | :--- | :--- | :--- | :--- | :--- |
@@ -148,13 +148,13 @@ ACEA là Hiệp hội các nhà sản xuất ô tô châu Âu. Khác với API c
 | Xe Euro VI, xe có bộ lọc hạt DPF | Không khuyến nghị | Khuyến nghị | Bảng khuyến nghị của ACEA | – |
 | Nhiên liệu trên 50 ppm lưu huỳnh | Khuyến nghị | Dùng được cho một số trường hợp | Bảng khuyến nghị của ACEA | – |
 
-Bảng này giải thích vì sao Shell Rimula R4 X và Rubia TIR 7400 (E7) có tro 1,45% và TBN 10,5–11, còn hai mã Castrol E11 có tro 1,0%. E7 hợp với xe đời cũ chạy dầu DO nhiều lưu huỳnh. E11 dành cho xe có DPF. Cấp **E9** in trên xô Castrol Vecton thuộc các bản ACEA trước, bản 2024 không còn E9 mà có E4, E7, E8, E11 và F01. Nhãn và TDS của lô xô Vecton hiện có vẫn ghi E9. Nếu hướng dẫn sử dụng của xe ghi E9, mã này đúng yêu cầu; xe ghi E11 thì chọn mã có E11.
+Bảng này giải thích vì sao Shell Rimula R4 X và Rubia TIR 7400 (E7) có tro 1,45% và TBN 10,5–11, còn hai loại dầu Castrol E11 có tro 1,0%. E7 hợp với xe đời cũ chạy dầu DO nhiều lưu huỳnh. E11 dành cho xe có DPF. Cấp **E9** in trên xô Castrol Vecton thuộc các bản ACEA trước, bản 2024 không còn E9 mà có E4, E7, E8, E11 và F01. Nhãn và TDS của lô xô Vecton hiện có vẫn ghi E9. Nếu hướng dẫn sử dụng của xe ghi E9, sản phẩm này đúng yêu cầu; xe ghi E11 thì chọn loại dầu có E11.
 
-## So sánh thông số TDS các mã nhớt diesel có tại kho
+## So sánh thông số TDS các loại nhớt diesel có tại kho
 
 Bảng dưới chép từ bảng thông số kỹ thuật (TDS) do từng hãng công bố, cột cuối dẫn tới tài liệu gốc. Ô ghi "–" là TDS không nêu chỉ tiêu đó. Dòng tiêu đề ghi phép đo hãng dùng và TCVN tương ứng. Riêng TBN của ENEOS DEO CI-4, TDS không ghi phương pháp đo, còn VHP chỉ ghi mức tối thiểu. Trang ENEOS Việt Nam và PDF Castrol CRB Turbomax ghi chung hai cấp độ nhớt trong một tài liệu.
 
-| Mã | API, ACEA | Độ nhớt ở 100 °C, mm²/s ([ASTM D445](https://www.astm.org/Standards/D445.htm) · [TCVN 3171:2011](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+3171%3A2011)) | TBN, mg KOH/g ([ASTM D2896](https://www.astm.org/Standards/D2896.htm) · [TCVN 3167:2008](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+3167%3A2008)) | Tro sunphat, % kl ([ASTM D874](https://www.astm.org/Standards/D874.htm) · [TCVN 2689:2007](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+2689%3A2007)) | Nguồn |
+| Tên dầu | API, ACEA | Độ nhớt ở 100 °C, mm²/s ([ASTM D445](https://www.astm.org/Standards/D445.htm) · [TCVN 3171:2011](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+3171%3A2011)) | TBN, mg KOH/g ([ASTM D2896](https://www.astm.org/Standards/D2896.htm) · [TCVN 3167:2008](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+3167%3A2008)) | Tro sunphat, % kl ([ASTM D874](https://www.astm.org/Standards/D874.htm) · [TCVN 2689:2007](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+2689%3A2007)) | Nguồn |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Castrol Vecton 15W-40 (bản xô 18 L) | CK-4, E9, E11, DH-2 | 15,1 | 9,8 | 1,0 | [TDS Castrol](https://msdspds.castrol.com/bpglis/FusionPDS.nsf/Files/C374BC48975EC101802588D1002CF53A/$File/Vecton%2015W-40%20CK-4%20E9.pdf) |
 | Castrol CRB Turbomax 15W-40 | CK-4, E11, DH-2 | 14,5 | – | 1,0 | [TDS Castrol](https://msdspds.castrol.com/bpglis/FusionPDS.nsf/Files/F55860923A8EFE848025885300303FFF/$File/wepp-cexfmt.pdf) |
@@ -169,14 +169,14 @@ Bảng dưới chép từ bảng thông số kỹ thuật (TDS) do từng hãng 
 | TotalEnergies Rubia XT 20W-50 | CF-4/SJ | 19 | 6,8 | – | [TDS TotalEnergies](https://total-cdn-lmdb.afineo.io/tdsV2/TDS_TOTAL_RUBIA-XT-20W-50_755_VN_VNM.pdf) |
 | VHP Diamond Turbo 20W-50 | CF-4/SJ | 18,5 | từ 8,5 | 1,0 | [VHP](https://hoadauvhp.com/diamond-turbo-nid10.html) |
 
-Từ bảng này, chúng tôi rút ra ba điều. Thứ nhất, hai mã CK-4 đều có tro sunphat 1,0%, thấp hơn rõ các mã CI-4 nhập khẩu (1,4–1,45%), vì vậy xe có DPF chỉ nên dùng CK-4 (hoặc CJ-4, E9, E11). Castrol CRB CF-4 và VHP cũng ghi tro 1,0% nhưng không phải dầu cho xe DPF, vì cấp ít tro còn giới hạn cả phốt pho và lưu huỳnh (xem [bảng phân loại của API](https://www.api.org/products-and-services/engine-oil/eolcs-categories-and-classifications/oil-categories)). Thứ hai, TBN của các mã CI-4 nằm quanh 9–11, cao hơn hai mã CF-4 thấp nhất (Castrol CRB CF-4 6,6 và Rubia XT 6,8), nên xe chạy dầu DO 0,05S sẽ được lợi từ mã TBN cao hơn. Thứ ba, cấp API mới không có nghĩa là dầu đặc hơn: độ nhớt vẫn do cấp SAE quyết định.
+Từ bảng này, chúng tôi rút ra ba điều. Thứ nhất, hai loại dầu CK-4 đều có tro sunphat 1,0%, thấp hơn rõ các loại dầu CI-4 nhập khẩu (1,4–1,45%), vì vậy xe có DPF chỉ nên dùng CK-4 (hoặc CJ-4, E9, E11). Castrol CRB CF-4 và VHP cũng ghi tro 1,0% nhưng không phải dầu cho xe DPF, vì cấp ít tro còn giới hạn cả phốt pho và lưu huỳnh (xem [bảng phân loại của API](https://www.api.org/products-and-services/engine-oil/eolcs-categories-and-classifications/oil-categories)). Thứ hai, TBN của các loại dầu CI-4 nằm quanh 9–11, cao hơn hai loại dầu CF-4 thấp nhất (Castrol CRB CF-4 6,6 và Rubia XT 6,8), nên xe chạy dầu DO 0,05S sẽ được lợi từ dầu có TBN cao hơn. Thứ ba, cấp API mới không có nghĩa là dầu đặc hơn: độ nhớt vẫn do cấp SAE quyết định.
 
 ### Bốn chỉ tiêu nên đọc trên TDS, đo bằng gì
 
-Phần lớn mã trong bảng giá có nút mở TDS (riêng hai mã EMI chưa có TDS công khai). Khi mở ra, bạn chỉ cần đọc bốn dòng sau:
+Phần lớn loại dầu trong bảng giá có nút mở TDS (riêng hai loại dầu EMI chưa có TDS công khai). Khi mở ra, bạn chỉ cần đọc bốn dòng sau:
 
 - **Cấp API, cấp ACEA và danh sách hãng động cơ đã chấp thuận.** Đây là kết quả của cả bộ bài thử động cơ nói ở mục trên, không phải một con số đo. Bạn đối chiếu với hướng dẫn sử dụng của xe.
-- **Trị số kiềm tổng (TBN).** TBN 10 mg KOH/g (đo theo [ASTM D2896](https://www.astm.org/Standards/D2896.htm), tương đương [TCVN 3167:2008](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+3167%3A2008)) nghĩa là mỗi gam dầu trung hòa được lượng axit tương đương 10 mg KOH. Axit này sinh ra khi lưu huỳnh trong nhiên liệu cháy. TBN càng cao, dầu chịu được nhiên liệu nhiều lưu huỳnh càng lâu. Một số hãng đo bằng [ASTM D4739](https://www.astm.org/Standards/D4739.htm) (chưa có TCVN), thường cho số thấp hơn D2896 với cùng một dầu, nên chỉ so hai mã khi cùng phương pháp.
+- **Trị số kiềm tổng (TBN).** TBN 10 mg KOH/g (đo theo [ASTM D2896](https://www.astm.org/Standards/D2896.htm), tương đương [TCVN 3167:2008](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+3167%3A2008)) nghĩa là mỗi gam dầu trung hòa được lượng axit tương đương 10 mg KOH. Axit này sinh ra khi lưu huỳnh trong nhiên liệu cháy. TBN càng cao, dầu chịu được nhiên liệu nhiều lưu huỳnh càng lâu. Một số hãng đo bằng [ASTM D4739](https://www.astm.org/Standards/D4739.htm) (chưa có TCVN), thường cho số thấp hơn D2896 với cùng một dầu, nên chỉ so hai loại khi cùng phương pháp.
 - **Độ nhớt ở 100 °C và HTHS.** Độ nhớt 100 °C đo theo [ASTM D445](https://www.astm.org/Standards/D445.htm) ([TCVN 3171:2011](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+3171%3A2011)). HTHS đo theo [ASTM D4683](https://www.astm.org/Standards/D4683.htm) ([TCVN 12413:2019](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+12413%3A2019)) hoặc [ASTM D4741](https://www.astm.org/Standards/D4741.htm) ([TCVN 12414:2019](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+12414%3A2019)). Hai số này cho biết màng dầu dày tới đâu khi máy nóng và chạy tải nặng.
 - **Tro sunphat.** Đo theo [ASTM D874](https://www.astm.org/Standards/D874.htm) ([TCVN 2689:2007](https://tieuchuan.vsqi.gov.vn/tim-kiem?si=TCVN+2689%3A2007)): đốt mẫu dầu, xử lý bằng axit sunfuric rồi cân phần tro còn lại. Tro chủ yếu từ phụ gia chứa kim loại, đọng lại trong bộ lọc hạt DPF, nên xe có DPF cần dầu tro từ 1,0% trở xuống.
 
@@ -187,7 +187,7 @@ TDS còn ghi điểm chớp cháy (thường đo theo [ASTM D92](https://www.ast
 <figcaption><small>Nhãn xô Amer CI-4 20W-50 trong kho (chụp 21/12/2026): mỗi chỉ tiêu ghi kèm mức giới hạn và phương pháp thử ASTM.</small></figcaption>
 </figure>
 
-Nhãn tốt ghi luôn phép đo cạnh từng con số, như xô Amer CI-4 20W-50 ở ảnh trên: độ nhớt 100 °C 16,3–21,9 mm²/s theo ASTM D445, TBN trên 7 mg KOH/g theo ASTM D2896, chớp cháy cốc hở trên 200 °C theo ASTM D92, cùng chỉ số độ nhớt (D2270), độ tạo bọt (D892) và hàm lượng nước (D95). Bạn để ý các số trên nhãn này là **mức giới hạn** (lớn hơn, nhỏ hơn), không phải giá trị đo điển hình như phần lớn TDS. Vì vậy, khi so với TDS của mã khác, bạn so giới hạn với giới hạn, điển hình với điển hình.
+Nhãn tốt ghi luôn phép đo cạnh từng con số, như xô Amer CI-4 20W-50 ở ảnh trên: độ nhớt 100 °C 16,3–21,9 mm²/s theo ASTM D445, TBN trên 7 mg KOH/g theo ASTM D2896, chớp cháy cốc hở trên 200 °C theo ASTM D92, cùng chỉ số độ nhớt (D2270), độ tạo bọt (D892) và hàm lượng nước (D95). Bạn để ý các số trên nhãn này là **mức giới hạn** (lớn hơn, nhỏ hơn), không phải giá trị đo điển hình như phần lớn TDS. Vì vậy, khi so với TDS của loại dầu khác, bạn so giới hạn với giới hạn, điển hình với điển hình.
 
 ### Tiêu chuẩn quốc tế và TCVN tương ứng {#tcvn}
 
@@ -232,17 +232,17 @@ Kéo dài kỳ thay nhớt quá lịch của hãng thường không có lợi, k
 
 Với xe của bạn, điều này nghĩa là: con số km trong sổ bảo dưỡng là mức trần, không phải mức để cố chạy thêm. Nghiên cứu làm trên xe buýt dùng dầu 10W-40 tổng hợp ở châu Âu, không phải xe tải ở Việt Nam, nên đừng lấy 30.000 km làm mốc chung. Điều áp dụng được là cách làm: xe chạy vượt kỳ thì dầu và máy đều xấu đi đo được. Nếu bạn muốn kéo dài kỳ thay, hãy làm dựa trên kết quả phân tích dầu, đừng ước chừng.
 
-Khi chưa chắc dầu còn dùng được hay không, bạn có thể tự kiểm tra nhanh tại xưởng bằng giấy thấm, que thử nước theo [hướng dẫn test chất lượng dầu](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau). Đây chính là phép thử vết dầu mà nghiên cứu trên khuyên dùng. Muốn chắc hơn, bạn gửi mẫu đi phân tích để đo TBN (ASTM D2896) và độ nhớt còn lại (ASTM D445). Phòng phân tích sẽ so kết quả với dầu mới cùng mã. Độ nhớt 100 °C đã ra khỏi khoảng của cấp SAE (bảng ở mục 15W-40 hay 20W-50) là dấu hiệu dễ hiểu nhất cho thấy dầu cần thay.
+Khi chưa chắc dầu còn dùng được hay không, bạn có thể tự kiểm tra nhanh tại xưởng bằng giấy thấm, que thử nước theo [hướng dẫn test chất lượng dầu](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau). Đây chính là phép thử vết dầu mà nghiên cứu trên khuyên dùng. Muốn chắc hơn, bạn gửi mẫu đi phân tích để đo TBN (ASTM D2896) và độ nhớt còn lại (ASTM D445). Phòng phân tích sẽ so kết quả với dầu mới cùng loại. Độ nhớt 100 °C đã ra khỏi khoảng của cấp SAE (bảng ở mục 15W-40 hay 20W-50) là dấu hiệu dễ hiểu nhất cho thấy dầu cần thay.
 
 ## Kiểm tra nhớt chính hãng trước khi đổ vào máy
 
 Nhớt đúng hàng phải có giấy tờ đi kèm và thông số trên nhãn khớp với TDS. Từ ngày 15/12/2018, mọi dầu nhờn động cơ đốt trong sản xuất, pha chế và nhập khẩu bán ra thị trường đều phải áp dụng [QCVN 14:2018/BKHCN](https://tcvn.gov.vn/wp-content/uploads/2018/06/scan238-1.pdf) (Thông tư 06/2018/TT-BKHCN). Vì vậy, khi nhận hàng bạn nên kiểm tra các điểm sau:
 
-- **Nhãn:** tên mã, cấp SAE và cấp API in trên nhãn phải trùng với TDS của hãng. Ví dụ xô Castrol CRB Turbomax 15W-40 hiện tại ghi CK-4/E11, không còn là CI-4 như lô cũ; xô Castrol Vecton ghi CK-4/E9, còn phuy Vecton ghi CI-4.
+- **Nhãn:** tên dầu, cấp SAE và cấp API in trên nhãn phải trùng với TDS của hãng. Ví dụ xô Castrol CRB Turbomax 15W-40 hiện tại ghi CK-4/E11, không còn là CI-4 như lô cũ; xô Castrol Vecton ghi CK-4/E9, còn phuy Vecton ghi CI-4.
 - **Niêm phong:** nắp còn nguyên, xô và phuy không móp, không rò dầu.
 - **Giấy tờ:** hóa đơn VAT của bên bán, kèm CO, CQ của lô hàng khi bạn yêu cầu.
 
-Các mã có TDS công khai đều có đường dẫn trong bảng giá để bạn đối chiếu trước khi đặt; riêng hai mã EMI, bạn hỏi chúng tôi giấy tờ của lô hàng.
+Các loại dầu có TDS công khai đều có đường dẫn trong bảng giá để bạn đối chiếu trước khi đặt; riêng hai loại dầu EMI, bạn hỏi chúng tôi giấy tờ của lô hàng.
 
 ## Thanh toán và nhận hàng
 
@@ -256,7 +256,7 @@ Hàng xuất từ ba kho ở Hải Dương cũ, Kiến An và Như Quỳnh (Hưn
 
 ### Giá nhớt xe tải 15W-40 một phuy khoảng bao nhiêu?
 
-Ở kỳ giá tháng 12/2026, phuy nhớt 15W-40 có khoảng giá từ 7.000.000 đ (TotalEnergies Rubia TIR 7400, phuy 200 L) đến 17.030.000 đ (Castrol Vecton 15W-40 CI-4, phuy 209 L), chưa gồm VAT. Giá từng mã nằm ở [bảng giá đầu trang](#bang-gia). Giá chốt còn tùy số lượng và nơi giao, nên bạn gửi mã và số phuy để nhận báo giá chính xác.
+Ở kỳ giá tháng 12/2026, phuy nhớt 15W-40 có khoảng giá từ 7.000.000 đ (TotalEnergies Rubia TIR 7400, phuy 200 L) đến 17.030.000 đ (Castrol Vecton 15W-40 CI-4, phuy 209 L), chưa gồm VAT. Giá từng loại nằm ở [bảng giá đầu trang](#bang-gia). Giá chốt còn tùy số lượng và nơi giao, nên bạn gửi tên dầu và số phuy để nhận báo giá chính xác.
 
 ### Nhớt xe tải bao nhiêu tiền 1 lít?
 

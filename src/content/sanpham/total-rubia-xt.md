@@ -52,7 +52,7 @@ doc_gia: "Trang này dành cho chủ xe tải, máy công trình đời cũ ch�
 tom_tat:
   - "**Dùng được** cho động cơ diesel yêu cầu API CF-4 (và động cơ xăng yêu cầu SJ), có hoặc không có turbo."
   - "**Đáp ứng yêu cầu của Hino**, theo TotalEnergies."
-  - "**Không dùng** cho động cơ có EGR hoặc hướng dẫn sử dụng ghi CH-4, CI-4: chọn Rubia TIR 7400 hoặc mã CI-4 có sẵn."
+  - "**Không dùng** cho động cơ có EGR hoặc hướng dẫn sử dụng ghi CH-4, CI-4: chọn Rubia TIR 7400 hoặc loại dầu CI-4 có sẵn."
   - "**Có sẵn tại kho**."
 tags: ["api-cf-4", "sae-20w-50", "totalenergies", "dong-co-diesel"]
 date: "2026-10-12"
@@ -61,7 +61,7 @@ updated: "2026-10-14"
 
 **TotalEnergies Rubia XT 20W-50** là dầu động cơ diesel gốc khoáng đa cấp cho xe chạy đường bộ, đạt **API CF-4/SJ** và đáp ứng yêu cầu của Hino. Hãng phát triển dòng này cho mọi động cơ diesel có hoặc không có turbo, làm việc nặng quanh năm và ở nơi nhiệt độ môi trường cao.
 
-Mã này **có sẵn tại kho** theo phuy 200 L, kèm CO/CQ và hóa đơn VAT. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
+Sản phẩm này **có sẵn tại kho** theo phuy 200 L, kèm CO/CQ và hóa đơn VAT. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
 
 ## Rubia XT có hợp với xe, máy của bạn không?
 
@@ -90,7 +90,7 @@ Mã này **có sẵn tại kho** theo phuy 200 L, kèm CO/CQ và hóa đơn VAT.
 | Trị số kiềm tổng | 6,8 mg KOH/g | 11 mg KOH/g |
 | Hợp với | Máy đời cũ, tải nặng, nơi nóng | Xe tải yêu cầu API CI-4 hoặc ACEA E7, đội xe Âu – Mỹ |
 
-> **Nhận định của HT VINA:** Không dùng dầu CF-4 cho xe mà hướng dẫn sử dụng yêu cầu CI-4. Đội xe đời cũ đang dùng Rubia XT thì đặt tiếp đúng mã; cần dầu ngay thì dùng mã CF-4 20W-50 có sẵn như [EMI CF-4 20W-50](/dau-dong-co-diesel/emi-cf-4-20w-50) hoặc [ENEOS DEO CF-4](/dau-dong-co-diesel/eneos-deo-cf-4).
+> **Nhận định của HT VINA:** Không dùng dầu CF-4 cho xe mà hướng dẫn sử dụng yêu cầu CI-4. Đội xe đời cũ đang dùng Rubia XT thì đặt tiếp đúng loại; cần dầu ngay thì dùng loại CF-4 20W-50 có sẵn như [EMI CF-4 20W-50](/dau-dong-co-diesel/emi-cf-4-20w-50) hoặc [ENEOS DEO CF-4](/dau-dong-co-diesel/eneos-deo-cf-4).
 
 ## Khi nào cần thay dầu?
 

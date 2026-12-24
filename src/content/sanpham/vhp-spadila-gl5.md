@@ -84,7 +84,7 @@ HT VINA là **đại lý dầu mỡ VHP**. Hai cấp **80W-90** và **85W-140**,
 
 - **Chịu cực áp cấp GL-5.** Bảo vệ bánh răng hypoid trong cầu khi xe chở nặng, đề pa, leo dốc.
 - **Chống mài mòn, chống gỉ, bền oxy hóa.** Giảm cặn và ăn mòn trong cầu xe chạy đường dài hoặc đỗ lâu nơi ẩm.
-- **Điểm chớp cháy 200 °C.** Thấp hơn các mã nhập khẩu (215–226 °C), vẫn trên xa nhiệt độ làm việc của cầu xe.
+- **Điểm chớp cháy 200 °C.** Thấp hơn các loại dầu nhập khẩu (215–226 °C), vẫn trên xa nhiệt độ làm việc của cầu xe.
 
 ## Nên chọn 80W-90 hay 85W-140?
 
@@ -95,7 +95,7 @@ HT VINA là **đại lý dầu mỡ VHP**. Hai cấp **80W-90** và **85W-140**,
 | Điểm đông đặc | < −20 °C | < −12 °C |
 | Thường dùng cho | Cầu và hộp số tay tải nặng không đồng tốc của xe tải, xe khách | Cầu xe ben, xe đầu kéo, xe tải nặng chạy nóng; máy công trình |
 
-> **Nhận định của HT VINA:** Luôn chọn theo cấp ghi trong hướng dẫn sử dụng của xe. Nhà máy VHP và kho của chúng tôi cùng địa bàn Hải Dương cũ, nên mã này hợp với đội xe, gara cần lấy hàng đều đặn theo đơn đặt trước.
+> **Nhận định của HT VINA:** Luôn chọn theo cấp ghi trong hướng dẫn sử dụng của xe. Nhà máy VHP và kho của chúng tôi cùng địa bàn Hải Dương cũ, nên sản phẩm này hợp với đội xe, gara cần lấy hàng đều đặn theo đơn đặt trước.
 
 ## Spadila GL-5 hay dầu cầu nhập khẩu?
 
@@ -107,7 +107,7 @@ HT VINA là **đại lý dầu mỡ VHP**. Hai cấp **80W-90** và **85W-140**,
 | Điểm chớp cháy | 200 °C | 215 °C | 226 °C |
 | Tình trạng kho tháng 10/2026 | Có sẵn | Có sẵn xô 20 L | Có sẵn |
 
-> **Nhận định của HT VINA:** Độ nhớt và chỉ số độ nhớt của ba mã gần như trùng nhau, nên dùng thay thế được trong đa số cầu xe. Cần hàng ngay thì xô Shell Spirax S2 A có sẵn.
+> **Nhận định của HT VINA:** Độ nhớt và chỉ số độ nhớt của ba loại dầu gần như trùng nhau, nên dùng thay thế được trong đa số cầu xe. Cần hàng ngay thì xô Shell Spirax S2 A có sẵn.
 
 ## Khi nào cần thay dầu?
 

@@ -318,13 +318,13 @@ const schemaData = [
           </div>
           {products.length > HIEN_TRUOC && (
             <button type="button" class="nut-xem-het" id="nut-xem-het" aria-controls="product-grid" aria-expanded="false">
-              Xem tất cả {products.length} mã dầu ▾
+              Xem tất cả {products.length} loại dầu ▾
             </button>
           )}
         </>) : !hasStock && (
           <div class="empty-state">
             <p><strong>Danh sách sản phẩm {(nav_label ?? title).toLowerCase()} đang được cập nhật.</strong></p>
-            <p>Các mã hàng phổ biến và sản phẩm tương đương được liệt kê trong phần nội dung bên dưới. Gửi yêu cầu để nhận báo giá và kiểm tra tồn kho.</p>
+            <p>Các loại hàng phổ biến và sản phẩm tương đương được liệt kê trong phần nội dung bên dưới. Gửi yêu cầu để nhận báo giá và kiểm tra tồn kho.</p>
             <QuoteCta item={nav_label ?? title} danhMuc={category} compact />
           </div>
         )}

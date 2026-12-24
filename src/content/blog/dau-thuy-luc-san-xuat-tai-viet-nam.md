@@ -4,7 +4,7 @@ active: true
 loai: "so-sanh"
 title: "Dầu Thủy Lực Sản Xuất Tại Việt Nam: So Sánh ENEOS, PVOIL, VHP, Quốc Trung, AIO Theo Giá, TDS Và SDS"
 seo_title: "Dầu Thủy Lực Việt Nam: So Sánh ENEOS, PVOIL, VHP, AIO"
-description: "So sánh dầu thủy lực Việt Nam: ENEOS, PVOIL, VHP, Quốc Trung (APEX), AIO, thêm PLC. Giá mỗi lít, dầu gốc, tiêu chuẩn, TDS và SDS của từng mã."
+description: "So sánh dầu thủy lực Việt Nam: ENEOS, PVOIL, VHP, Quốc Trung (APEX), AIO, thêm PLC. Giá mỗi lít, dầu gốc, tiêu chuẩn, TDS và SDS của từng loại."
 keywords: ["dầu thủy lực việt nam", "dầu thủy lực sản xuất trong nước", "dầu thủy lực nội địa", "dầu thủy lực eneos", "dầu thủy lực pvoil", "dầu thủy lực vhp", "dầu thủy lực quốc trung", "dầu thủy lực aio", "so sánh dầu thủy lực"]
 category: "dau-thuy-luc"
 duong_dan: "/dau-thuy-luc-viet-nam"
@@ -34,7 +34,7 @@ image_alt: "Phuy 200 lít dầu thủy lực ENEOS Super Hyrando 68 pha chế t�
 tags: ["dầu thủy lực", "so sánh", "thương hiệu", "sản xuất tại Việt Nam"]
 ---
 
-**Năm thương hiệu dầu thủy lực Việt Nam hoặc pha chế tại Việt Nam mà chúng tôi so sánh trong bài là ENEOS, PVOIL, VHP, Quốc Trung (APEX) và AIO; PLC (Petrolimex) được giới thiệu riêng.** Ở cấp ISO VG 68, khoảng giá phuy 200 lít đi từ khoảng 35.000 đ/lít (APEX TL 68) tới khoảng 65.000 đ/lít (ENEOS Super Hyrando 68), chưa gồm VAT. Khi chúng tôi tính lại độ nhớt ở 60 °C từ số liệu TDS, các mã 68 có đủ số liệu đều nằm quanh 29–30 mm²/s. Nghĩa là khác biệt giữa các hãng **không nằm ở độ nhớt**, mà ở dầu gốc, gói phụ gia, tiêu chuẩn hãng công bố và giấy tờ đi kèm (TDS, SDS, phiếu kiểm nghiệm theo lô).
+**Năm thương hiệu dầu thủy lực Việt Nam hoặc pha chế tại Việt Nam mà chúng tôi so sánh trong bài là ENEOS, PVOIL, VHP, Quốc Trung (APEX) và AIO; PLC (Petrolimex) được giới thiệu riêng.** Ở cấp ISO VG 68, khoảng giá phuy 200 lít đi từ khoảng 35.000 đ/lít (APEX TL 68) tới khoảng 65.000 đ/lít (ENEOS Super Hyrando 68), chưa gồm VAT. Khi chúng tôi tính lại độ nhớt ở 60 °C từ số liệu TDS, các loại dầu 68 có đủ số liệu đều nằm quanh 29–30 mm²/s. Nghĩa là khác biệt giữa các hãng **không nằm ở độ nhớt**, mà ở dầu gốc, gói phụ gia, tiêu chuẩn hãng công bố và giấy tờ đi kèm (TDS, SDS, phiếu kiểm nghiệm theo lô).
 
 > **Tóm tắt**
 > - Các hãng này đều dùng dầu gốc nhập khẩu, vì nhà máy lọc hóa dầu trong nước chưa có phân xưởng dầu gốc (xem bài [dầu thủy lực là gì và được làm từ đâu](/ho-tro-ky-thuat/dau-thuy-luc-la-gi)).
@@ -50,7 +50,7 @@ tags: ["dầu thủy lực", "so sánh", "thương hiệu", "sản xuất tại 
 
 Trong bài này, "dầu thủy lực Việt Nam" là dầu **pha chế (blending) tại nhà máy ở Việt Nam**, dù thương hiệu gốc là của Việt Nam hay nước ngoài. Gần như toàn bộ dầu gốc của các hãng vẫn phải nhập khẩu, vì các nhà máy lọc hóa dầu Việt Nam chưa có phân xưởng dầu gốc; theo [Base Oil News](https://www.baseoilnews.com/asia/vietnam/vietnam-base-oil-imports-market-share-2023), tháng 9/2023 hơn 90% dầu gốc nhập vào Việt Nam đến từ Hàn Quốc và Singapore; phần làm tại Việt Nam là pha dầu gốc với gói phụ gia, kiểm tra chất lượng và đóng phuy, xô. Dầu gốc là gì, chia mấy nhóm và nước nào sản xuất nhiều nhất có ở bài [dầu thủy lực là gì: thành phần, độ an toàn và dầu gốc](/ho-tro-ky-thuat/dau-thuy-luc-la-gi).
 
-| Thương hiệu | Doanh nghiệp | Nơi pha chế | Mã dầu thủy lực HM cấp 68 | Kho HT VINA | Nguồn |
+| Thương hiệu | Doanh nghiệp | Nơi pha chế | Tên dầu thủy lực HM cấp 68 | Kho HT VINA | Nguồn |
 |---|---|---|---|---|---|
 | ENEOS | Công ty TNHH ENEOS Việt Nam (trước là JX Nippon Oil & Energy Việt Nam) | KCN Đình Vũ, Hải Phòng; nhà máy hoạt động từ 2014, công suất 40.000 tấn/năm | [ENEOS Super Hyrando 68](/dau-thuy-luc/eneos-super-hyrando-68) | Có sẵn | [TCCS 14:2014](https://www.eneos.com.vn/en/product/super-hyrando/), [Tạp chí Công Thương](https://tapchicongthuong.vn/tap-doan-hang-dau-nhat-ban-khanh-thanh-nha-may-san-xuat-dau-nhon-tai-hai-phong-35135.htm) |
 | PVOIL | Công ty CP Dầu nhờn PVOIL (PVOIL Lube), thành viên Tổng công ty Dầu Việt Nam; tiền thân là Xí nghiệp VIDAMO lập năm 1991 | Website hãng không ghi nơi pha chế | PV Hydraulic VG 68M | Không bán | [pvoillube.vn](https://pvoillube.vn/gioi-thieu/lich-su-hinh-thanh/) |
@@ -58,15 +58,15 @@ Trong bài này, "dầu thủy lực Việt Nam" là dầu **pha chế (blending
 | Quốc Trung | Công ty TNHH TM Quốc Trung | Nhãn can không ghi nơi pha chế | [APEX TL 68](/dau-thuy-luc/apex-tl-68) | Có sẵn | Nhãn can (ảnh tại kho) |
 | AIO | Công ty CP Thương mại Dịch vụ HT VINA (đứng tên thương hiệu) | Nhà máy đối tác tại KCN Hải Sơn, Đức Hòa, Tây Ninh; bán từ 30/10/2026 | [AIO HM 68, HM 46](/dau-thuy-luc/aio-hm-68) | Có sẵn | [MSDS AIO](https://aioil.vn/tai-lieu/msds-aio-hm-46-hm-68.pdf) |
 
-Ngoài năm thương hiệu trên, **PLC (Tổng công ty Hóa dầu Petrolimex)** cũng pha chế dầu thủy lực trong nước, với các dòng Hydroil HL, Hydroil HM và AW Hydroil, tại nhà máy dầu nhờn Thượng Lý (Hải Phòng) và Nhà Bè (TP Hồ Chí Minh). PLC còn là một trong năm đơn vị nhập dầu gốc nhiều nhất Việt Nam năm 2023 theo [Base Oil News](https://www.baseoilnews.com/asia/vietnam/vietnam-base-oil-imports-market-share-2023). Chúng tôi chưa đưa PLC vào các bảng so sánh bên dưới vì chưa đối chiếu được TDS của từng mã; danh mục sản phẩm xem trên [website PLC](https://plc.petrolimex.com.vn/linh-vuc-kinh-doanh/dau-mo-nhon-petrolimex/dau-cong-nghiep.html).
+Ngoài năm thương hiệu trên, **PLC (Tổng công ty Hóa dầu Petrolimex)** cũng pha chế dầu thủy lực trong nước, với các dòng Hydroil HL, Hydroil HM và AW Hydroil, tại nhà máy dầu nhờn Thượng Lý (Hải Phòng) và Nhà Bè (TP Hồ Chí Minh). PLC còn là một trong năm đơn vị nhập dầu gốc nhiều nhất Việt Nam năm 2023 theo [Base Oil News](https://www.baseoilnews.com/asia/vietnam/vietnam-base-oil-imports-market-share-2023). Chúng tôi chưa đưa PLC vào các bảng so sánh bên dưới vì chưa đối chiếu được TDS của từng loại; danh mục sản phẩm xem trên [website PLC](https://plc.petrolimex.com.vn/linh-vuc-kinh-doanh/dau-mo-nhon-petrolimex/dau-cong-nghiep.html).
 
-ENEOS còn có [Super Mulpus DX 68, 46](/dau-thuy-luc/eneos-super-mulpus-dx), loại dầu đa dụng dùng chung cho thủy lực, hộp giảm tốc tải vừa và rãnh trượt. Chúng tôi đưa mã này vào bảng so sánh vì nhiều xưởng mua nó thay dầu thủy lực, nhưng nó không phải dầu thủy lực chuyên dụng.
+ENEOS còn có [Super Mulpus DX 68, 46](/dau-thuy-luc/eneos-super-mulpus-dx), loại dầu đa dụng dùng chung cho thủy lực, hộp giảm tốc tải vừa và rãnh trượt. Chúng tôi đưa sản phẩm này vào bảng so sánh vì nhiều xưởng mua nó thay dầu thủy lực, nhưng nó không phải dầu thủy lực chuyên dụng.
 
 ## Bảng so sánh nhanh: giá, dầu gốc, tiêu chuẩn, tài liệu {#so-sanh}
 
 Giá tính cho phuy 200 lít cấp 68, chưa VAT, theo lần rà soát giá ngày 01/12/2026. Giá chính thức xác nhận khi đặt hàng, xem [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc).
 
-| Mã (cấp 68) | Khoảng giá, đ/lít | Dầu gốc | Tiêu chuẩn hãng công bố | TDS | SDS | Nguồn |
+| Tên dầu (cấp 68) | Khoảng giá, đ/lít | Dầu gốc | Tiêu chuẩn hãng công bố | TDS | SDS | Nguồn |
 |---|---|---|---|---|---|---|
 | APEX TL 68 | 35.000–40.300 | Không công bố | TCCS 08 (ghi trên nhãn) | Chưa có bản công khai | Chưa có bản công khai | Nhãn can; bảng giá HT VINA 01/12/2026 |
 | VHP Spinax AW 68 | 42.500–48.900 | Dầu gốc khoáng | ISO 11158 HM, ISO 6743/4 HM | Trên website | Chưa thấy trên website | [hoadauvhp.com](https://hoadauvhp.com/spinaxaw-nid15.html) |
@@ -76,15 +76,15 @@ Giá tính cho phuy 200 lít cấp 68, chưa VAT, theo lần rà soát giá ngà
 | ENEOS Super Hyrando 68 | 65.000–74.800 | Dầu gốc khoáng tinh chế | DIN 51524-2, ISO HM, TCCS 14:2014/NOEV-ENE | Có | Chưa thấy trên website | [eneos.com.vn](https://www.eneos.com.vn/en/product/super-hyrando/) |
 | PVOIL PV Hydraulic VG 68M | Kho không bán | Không công bố | ISO HM, DIN 51524-2 HLP, Denison HF-2, Vickers I-286-S | Dạng ảnh trên website | Mục MSDS trên website để trống | [pvoillube.vn](https://pvoillube.vn/san-pham/san-pham-dan-dung/dau-thuy-luc-da-dung/pv-hydraulic-vg-46m-dau-thuy-luc-chat-luong-cao/) |
 
-Cột "SDS" ghi theo những gì chúng tôi tìm được trên website từng hãng ngày 21/11/2026. "Chưa thấy" không có nghĩa là hãng không có SDS: khi đặt hàng, bạn nên yêu cầu nhà cung cấp gửi SDS bản tiếng Việt kèm hóa đơn. Giá đang áp dụng của từng mã xem ở [bảng giá dầu thủy lực 68, 46](/bao-gia-dau-thuy-luc).
+Cột "SDS" ghi theo những gì chúng tôi tìm được trên website từng hãng ngày 21/11/2026. "Chưa thấy" không có nghĩa là hãng không có SDS: khi đặt hàng, bạn nên yêu cầu nhà cung cấp gửi SDS bản tiếng Việt kèm hóa đơn. Giá đang áp dụng của từng loại xem ở [bảng giá dầu thủy lực 68, 46](/bao-gia-dau-thuy-luc).
 
-## Ở 60 °C, độ nhớt các mã 68 gần như bằng nhau {#do-nhot-60}
+## Ở 60 °C, độ nhớt các loại dầu 68 gần như bằng nhau {#do-nhot-60}
 
-Khi máy ép, máy dập đang chạy, dầu trong hệ thường nóng hơn mức 40 °C dùng để đặt cấp ISO VG, nên độ nhớt ở 40 °C chưa nói hết dầu chạy thế nào. Chúng tôi lấy độ nhớt ở 40 °C và 100 °C trong TDS của từng mã, rồi tính độ nhớt ở 50, 60 và 70 °C theo phương trình Walther trong [ASTM D341](https://www.astm.org/Standards/D341.htm):
+Khi máy ép, máy dập đang chạy, dầu trong hệ thường nóng hơn mức 40 °C dùng để đặt cấp ISO VG, nên độ nhớt ở 40 °C chưa nói hết dầu chạy thế nào. Chúng tôi lấy độ nhớt ở 40 °C và 100 °C trong TDS của từng loại, rồi tính độ nhớt ở 50, 60 và 70 °C theo phương trình Walther trong [ASTM D341](https://www.astm.org/Standards/D341.htm):
 
 `log log(ν + 0,7) = A − B · log T` (ν tính bằng mm²/s, T tính bằng kelvin; A, B giải từ hai điểm 40 °C và 100 °C).
 
-| Mã | ν 40 °C | ν 100 °C | ν 50 °C (tính) | ν 60 °C (tính) | ν 70 °C (tính) | Nguồn đầu vào |
+| Tên dầu | ν 40 °C | ν 100 °C | ν 50 °C (tính) | ν 60 °C (tính) | ν 70 °C (tính) | Nguồn đầu vào |
 |---|---|---|---|---|---|---|
 | ENEOS Super Hyrando 68 | 69,5 | 9,34 | 44,4 | 30,0 | 21,3 | [eneos.com.vn](https://www.eneos.com.vn/en/product/super-hyrando/); tính toán của chúng tôi |
 | PVOIL PV Hydraulic VG 68M | 68 | 9,2 | 43,5 | 29,5 | 20,9 | [Bảng thông số PVOIL](https://pvoillube.vn/wp-content/uploads/2024/10/Dau-thuy-luc-da-dung-VG-M.jpg); tính toán của chúng tôi |
@@ -93,9 +93,9 @@ Khi máy ép, máy dập đang chạy, dầu trong hệ thường nóng hơn m�
 | AIO HM 68 | 67,8 | TDS không ghi | – | – | – | [TDS AIO v3.0](https://aioil.vn/tai-lieu/tds-aio-hm-46-hm-68.pdf) |
 | APEX TL 68 | – | – | – | – | – | Chưa có TDS |
 
-Lưu ý: bảng độ nhớt này dùng VHP Spinax AW 68, còn bảng chỉ tiêu ở [mục đối chiếu TDS](#doi-chieu-tds) dùng Spinax AW Super 68. Hai mã cùng cấp 68 nhưng khác dầu gốc (khoáng và nhóm II), nên đừng ghép số của hai bảng làm một.
+Lưu ý: bảng độ nhớt này dùng VHP Spinax AW 68, còn bảng chỉ tiêu ở [mục đối chiếu TDS](#doi-chieu-tds) dùng Spinax AW Super 68. Hai loại dầu cùng cấp 68 nhưng khác dầu gốc (khoáng và nhóm II), nên đừng ghép số của hai bảng làm một.
 
-Ở 60 °C, chênh lệch giữa mã cao nhất và thấp nhất là **1,0 mm²/s**, tức khoảng 3%. Mức này nhỏ hơn nhiều so với dung sai ±10% mà chính cấp ISO VG 68 cho phép (61,2–74,8 mm²/s ở 40 °C). Vì vậy, nếu máy của bạn chỉ yêu cầu "dầu thủy lực HM 68", độ nhớt **không phải lý do** để trả thêm tiền cho một hãng. AIO HM 68 có chỉ số độ nhớt 100 nhưng TDS không ghi độ nhớt ở 100 °C, nên chúng tôi không tính được và không ước đoán.
+Ở 60 °C, chênh lệch giữa loại dầu cao nhất và thấp nhất là **1,0 mm²/s**, tức khoảng 3%. Mức này nhỏ hơn nhiều so với dung sai ±10% mà chính cấp ISO VG 68 cho phép (61,2–74,8 mm²/s ở 40 °C). Vì vậy, nếu máy của bạn chỉ yêu cầu "dầu thủy lực HM 68", độ nhớt **không phải lý do** để trả thêm tiền cho một hãng. AIO HM 68 có chỉ số độ nhớt 100 nhưng TDS không ghi độ nhớt ở 100 °C, nên chúng tôi không tính được và không ước đoán.
 
 Hạn chế của cách tính: đây là số tính từ giá trị điển hình trong TDS, không phải số đo trên mẫu dầu; độ nhớt từng lô có thể lệch trong khoảng hãng cho phép. Muốn biết dầu đang chạy trong máy còn đúng cấp không, xem [cách kiểm tra chất lượng dầu tại xưởng](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau).
 
@@ -117,7 +117,7 @@ Khi độ nhớt gần như ngang nhau, chất lượng thật của dầu thủ
 
 ## Đối chiếu TDS: mỗi hãng công bố những chỉ tiêu nào? {#doi-chieu-tds}
 
-Bảng dưới đặt cạnh nhau những chỉ tiêu có trong TDS hoặc tiêu chuẩn cơ sở của từng mã cấp 68. Ô "–" là tài liệu của hãng không ghi chỉ tiêu đó. Lưu ý PVOIL ghi một số chỉ tiêu là **mức tối thiểu** (min), không phải giá trị điển hình; ENEOS có cả giá trị điển hình (website) và mức giới hạn (TCCS 14:2014).
+Bảng dưới đặt cạnh nhau những chỉ tiêu có trong TDS hoặc tiêu chuẩn cơ sở của từng loại cấp 68. Ô "–" là tài liệu của hãng không ghi chỉ tiêu đó. Lưu ý PVOIL ghi một số chỉ tiêu là **mức tối thiểu** (min), không phải giá trị điển hình; ENEOS có cả giá trị điển hình (website) và mức giới hạn (TCCS 14:2014).
 
 | Chỉ tiêu (phương pháp) | ENEOS Super Hyrando 68 | PVOIL VG 68M | VHP Spinax AW Super 68 | AIO HM 68 |
 |---|---|---|---|---|
@@ -135,7 +135,7 @@ Bảng dưới đặt cạnh nhau những chỉ tiêu có trong TDS hoặc tiêu
 
 Đọc bảng này thế nào:
 
-- **Chớp cháy:** ENEOS cao nhất (258 °C). Với máy ép làm việc quanh 60 °C, mọi mã đều thừa xa ngưỡng an toàn; chỉ tiêu này quan trọng hơn ở máy đúc, máy gần lò nhiệt.
+- **Chớp cháy:** ENEOS cao nhất (258 °C). Với máy ép làm việc quanh 60 °C, mọi loại dầu đều thừa xa ngưỡng an toàn; chỉ tiêu này quan trọng hơn ở máy đúc, máy gần lò nhiệt.
 - **Điểm đông đặc:** ENEOS (−25 °C) tốt nhất, nhưng ở đồng bằng Bắc Bộ nhiệt độ mùa đông hiếm khi xuống dưới 0 °C, nên mức −15 °C của AIO và VHP vẫn đủ.
 - **Tách nước, chống gỉ, thoát khí:** đây là các chỉ tiêu quyết định dầu bền hay nhanh hỏng trong xưởng ẩm. AIO công bố đủ cả ba; ENEOS có tách nước (mức giới hạn) và chống gỉ; VHP và PVOIL không ghi trên website. Không ghi không có nghĩa là kém, nhưng bạn không có căn cứ để so.
 
@@ -163,7 +163,7 @@ Thương hiệu Nhật, pha chế tại Đình Vũ từ 2014, có tiêu chuẩn 
 
 ### PVOIL PV Hydraulic VG M: nhiều phê duyệt, kho chúng tôi không bán
 
-Thuộc Tổng công ty Dầu Việt Nam, có lịch sử từ Xí nghiệp VIDAMO năm 1991. Công bố DIN 51524-2 HLP, Denison HF-2 và Vickers I-286-S, nhiều nhất trong nhóm. Điểm yếu là tài liệu: bảng thông số chỉ có dạng ảnh, một số chỉ tiêu là mức tối thiểu, mục MSDS trên website để trống. HT VINA không phân phối mã này; nếu bạn đang dùng PVOIL, mã có cùng cấp HM 68 trong kho là ENEOS Super Hyrando 68 hoặc VHP Spinax AW Super 68.
+Thuộc Tổng công ty Dầu Việt Nam, có lịch sử từ Xí nghiệp VIDAMO năm 1991. Công bố DIN 51524-2 HLP, Denison HF-2 và Vickers I-286-S, nhiều nhất trong nhóm. Điểm yếu là tài liệu: bảng thông số chỉ có dạng ảnh, một số chỉ tiêu là mức tối thiểu, mục MSDS trên website để trống. HT VINA không phân phối sản phẩm này; nếu bạn đang dùng PVOIL, loại dầu có cùng cấp HM 68 trong kho là ENEOS Super Hyrando 68 hoặc VHP Spinax AW Super 68.
 
 ### VHP Spinax AW 68 và AW Super 68: giá vừa, có bản dầu gốc nhóm II
 
@@ -175,7 +175,7 @@ Nhà máy ở Cẩm Giàng, gần kho HT VINA ở Thanh Bình (Hải Dương cũ
 
 ![Can 18 lít dầu thủy lực APEX TL 68 của Quốc Trung, vỏ nhựa xanh lá, nhãn xanh dương](/images/san-pham/apex-tl-68-can-18l.webp)
 
-Khoảng 35.000–40.300 đ/lít, chỉ hơn một nửa giá ENEOS Super Hyrando 68. Đổi lại, chúng tôi chưa có TDS và SDS của mã này; nhãn chỉ ghi TCCS 08. Hợp với máy cũ hay rò rỉ phải thêm dầu thường xuyên, máy mà hướng dẫn sử dụng chỉ ghi "dầu thủy lực 68". Với hệ có van servo, hoặc máy mà hướng dẫn sử dụng yêu cầu tiêu chuẩn cụ thể (DIN 51524-2, chấp thuận của hãng bơm), nên chọn mã có tài liệu ghi rõ tiêu chuẩn đó. Xem [APEX TL 68](/dau-thuy-luc/apex-tl-68).
+Khoảng 35.000–40.300 đ/lít, chỉ hơn một nửa giá ENEOS Super Hyrando 68. Đổi lại, chúng tôi chưa có TDS và SDS của sản phẩm này; nhãn chỉ ghi TCCS 08. Hợp với máy cũ hay rò rỉ phải thêm dầu thường xuyên, máy mà hướng dẫn sử dụng chỉ ghi "dầu thủy lực 68". Với hệ có van servo, hoặc máy mà hướng dẫn sử dụng yêu cầu tiêu chuẩn cụ thể (DIN 51524-2, chấp thuận của hãng bơm), nên chọn loại dầu có tài liệu ghi rõ tiêu chuẩn đó. Xem [APEX TL 68](/dau-thuy-luc/apex-tl-68).
 
 ### AIO HM 68, HM 46: thương hiệu của HT VINA, tài liệu đủ nhất nhóm
 
@@ -187,7 +187,7 @@ Nhắc lại để bạn cân nhắc: AIO là thương hiệu của HT VINA, bá
 
 Chúng tôi lấy một thùng dầu 300 lít làm ví dụ minh họa (dung tích thật xem trong hướng dẫn sử dụng của máy), nhân với khoảng giá mỗi lít ở trên (chưa VAT, chưa tính dầu xả rửa):
 
-| Mã | Khoảng giá, đ/lít | Chi phí một lần thay 300 lít | Nguồn |
+| Tên dầu | Khoảng giá, đ/lít | Chi phí một lần thay 300 lít | Nguồn |
 |---|---|---|---|
 | APEX TL 68 | 35.000–40.300 | 10,5–12,1 triệu đồng | Tính toán của chúng tôi từ bảng giá 01/12/2026 |
 | VHP Spinax AW 68 | 42.500–48.900 | 12,75–14,67 triệu đồng | Tính toán của chúng tôi |
@@ -196,7 +196,7 @@ Chúng tôi lấy một thùng dầu 300 lít làm ví dụ minh họa (dung tí
 | AIO HM 68 | 60.000–69.000 | 18,0–20,7 triệu đồng | Tính toán của chúng tôi |
 | ENEOS Super Hyrando 68 | 65.000–74.800 | 19,5–22,44 triệu đồng | Tính toán của chúng tôi |
 
-Công thức: chi phí = 300 lít × khoảng giá mỗi lít. Tính theo mức thấp của khoảng giá, chênh lệch giữa mã rẻ nhất và đắt nhất là khoảng **9 triệu đồng mỗi lần thay**. Khoản này nhỏ so với chi phí thay một bơm pít-tông hay một van servo, nên với máy có van chính xác, chọn dầu theo tiêu chuẩn máy yêu cầu đáng hơn chọn theo giá. Với máy cũ hay rò rỉ, khoản chênh này lặp lại mỗi lần thêm dầu, nên dầu giá thấp là lựa chọn hợp lý. Để tính số phuy cần đặt theo máy của bạn, xem mục tính lượng dầu ở [trang báo giá dầu thủy lực](/bao-gia-dau-thuy-luc).
+Công thức: chi phí = 300 lít × khoảng giá mỗi lít. Tính theo mức thấp của khoảng giá, chênh lệch giữa loại dầu rẻ nhất và đắt nhất là khoảng **9 triệu đồng mỗi lần thay**. Khoản này nhỏ so với chi phí thay một bơm pít-tông hay một van servo, nên với máy có van chính xác, chọn dầu theo tiêu chuẩn máy yêu cầu đáng hơn chọn theo giá. Với máy cũ hay rò rỉ, khoản chênh này lặp lại mỗi lần thêm dầu, nên dầu giá thấp là lựa chọn hợp lý. Để tính số phuy cần đặt theo máy của bạn, xem mục tính lượng dầu ở [trang báo giá dầu thủy lực](/bao-gia-dau-thuy-luc).
 
 ## Chọn thương hiệu theo loại máy {#chon-theo-may}
 
@@ -206,7 +206,7 @@ Công thức: chi phí = 300 lít × khoảng giá mỗi lít. Tính theo mức 
 | Máy dùng bơm Denison, Vickers, hướng dẫn ghi tên phê duyệt | Dầu có phê duyệt đó (PVOIL VG M công bố HF-2, I-286-S; kho HT VINA không bán) | Chỉ phê duyệt của hãng bơm mới thay được yêu cầu của hãng bơm |
 | Máy ép, máy dập chạy 2–3 ca, cần dầu bền | VHP Spinax AW Super 68 hoặc AIO HM 68 | Dầu gốc nhóm II / paraffin hydro hóa |
 | Máy tải thường, một ca | VHP Spinax AW 68 | Đạt ISO 11158 HM, giá vừa |
-| Xưởng cơ khí muốn gom thủy lực, hộp giảm tốc, rãnh trượt về một mã | ENEOS Super Mulpus DX 68 | Dầu đa dụng, tải FZG trên cấp 12 |
+| Xưởng cơ khí muốn gom thủy lực, hộp giảm tốc, rãnh trượt về một loại dầu | ENEOS Super Mulpus DX 68 | Dầu đa dụng, tải FZG trên cấp 12 |
 | Máy cũ, rò rỉ nhiều, chỉ ghi "dầu 68" | APEX TL 68 | Giá thấp nhất |
 | Nhà máy cần SDS và COA theo lô cho hồ sơ ISO | AIO HM 68 | SDS 16 mục, COA từng lô |
 
@@ -232,4 +232,4 @@ HT VINA không phân phối dầu thủy lực PVOIL, nên chúng tôi không c�
 
 ### Mua ở đâu có đủ TDS, SDS và hóa đơn VAT?
 
-Các mã ENEOS, VHP, APEX, AIO trong bài có sẵn tại kho HT VINA ở Hải Phòng, giao miễn phí trong 80 km, kèm hóa đơn VAT. Gửi yêu cầu ở [trang báo giá dầu thủy lực](/bao-gia-dau-thuy-luc#gui-yeu-cau), ghi rõ cần TDS, SDS hay COA để chúng tôi gửi kèm. Nếu cùng đợt cần thêm mỡ bôi trơn cho vòng bi, khớp xoay (VHP cũng làm mỡ tại nhà máy Cẩm Giàng), xem [danh mục mỡ bôi trơn công nghiệp](/mo-boi-tron-cong-nghiep) và [bảng giá mỡ bôi trơn](/bao-gia-mo-boi-tron) để gộp một chuyến giao.
+Các loại dầu ENEOS, VHP, APEX, AIO trong bài có sẵn tại kho HT VINA ở Hải Phòng, giao miễn phí trong 80 km, kèm hóa đơn VAT. Gửi yêu cầu ở [trang báo giá dầu thủy lực](/bao-gia-dau-thuy-luc#gui-yeu-cau), ghi rõ cần TDS, SDS hay COA để chúng tôi gửi kèm. Nếu cùng đợt cần thêm mỡ bôi trơn cho vòng bi, khớp xoay (VHP cũng làm mỡ tại nhà máy Cẩm Giàng), xem [danh mục mỡ bôi trơn công nghiệp](/mo-boi-tron-cong-nghiep) và [bảng giá mỡ bôi trơn](/bao-gia-mo-boi-tron) để gộp một chuyến giao.

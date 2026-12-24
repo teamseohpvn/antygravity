@@ -9,9 +9,9 @@ import { absUrl, breadcrumbSchema, ORG_ID, productImages } from '../lib/site';
 
 const PAGE_PATH = '/dau-thuy-luc-46-test2';
 const TITLE = 'Dầu thủy lực 46: Đọc ký hiệu hãng máy, so sánh TDS và giá tại kho';
-const SEO_TITLE = 'Dầu thủy lực 46 (ISO VG 46): Cách chọn & mã sẵn kho';
+const SEO_TITLE = 'Dầu thủy lực 46 (ISO VG 46): Cách chọn & hàng sẵn kho';
 const DESCRIPTION =
-  'Dầu thủy lực 46 (ISO VG 46) cho máy xúc, xe nâng, máy ép 1 ca. Giải mã HO46-HM, JCMAS HK, SAE 10W, so sánh 4 mã 46 tại kho HT VINA và giá theo lít.';
+  'Dầu thủy lực 46 (ISO VG 46) cho máy xúc, xe nâng, máy ép 1 ca. Giải mã HO46-HM, JCMAS HK, SAE 10W, so sánh 4 loại dầu 46 tại kho HT VINA và giá theo lít.';
 const PUBLISHED = '2026-12-19';
 const MODIFIED = '2026-12-19';
 const PUBLISHED_TEXT = '19/12/2026';
@@ -217,8 +217,8 @@ const crumbs = [
 const mucLucItems = [
   { depth: 2, slug: 'la-gi', text: 'Dầu thủy lực 46 là gì và dùng cho máy nào?' },
   { depth: 2, slug: 'ky-hieu-hang-may', text: 'Đọc ký hiệu trên máy: HO46-HM, JCMAS HK, HLP và SAE 10W' },
-  { depth: 2, slug: 'ma-tai-kho', text: 'Các mã cấp 46 đang có trong bảng giá HT VINA' },
-  { depth: 2, slug: 'so-sanh-tds', text: 'So sánh thông số theo TDS và mã đối chiếu thị trường' },
+  { depth: 2, slug: 'ma-tai-kho', text: 'Các loại dầu cấp 46 đang có trong bảng giá HT VINA' },
+  { depth: 2, slug: 'so-sanh-tds', text: 'So sánh thông số theo TDS và loại dầu đối chiếu thị trường' },
   { depth: 2, slug: 'gia-tham-khao', text: 'Giá dầu thủy lực 46 tham khảo theo phuy và lít' },
   { depth: 2, slug: '46-hay-68', text: 'Chọn cấp 46 hay 68? Có nên dùng dầu HV 46 thay 68?' },
   { depth: 2, slug: 'kinh-nghiem-sai-lam', text: 'Kinh nghiệm vận hành & sai lầm hay gặp khi dùng cấp 46' },
@@ -228,11 +228,11 @@ const mucLucItems = [
 const faqList = [
   {
     q: 'Dầu thủy lực 46 giá bao nhiêu 1 lít, 1 phuy?',
-    a: `Theo bảng rà soát ngày ${fmtNgay(ngayRaSoat)} (chưa gồm VAT), 4 mã ISO VG 46 trong bảng giá HT VINA có giá phuy 200–209 L từ ${fmtKhoang(minPhuy, maxPhuy)} đ/phuy, quy đổi khoảng ${fmtKhoang(minLit, maxLit)} đ/lít. Hiện bảng giá cấp 46 chủ yếu áp dụng quy cách phuy; nhu cầu xô lẻ vui lòng liên hệ kiểm tra tồn kho thực tế.`,
+    a: `Theo bảng rà soát ngày ${fmtNgay(ngayRaSoat)} (chưa gồm VAT), 4 loại dầu ISO VG 46 trong bảng giá HT VINA có giá phuy 200–209 L từ ${fmtKhoang(minPhuy, maxPhuy)} đ/phuy, quy đổi khoảng ${fmtKhoang(minLit, maxLit)} đ/lít. Hiện bảng giá cấp 46 chủ yếu áp dụng quy cách phuy; nhu cầu xô lẻ vui lòng liên hệ kiểm tra tồn kho thực tế.`,
   },
   {
-    q: 'Máy xúc Hitachi yêu cầu JCMAS HK VG46W có dùng mã tại kho HT VINA được không?',
-    a: 'Không mã nào tại kho HT VINA ghi đạt chuẩn JCMAS HK trên TDS. Với máy xúc Hitachi còn bảo hành hoặc yêu cầu bắt buộc JCMAS HK VG46W, bạn nên dùng dầu chính hãng Hitachi Super EX 46HN để bảo đảm điều kiện bảo hành.',
+    q: 'Máy xúc Hitachi yêu cầu JCMAS HK VG46W có dùng loại dầu tại kho HT VINA được không?',
+    a: 'Không loại dầu nào tại kho HT VINA ghi đạt chuẩn JCMAS HK trên TDS. Với máy xúc Hitachi còn bảo hành hoặc yêu cầu bắt buộc JCMAS HK VG46W, bạn nên dùng dầu chính hãng Hitachi Super EX 46HN để bảo đảm điều kiện bảo hành.',
   },
   {
     q: 'Dầu HV 46 (VI cao) có thay được dầu HM 68 khi chạy mùa hè nóng không?',
@@ -323,14 +323,14 @@ const schemaData = [
   modified={MODIFIED}
   publishedText={PUBLISHED_TEXT}
   modifiedText={MODIFIED_TEXT}
-  sapo="Dầu thủy lực 46 (ISO VG 46) là cấp độ nhớt tiêu chuẩn của đa số máy xúc, máy đào Nhật – Hàn, xe nâng và máy ép chạy tải vừa. Trang này giúp bạn giải mã nhanh các ký hiệu trên máy (HO46-HM, JCMAS HK, SAE 10W), xem trung thực 4 mã cấp 46 đang có trong bảng giá HT VINA, và biết chính xác khi nào không nên nhảy lên dầu 68."
+  sapo="Dầu thủy lực 46 (ISO VG 46) là cấp độ nhớt tiêu chuẩn của đa số máy xúc, máy đào Nhật – Hàn, xe nâng và máy ép chạy tải vừa. Trang này giúp bạn giải mã nhanh các ký hiệu trên máy (HO46-HM, JCMAS HK, SAE 10W), xem trung thực 4 loại dầu cấp 46 đang có trong bảng giá HT VINA, và biết chính xác khi nào không nên nhảy lên dầu 68."
   crumbs={crumbs}
   mucLucItems={mucLucItems}
   tacGia={tacGia}
   reviewer={reviewer}
   schemaData={schemaData}
   ctaItem="Dầu thủy lực ISO VG 46"
-  ctaHeading="Gửi ảnh nhãn dầu hoặc model máy để kiểm tra đúng mã VG 46"
+  ctaHeading="Gửi ảnh nhãn dầu hoặc model máy để kiểm tra đúng loại VG 46"
   draftNote="Trang thử nghiệm kiểu Hybrid Buying & Technical Hub riêng cho cấp ISO VG 46 (CollectionPage + ItemList + FAQPage). Không nằm trong sitemap, không ảnh hưởng /dau-thuy-luc và /bao-gia-dau-thuy-luc hiện hành."
 >
   <div slot="quick-bar" class="cn-quick-cards">
@@ -351,8 +351,8 @@ const schemaData = [
     </div>
     <div class="cn-quick-card">
       <div class="cn-quick-card__label">Danh mục tại HT VINA</div>
-      <div class="cn-quick-card__value">{ds46Kho.length} mã trong bảng giá</div>
-      <div class="cn-quick-card__note">Đối chiếu minh bạch cùng {ds46DoiChieu.length} mã hãng khác (không bán).</div>
+      <div class="cn-quick-card__value">{ds46Kho.length} loại dầu trong bảng giá</div>
+      <div class="cn-quick-card__note">Đối chiếu minh bạch cùng {ds46DoiChieu.length} loại dầu hãng khác (không bán).</div>
     </div>
   </div>
 
@@ -387,7 +387,7 @@ const schemaData = [
         <tr>
           <td><strong>Super EX 46HN / JCMAS HK VG46W</strong></td>
           <td>Hitachi</td>
-          <td><strong>Lưu ý:</strong> Không mã nào tại kho HT VINA ghi đạt chuẩn <strong>JCMAS HK</strong> trên TDS. Máy còn bảo hành nên dùng dầu chính hãng Hitachi.</td>
+          <td><strong>Lưu ý:</strong> Không loại dầu nào tại kho HT VINA ghi đạt chuẩn <strong>JCMAS HK</strong> trên TDS. Máy còn bảo hành nên dùng dầu chính hãng Hitachi.</td>
         </tr>
         <tr>
           <td><strong>ISO VG 46 (có bảng VG 15 / 46 / 68)</strong></td>
@@ -412,8 +412,8 @@ const schemaData = [
     <p><strong>Cảnh báo trung thực từ HT VINA:</strong> Đọc kỹ yêu cầu <strong>JCMAS HK</strong> (với máy xúc Hitachi) và <strong>dầu không kẽm</strong> (ngược lại với Putzmeister cấm dầu không kẽm). Xem đầy đủ nguồn dẫn tài liệu gốc Komatsu, Hitachi, Hyundai, Putzmeister tại bài <a href="/ho-tro-ky-thuat/dau-thuy-luc-may-xuc">chọn dầu thủy lực máy xúc và máy công trình</a>.</p>
   </div>
 
-  <h2 id="ma-tai-kho">Các mã cấp 46 đang có trong bảng giá HT VINA</h2>
-  <p>Kho HT VINA tập trung mạnh nhất ở cấp 68 cho xưởng công nghiệp miền Bắc; ở cấp <strong>ISO VG 46</strong>, hiện có 4 mã niêm yết công khai dưới đây (vui lòng hỏi nhân viên kho trước khi đặt để chốt tồn thực tế tại Hải Phòng / Kiến An / Như Quỳnh).</p>
+  <h2 id="ma-tai-kho">Các loại dầu cấp 46 đang có trong bảng giá HT VINA</h2>
+  <p>Kho HT VINA tập trung mạnh nhất ở cấp 68 cho xưởng công nghiệp miền Bắc; ở cấp <strong>ISO VG 46</strong>, hiện có 4 loại dầu niêm yết công khai dưới đây (vui lòng hỏi nhân viên kho trước khi đặt để chốt tồn thực tế tại Hải Phòng / Kiến An / Như Quỳnh).</p>
 
   <div class="cn-product-grid">
     {ds46Kho.map((d) => {
@@ -459,17 +459,17 @@ const schemaData = [
     })}
   </div>
 
-  <h2 id="so-sanh-tds">So sánh thông số theo TDS và mã đối chiếu thị trường</h2>
+  <h2 id="so-sanh-tds">So sánh thông số theo TDS và loại dầu đối chiếu thị trường</h2>
   <p>
     <span class="cn-source-tag cn-source-tag--c">Tầng C – TDS hãng</span>
-    Bảng dưới đối chiếu 4 mã cấp 46 của HT VINA với 3 mã phổ biến trên thị trường (<strong>Shell Tellus S2 MX 46, VX 46 và Mobil DTE 25 Ultra — kho không bán</strong>, chỉ đưa vào để so thông số khi bạn đang cân nhắc chuyển đổi).
+    Bảng dưới đối chiếu 4 loại dầu cấp 46 của HT VINA với 3 loại dầu phổ biến trên thị trường (<strong>Shell Tellus S2 MX 46, VX 46 và Mobil DTE 25 Ultra — kho không bán</strong>, chỉ đưa vào để so thông số khi bạn đang cân nhắc chuyển đổi).
   </p>
 
   <div class="cn-table-wrap">
     <table class="cn-table">
       <thead>
         <tr>
-          <th>Mã sản phẩm</th>
+          <th>Tên sản phẩm</th>
           <th>Loại</th>
           <th class="num">40 °C (mm²/s)</th>
           <th class="num">100 °C (mm²/s)</th>
@@ -509,14 +509,14 @@ const schemaData = [
 
   <h2 id="gia-tham-khao">Giá dầu thủy lực 46 tham khảo theo phuy và lít</h2>
   <div class="cn-answer-box">
-    <p><strong>Trả lời nhanh:</strong> Tại bảng giá HT VINA rà soát ngày {fmtNgay(ngayRaSoat)} ({gomVat ? 'đã gồm' : 'chưa gồm'} VAT), dầu thủy lực 46 dạng phuy 200–209 L dao động từ <strong>{fmtKhoang(minPhuy, maxPhuy)} đ/phuy</strong>, quy đổi khoảng <strong>{fmtKhoang(minLit, maxLit)} đ/lít</strong>. Các mã cao cấp có phê duyệt OEM hoặc điểm chớp cháy cao thường có đơn giá cao hơn dòng đa dụng.</p>
+    <p><strong>Trả lời nhanh:</strong> Tại bảng giá HT VINA rà soát ngày {fmtNgay(ngayRaSoat)} ({gomVat ? 'đã gồm' : 'chưa gồm'} VAT), dầu thủy lực 46 dạng phuy 200–209 L dao động từ <strong>{fmtKhoang(minPhuy, maxPhuy)} đ/phuy</strong>, quy đổi khoảng <strong>{fmtKhoang(minLit, maxLit)} đ/lít</strong>. Các loại dầu cao cấp có phê duyệt OEM hoặc điểm chớp cháy cao thường có đơn giá cao hơn dòng đa dụng.</p>
   </div>
 
   <div class="cn-table-wrap">
     <table class="cn-table">
       <thead>
         <tr>
-          <th>Mã sản phẩm</th>
+          <th>Tên sản phẩm</th>
           <th>Nguồn</th>
           <th>Quy cách</th>
           <th class="num">Giá tham khảo (đ)</th>
@@ -547,7 +547,7 @@ const schemaData = [
     <table class="cn-table">
       <thead>
         <tr>
-          <th>Mã dầu</th>
+          <th>Tên dầu</th>
           <th>Loại</th>
           <th class="num">Ở 30 °C (mm²/s)</th>
           <th class="num">Ở 80 °C (mm²/s)</th>

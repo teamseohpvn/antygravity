@@ -60,7 +60,7 @@ ASTM D217 còn có phép **giã kéo dài** (prolonged worked penetration): giã
 
 Dải độ xuyên kim lấy theo ASTM D217. Cột "Hay dùng cho" tổng hợp từ TDS ENEOS Epnoc Grease AP(N) và các tài liệu SKF dẫn ở phần dưới; với máy cụ thể, bạn vẫn làm theo hướng dẫn của hãng máy hoặc hãng hệ bơm mỡ.
 
-Giữa hai dải liền nhau có một khoảng hở 15 đơn vị, ví dụ 340–355 nằm giữa NLGI 1 và NLGI 0. Mẫu nào đo ra rơi vào khoảng hở này thì hãng mỡ xếp vào dải gần hơn, nên hai loại cùng ghi "NLGI 1" vẫn có thể chênh nhau gần 30 đơn vị độ xuyên kim. Hệ bơm mỡ đang chạy ổn với mã nào thì bạn nên đặt tiếp đúng mã đó, đừng chỉ tìm "mỡ NLGI 1 nào cũng được".
+Giữa hai dải liền nhau có một khoảng hở 15 đơn vị, ví dụ 340–355 nằm giữa NLGI 1 và NLGI 0. Mẫu nào đo ra rơi vào khoảng hở này thì hãng mỡ xếp vào dải gần hơn, nên hai loại cùng ghi "NLGI 1" vẫn có thể chênh nhau gần 30 đơn vị độ xuyên kim. Hệ bơm mỡ đang chạy ổn với loại nào thì bạn nên đặt tiếp đúng loại đó, đừng chỉ tìm "mỡ NLGI 1 nào cũng được".
 
 ## Mỡ càng mềm càng tách nhiều dầu: số liệu từ TDS ENEOS {#tach-dau}
 
@@ -85,11 +85,11 @@ Mỡ bôi trơn (mỡ bò) giống một miếng bọt biển: khung chất làm
 
 <img src="/images/blog/do-xuyen-kim-mo-nlgi-epnoc-ap.svg" alt="Biểu đồ độ xuyên kim mỡ ENEOS Epnoc Grease AP(N) NLGI 0, 1, 2, 3 sau 60 lần giã và sau 100.000 lần giã, đặt trên các dải NLGI 000 đến 3" width="760" height="440" loading="lazy" decoding="async" style="width:100%;height:auto" />
 
-**Sau 100.000 lần giã, mỡ mềm đi khoảng một dải NLGI.** Đem số trên TDS so với các dải của ASTM D217 thì thấy: NLGI 0 từ 362 lên 405, sang hẳn dải NLGI 00; NLGI 1 từ 322 lên 355, chạm mép dưới dải NLGI 0; NLGI 2 từ 276 lên 327, nằm trong dải NLGI 1; NLGI 3 từ 232 lên 291, nằm trong dải NLGI 2. Chính TDS của ENEOS giải thích: mỡ bơm qua ống nhỏ hay chạy trong ổ bi luôn bị nhào xé, mỡ nào kém bền cơ học sẽ vỡ cấu trúc, mềm đi, tách dầu và làm **tắc ống**. Vì thế khi so hai mã mỡ cho hệ bơm tự động, bạn nên xem cả độ xuyên kim sau giã kéo dài, đừng chỉ nhìn số NLGI in trên nhãn.
+**Sau 100.000 lần giã, mỡ mềm đi khoảng một dải NLGI.** Đem số trên TDS so với các dải của ASTM D217 thì thấy: NLGI 0 từ 362 lên 405, sang hẳn dải NLGI 00; NLGI 1 từ 322 lên 355, chạm mép dưới dải NLGI 0; NLGI 2 từ 276 lên 327, nằm trong dải NLGI 1; NLGI 3 từ 232 lên 291, nằm trong dải NLGI 2. Chính TDS của ENEOS giải thích: mỡ bơm qua ống nhỏ hay chạy trong ổ bi luôn bị nhào xé, mỡ nào kém bền cơ học sẽ vỡ cấu trúc, mềm đi, tách dầu và làm **tắc ống**. Vì thế khi so hai loại mỡ cho hệ bơm tự động, bạn nên xem cả độ xuyên kim sau giã kéo dài, đừng chỉ nhìn số NLGI in trên nhãn.
 
 <span id="cach-tinh"></span>**Cách tính của chúng tôi:** lượng dầu tách ra = 1.000 g × độ tách dầu (%) ghi trên TDS ENEOS; ví dụ với NLGI 0: 1.000 × 20,3% = 203 g. "Gấp 8,5 lần" = 20,3 ÷ 2,4; "gấp 4,6 lần" = 279 ÷ 61. "Mềm đi một dải" là đem độ xuyên kim sau 100.000 lần giã so với các dải NLGI của ASTM D217 ở bảng trên. Đây là số liệu của phép thử trong phòng thí nghiệm, không phải lượng dầu thực tế tách ra trong ổ bi hay trong đường ống của máy bạn.
 
-**Lưu ý khi so độ tách dầu giữa các hãng.** TDS ENEOS ghi điều kiện 100 °C, 24 giờ nhưng không ghi tên phương pháp; VHP ghi độ tách dầu của Lithium Grease theo ASTM D1742 (tách dầu khi bảo quản, có áp khí nhẹ); còn OELCHECK mô tả DIN 51817 là phép thử tĩnh. Mỗi phương pháp cho ra một kiểu số khác nhau, nên chỉ so độ tách dầu giữa các mã **đo cùng một phương pháp**. Theo [OELCHECK](https://en.oelcheck.com/wiki/oil-separation/), phép thử tĩnh DIN 51817 chỉ phản ánh được phần nào mức tách dầu trong ổ bi hay trong hệ bôi trơn tập trung, và không dùng được cho mỡ bán lỏng.
+**Lưu ý khi so độ tách dầu giữa các hãng.** TDS ENEOS ghi điều kiện 100 °C, 24 giờ nhưng không ghi tên phương pháp; VHP ghi độ tách dầu của Lithium Grease theo ASTM D1742 (tách dầu khi bảo quản, có áp khí nhẹ); còn OELCHECK mô tả DIN 51817 là phép thử tĩnh. Mỗi phương pháp cho ra một kiểu số khác nhau, nên chỉ so độ tách dầu giữa các loại mỡ **đo cùng một phương pháp**. Theo [OELCHECK](https://en.oelcheck.com/wiki/oil-separation/), phép thử tĩnh DIN 51817 chỉ phản ánh được phần nào mức tách dầu trong ổ bi hay trong hệ bôi trơn tập trung, và không dùng được cho mỡ bán lỏng.
 
 ## Vì sao hệ bơm mỡ tập trung thường phải dùng mỡ NLGI 00, 0, 1 thay vì NLGI 2? {#vi-sao}
 
@@ -97,7 +97,7 @@ Hệ bơm mỡ tập trung (hệ bôi trơn tự động) gồm một bơm trung
 
 **Thứ nhất, mỡ phải đi hết đường ống và xả áp kịp.** Ở hệ một đường dùng bộ định lượng (injector), bơm nén mỡ lên áp cao để bộ định lượng phun ra một lượng mỡ đã đặt sẵn, rồi phải xả áp để bộ định lượng hồi về, sẵn sàng cho lần bơm sau. Bài viết của Paul Conley (Lincoln) và Raj Shah (Koehler) trên [Machinery Lubrication (01/2004)](https://www.machinerylubrication.com/Read/574) mô tả phép thử Ventmeter của Lincoln: nạp mỡ tới 1.800 psi (khoảng 124 bar) vào một cuộn ống dài 25 ft (khoảng 7,6 m), mở van xả rồi đọc áp còn lại sau 30 giây. Nếu áp còn lại trên 600 psi (khoảng 41 bar) thì mỡ đó không hợp với hệ bơm tự động, vì mỡ quá cứng không kịp xả áp về thùng chứa trước lần bơm sau. Ống càng dài, mỡ càng cứng thì áp còn lại càng cao.
 
-**Thứ hai, mỡ nằm lâu dưới áp dễ bị ép tách dầu rồi đóng cục.** Giữa hai lần bơm, mỡ nằm yên trong ống và bộ chia. Noria gọi hiện tượng này là "cake-lock": chất làm đặc bị kẹt lại, dầu gốc vẫn chảy đi nhưng chất làm đặc thì đứng yên, làm tắc đường ống hoặc bộ chia, còn các điểm bôi trơn phía sau thì thiếu mỡ. ExxonMobil cũng cảnh báo trong tài liệu [Grease-Lubricated Plain Bearings and Grease Application Systems (2023)](https://www.mobil.com/lubricants/-/media/project/wep/mobil/mobil-row-us-1/new-pdf/grease-lubricated-plain-bearings-and-grease-application-systems.pdf) rằng mỡ trong cốc mỡ có lò xo ép liên tục sẽ bị tách dầu, để lâu thì phần mỡ còn lại cứng tới mức không bơm ra được nữa. Theo chúng tôi hiểu, mỡ mềm cần áp thấp hơn để chảy và xả áp nhanh hơn, nên thời gian bị nén trong ống ngắn hơn. Còn mức tách dầu thực tế dưới áp của từng mã thì phải dựa vào kết quả thử của hãng mỡ hoặc hãng hệ bơm mỡ, vì độ tách dầu tĩnh ghi trên TDS không cho biết điều này.
+**Thứ hai, mỡ nằm lâu dưới áp dễ bị ép tách dầu rồi đóng cục.** Giữa hai lần bơm, mỡ nằm yên trong ống và bộ chia. Noria gọi hiện tượng này là "cake-lock": chất làm đặc bị kẹt lại, dầu gốc vẫn chảy đi nhưng chất làm đặc thì đứng yên, làm tắc đường ống hoặc bộ chia, còn các điểm bôi trơn phía sau thì thiếu mỡ. ExxonMobil cũng cảnh báo trong tài liệu [Grease-Lubricated Plain Bearings and Grease Application Systems (2023)](https://www.mobil.com/lubricants/-/media/project/wep/mobil/mobil-row-us-1/new-pdf/grease-lubricated-plain-bearings-and-grease-application-systems.pdf) rằng mỡ trong cốc mỡ có lò xo ép liên tục sẽ bị tách dầu, để lâu thì phần mỡ còn lại cứng tới mức không bơm ra được nữa. Theo chúng tôi hiểu, mỡ mềm cần áp thấp hơn để chảy và xả áp nhanh hơn, nên thời gian bị nén trong ống ngắn hơn. Còn mức tách dầu thực tế dưới áp của từng loại thì phải dựa vào kết quả thử của hãng mỡ hoặc hãng hệ bơm mỡ, vì độ tách dầu tĩnh ghi trên TDS không cho biết điều này.
 
 **Thứ ba, trời lạnh thì mỡ cứng hơn số ghi trên nhãn.** Cũng theo bài viết về Ventmeter, có loại mỡ NLGI 2 ở 50 °F (10 °C) đã cứng như NLGI 3, và phép thử này được dùng để biết khi nào phải chuyển sang mỡ mềm hơn vào mùa lạnh. Trong bài [chọn mỡ cho khung gầm xe tải](https://graco.com/gb/en/vehicle-service/solutions/articles/choosing-the-right-grease-for-fleet-truck-chassis-and-components.html), Graco viết rằng có những hệ bơm không đẩy nổi mỡ NLGI 2 ở −15 °C dù mỡ đó ghi là chịu lạnh được. Graco cũng cho biết mỡ NLGI 00 gốc lithium có phụ gia cực áp (EP) hay được khuyên dùng cho xe tải lắp hệ bơm mỡ tự động, vì NLGI 00 có nhiều dầu gốc và ít chất làm đặc hơn NLGI 2.
 
@@ -133,17 +133,17 @@ Mỡ quá mềm dễ bị nước cuốn đi (Epnoc AP(N) NLGI 0 mất 23% trong
 
 ### Bước 5: Không trộn mỡ khác gốc trong đường ống {#buoc-5}
 
-Khi đổi mã mỡ hay đổi độ đặc, hãy bơm đẩy hết mỡ cũ ra khỏi ống và bộ chia rồi mới bơm mỡ mới vào. Trộn hai loại chất làm đặc không hợp nhau làm mỡ nhão ra hoặc tách dầu nhanh hơn, đúng điều cần tránh trong hệ tự động. Bảng xem loại mỡ nào trộn được với nhau theo chất làm đặc có ở trang mỡ bôi trơn công nghiệp.
+Khi đổi loại mỡ hay đổi độ đặc, hãy bơm đẩy hết mỡ cũ ra khỏi ống và bộ chia rồi mới bơm mỡ mới vào. Trộn hai loại chất làm đặc không hợp nhau làm mỡ nhão ra hoặc tách dầu nhanh hơn, đúng điều cần tránh trong hệ tự động. Bảng xem loại mỡ nào trộn được với nhau theo chất làm đặc có ở trang mỡ bôi trơn công nghiệp.
 
 ## Mỡ NLGI 00, 0, 1 nào đang có tại kho HT VINA? {#ma-trong-kho}
 
-| Mã mỡ | Độ đặc/độ sệt NLGI | Chất làm đặc | Điểm đáng chú ý theo TDS | Trạng thái |
+| Tên mỡ | Độ đặc/độ sệt NLGI | Chất làm đặc | Điểm đáng chú ý theo TDS | Trạng thái |
 | :--- | :--- | :--- | :--- | :--- |
 | [ENEOS Epnoc Grease AP(N)](/mo-boi-tron-cong-nghiep/eneos-epnoc-ap) | 0, 1 (có cả 2, 3) | Xà phòng lithium, có phụ gia cực áp | ENEOS ghi NLGI 0 và 1 đặc biệt hợp với hệ bôi trơn tập trung; độ nhớt biểu kiến thấp khi lạnh; tải hàn dính 4 bi 3.090 N | Có tại kho, báo rõ độ đặc NLGI và quy cách khi đặt |
 | [VHP Lithium Grease L00, L0](/mo-boi-tron-cong-nghiep/vhp-lithium-grease#tap-trung) | 00, 0 | Lithium | Dầu gốc 220 cSt ở 40 °C; độ xuyên kim của L00, L0 theo dải chuẩn NLGI 00, 0 | Nhận đặt (kho có sẵn L4) |
 | [Shell Gadus S2 V220 2](/mo-boi-tron-cong-nghiep/shell-gadus-s2-v220-2) | 2 | Lithium, có phụ gia cực áp | Dùng khi hãng hệ bơm mỡ cho phép NLGI 2, hoặc tra bằng súng mỡ tay | Có sẵn xô 18 kg |
 
-Khoảng giá theo kg của các mã đang niêm yết có ở trang [báo giá mỡ bôi trơn](/bao-gia-mo-boi-tron); mã báo giá theo từng đơn như Epnoc AP(N) thì bạn gửi yêu cầu qua biểu mẫu trên cùng trang. Khi hỏi giá, nên gửi kèm ảnh nhãn bơm mỡ và độ đặc NLGI mà hãng hệ bơm mỡ yêu cầu để chúng tôi đối chiếu đúng mã. Hàng giao từ ba kho 108 Thanh Bình (Hải Dương cũ), 145 Quán Trữ (Kiến An) và Như Quỳnh (Hưng Yên); miễn phí vận chuyển trong 80 km tính từ kho có hàng gần nhất.
+Khoảng giá theo kg của các loại mỡ đang niêm yết có ở trang [báo giá mỡ bôi trơn](/bao-gia-mo-boi-tron); loại báo giá theo từng đơn như Epnoc AP(N) thì bạn gửi yêu cầu qua biểu mẫu trên cùng trang. Khi hỏi giá, nên gửi kèm ảnh nhãn bơm mỡ và độ đặc NLGI mà hãng hệ bơm mỡ yêu cầu để chúng tôi đối chiếu đúng loại. Hàng giao từ ba kho 108 Thanh Bình (Hải Dương cũ), 145 Quán Trữ (Kiến An) và Như Quỳnh (Hưng Yên); miễn phí vận chuyển trong 80 km tính từ kho có hàng gần nhất.
 
 > **Nhận định của HT VINA:** Hệ bơm mỡ đang chạy ổn thì đừng đổi độ đặc chỉ vì nghĩ "mỡ đặc bền hơn". Nếu hãng ghi NLGI 0 hoặc 1 mà bạn còn phân vân, chúng tôi thường nghiêng về NLGI 1 khi ống ngắn và đặt trong xưởng, NLGI 0 khi ống dài hoặc đi ngoài trời. NLGI 00 thì chỉ dùng khi tài liệu của hệ ghi rõ, vì mỡ bán lỏng dễ rỉ ra ở khớp nối và ở điểm bôi trơn hở.
 
@@ -152,7 +152,7 @@ Khoảng giá theo kg của các mã đang niêm yết có ở trang [báo giá 
 1. **Đổ mỡ NLGI 2 của súng tay vào bơm chỉ ghi NLGI 00–1.** Bơm hút không đều, áp lên cao, điểm cuối ống thiếu mỡ. Cách xử lý: bỏ mỡ cũ trong thùng chứa, đổ đúng độ đặc ghi trên bơm, rồi bơm đẩy hết mỡ cứng ra khỏi ống.
 2. **Dùng mỡ NLGI 0 hoặc 00 cho ổ bi hở tra bằng súng tay.** Mỡ chảy dầu ra ngoài, ổ bi nhanh khô. Chỗ tra bằng tay thường dùng NLGI 2.
 3. **Thấy dầu tách trên mặt xô mỡ liền trộn lại bằng tay.** OELCHECK không khuyên làm vậy, vì dầu đã tách sẽ lại tách ra rất nhanh. Mỡ mềm NLGI 0, 00 để lâu có tách dầu là chuyện bình thường (xem bảng độ tách dầu ở trên); hãy đậy kín nắp, để nơi thoáng mát và dùng hàng nhập trước trước.
-4. **Chỉ nhìn số NLGI mà không xem chất làm đặc và phụ gia.** Hai loại mỡ cùng NLGI 0 nhưng khác gốc (lithium, canxi, polyurea) có thể không trộn được với nhau. Khi đổi mã, hãy xả sạch đường ống như bước 5 ở trên.
+4. **Chỉ nhìn số NLGI mà không xem chất làm đặc và phụ gia.** Hai loại mỡ cùng NLGI 0 nhưng khác gốc (lithium, canxi, polyurea) có thể không trộn được với nhau. Khi đổi loại mỡ, hãy xả sạch đường ống như bước 5 ở trên.
 
 ## Câu hỏi thường gặp {#hoi-dap}
 
@@ -166,7 +166,7 @@ Khoảng giá theo kg của các mã đang niêm yết có ở trang [báo giá 
 
 ### Mỡ NLGI 0 tách dầu tới 20% có phải là mỡ kém không? {#tach-dau-20}
 
-Không. Mỡ mềm có ít chất làm đặc hơn nên giữ dầu kém hơn trong phép thử tĩnh ở 100 °C, đó là tính chất bình thường. Với hệ bơm tập trung, điều cần xem là độ bền cơ học (độ xuyên kim sau giã kéo dài) và hướng dẫn của hãng hệ bơm mỡ; độ tách dầu tĩnh chỉ dùng để so các mã đo cùng một phương pháp.
+Không. Mỡ mềm có ít chất làm đặc hơn nên giữ dầu kém hơn trong phép thử tĩnh ở 100 °C, đó là tính chất bình thường. Với hệ bơm tập trung, điều cần xem là độ bền cơ học (độ xuyên kim sau giã kéo dài) và hướng dẫn của hãng hệ bơm mỡ; độ tách dầu tĩnh chỉ dùng để so các loại đo cùng một phương pháp.
 
 ### Ổ bi nóng trên 120 °C trong hệ bơm tập trung thì dùng mỡ gì? {#o-nong}
 

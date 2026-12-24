@@ -93,7 +93,7 @@ Mức sạch tối thiểu mà tiêu chuẩn đặt ra cho dầu mới thì khá
 
 Bẩn từ đâu ra? Bài của Loren Green trên [Machinery Lubrication (2019)](https://www.machinerylubrication.com/Articles/Print/31436?id=31436) chỉ ra một nguồn ít ai nghĩ tới: chính quá trình làm phuy có mài và hàn, sinh ra hạt kim loại. Sau đó còn rót, vận chuyển, mở nắp, bơm tay, phễu và can trung gian ở xưởng. Bài của Jeanna Van Rensselar trên tạp chí [TLT của STLE (10/2021)](https://www.stle.org/files/TLTArchives/2021/10_October/Best_Practices.aspx) thậm chí ghi dầu mới trong phuy có khi bẩn hơn cả dầu cũ vừa xả ra khỏi hệ thống.
 
-Các mã dầu thủy lực chúng tôi đang bán, kể cả những mã công bố DIN 51524-2 như [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68) hay [ENEOS Super Hyrando 68](/dau-thuy-luc/eneos-super-hyrando-68), **không ghi cấp độ sạch trên TDS**, nên bạn không nên coi phuy mới là đạt mức của van servo. Danh sách đầy đủ các mã có trong mục [dầu thủy lực](/dau-thuy-luc).
+Các loại dầu thủy lực chúng tôi đang bán, kể cả những loại công bố DIN 51524-2 như [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68) hay [ENEOS Super Hyrando 68](/dau-thuy-luc/eneos-super-hyrando-68), **không ghi cấp độ sạch trên TDS**, nên bạn không nên coi phuy mới là đạt mức của van servo. Danh sách đầy đủ các loại dầu có trong mục [dầu thủy lực](/dau-thuy-luc).
 
 ## Van servo, van tỷ lệ cần dầu sạch tới đâu? {#muc-yeu-cau}
 
@@ -136,7 +136,7 @@ Có hai cách đếm phổ biến: **máy đếm hạt tự động** theo ISO 1
 
 Khi đọc phiếu kết quả, hãy so ba số với mức của linh kiện khó tính nhất trong máy. Chỉ cần một số vượt (ví dụ số giữa là 18 trong khi van cần 16) là đã cần lọc tuần hoàn hoặc tìm nguồn bẩn: lọc thở hỏng, phớt cần xi lanh mòn, lõi lọc bỏ qua (bypass) vì tắc.
 
-Cần mua dầu cho máy có van servo, bạn có thể xem khoảng giá các mã dầu thủy lực ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc); giá chính thức xác nhận khi đặt hàng.
+Cần mua dầu cho máy có van servo, bạn có thể xem khoảng giá các loại dầu thủy lực ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc); giá chính thức xác nhận khi đặt hàng.
 
 ## Câu hỏi thường gặp {#hoi-dap}
 

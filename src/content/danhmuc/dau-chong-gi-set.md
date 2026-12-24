@@ -58,7 +58,7 @@ Thời gian bảo vệ thực tế phụ thuộc độ dày màng, độ sạch 
 
 ## Quy cách và báo giá
 
-- **Quy cách:** xô 18–20 lít, phuy 200–209 lít. Quy cách tùy mã hàng.
+- **Quy cách:** xô 18–20 lít, phuy 200–209 lít. Quy cách tùy loại hàng.
 - **Giấy tờ:** CO/CQ theo lô, hóa đơn VAT, TDS và SDS.
 - **Giao hàng:** Hải Phòng (gồm khu vực Hải Dương cũ), Bắc Ninh, Hưng Yên, Vĩnh Phúc và các tỉnh miền Bắc.
 

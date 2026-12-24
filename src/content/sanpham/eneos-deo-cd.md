@@ -63,7 +63,7 @@ updated: "2026-10-30"
 
 **ENEOS DEO CD** là dầu động cơ diesel phổ thông của ENEOS, đạt cấp **API CD**. Dầu hợp với động cơ diesel đời cũ, máy phát điện, máy nông nghiệp và tàu thuyền nhỏ, nơi nhà sản xuất chỉ yêu cầu cấp CD. Dòng này có hai cấp nhớt **20W-50** và **15W-40**.
 
-Mã này **có sẵn tại kho**: cấp 20W-50 (can 18 L, phuy 200 L) và cấp 15W-40 (phuy 200 L). Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
+Sản phẩm này **có sẵn tại kho**: cấp 20W-50 (can 18 L, phuy 200 L) và cấp 15W-40 (phuy 200 L). Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
 
 ## DEO CD có hợp với máy của bạn không?
 

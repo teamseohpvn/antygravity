@@ -111,7 +111,7 @@ Hướng dẫn Harbor Freight không ghi số lít mà lấy mức dầu ở l�
 
 ### Dầu Công Nghiệp HP có bán dầu kích không? {#co-ban-khong}
 
-Chúng tôi không bán dầu kích đóng chai nhỏ. Chúng tôi bán dầu thủy lực HM chủ yếu theo phuy 200–209 L, hợp với xưởng có nhiều máy; dầu VG 32 cần hỏi trước khi đặt. Các mã đóng xô 18 L là VG 68, không hợp với kích ghi VG 32 hay VG 15. Nếu chỉ thay dầu cho một hai cái kích, một chai dầu kích ở cửa hàng dụng cụ sẽ tiện hơn. Khoảng giá dầu thủy lực xem ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc).
+Chúng tôi không bán dầu kích đóng chai nhỏ. Chúng tôi bán dầu thủy lực HM chủ yếu theo phuy 200–209 L, hợp với xưởng có nhiều máy; dầu VG 32 cần hỏi trước khi đặt. Các loại dầu đóng xô 18 L là VG 68, không hợp với kích ghi VG 32 hay VG 15. Nếu chỉ thay dầu cho một hai cái kích, một chai dầu kích ở cửa hàng dụng cụ sẽ tiện hơn. Khoảng giá dầu thủy lực xem ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc).
 
 <p id="chu-thich-hdsd"><small>* Hướng dẫn sử dụng của máy là gì? Là tài liệu hãng máy giao kèm theo máy, thường ở dạng sách, bìa, giấy, đôi khi kèm theo cả file PDF. Bạn có thể tìm tài liệu này trên trang chủ của mỗi hãng máy, hoặc liên hệ đại lý của hãng máy đang sử dụng để xin lại nếu bị mất.</small></p>
 

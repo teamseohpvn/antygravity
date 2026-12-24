@@ -59,7 +59,7 @@ Hàng có sẵn tại kho TP Hải Phòng (Hải Dương cũ), có hóa đơn VA
 | Xe đang dùng nước làm mát màu khác (xanh, hồng, vàng) | Xả sạch hệ thống trước khi đổ, không đổ lẫn. |
 | Tài liệu hướng dẫn sử dụng kèm theo xe yêu cầu nước làm mát riêng của hãng | Theo đúng hướng dẫn sử dụng của xe. |
 
-Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của Maxxi cho mã này, nên trang chưa ghi gốc hóa chất (glycol, OAT…) và tỷ lệ pha.
+Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của Maxxi cho sản phẩm này, nên trang chưa ghi gốc hóa chất (glycol, OAT…) và tỷ lệ pha.
 
 ## Vì sao không dùng nước lã?
 

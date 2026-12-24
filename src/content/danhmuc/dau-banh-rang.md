@@ -59,7 +59,7 @@ updated: "2026-10-06"
 
 ## Quy cách và báo giá
 
-- **Quy cách:** phuy 209 lít; xô 18–20 lít. Quy cách tùy mã hàng.
+- **Quy cách:** phuy 209 lít; xô 18–20 lít. Quy cách tùy loại hàng.
 - **Giấy tờ:** CO/CQ theo lô, hóa đơn VAT, TDS và SDS.
 - **Giao hàng:** kho tại TP Hải Phòng (Hải Dương cũ), giao nhanh KCN Đại An, Nam Sách, Phúc Điền; giao thêm KCN Tràng Duệ, Nomura, Đình Vũ (Hải Phòng), VSIP, Quế Võ (Bắc Ninh), Phố Nối (Hưng Yên).
 

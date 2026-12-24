@@ -102,7 +102,7 @@ Theo cùng tài liệu của Ace Glass:
 
 ## Đọc kết quả thế nào?
 
-So độ nhớt đo được với độ nhớt của **dầu mới cùng mã**. Với dầu công nghiệp, mức lệch **trên ±10%** so với dầu mới là dấu hiệu cần kiểm tra kỹ hơn hoặc lên kế hoạch thay dầu. Ví dụ dầu VG 220 mới đo 220 mm²/s, khi mẫu đang dùng ra dưới 198 hoặc trên 242 mm²/s thì cần xem lại. Ý nghĩa của độ nhớt tăng và độ nhớt giảm được giải thích trong bài [hướng dẫn kiểm tra chất lượng dầu tại xưởng](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau).
+So độ nhớt đo được với độ nhớt của **dầu mới cùng loại**. Với dầu công nghiệp, mức lệch **trên ±10%** so với dầu mới là dấu hiệu cần kiểm tra kỹ hơn hoặc lên kế hoạch thay dầu. Ví dụ dầu VG 220 mới đo 220 mm²/s, khi mẫu đang dùng ra dưới 198 hoặc trên 242 mm²/s thì cần xem lại. Ý nghĩa của độ nhớt tăng và độ nhớt giảm được giải thích trong bài [hướng dẫn kiểm tra chất lượng dầu tại xưởng](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau).
 
 Không có bể ổn nhiệt, hoặc cần đo ngay cạnh máy, có thể dùng [máy đo độ nhớt cầm tay LND-1](/thiet-bi-kiem-tra-dau/may-do-do-nhot-cam-tay-lnd-1). Cốc chảy cầm tay nhanh hơn nhưng chỉ cho kết quả so sánh, không ra mm²/s.
 

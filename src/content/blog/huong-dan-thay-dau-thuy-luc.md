@@ -35,7 +35,7 @@ Mở tài liệu hướng dẫn sử dụng kèm theo máy, hoặc xem nhãn tr�
 
 Trên diễn đàn [価格.com](https://bbs.kakaku.com/bbs/-/SortID=25599720/) của Nhật, chủ một máy xúc mini đời cũ kể được thợ quen bảo đổ dầu động cơ vào hệ thủy lực. Người trả lời cho biết chỉ một số máy rất cũ dùng chung dầu động cơ, còn phần lớn máy thì không, và khuyên hỏi hãng máy cho chắc. Trong một chủ đề thảo luận về máy ép thủy lực mua lại trên [Practical Machinist](https://www.practicalmachinist.com/forum/threads/hydraulic-press-low-pressure.433412/), một thành viên cũng nhấn mạnh phải dùng đúng loại dầu hãng máy chỉ định, chứ không đoán.
 
-Phần lớn máy ép nhựa, máy dập ở xưởng miền Bắc dùng **dầu thủy lực 68** loại HM (chống mài mòn) hoặc dầu 46. Nếu hướng dẫn của máy ghi cả hai cấp thì cách chọn theo nhiệt độ dầu trong thùng có trong bài [chọn độ nhớt dầu thủy lực](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau). Các mã đang có ở kho bạn xem trong danh mục [dầu thủy lực 68, 46, 32](/dau-thuy-luc).
+Phần lớn máy ép nhựa, máy dập ở xưởng miền Bắc dùng **dầu thủy lực 68** loại HM (chống mài mòn) hoặc dầu 46. Nếu hướng dẫn của máy ghi cả hai cấp thì cách chọn theo nhiệt độ dầu trong thùng có trong bài [chọn độ nhớt dầu thủy lực](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau). Các loại dầu đang có ở kho bạn xem trong danh mục [dầu thủy lực 68, 46, 32](/dau-thuy-luc).
 
 ### Tính số dầu cần mua
 
@@ -49,7 +49,7 @@ Số dầu cần mua thường nhiều hơn dung tích thùng, vì phải tính 
 
 Ví dụ thực tế từ [bảng bảo dưỡng của Yanmar](https://www.yanmar.com/jp/construction/service_support/oil/cycle.html): máy xúc mini ViO17-1 có 16,5 L dầu trong thùng và 9,5 L ngoài thùng; mỗi lần thay định kỳ chỉ xả 16,5 L. Máy ViO80-1B có 60 L trong thùng và 56 L ngoài thùng, nghĩa là mỗi lần thay định kỳ chỉ thay được khoảng 52–63% lượng dầu của máy.
 
-Thùng từ vài trăm lít trở lên thì mua theo **phuy 200 L** thường lợi hơn mua xô. Khoảng giá tham khảo của từng mã có ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc); nếu cần **báo giá dầu thủy lực** theo đúng số phuy và nơi giao, bạn gửi yêu cầu qua [mẫu yêu cầu báo giá](/bao-gia?sp=D%E1%BA%A7u%20th%E1%BB%A7y%20l%E1%BB%B1c).
+Thùng từ vài trăm lít trở lên thì mua theo **phuy 200 L** thường lợi hơn mua xô. Khoảng giá tham khảo của từng loại có ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc); nếu cần **báo giá dầu thủy lực** theo đúng số phuy và nơi giao, bạn gửi yêu cầu qua [mẫu yêu cầu báo giá](/bao-gia?sp=D%E1%BA%A7u%20th%E1%BB%A7y%20l%E1%BB%B1c).
 
 ### Dụng cụ và vật tư
 
@@ -120,13 +120,13 @@ Cho máy chạy tải nhẹ trước rồi mới lên tải bình thường, tro
 
 ### Bước 8: Ghi sổ, lấy mẫu dầu mới, xử lý dầu thải
 
-Ghi ngày thay, giờ chạy, mã dầu, số lít, mã lõi lọc vào sổ bảo dưỡng máy. Lấy thêm một lọ mẫu dầu mới vừa nạp, ghi nhãn rồi cất ở chỗ tối; mẫu này là mốc để so độ nhớt, trị số axit và màu ở các lần đo sau, theo cách trong bài [kiểm tra chất lượng dầu tại xưởng](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau).
+Ghi ngày thay, giờ chạy, loại dầu, số lít, mã lõi lọc vào sổ bảo dưỡng máy. Lấy thêm một lọ mẫu dầu mới vừa nạp, ghi nhãn rồi cất ở chỗ tối; mẫu này là mốc để so độ nhớt, trị số axit và màu ở các lần đo sau, theo cách trong bài [kiểm tra chất lượng dầu tại xưởng](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau).
 
 Dầu thải gom vào phuy kín, giao cho đơn vị có chức năng thu gom chất thải nguy hại, không đổ ra cống và cũng không dùng lại cho máy khác. Trên diễn đàn [The Hobby-Machinist](https://www.hobby-machinist.com/threads/what-to-do-with-5-gallons-of-used-uhf.106627/), nhiều thợ cơ khí cùng một ý: dầu đã tháo ra vì không còn đủ tốt thì đổ vào máy khác cũng không tốt hơn, và dầu mới đúng loại vẫn rẻ hơn tiền sửa máy.
 
 ## Xả thùng một lần có đủ không?
 
-Nếu là lần thay định kỳ, dầu cũ chưa xuống cấp nhiều và cùng mã với dầu mới, thì xả thùng một lần, thay lọc, nạp dầu mới là đủ: phần dầu cũ còn trong ống sẽ hòa vào dầu mới, còn cặn thì lọc mới giữ lại.
+Nếu là lần thay định kỳ, dầu cũ chưa xuống cấp nhiều và cùng loại với dầu mới, thì xả thùng một lần, thay lọc, nạp dầu mới là đủ: phần dầu cũ còn trong ống sẽ hòa vào dầu mới, còn cặn thì lọc mới giữ lại.
 
 Xả một lần **không đủ** trong ba trường hợp: dầu nhiễm nước, dầu cũ đã quá hạn nặng (đen, có cặn), hoặc đổi sang hãng hay loại dầu khác, vì lượng dầu nằm ngoài thùng không hề nhỏ. Trên Heavy Equipment Forums, chủ một máy xúc đào liên hợp cho biết xả thùng chỉ ra khoảng một nửa lượng dầu. Thử nghiệm thực địa do [Brendan Casey](https://www.powermotiontech.com/hydraulics-at-work/article/21886607/one-thing-you-must-do-before-you-change-your-hydraulic-oil) dẫn lại, trên nhiều [máy xúc](/ho-tro-ky-thuat/dau-thuy-luc-may-xuc) và máy xúc lật, cho thấy cần **ít nhất 4 lần thay cả thùng** (mỗi lần chạy 10–15 phút) thì dầu cũ mới còn dưới 5%.
 
@@ -158,7 +158,7 @@ Trên [Yesterday's Tractors](https://forums.yesterdaystractors.com/threads/milky
 
 Mỗi hãng dùng một hệ phụ gia riêng, có loại có kẽm, có loại không kẽm, nên trộn lẫn có thể làm dầu đục và tạo cặn. Câu trả lời trên Yahoo!知恵袋 về máy xúc Komatsu dùng dầu động cơ cho hệ thủy lực cảnh báo: trộn với dầu thủy lực thông thường có thể bị đục hoặc có cặn. Còn trên [TractorByNet](https://www.tractorbynet.com/forums/threads/mixing-hydraulic-oils.444569/), một thành viên cho biết trộn dầu 68 với 46 **cùng hãng** chỉ làm dầu loãng đi một chút.
 
-**Nên làm:** khi đổi sang mã khác, làm như Brendan Casey gợi ý: trộn thử một ít dầu cũ với dầu mới trong lọ thủy tinh (ví dụ theo tỷ lệ 1:3, 1:1, 3:1), lắc đều, để vài ngày rồi xem có vẩn đục, tách lớp hay cặn không. Không thấy hiện tượng gì thì mới thay, và nên xả ít nhất hai lượt.
+**Nên làm:** khi đổi sang loại dầu khác, làm như Brendan Casey gợi ý: trộn thử một ít dầu cũ với dầu mới trong lọ thủy tinh (ví dụ theo tỷ lệ 1:3, 1:1, 3:1), lắc đều, để vài ngày rồi xem có vẩn đục, tách lớp hay cặn không. Không thấy hiện tượng gì thì mới thay, và nên xả ít nhất hai lượt.
 
 ## Sau khi thay: theo dõi thế nào?
 
@@ -186,4 +186,4 @@ Có. Thay dầu mà giữ lõi lọc cũ thì cặn và nước trong lọc sẽ
 
 ### Mua dầu thủy lực ở đâu, giá bao nhiêu?
 
-HT VINA có sẵn [dầu thủy lực 68](/dau-thuy-luc) và 46 của [ENEOS](/dau-thuy-luc/eneos-super-hyrando-68), [Castrol](/dau-thuy-luc/castrol-hyspin-aws-68) và các hãng khác, phuy 200 L, kèm CO/CQ và hóa đơn VAT, giao từ kho tại TP Hải Phòng (Hải Dương cũ). Khoảng giá có ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc). Để nhận **báo giá dầu thủy lực** theo số phuy, bạn gửi tên mã dầu đang dùng (hoặc loại máy) qua [mẫu yêu cầu báo giá](/bao-gia?sp=D%E1%BA%A7u%20th%E1%BB%A7y%20l%E1%BB%B1c); nếu chưa rõ máy cần dầu gì thì gửi kèm ảnh trang thông số dầu trong hướng dẫn sử dụng của máy để chúng tôi đối chiếu giúp.
+HT VINA có sẵn [dầu thủy lực 68](/dau-thuy-luc) và 46 của [ENEOS](/dau-thuy-luc/eneos-super-hyrando-68), [Castrol](/dau-thuy-luc/castrol-hyspin-aws-68) và các hãng khác, phuy 200 L, kèm CO/CQ và hóa đơn VAT, giao từ kho tại TP Hải Phòng (Hải Dương cũ). Khoảng giá có ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc). Để nhận **báo giá dầu thủy lực** theo số phuy, bạn gửi tên dầu đang dùng (hoặc loại máy) qua [mẫu yêu cầu báo giá](/bao-gia?sp=D%E1%BA%A7u%20th%E1%BB%A7y%20l%E1%BB%B1c); nếu chưa rõ máy cần dầu gì thì gửi kèm ảnh trang thông số dầu trong hướng dẫn sử dụng của máy để chúng tôi đối chiếu giúp.

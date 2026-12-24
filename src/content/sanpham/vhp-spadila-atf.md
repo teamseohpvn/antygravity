@@ -64,7 +64,7 @@ HT VINA là **đại lý dầu mỡ VHP**. Hàng có sẵn **xô 18 L** tại kh
 | Hộp số CVT | Không. Cần dầu CVT. |
 | Cầu sau, vi sai | Không. Dùng dầu cầu GL-5 như [VHP Spadila GL-5](/dau-cau-hop-so/vhp-spadila-gl5). |
 
-Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của VHP cho mã này, nên trang chưa có bảng chỉ tiêu.
+Chúng tôi chưa có bảng thông số kỹ thuật (TDS) của VHP cho sản phẩm này, nên trang chưa có bảng chỉ tiêu.
 
 ## Dexron II hay Dexron III?
 

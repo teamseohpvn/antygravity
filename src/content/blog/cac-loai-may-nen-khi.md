@@ -75,7 +75,7 @@ Máy trục vít (rotary screw) có hai trục vít, một trục "đực" và m
 
 Máy trục vít **không dầu** (oil-free) không phun dầu vào buồng nén. Hai trục vít được giữ khe hở nhỏ với nhau nhờ cặp bánh răng đồng tốc, dầu chỉ bôi trơn bánh răng và ổ trục, theo mô tả của STLE. Loại này dùng khi khí nén không được có dầu, ví dụ thực phẩm, dược phẩm, điện tử. Đổi lại, sổ tay CAC lưu ý máy trục vít và pít-tông không dầu nhìn chung có hiệu suất thấp hơn loại có dầu.
 
-Atlas Copco khuyên với máy trục vít, thay dầu sau khoảng **4.000–8.000 giờ** chạy. Mốc cụ thể cho từng gốc dầu và từng mã có ở trang [dầu máy nén khí trục vít](/dau-may-nen-khi#bao-lau-thay).
+Atlas Copco khuyên với máy trục vít, thay dầu sau khoảng **4.000–8.000 giờ** chạy. Mốc cụ thể cho từng gốc dầu và từng loại có ở trang [dầu máy nén khí trục vít](/dau-may-nen-khi#bao-lau-thay).
 
 ## Máy nén khí cánh gạt và xoắn ốc: hai loại ít gặp hơn {#canh-gat-xoan-oc}
 
@@ -132,7 +132,7 @@ Nguồn: [Precision Lubrication](https://precisionlubrication.com/articles/compr
 - [ENEOS Faircol RA 32](/dau-may-nen-khi/eneos-faircol-ra): máy trục vít, cánh gạt, xoắn ốc ngâm dầu cấp VG 32.
 - [VHP Rosia CPR 32, 46](/dau-may-nen-khi/vhp-rosia-cpr): máy trục vít và máy pít-tông yêu cầu VG 32 hoặc 46.
 
-Dầu cho máy pít-tông VG 100, 150, dầu tổng hợp và dầu cho máy không dầu, máy ly tâm chúng tôi nhận đặt theo đơn. Khoảng giá các mã có sẵn và danh sách loại dầu nhận đặt có ở trang [dầu máy nén khí](/dau-may-nen-khi).
+Dầu cho máy pít-tông VG 100, 150, dầu tổng hợp và dầu cho máy không dầu, máy ly tâm chúng tôi nhận đặt theo đơn. Khoảng giá các loại dầu có sẵn và danh sách loại dầu nhận đặt có ở trang [dầu máy nén khí](/dau-may-nen-khi).
 
 ## Ba nhầm lẫn hay gặp khi chọn dầu theo loại máy {#nham-lan}
 

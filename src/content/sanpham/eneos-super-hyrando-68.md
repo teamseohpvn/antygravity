@@ -51,11 +51,11 @@ images:
   - { src: "/images/san-pham/eneos-super-hyrando-68-nhan.webp", alt: "Nhãn nắp phuy dầu thủy lực ENEOS Super Hyrando 68 ghi thể tích 200 lít, sản xuất tại Đình Vũ, Hải Phòng" }
   - { src: "/images/san-pham/eneos-super-hyrando-68-phuy-200l-kho-t12-2026.webp", alt: "Phuy 200 lít dầu thủy lực ENEOS đỏ trắng trong kho HT VINA, cạnh một phuy Huy Phát, tháng 12/2026" }
 
-doc_gia: "Trang này dành cho kỹ thuật viên và người mua hàng cần kiểm tra kỹ thuật thông số dầu trước khi chọn mã."
+doc_gia: "Trang này dành cho kỹ thuật viên và người mua hàng cần kiểm tra kỹ thuật thông số dầu trước khi chọn dầu."
 tom_tat:
   - "**Dùng được** cho hầu hết hệ thủy lực công nghiệp yêu cầu dầu thủy lực 68 loại HM, kể cả hệ có van servo khe hở nhỏ."
   - "**Chọn bản SE 68** nếu nhà sản xuất bơm hoặc van yêu cầu dầu không kẽm."
-  - "**Chọn mã được hãng bơm chấp thuận** nếu tài liệu hướng dẫn sử dụng kèm theo máy bắt buộc dầu được Parker Denison hay Eaton chấp thuận (Super Hyrando không công bố điều này)."
+  - "**Chọn loại dầu được hãng bơm chấp thuận** nếu tài liệu hướng dẫn sử dụng kèm theo máy bắt buộc dầu được Parker Denison hay Eaton chấp thuận (Super Hyrando không công bố điều này)."
   - "**Thay dầu theo kết quả đo** (độ nhớt, trị số axit, nước), không theo lịch cố định. Mức cụ thể ở mục \"Khi nào cần thay dầu\"."
 related_posts: ["dau-thuy-luc-32-46-68-khac-nhau"]
 tags: ["iso-vg-68", "iso-vg-46", "chong-mai-mon", "eneos"]
@@ -78,7 +78,7 @@ Cách chắc nhất là mở hướng dẫn sử dụng của máy ra và đối
 | ISO VG 68, HM, HLP 68, AW 68, DIN 51524-2 | **Được**, đây đúng là loại dầu này. |
 | ISO VG 46 hoặc 32 | Không, nên dùng đúng cấp hướng dẫn sử dụng ghi (Super Hyrando 46 có sẵn tại kho). |
 | Dầu không kẽm (zinc-free, ashless) | Dùng bản **Super Hyrando SE 68**. |
-| Bắt buộc dầu được Parker Denison HF-0/1/2 hoặc Eaton chấp thuận | Chọn mã đã được các hãng này chấp thuận, ví dụ [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68). |
+| Bắt buộc dầu được Parker Denison HF-0/1/2 hoặc Eaton chấp thuận | Chọn loại dầu đã được các hãng này chấp thuận, ví dụ [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68). |
 | HV, HVLP (dầu chỉ số độ nhớt cao cho máy ngoài trời lạnh) | Không, vì Super Hyrando 68 là loại HM. |
 | Dầu chống cháy, dầu gốc nước | Không. |
 
@@ -125,7 +125,7 @@ Nên chọn **SE 68** khi:
 
 ## Super Hyrando 68 hay Castrol Hyspin AWS 68?
 
-Hai mã cùng loại HM, cùng cấp 68 và đều có sẵn tại kho HT VINA, nên người mua hay hỏi nên lấy mã nào. Bảng dưới đặt cạnh nhau số liệu từ TDS của hai hãng và giá tham khảo trong [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc) (rà soát 02/10/2026).
+Hai sản phẩm cùng loại HM, cùng cấp 68 và đều có sẵn tại kho HT VINA, nên người mua hay hỏi nên lấy loại dầu nào. Bảng dưới đặt cạnh nhau số liệu từ TDS của hai hãng và giá tham khảo trong [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc) (rà soát 02/10/2026).
 
 | Chỉ tiêu | ENEOS Super Hyrando 68 (TDS ENEOS Việt Nam) | [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68) (TDS Castrol 01/2023) |
 | :--- | :--- | :--- |
@@ -146,7 +146,7 @@ Hai mã cùng loại HM, cùng cấp 68 và đều có sẵn tại kho HT VINA, 
 - **"Không công bố" không có nghĩa là kém.** ENEOS không đưa kết quả TOST, FZG hay danh sách hãng bơm chấp thuận vào TDS nên không có số để so, còn Castrol thì công bố đủ các phép thử về tuổi thọ oxy hóa và chống mài mòn bánh răng.
 - **ENEOS có biên nhiệt độ cao hơn ở hai chỉ tiêu được công bố:** điểm chớp cháy cao hơn 33 °C, điểm đông đặc thấp hơn 4 °C, chỉ số độ nhớt cao hơn một chút.
 
-> **Nhận định của HT VINA:** **Chọn Castrol Hyspin AWS 68** khi hướng dẫn sử dụng của máy hoặc nhà sản xuất bơm yêu cầu dầu được Parker Denison, Eaton chấp thuận, hoặc khi bạn cần số liệu tuổi thọ dầu để lập kế hoạch bảo trì. **Chọn ENEOS Super Hyrando 68** khi hướng dẫn sử dụng chỉ ghi HM, ISO VG 68 hay HLP 68, nhất là với máy Nhật đang dùng sẵn dầu ENEOS, để không phải súc rửa khi đổi mã.
+> **Nhận định của HT VINA:** **Chọn Castrol Hyspin AWS 68** khi hướng dẫn sử dụng của máy hoặc nhà sản xuất bơm yêu cầu dầu được Parker Denison, Eaton chấp thuận, hoặc khi bạn cần số liệu tuổi thọ dầu để lập kế hoạch bảo trì. **Chọn ENEOS Super Hyrando 68** khi hướng dẫn sử dụng chỉ ghi HM, ISO VG 68 hay HLP 68, nhất là với máy Nhật đang dùng sẵn dầu ENEOS, để không phải súc rửa khi đổi loại dầu.
 
 ## Thông số này có ý nghĩa gì khi máy chạy?
 
@@ -154,7 +154,7 @@ Hai mã cùng loại HM, cùng cấp 68 và đều có sẵn tại kho HT VINA, 
 
 - **Độ nhớt khi dầu nóng lên.** [Chỉ số độ nhớt 104](/ho-tro-ky-thuat/chi-so-do-nhot-vi-dau-thuy-luc) là mức thông thường của dầu khoáng HM, nghĩa là dầu vẫn loãng đi khi thùng nóng. Vì vậy, giữ nhiệt độ thùng ổn định là cách để áp suất và tốc độ xi lanh đều suốt ca; máy cần độ nhớt ổn định hơn thì xem bản SE (chỉ số 109).
 - **Tách nước nhanh.** TCCS 14:2014 yêu cầu nước tách khỏi dầu trong không quá 30 phút ở 54 °C ([ASTM D1401](https://www.astm.org/Standards/D1401.htm)). Nhờ vậy, nước lẫn vào ít thường lắng xuống đáy thùng để xả ra, chứ không quyện vào dầu.
-- **Chịu nhiệt.** Theo TDS ENEOS Nhật (IND-4001), dầu không tạo cặn kết tủa sau phép thử ổn định nhiệt ở 120 °C trong 70 giờ, tức gấp đôi mức 50–60 °C thường gặp ở xưởng. ENEOS không công bố kết quả thử [ASTM D2070](https://www.astm.org/Standards/D2070.htm) (135 °C, 168 giờ) cho mã này.
+- **Chịu nhiệt.** Theo TDS ENEOS Nhật (IND-4001), dầu không tạo cặn kết tủa sau phép thử ổn định nhiệt ở 120 °C trong 70 giờ, tức gấp đôi mức 50–60 °C thường gặp ở xưởng. ENEOS không công bố kết quả thử [ASTM D2070](https://www.astm.org/Standards/D2070.htm) (135 °C, 168 giờ) cho sản phẩm này.
 - **Chống gỉ, không ăn mòn đồng.** Dầu đạt phép thử gỉ với nước biển nhân tạo ở 60 °C trong 24 giờ, ăn mòn tấm đồng cấp 1.
 
 Hàng bán tại Việt Nam do ENEOS Việt Nam (trước đây là JX Nippon Oil & Energy Việt Nam) sản xuất tại KCN Đình Vũ, Hải Phòng, theo tiêu chuẩn cơ sở **TCCS 14:2014/NOEV-ENE**, nên trang này dùng TDS của ENEOS Việt Nam. TDS Nhật ghi độ nhớt 68,0 mm²/s và chỉ số độ nhớt 105, lệch nhẹ so với TDS Việt Nam (69,5 mm²/s và 104), nhưng cả hai đều nằm trong khoảng TCCS cho phép: độ nhớt ở 40 °C từ 61,20 đến 74,80 mm²/s, chỉ số độ nhớt không nhỏ hơn 100. Ngay tài liệu của ENEOS Việt Nam cũng lệch nhau ở vài chỉ tiêu nhỏ: [trang sản phẩm tiếng Anh](https://www.eneos.com.vn/en/product/super-hyrando/) ghi độ nhớt ở 100 °C là 9,34 mm²/s và ăn mòn đồng cấp 1a, còn Product Bulletin tiếng Việt ghi 9,03 mm²/s và cấp 1. Trang này dùng số của Product Bulletin tiếng Việt.
@@ -219,15 +219,15 @@ Không có mốc giờ chạy nào đúng cho mọi máy, vì máy ép chạy ba
 ### Super Hyrando 68 có kẽm không?
 TDS Việt Nam, TDS Nhật và TCCS 14:2014 của Super Hyrando đều không công bố thành phần phụ gia chi tiết như một phần của việc bảo vệ công thức bí mật thương mại của ENEOS. Tuy nhiên ENEOS đã ghi rõ bản **Super Hyrando SE** là không kẽm. Nếu bơm yêu cầu dầu không kẽm, hãy chọn ENEOS SUPER HYRANDO SE.
 
-### Sản phẩm có thể thay thế cho Super Hyrando 68, tương đương mã nào?
+### Sản phẩm có thể thay thế cho Super Hyrando 68, tương đương loại dầu nào?
 Đối với máy thủy lực thi công công trình, nơi làm việc không cố định nên việc cung ứng dầu đôi khi chậm trễ. Chúng tôi khuyên khách hàng, đối tác của mình luôn có sẵn một phương án dự phòng: sản phẩm thay thế có phẩm chất tương đương, để công việc không bị gián đoạn.
 Cùng cấp độ nhớt và cùng loại HM có [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68), Shell Tellus S2 MX 68 và Caltex Hydraulic Oil AW 68. "Tương đương" ở đây là cùng cấp nhớt và tiêu chuẩn.
 Nhưng cũng cần hết sức chú ý máy móc có yêu cầu riêng:
-Nếu như máy móc thiết bị thủy lực của các bạn sử dụng bơm của các hãng (Parker Denison, Eaton, Bosch Rexroth), tuyệt đối tuân thủ các loại dầu đề nghị hoặc khuyên dùng theo hãng bơm đề xuất. Xem thêm các mã khác trong danh mục [dầu thủy lực](/dau-thuy-luc).
+Nếu như máy móc thiết bị thủy lực của các bạn sử dụng bơm của các hãng (Parker Denison, Eaton, Bosch Rexroth), tuyệt đối tuân thủ các loại dầu đề nghị hoặc khuyên dùng theo hãng bơm đề xuất. Xem thêm các loại dầu khác trong danh mục [dầu thủy lực](/dau-thuy-luc).
 
 ### Có đổ thêm dầu Super Hyrando 68 vào máy đang dùng dầu hãng khác được không?
 **Không nên.** Theo ý kiến của chúng tôi qua hơn 10 năm vận hành cẩu, xe nâng khi nhập xuất phuy dầu 209 L tại kho hàng HT VINA ở [108 Đường Thanh Bình, P. Lê Thanh Nghị, TP Hải Phòng (TP Hải Dương cũ)](/about), lời khuyên là "KHÔNG". Nếu tình huống không bất khả kháng ảnh hưởng tới thiệt hại kinh tế hay an toàn thì bạn hãy đảm bảo chỉ sử dụng một loại dầu nhất định tại một thời điểm. Nếu muốn thay dầu hãng khác hãy tuân thủ nguyên tắc thay dầu tại [Hướng Dẫn Thay Dầu](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc).
-Ý kiến chung của các khách hàng sử dụng dầu thủy lực do HT VINA cung cấp. Phần lớn các khách hàng đều không dùng (pha) chung 2 loại dầu khác nhau. Lý do đưa ra: hệ phụ gia mỗi hãng khác nhau, trộn lẫn có thể làm dầu đục, tạo cặn hoặc giảm khả năng tách nước. Khi đổi mã, xả hết dầu cũ, súc rửa và thay lõi lọc.
+Ý kiến chung của các khách hàng sử dụng dầu thủy lực do HT VINA cung cấp. Phần lớn các khách hàng đều không dùng (pha) chung 2 loại dầu khác nhau. Lý do đưa ra: hệ phụ gia mỗi hãng khác nhau, trộn lẫn có thể làm dầu đục, tạo cặn hoặc giảm khả năng tách nước. Khi đổi loại dầu, xả hết dầu cũ, súc rửa và thay lõi lọc.
 
 ### Can 18 L hay phuy 200 L thì kinh tế hơn?
 Đây là bài toán kinh tế trong thực tế sản xuất, nếu bạn có nhu cầu tiêu hao lớn hãy chọn phuy vì giá phuy thường rẻ hơn. Thực tế [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc) của công ty chúng tôi cho sản phẩm ENEOS Super Hyrando 68 theo báo giá ngày 15/11/2026:

@@ -55,7 +55,7 @@ updated: "2026-10-06"
 
 ## Quy cách và báo giá
 
-- **Quy cách:** xô 18–20 lít, phuy 200–209 lít. Quy cách tùy mã hàng.
+- **Quy cách:** xô 18–20 lít, phuy 200–209 lít. Quy cách tùy loại hàng.
 - **Giấy tờ:** CO/CQ theo lô, hóa đơn VAT, TDS và SDS.
 - **Tư vấn:** gửi loại máy, vật liệu gia công chính, dung tích thùng và loại dầu đang dùng. Có hỗ trợ kiểm tra nồng độ và pH dung dịch tại xưởng.
 

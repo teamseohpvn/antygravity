@@ -73,11 +73,11 @@ images:
   - { src: "/images/san-pham/aio-hm-68-xo-18l-cap-46.webp", alt: "Hình minh họa xô 18 lít dầu thủy lực chống mài mòn AIO HM 46, ISO VG 46" }
   - { src: "/images/san-pham/aio-hm-68-phuy-200l-giao-01-12-2026.webp", alt: "Hai phuy 200 lít dầu thủy lực AIO giao tới xưởng khách hàng ngày 01/12/2026, cạnh phuy Emi Oil" }
 
-doc_gia: "Trang này dành cho tổ bảo trì và người mua hàng cần một mã dầu thủy lực HM 46 hoặc 68 sản xuất trong nước, có số liệu thử nghiệm công khai và phiếu kiểm nghiệm theo lô."
+doc_gia: "Trang này dành cho tổ bảo trì và người mua hàng cần một loại dầu thủy lực HM 46 hoặc 68 sản xuất trong nước, có số liệu thử nghiệm công khai và phiếu kiểm nghiệm theo lô."
 tom_tat:
   - "**Dùng được** cho hệ thủy lực yêu cầu dầu HM, AW, HLP cấp 46 hoặc 68: máy ép nhựa, máy ép, máy đột, thiết bị di động."
   - "**Số liệu TDS đáng chú ý:** tách nước 15 phút (cấp 68), thoát khí 5 phút, ăn mòn đồng 1A, không gỉ sau 24 giờ."
-  - "**Chưa có** phê duyệt của hãng bơm, chưa công bố TOST và FZG: máy bắt buộc dầu được hãng bơm phê duyệt thì chọn mã khác."
+  - "**Chưa có** phê duyệt của hãng bơm, chưa công bố TOST và FZG: máy bắt buộc dầu được hãng bơm phê duyệt thì chọn loại khác."
   - "**Mới ra mắt 30/10/2026:** chưa có ý kiến người dùng công khai; mỗi lô có COA, nên giữ COA và đo độ nhớt lô đầu làm mốc."
   - "**Phuy 200 L có sẵn** tại kho, cấp 46 và 68 cùng giá; **xô 18 L tạm hết hàng**."
   - "**Minh bạch:** AIO là thương hiệu của chính HT VINA, nên các so sánh trên trang chỉ dùng số liệu TDS của từng hãng."
@@ -101,7 +101,7 @@ Hãy mở tài liệu hướng dẫn sử dụng kèm theo máy và đối chi�
 | :--- | :--- |
 | ISO VG 68, HM 68, AW 68, HLP 68 | **Được**, dùng AIO HM 68. |
 | ISO VG 46, HM 46, AW 46, HLP 46 | **Được**, dùng AIO HM 46. |
-| Bắt buộc dầu được Parker Denison (HF-0, HF-1, HF-2), Eaton hoặc Bosch Rexroth phê duyệt | **Chưa nên.** TDS AIO chưa ghi phê duyệt nào. Mã có phê duyệt đang bán: [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68). |
+| Bắt buộc dầu được Parker Denison (HF-0, HF-1, HF-2), Eaton hoặc Bosch Rexroth phê duyệt | **Chưa nên.** TDS AIO chưa ghi phê duyệt nào. Loại dầu có phê duyệt đang bán: [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68). |
 | HV, HVLP (máy ngoài trời lạnh, dải nhiệt rộng) | **Không**, vì AIO HM là loại HM. |
 | Dầu không kẽm (zinc-free, ashless) | **Hỏi chúng tôi trước.** TDS không ghi loại phụ gia chống mài mòn. |
 | ISO VG 32 | **Không**, AIO chưa có cấp 32. |
@@ -138,11 +138,11 @@ Hãy mở tài liệu hướng dẫn sử dụng kèm theo máy và đối chi�
 
 Hướng dẫn của hãng máy luôn được ưu tiên. Khi hướng dẫn cho phép cả hai cấp, AIO gợi ý dựa trên nhiệt độ dầu trong thùng lúc máy chạy ổn định: dưới khoảng 55 °C chọn HM 46, trên khoảng 65 °C chọn HM 68, ở giữa thì xét thêm tải và loại máy. Máy công trình, cẩu và máy ép tải nặng thường hợp cấp 68; máy ép nhựa, máy CNC trong xưởng có điều hòa thường hợp cấp 46.
 
-Cả hai cấp có điểm đông đặc từ -15 °C trở xuống, dư cho mùa đông miền Bắc. Cách chọn chi tiết theo nhiệt độ và áp suất có trong bài [dầu thủy lực 32, 46, 68 khác nhau thế nào](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau). Các mã cấp 46 khác đang có ở kho được tổng hợp tại trang [dầu thủy lực 46](/dau-thuy-luc/dau-thuy-luc-46).
+Cả hai cấp có điểm đông đặc từ -15 °C trở xuống, dư cho mùa đông miền Bắc. Cách chọn chi tiết theo nhiệt độ và áp suất có trong bài [dầu thủy lực 32, 46, 68 khác nhau thế nào](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau). Các loại dầu cấp 46 khác đang có ở kho được tổng hợp tại trang [dầu thủy lực 46](/dau-thuy-luc/dau-thuy-luc-46).
 
 ## AIO HM 68 khác gì Castrol Hyspin AWS 68 và ENEOS Super Hyrando 68? {#so-sanh-hang}
 
-Cả ba mã cùng loại HM, cùng cấp 68 và đều có tại kho HT VINA. Số liệu lấy từ TDS của từng hãng. Ô "Không công bố" nghĩa là TDS của hãng đó không ghi, không có nghĩa là kém.
+Cả ba sản phẩm cùng loại HM, cùng cấp 68 và đều có tại kho HT VINA. Số liệu lấy từ TDS của từng hãng. Ô "Không công bố" nghĩa là TDS của hãng đó không ghi, không có nghĩa là kém.
 
 | Chỉ tiêu | AIO HM 68 (TDS 26/10/2026) | [Castrol Hyspin AWS 68](/dau-thuy-luc/castrol-hyspin-aws-68) (TDS 01/2023) | [ENEOS Super Hyrando 68](/dau-thuy-luc/eneos-super-hyrando-68) (TDS ENEOS Việt Nam) |
 | :--- | :--- | :--- | :--- |
@@ -160,18 +160,18 @@ Cả ba mã cùng loại HM, cùng cấp 68 và đều có tại kho HT VINA. S�
 
 **So giá theo lít:** AIO HM 68 rẻ hơn ENEOS khoảng 8% nhưng đắt hơn Castrol khoảng 4,5%, vì phuy Castrol chứa 209 L. Với cấp 46 thì khác: AIO HM 46 cùng giá với HM 68, còn phuy ENEOS 46 và Castrol 46 đắt hơn phuy 68 của chính hãng đó 1 triệu đồng (bảng giá 01/12/2026).
 
-> **Nhận định của HT VINA:** Chọn **Castrol Hyspin AWS 68** khi máy bắt buộc dầu được hãng bơm phê duyệt hoặc bạn cần số TOST để lập kế hoạch bảo trì. Chọn **ENEOS Super Hyrando 68** khi cần điểm chớp cháy và điểm đông đặc rộng nhất trong ba mã. Chọn **AIO HM 68** khi máy chỉ ghi HM/AW 68, bạn muốn có COA theo từng lô, hoặc xưởng dùng cả cấp 46 lẫn 68 và muốn cùng một giá phuy. Máy đang chạy ổn với một mã thì cứ giữ mã đó, không cần đổi.
+> **Nhận định của HT VINA:** Chọn **Castrol Hyspin AWS 68** khi máy bắt buộc dầu được hãng bơm phê duyệt hoặc bạn cần số TOST để lập kế hoạch bảo trì. Chọn **ENEOS Super Hyrando 68** khi cần điểm chớp cháy và điểm đông đặc rộng nhất trong ba loại dầu. Chọn **AIO HM 68** khi máy chỉ ghi HM/AW 68, bạn muốn có COA theo từng lô, hoặc xưởng dùng cả cấp 46 lẫn 68 và muốn cùng một giá phuy. Máy đang chạy ổn với một loại dầu thì cứ giữ loại đó, không cần đổi.
 
-Giá các mã khác xem tại [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc). Giá thay đổi theo số lượng và nơi giao, hãy [gửi yêu cầu báo giá](/bao-gia?sp=AIO%20HM%2068); giá chính thức xác nhận khi đặt hàng, theo [cam kết khi bán hàng](#cam-ket).
+Giá các loại dầu khác xem tại [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc). Giá thay đổi theo số lượng và nơi giao, hãy [gửi yêu cầu báo giá](/bao-gia?sp=AIO%20HM%2068); giá chính thức xác nhận khi đặt hàng, theo [cam kết khi bán hàng](#cam-ket).
 
 ## Kinh nghiệm sử dụng AIO HM: đã có gì, chưa có gì? {#kinh-nghiem}
 
-AIO HM bán ra từ ngày 30/10/2026. Đến ngày 19/11/2026, chúng tôi tìm trên web, diễn đàn và nhóm kỹ thuật bằng tiếng Việt và tiếng Anh nhưng **chưa thấy ý kiến người dùng công khai nào** về hai mã này. Vì vậy trang không có mục trích ý kiến người dùng, và chúng tôi không viết thay khách hàng. Khi có phản hồi thật (kèm đồng ý của khách), chúng tôi sẽ bổ sung và ghi rõ nguồn.
+AIO HM bán ra từ ngày 30/10/2026. Đến ngày 19/11/2026, chúng tôi tìm trên web, diễn đàn và nhóm kỹ thuật bằng tiếng Việt và tiếng Anh nhưng **chưa thấy ý kiến người dùng công khai nào** về hai sản phẩm này. Vì vậy trang không có mục trích ý kiến người dùng, và chúng tôi không viết thay khách hàng. Khi có phản hồi thật (kèm đồng ý của khách), chúng tôi sẽ bổ sung và ghi rõ nguồn.
 
-Trong lúc chờ, đây là cách chúng tôi khuyên dùng một mã dầu mới cho máy đang chạy:
+Trong lúc chờ, đây là cách chúng tôi khuyên dùng một loại dầu mới cho máy đang chạy:
 
 1. **Giữ COA của lô đầu tiên.** Số lô in trên bao bì; COA ghi độ nhớt, TAN, nước của chính lô đó. Đây là mốc để so khi kiểm tra dầu sau này.
-2. **Thay toàn bộ, không thêm lẫn.** TDS AIO khuyến cáo không trộn với dầu khác. Khi đổi từ mã cũ sang AIO, xả hết dầu cũ, thay lõi lọc, rồi mới nạp dầu mới.
+2. **Thay toàn bộ, không thêm lẫn.** TDS AIO khuyến cáo không trộn với dầu khác. Khi đổi từ loại dầu cũ sang AIO, xả hết dầu cũ, thay lõi lọc, rồi mới nạp dầu mới.
 3. **Theo dõi 2 tuần đầu.** Xem bọt trên mặt thùng, độ trong của dầu, nhiệt độ dầu khi máy chạy ổn định. Nhiệt độ cao hơn hẳn so với dầu cũ cùng cấp là dấu hiệu cần kiểm tra lại cấp nhớt.
 4. **Đo dầu lần đầu sau vài tuần chạy** để có điểm thứ hai so với COA, rồi đo theo chu kỳ và ghi xu hướng như trong bài [hướng dẫn kiểm tra chất lượng dầu tại xưởng](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau).
 
@@ -192,7 +192,7 @@ Khoảng độ nhớt là ±10% quanh cấp VG theo [ISO 3448](https://www.iso.o
 ## Câu hỏi thường gặp về AIO HM {#hoi-dap}
 
 ### Bao lâu thì thay dầu thủy lực AIO HM 68?
-Không có một số giờ chung cho mọi máy. Cùng một mã dầu, máy ép chạy ba ca trong xưởng nóng ẩm làm dầu xuống cấp nhanh hơn nhiều so với máy chạy một ca. Hãy thay khi một trong ba chỉ tiêu ở mục "Khi nào cần thay dầu AIO HM?" vượt mức, và đo theo chu kỳ trong bài [hướng dẫn kiểm tra chất lượng dầu tại xưởng](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau).
+Không có một số giờ chung cho mọi máy. Cùng một loại dầu, máy ép chạy ba ca trong xưởng nóng ẩm làm dầu xuống cấp nhanh hơn nhiều so với máy chạy một ca. Hãy thay khi một trong ba chỉ tiêu ở mục "Khi nào cần thay dầu AIO HM?" vượt mức, và đo theo chu kỳ trong bài [hướng dẫn kiểm tra chất lượng dầu tại xưởng](/ho-tro-ky-thuat/huong-dan-test-chat-luong-dau).
 
 ### TCCS 01:2026/HTVINA là gì?
 Đó là tiêu chuẩn cơ sở do HT VINA tự xây dựng và công bố cho dòng AIO HM, ghi các chỉ tiêu chất lượng mà mỗi lô phải đạt. Tiêu chuẩn cơ sở khác chứng nhận của bên thứ ba. Vì vậy chúng tôi công khai TDS, MSDS và COA theo lô để bạn tự đối chiếu, và bạn có thể gửi mẫu đi phòng thử nghiệm độc lập nếu cần.

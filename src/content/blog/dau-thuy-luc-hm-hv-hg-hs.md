@@ -37,7 +37,7 @@ Cầm phuy dầu mới về, thợ bảo trì thường gặp ba cách ghi khác
 - **HV = HVLP**: chỉ dùng khi máy thật sự chạy trong khoảng nhiệt độ rộng. Bosch Rexroth khuyên chỉ dùng HVLP khi dải nhiệt độ của máy đòi hỏi.
 - **ISO 6743-4 chỉ đặt tên**, không đặt chỉ tiêu. Chỉ tiêu nằm ở ISO 11158 và DIN 51524, nên hãy đọc dòng tiêu chuẩn đạt trên bảng thông số kỹ thuật (TDS), không chỉ đọc chữ trên nhãn.
 - Chỉ số độ nhớt cao chưa đủ để gọi là HV, dầu phải được hãng công bố đạt HV hoặc HVLP.
-- Các mã dầu thủy lực đang có sẵn tại kho chúng tôi đều thuộc loại **HM/HLP**.
+- Dầu thủy lực đang có sẵn tại kho chúng tôi đều thuộc loại **HM/HLP**.
 
 <img src="/images/blog/so-do-phan-loai-dau-thuy-luc-iso-din.svg" alt="Sơ đồ phân loại dầu thủy lực: HH, HL, HM, HV, HG theo ISO 6743-4 và HL, HLP, HVLP theo DIN 51524 phần 1, 2, 3" width="760" height="420" loading="lazy" decoding="async" style="width:100%;height:auto" />
 
@@ -121,11 +121,11 @@ Một chi tiết nhỏ nhưng có ích khi đọc TDS: với DIN 51524-3, mức 
 
 Chữ "AW" không phải ký hiệu của ISO hay DIN, nên "AW 68" trên nhãn chưa bảo đảm dầu đã qua phép thử của DIN 51524-2. Máy ghi rõ HLP thì hãy chọn dầu có dòng "DIN 51524-2" trên TDS. Bosch Rexroth còn khắt khe hơn: dầu chỉ công bố ISO 11158 mà không chứng minh đạt DIN 51524 thì phải có văn bản chấp thuận của hãng mới được dùng cho linh kiện Rexroth.
 
-## Các mã dầu thủy lực trong kho thuộc loại nào? {#ma-trong-kho}
+## Dầu thủy lực trong kho thuộc loại nào? {#ma-trong-kho}
 
-Các mã dầu thủy lực chúng tôi đang có sẵn đều là loại HM/HLP, cấp 68 (một số mã có thêm cấp 46). Kho hiện chưa có mã HV/HVLP, HG hay dầu thủy lực tổng hợp. Bảng dưới ghi đúng tiêu chuẩn mà TDS của từng mã công bố:
+Dầu thủy lực chúng tôi đang có sẵn đều là loại HM/HLP, cấp 68 (một số loại dầu có thêm cấp 46). Kho hiện chưa có loại dầu HV/HVLP, HG hay dầu thủy lực tổng hợp. Bảng dưới ghi đúng tiêu chuẩn mà TDS của từng loại công bố:
 
-| Mã dầu | Tiêu chuẩn TDS công bố | Đọc theo bài này |
+| Tên dầu | Tiêu chuẩn TDS công bố | Đọc theo bài này |
 | :--- | :--- | :--- |
 | [Castrol Hyspin AWS 68, 46](/dau-thuy-luc/castrol-hyspin-aws-68) | ISO 11158 HM, DIN 51524-2 HLP, ASTM D6158 HM, Parker Denison HF-0/HF-1/HF-2, Eaton | HM/HLP, có chấp thuận của hãng bơm |
 | [Castrol Hyspin HLP-Z 68](/dau-thuy-luc/castrol-hyspin-hlpz-68) | DIN 51524-2 HLP, ISO 11158 HM, ISO 6743-4 HM | HM/HLP |
@@ -134,22 +134,22 @@ Các mã dầu thủy lực chúng tôi đang có sẵn đều là loại HM/HLP
 | [X-One AW 68](/dau-thuy-luc/x-one-aw-68) | ISO 6743-4 HM | HM, chỉ ghi loại theo ISO 6743-4 |
 | [ENEOS Super Mulpus DX 68, 46](/dau-thuy-luc/eneos-super-mulpus-dx) | Dầu đa dụng (thủy lực, hộp số, ổ đỡ, băng trượt) | TDS không ghi ký hiệu HG; đối chiếu hướng dẫn của máy |
 
-Khoảng giá mỗi phuy, mỗi xô của các mã trên có trong [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc) cập nhật hằng tuần; giá chính thức xác nhận khi đặt hàng. Những mã chưa có TDS (EMI AW 68, EMER LAW 68, APEX TL 68, Maxima 68) chúng tôi không xếp loại ở đây, vì chưa có tài liệu của hãng để đối chiếu.
+Khoảng giá mỗi phuy, mỗi xô của các loại dầu trên có trong [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc) cập nhật hằng tuần; giá chính thức xác nhận khi đặt hàng. Những loại dầu chưa có TDS (EMI AW 68, EMER LAW 68, APEX TL 68, Maxima 68) chúng tôi không xếp loại ở đây, vì chưa có tài liệu của hãng để đối chiếu.
 
 Có một ví dụ cho thấy vì sao không nên đoán loại dầu theo con số. TDS của X-One AW 68 ghi chỉ số độ nhớt 147, cao hơn mức 140 mà DIN 51524-3 yêu cầu, nhưng TDS chỉ công bố loại HM. Dầu HV/HVLP còn phải qua phép thử cắt và các chỉ tiêu khác, nên chỉ số độ nhớt cao chưa đủ để coi một dầu là HVLP.
 
 ## Máy của bạn cần loại nào? {#chon-loai}
 
-Cách chắc nhất vẫn là đọc mục dầu thủy lực trong tài liệu hướng dẫn sử dụng kèm theo máy hoặc trên tấm nhãn ở thùng dầu, rồi đối chiếu với bảng quy đổi ở trên. Danh sách đầy đủ các mã theo cấp độ nhớt có trong mục [dầu thủy lực](/dau-thuy-luc).
+Cách chắc nhất vẫn là đọc mục dầu thủy lực trong tài liệu hướng dẫn sử dụng kèm theo máy hoặc trên tấm nhãn ở thùng dầu, rồi đối chiếu với bảng quy đổi ở trên. Danh sách đầy đủ các loại dầu theo cấp độ nhớt có trong mục [dầu thủy lực](/dau-thuy-luc).
 
 | Máy ghi | Nên chọn | Lưu ý |
 | :--- | :--- | :--- |
-| HLP 46/68, HM 46/68, AW 46/68 | Dầu HM/HLP đúng cấp độ nhớt | Máy Đức, máy có bơm Rexroth: ưu tiên mã ghi DIN 51524-2 |
+| HLP 46/68, HM 46/68, AW 46/68 | Dầu HM/HLP đúng cấp độ nhớt | Máy Đức, máy có bơm Rexroth: ưu tiên loại dầu ghi DIN 51524-2 |
 | HVLP 32/46, HV 46 | Dầu HV/HVLP đúng cấp | Không thay bằng HM khi máy làm ngoài trời lạnh hoặc hãng máy yêu cầu |
 | HG 68, "hydraulic & slideway" | Dầu HG đúng cấp | Máy có thùng thủy lực và bơm băng trượt riêng thì dùng HM và dầu rãnh trượt riêng |
 | HLPD | Hỏi lại hãng máy | Không tự đổi từ HLP sang HLPD hay ngược lại |
 | HS, HFDU, HEES… | Đúng loại dầu hãng máy chấp thuận | Không thay bằng dầu gốc khoáng |
-| Chỉ ghi "dầu thủy lực 68" | Dầu HM 68 | Máy áp cao, chạy ba ca: chọn mã công bố rõ ISO 11158 HM hoặc DIN 51524-2 |
+| Chỉ ghi "dầu thủy lực 68" | Dầu HM 68 | Máy áp cao, chạy ba ca: chọn loại dầu công bố rõ ISO 11158 HM hoặc DIN 51524-2 |
 
 Khi đổi từ loại này sang loại khác (HM sang HV, HLP sang HLPD), đừng đổ trộn vào dầu cũ. Bosch Rexroth coi dầu lẫn quá 2% dầu khác là hỗn hợp và không cho phép trộn chung, kể cả hai dầu cùng ký hiệu của hai hãng, vì có thể tạo gel, cặn, sủi bọt. Cách xả, súc rửa và thay lọc có trong bài [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc).
 

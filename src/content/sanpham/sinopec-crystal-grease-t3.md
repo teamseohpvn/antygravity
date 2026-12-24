@@ -69,7 +69,7 @@ updated: "2026-11-05"
 
 **Sinopec Crystal Grease T3** (nhãn phuy ghi **No.T3**) là loại đặc nhất của dòng mỡ lithium đa dụng Crystal Grease. Mỡ có cùng chất làm đặc, dầu gốc và nhiệt độ làm việc -20 °C đến 120 °C với [Crystal Grease NLGI 3](/mo-boi-tron-cong-nghiep/sinopec-crystal-grease-nlgi-3), nhưng cứng hơn và tách dầu ít hơn trong phép thử của hãng.
 
-Mã này **có sẵn tại kho** theo **xô 17 kg** và **phuy 180 kg**, có CO/CQ theo lô khi khách yêu cầu và hóa đơn VAT.
+Sản phẩm này **có sẵn tại kho** theo **xô 17 kg** và **phuy 180 kg**, có CO/CQ theo lô khi khách yêu cầu và hóa đơn VAT.
 
 ## T3 là gì, có phải một mức độ đặc NLGI riêng không? {#t3-la-gi}
 
@@ -120,15 +120,15 @@ Trước khi đổi mỡ vì chảy, bạn hãy kiểm tra phớt, lượng mỡ
 | Nhiệt độ làm việc | -20 đến 120 °C | -10 đến 120 °C | -10 đến 120 °C | -10 đến 100 °C |
 | Có sẵn | Xô 17 kg, phuy 180 kg | Xô 17 kg | Xô 15 kg | Phuy 180 kg |
 
-Giá theo kg của các mã mỡ đặc này có trong [bảng giá mỡ bôi trơn](/bao-gia-mo-boi-tron).
+Giá theo kg của các loại mỡ đặc này có trong [bảng giá mỡ bôi trơn](/bao-gia-mo-boi-tron).
 
-Bốn mã dùng các phương pháp thử khác nhau, nên bảng này chỉ so những gì TDS ghi rõ, không so nhiệt độ nhỏ giọt.
+Bốn loại mỡ dùng các phương pháp thử khác nhau, nên bảng này chỉ so những gì TDS ghi rõ, không so nhiệt độ nhỏ giọt.
 
-> **Nhận định của HT VINA:** Cùng cần mỡ lithium đặc, Crystal T3 có dải nhiệt theo TDS xuống tới -20 °C, còn VHP Lithium L4 xuống tới -10 °C, nên máy làm việc nơi lạnh thì chọn Crystal T3. Vị trí đang dùng mỡ lithium thì đổi giữa hai mã này ít rủi ro hơn đổi sang mỡ canxi.
+> **Nhận định của HT VINA:** Cùng cần mỡ lithium đặc, Crystal T3 có dải nhiệt theo TDS xuống tới -20 °C, còn VHP Lithium L4 xuống tới -10 °C, nên máy làm việc nơi lạnh thì chọn Crystal T3. Vị trí đang dùng mỡ lithium thì đổi giữa hai sản phẩm này ít rủi ro hơn đổi sang mỡ canxi.
 
 ## Kinh nghiệm từ người sử dụng {#kinh-nghiem}
 
-Chúng tôi **chưa tìm thấy ý kiến công khai đáng tin về đúng mã Crystal Grease T3**, và chưa có hồ sơ phản hồi của khách HT VINA về mã này. Các ý dưới đây nói về mỡ nói chung, không phải đánh giá riêng sản phẩm.
+Chúng tôi **chưa tìm thấy ý kiến công khai đáng tin về đúng sản phẩm Crystal Grease T3**, và chưa có hồ sơ phản hồi của khách HT VINA về sản phẩm này. Các ý dưới đây nói về mỡ nói chung, không phải đánh giá riêng sản phẩm.
 
 **Mỡ tách dầu tốt hay xấu.** Trên diễn đàn [BobIsTheOilGuy](https://bobistheoilguy.com/forums/threads/lucus-red-n-tacky-or-mobil-1.339395/page-2), người dùng tranh luận trái chiều. Có người nói mỡ tốt thì có tách chút dầu, người khác nói không ai muốn mỡ tách dầu khi đang làm việc. Một chủ rơ moóc kể mỡ chảy khỏi moay ơ và một vòng bi đã hỏng.
 
@@ -153,7 +153,7 @@ Theo [SKF](https://www.skf.com/us/products/rolling-bearings/principles-of-rollin
 TDS không ghi mốc thời gian. Bạn hãy theo chu kỳ trong tài liệu kèm theo máy và rút ngắn khi vỏ ổ nóng trên 70 °C. Khi mỡ đổi màu, có mùi khét hoặc lẫn nước thì thay sớm hơn.
 
 ### Crystal T3 có thay được cho mỡ NLGI 4 không?
-Không nên coi là tương đương. Dải 200–230 của T3 mềm hơn phần lớn dải NLGI 4 (175–205). Nếu ổ bắt buộc dùng NLGI 4, hãy chọn mã ghi đúng độ đặc đó như [VHP Lithium L4](/mo-boi-tron-cong-nghiep/vhp-lithium-grease) hoặc hỏi hãng máy.
+Không nên coi là tương đương. Dải 200–230 của T3 mềm hơn phần lớn dải NLGI 4 (175–205). Nếu ổ bắt buộc dùng NLGI 4, hãy chọn loại mỡ ghi đúng độ đặc đó như [VHP Lithium L4](/mo-boi-tron-cong-nghiep/vhp-lithium-grease) hoặc hỏi hãng máy.
 
 ### Crystal T3 có bơm được bằng súng tay không?
 TDS không nói về việc này. Mỡ càng đặc thì bơm càng nặng tay, nhất là khi trời lạnh. Bạn nên thử trên súng và đường dẫn đang dùng trước khi đổi cả loạt điểm bôi trơn.

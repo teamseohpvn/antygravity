@@ -37,7 +37,7 @@ storage: "Lau sạch, khô sau mỗi lần đo; đậy lỗ chảy, tránh va đ
 doc_gia: "Trang này dành cho tổ bảo trì muốn so nhanh độ nhớt dầu đang dùng với dầu mới ngay cạnh máy, không cần điện, không cần phòng thí nghiệm."
 tom_tat:
   - "**Cốc chảy inox lỗ 4 mm**: đo thời gian chảy (20–200 giây), không cần điện, nặng khoảng 2,5 kg."
-  - "**Dùng để so sánh** dầu đang dùng với dầu mới cùng mã, cùng nhiệt độ; kết quả là giây, không phải mm²/s."
+  - "**Dùng để so sánh** dầu đang dùng với dầu mới cùng loại, cùng nhiệt độ; kết quả là giây, không phải mm²/s."
   - "**Hợp dầu loãng và trung bình** (dầu thủy lực, dầu tuần hoàn); dầu bánh răng VG 320 trở lên nên dùng nhớt kế mao quản."
   - "**Nhận đặt theo yêu cầu.**"
 related_posts: ["huong-dan-test-chat-luong-dau"]
@@ -48,14 +48,14 @@ updated: "2026-10-14"
 
 **Máy đo độ nhớt cầm tay LND-1** là một cốc chảy bằng inox có lỗ đáy đường kính 4 mm. Đổ đầy cốc, mở lỗ cho dầu chảy và bấm giờ đến khi dòng chảy đứt. Thời gian chảy (giây) càng dài thì dầu càng đặc. Thiết bị không cần điện, nặng khoảng 2,5 kg, mang ra đặt cạnh máy được.
 
-LND-1 vốn được thiết kế cho ngành sơn, mực in, keo. Với dầu nhớt, cốc chảy là công cụ **so sánh nhanh** rất tiện: đo dầu đang chạy và dầu mới cùng mã, cùng nhiệt độ, rồi so hai thời gian chảy. Kết quả là giây, **không phải mm²/s**, nên không đối chiếu trực tiếp với con số trên TDS.
+LND-1 vốn được thiết kế cho ngành sơn, mực in, keo. Với dầu nhớt, cốc chảy là công cụ **so sánh nhanh** rất tiện: đo dầu đang chạy và dầu mới cùng loại, cùng nhiệt độ, rồi so hai thời gian chảy. Kết quả là giây, **không phải mm²/s**, nên không đối chiếu trực tiếp với con số trên TDS.
 
 ## LND-1 có hợp với dầu của bạn không?
 
 | Loại dầu | Dùng LND-1 được không? |
 | :--- | :--- |
 | Dầu thủy lực VG 32–68, dầu tuần hoàn cấp thấp | **Được.** Nằm trong dải 20–200 giây ở nhiệt độ phòng. |
-| Dầu máy nén khí, dầu động cơ | **Được**, để so sánh với dầu mới cùng mã. |
+| Dầu máy nén khí, dầu động cơ | **Được**, để so sánh với dầu mới cùng loại. |
 | Dầu bánh răng đặc VG 320 trở lên ở 25 °C | Thường chảy quá chậm, vượt dải đo. Dùng [nhớt kế mao quản thủy tinh](/thiet-bi-kiem-tra-dau/nhot-ke-thuy-tinh-ong-3-5). |
 | Cần số mm²/s chính xác để so với TDS | Không. Dùng nhớt kế mao quản ở 40 °C hoặc phòng thí nghiệm. |
 
@@ -66,7 +66,7 @@ LND-1 vốn được thiết kế cho ngành sơn, mực in, keo. Với dầu nh
 3. **Bịt lỗ, đổ đầy dầu** đến miệng cốc, gạt phẳng mặt.
 4. **Mở lỗ và bấm giờ** ngay khi dầu bắt đầu chảy.
 5. **Dừng giờ** khi dòng chảy liên tục bị đứt lần đầu.
-6. **Đo dầu mới** cùng mã theo đúng các bước trên, rồi so hai kết quả.
+6. **Đo dầu mới** cùng loại theo đúng các bước trên, rồi so hai kết quả.
 
 ## Đọc kết quả thế nào?
 

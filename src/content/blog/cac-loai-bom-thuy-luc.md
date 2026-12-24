@@ -162,16 +162,16 @@ Kết luận thực tế từ bảng: nếu dầu ở bơm piston thường ch�
 
 ### Dầu nào trong kho HT VINA hợp với bơm piston, cánh gạt, bánh răng {#ma-trong-kho}
 
-Các mã dầu thủy lực chúng tôi đang có sẵn đều là dầu chống mài mòn cấp HM (HLP), loại dầu thường dùng cho cả ba loại bơm; các mã khác nhau chủ yếu ở cấp độ nhớt và chấp thuận của hãng bơm. Theo công bố của hãng, dòng [Castrol Hyspin AWS](/dau-thuy-luc/castrol-hyspin-aws-68) được Parker Denison (HF-0, HF-1, HF-2) và Eaton (E-FDGN-TB002-E) chấp thuận, nên phù hợp khi hãng bơm yêu cầu một trong các mức này. [ENEOS Super Hyrando](/dau-thuy-luc/eneos-super-hyrando-68) đạt DIN 51524-2, dùng cho bơm bánh răng, cánh gạt, pít-tông áp cao. Khoảng giá theo từng quy cách xem ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc); giá chính thức xác nhận khi đặt hàng.
+Các loại dầu thủy lực chúng tôi đang có sẵn đều là dầu chống mài mòn cấp HM (HLP), loại dầu thường dùng cho cả ba loại bơm; các loại khác nhau chủ yếu ở cấp độ nhớt và chấp thuận của hãng bơm. Theo công bố của hãng, dòng [Castrol Hyspin AWS](/dau-thuy-luc/castrol-hyspin-aws-68) được Parker Denison (HF-0, HF-1, HF-2) và Eaton (E-FDGN-TB002-E) chấp thuận, nên phù hợp khi hãng bơm yêu cầu một trong các mức này. [ENEOS Super Hyrando](/dau-thuy-luc/eneos-super-hyrando-68) đạt DIN 51524-2, dùng cho bơm bánh răng, cánh gạt, pít-tông áp cao. Khoảng giá theo từng quy cách xem ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc); giá chính thức xác nhận khi đặt hàng.
 
-> **Nhận định của HT VINA:** Muốn chọn dầu cho một máy, nên biết loại bơm trước. Máy chỉ có bơm bánh răng thì dầu HM cấp 46 hoặc 68 thông dụng thường là đủ, miễn thay lọc đúng hạn. Máy có bơm piston thay đổi lưu lượng hoặc van tỷ lệ thì nên chọn mã có ghi chấp thuận của đúng hãng bơm trong TDS, và lọc dầu mới trước khi nạp.
+> **Nhận định của HT VINA:** Muốn chọn dầu cho một máy, nên biết loại bơm trước. Máy chỉ có bơm bánh răng thì dầu HM cấp 46 hoặc 68 thông dụng thường là đủ, miễn thay lọc đúng hạn. Máy có bơm piston thay đổi lưu lượng hoặc van tỷ lệ thì nên chọn loại dầu có ghi chấp thuận của đúng hãng bơm trong TDS, và lọc dầu mới trước khi nạp.
 
 ## Bốn lỗi về dầu hay làm hỏng bơm thủy lực {#loi-hay-gap}
 
 1. **Lắp bơm piston mới nhưng giữ dầu cũ của bơm bánh răng.** Dầu đủ sạch cho bơm bánh răng (20/18/15) chưa chắc đủ cho bơm piston thay đổi lưu lượng chạy áp cao (Vickers yêu cầu tới 16/14/12). Khi đổi loại bơm, hãy xả, súc rửa, thay lọc và nạp dầu mới qua bộ lọc; các bước có trong bài [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc).
 2. **Chọn dầu quá đặc cho máy đặt ngoài trời hoặc thùng xa bơm.** Dầu đặc lúc khởi động làm bơm hút không kịp, gây xâm thực (bọt hơi nổ trong bơm), bơm kêu rít và mòn nhanh. Hãy so độ nhớt dầu ở nhiệt độ sáng sớm với mức khởi động tối đa trong tài liệu bơm.
 3. **Chọn dầu quá loãng cho máy chạy nóng.** Dưới mức độ nhớt tối thiểu, màng dầu giữa pít-tông và xi lanh, giữa cánh gạt và stato mỏng đi, bơm rò nhiều, áp tụt và dầu càng nóng thêm.
-4. **Đổ thêm dầu khác gốc phụ gia vào thùng.** Trộn dầu có kẽm với dầu không kẽm, hoặc dầu thủy lực với dầu động cơ, có thể làm phụ gia kết tủa, tắc lọc và làm bơm mòn. Thêm dầu thì dùng đúng mã đang chạy trong máy.
+4. **Đổ thêm dầu khác gốc phụ gia vào thùng.** Trộn dầu có kẽm với dầu không kẽm, hoặc dầu thủy lực với dầu động cơ, có thể làm phụ gia kết tủa, tắc lọc và làm bơm mòn. Thêm dầu thì dùng đúng loại đang chạy trong máy.
 
 ## Câu hỏi thường gặp {#hoi-dap}
 

@@ -23,15 +23,15 @@ date: "2026-09-21"
 updated: "2026-12-08"
 ---
 
-**Dầu máy nén khí** (còn gọi là dầu nén khí, nhớt máy nén khí) vừa bôi trơn trục vít và ổ bi, vừa hút nhiệt sinh ra khi nén khí và làm kín khe hở trong buồng nén. Máy nén khí trục vít ngâm dầu, loại có mặt ở hầu hết các xưởng, phần lớn dùng dầu **ISO VG 46**, một số dòng dùng VG 32 hoặc 68. Bảng dưới đây là khoảng giá của ba mã đang có sẵn tại kho HT VINA (Idemitsu Daphne Super Screw, ENEOS Faircol RA, VHP Rosia CPR), kèm giá quy ra mỗi lít để bạn so các hãng với nhau. Dầu cho máy pít-tông, dầu tổng hợp và dầu cấp thực phẩm chúng tôi nhận đặt theo đơn.
+**Dầu máy nén khí** (còn gọi là dầu nén khí, nhớt máy nén khí) vừa bôi trơn trục vít và ổ bi, vừa hút nhiệt sinh ra khi nén khí và làm kín khe hở trong buồng nén. Máy nén khí trục vít ngâm dầu, loại có mặt ở hầu hết các xưởng, phần lớn dùng dầu **ISO VG 46**, một số dòng dùng VG 32 hoặc 68. Bảng dưới đây là khoảng giá của ba loại dầu đang có sẵn tại kho HT VINA (Idemitsu Daphne Super Screw, ENEOS Faircol RA, VHP Rosia CPR), kèm giá quy ra mỗi lít để bạn so các hãng với nhau. Dầu cho máy pít-tông, dầu tổng hợp và dầu cấp thực phẩm chúng tôi nhận đặt theo đơn.
 
-### Chọn mã nào trong ba mã có sẵn
+### Chọn loại dầu nào trong ba loại có sẵn
 
-Ba mã trong bảng đều dùng cho máy trục vít ngâm dầu, nên khác nhau chủ yếu ở gốc dầu, cấp độ nhớt, nguồn hàng và giá:
+Ba loại dầu trong bảng đều dùng cho máy trục vít ngâm dầu, nên khác nhau chủ yếu ở gốc dầu, cấp độ nhớt, nguồn hàng và giá:
 
 - **[Idemitsu Daphne Super Screw 32, 46](/dau-may-nen-khi/idemitsu-daphne-super-screw)** là dầu gốc khoáng hydro hóa, có cả hai cấp, độ bền oxy hóa theo TDS rất cao (RBOT trên 1.800 phút). Hợp với máy chạy nhiều ca hoặc đặt gần khu gia công có sương dầu cắt gọt.
 - **[ENEOS Faircol RA 32](/dau-may-nen-khi/eneos-faircol-ra)** là dầu gốc hydrocracked, có sẵn VG 32 (cấp 46, 68 nhận đặt), tách nước nhanh (5 phút ở 54 °C theo TDS), hợp với máy hút không khí ẩm, đặt gần cửa xưởng hoặc ngoài trời.
-- **[VHP Rosia CPR 32, 46](/dau-may-nen-khi/vhp-rosia-cpr)** sản xuất tại nhà máy VHP ở Cẩm Giàng, giá thấp nhất trong ba mã, dùng được cho cả máy trục vít và máy pít-tông yêu cầu VG 32 hoặc 46. Chúng tôi chưa có TDS chính thức của mã này nên chưa ghi gốc dầu và thông số.
+- **[VHP Rosia CPR 32, 46](/dau-may-nen-khi/vhp-rosia-cpr)** sản xuất tại nhà máy VHP ở Cẩm Giàng, giá thấp nhất trong ba loại dầu, dùng được cho cả máy trục vít và máy pít-tông yêu cầu VG 32 hoặc 46. Chúng tôi chưa có TDS chính thức của sản phẩm này nên chưa ghi gốc dầu và thông số.
 
 Máy còn bảo hành thì dùng đúng dầu hãng máy chỉ định. Máy đã hết bảo hành thì chọn theo cấp độ nhớt ghi trong hướng dẫn sử dụng của máy\* và theo gốc dầu đang chạy trong máy, cách làm có ở mục [đổi dầu cho máy Kobelco, Hitachi, Atlas Copco](#doi-dau).
 
@@ -39,17 +39,17 @@ Máy còn bảo hành thì dùng đúng dầu hãng máy chỉ định. Máy đ�
 
 ## Nhận đặt các loại dầu máy nén khí khác {#nhan-dat}
 
-Ngoài ba mã có sẵn, HT VINA **nhận đặt mọi loại dầu cho máy nén khí** theo đơn. Thời gian có hàng và giá được báo khi bạn gửi yêu cầu, vì mỗi mã đi qua một nhà phân phối khác nhau.
+Ngoài ba loại dầu có sẵn, HT VINA **nhận đặt mọi loại dầu cho máy nén khí** theo đơn. Thời gian có hàng và giá được báo khi bạn gửi yêu cầu, vì mỗi loại dầu đi qua một nhà phân phối khác nhau.
 
 | Loại dầu | Dùng cho | Hãng thường được hỏi |
 | :--- | :--- | :--- |
 | Dầu trục vít gốc khoáng VG 32, 46, 68 | Máy trục vít, cánh gạt ngâm dầu đã hết bảo hành | Idemitsu, ENEOS (cấp 46, 68 nhận đặt), VHP, Shell Corena S3 R, Castrol Aircol MR, TotalEnergies Dacnis |
 | Dầu trục vít tổng hợp (PAO, ester, PAG) | Máy chạy liên tục, nhiệt độ cao, muốn thay dầu thưa hơn | Shell Corena S4 R, Mobil Rarus SHC 1024/1025/1026, Castrol Aircol SR, TotalEnergies Dacnis SH |
 | Dầu máy nén pít-tông VG 68, 100, 150 | Máy pít-tông một cấp, hai cấp, máy mini có bình chứa | Shell Corena S2 P, S4 P; Mobil Rarus 427, 429; Castrol Aircol PD; TotalEnergies Dacnis |
-| Dầu cấp thực phẩm NSF H1 | Xưởng thực phẩm, đồ uống, dược phẩm có khí nén chạm vào sản phẩm | Theo chứng nhận NSF của từng mã |
-| Dầu mang tên hãng máy | Máy còn bảo hành, hãng bắt buộc dùng dầu riêng | Gửi mã dầu (ví dụ Roto-Inject Fluid, Ultra Coolant) để chúng tôi kiểm tra nguồn hàng trước khi báo giá |
+| Dầu cấp thực phẩm NSF H1 | Xưởng thực phẩm, đồ uống, dược phẩm có khí nén chạm vào sản phẩm | Theo chứng nhận NSF của từng loại |
+| Dầu mang tên hãng máy | Máy còn bảo hành, hãng bắt buộc dùng dầu riêng | Gửi tên dầu (ví dụ Roto-Inject Fluid, Ultra Coolant) để chúng tôi kiểm tra nguồn hàng trước khi báo giá |
 
-Khi đặt hàng, bạn chỉ cần gửi hãng máy, model, cấp độ nhớt và tên dầu đang dùng (chụp nhãn thùng dầu cũ là đủ). Nếu không rõ máy đang chạy dầu gốc gì, chúng tôi sẽ hỏi thêm trước khi gợi ý mã thay thế, vì đổ nhầm dầu khác gốc vào máy là lỗi khó sửa nhất với máy nén khí.
+Khi đặt hàng, bạn chỉ cần gửi hãng máy, model, cấp độ nhớt và tên dầu đang dùng (chụp nhãn thùng dầu cũ là đủ). Nếu không rõ máy đang chạy dầu gốc gì, chúng tôi sẽ hỏi thêm trước khi gợi ý loại thay thế, vì đổ nhầm dầu khác gốc vào máy là lỗi khó sửa nhất với máy nén khí.
 
 ## Máy nén khí trục vít dùng dầu 32, 46 hay 68? {#chon-vg}
 
@@ -78,7 +78,7 @@ Số giờ thay dầu phụ thuộc gốc dầu nhiều hơn phụ thuộc hãng
 
 Hai con số làm các mốc trên co lại rất nhanh ở xưởng Việt Nam. Thứ nhất, theo [Machinery Lubrication](https://www.machinerylubrication.com/Read/674/compressor-reliability), ở môi trường không khí bẩn, dầu có tuổi thọ danh nghĩa 8.000 giờ có thể chỉ còn khoảng 2.000 giờ. Thứ hai, cùng nguồn này cho biết **nhiệt độ dầu tăng thêm 10 °C thì tuổi thọ dầu giảm khoảng một nửa**. Máy đặt trong phòng kín, mùa hè nóng, két làm mát bám bụi là ba lý do hay gặp khiến dầu đen nhanh hơn lịch.
 
-Dầu nằm ở các mốc nào thì nên quyết định bằng kết quả kiểm tra dầu, không chỉ bằng đồng hồ giờ. Mức cụ thể cho từng mã trong kho có ở mục [kiểm tra dầu đang chạy](#kiem-tra-dau) bên dưới. Vì sao dầu máy nén khí xuống cấp nhanh hơn dầu thủy lực, đọc thêm ở bài [dầu máy nén khí có tác dụng gì](/ho-tro-ky-thuat/dau-may-nen-khi-co-tac-dung-gi).
+Dầu nằm ở các mốc nào thì nên quyết định bằng kết quả kiểm tra dầu, không chỉ bằng đồng hồ giờ. Mức cụ thể cho từng loại trong kho có ở mục [kiểm tra dầu đang chạy](#kiem-tra-dau) bên dưới. Vì sao dầu máy nén khí xuống cấp nhanh hơn dầu thủy lực, đọc thêm ở bài [dầu máy nén khí có tác dụng gì](/ho-tro-ky-thuat/dau-may-nen-khi-co-tac-dung-gi).
 
 ## Đổi dầu cho máy Kobelco, Hitachi, Atlas Copco, Fusheng sau bảo hành {#doi-dau}
 
@@ -86,15 +86,15 @@ Phần lớn máy trục vít của các hãng Kobelco, Hitachi, Atlas Copco, Fu
 
 1. **Cùng cấp độ nhớt** với dầu hãng máy (thường in trên nhãn thùng dầu hoặc trong hướng dẫn sử dụng của máy).
 2. **Cùng gốc dầu.** Dầu gốc PAG (polyglycol) không trộn được với dầu khoáng và PAO. [Ingersoll Rand](https://www.ingersollrand.com/en-us/resources/knowledge-hub/articles/lubricant-is-the-life-blood-for-industrial-compressor/) cũng khuyên khi thêm dầu thì không trộn các gốc dầu khác nhau.
-3. **Xả sạch dầu cũ và thay lọc dầu** khi đổi sang mã khác. Nếu đổi gốc dầu (ví dụ từ tổng hợp sang khoáng) thì nên hỏi đại lý hãng máy về việc súc rửa và thay lọc tách dầu.
+3. **Xả sạch dầu cũ và thay lọc dầu** khi đổi sang loại khác. Nếu đổi gốc dầu (ví dụ từ tổng hợp sang khoáng) thì nên hỏi đại lý hãng máy về việc súc rửa và thay lọc tách dầu.
 
-Nếu không biết dầu đang chạy trong máy là gốc gì, đừng đoán theo màu dầu. Hãy chụp nhãn dầu cũ hoặc tem trên máy gửi cho chúng tôi; trường hợp dầu hãng máy là loại tổng hợp đặc biệt, chúng tôi sẽ nói thẳng nên giữ dầu hãng hay có mã tương đương. Idemitsu Daphne Super Screw và ENEOS Faircol RA là dầu gốc khoáng, nên chỉ dùng thay cho máy đang chạy dầu khoáng. Máy đang chạy dầu tổng hợp thì nên đặt đúng loại dầu tổng hợp tương đương.
+Nếu không biết dầu đang chạy trong máy là gốc gì, đừng đoán theo màu dầu. Hãy chụp nhãn dầu cũ hoặc tem trên máy gửi cho chúng tôi; trường hợp dầu hãng máy là loại tổng hợp đặc biệt, chúng tôi sẽ nói thẳng nên giữ dầu hãng hay có loại tương đương. Idemitsu Daphne Super Screw và ENEOS Faircol RA là dầu gốc khoáng, nên chỉ dùng thay cho máy đang chạy dầu khoáng. Máy đang chạy dầu tổng hợp thì nên đặt đúng loại dầu tổng hợp tương đương.
 
 Lưu ý: HT VINA bán dầu của các hãng dầu, không phải dầu chính hãng mang tên Kobelco, Hitachi hay Atlas Copco. Dầu mang tên hãng máy chỉ nhận đặt khi kiểm tra được nguồn hàng, như đã ghi ở mục [nhận đặt](#nhan-dat).
 
 ## Chỉ tiêu cần xem trên TDS dầu máy nén khí {#chi-tieu-tds}
 
-Bảng thông số kỹ thuật (TDS) của dầu máy nén khí có vài chỉ tiêu ít gặp ở dầu khác. Đây là những dòng nên đọc kỹ khi so hai mã với nhau:
+Bảng thông số kỹ thuật (TDS) của dầu máy nén khí có vài chỉ tiêu ít gặp ở dầu khác. Đây là những dòng nên đọc kỹ khi so hai loại dầu với nhau:
 
 | Chỉ tiêu | Phép thử | Ý nghĩa với máy nén khí |
 | :--- | :--- | :--- |
@@ -109,15 +109,15 @@ Riêng với máy pít-tông, TDS của dầu nên ghi **cặn carbon thấp** v
 
 ## Kiểm tra dầu đang chạy: khi nào phải thay {#kiem-tra-dau}
 
-Theo [Precision Lubrication](https://precisionlubrication.com/articles/compressor-oil/), ba chỉ tiêu nên theo dõi định kỳ với mọi loại máy nén khí là độ nhớt (lệch quá **±10%** so với dầu mới là cần xem xét), trị số axit (tăng thêm **0,2 mgKOH/g** so với dầu mới là mức cảnh báo) và hàm lượng nước. Áp vào số liệu TDS của các mã trong kho, chúng tôi tính ra mức cần xem xét như sau:
+Theo [Precision Lubrication](https://precisionlubrication.com/articles/compressor-oil/), ba chỉ tiêu nên theo dõi định kỳ với mọi loại máy nén khí là độ nhớt (lệch quá **±10%** so với dầu mới là cần xem xét), trị số axit (tăng thêm **0,2 mgKOH/g** so với dầu mới là mức cảnh báo) và hàm lượng nước. Áp vào số liệu TDS của các loại dầu trong kho, chúng tôi tính ra mức cần xem xét như sau:
 
-| Mã dầu | Độ nhớt 40 °C dầu mới (TDS) | Khoảng độ nhớt ±10% | Trị số axit dầu mới (TDS) | Mức cảnh báo axit | Nguồn |
+| Tên dầu | Độ nhớt 40 °C dầu mới (TDS) | Khoảng độ nhớt ±10% | Trị số axit dầu mới (TDS) | Mức cảnh báo axit | Nguồn |
 | :--- | ---: | :--- | ---: | ---: | :--- |
 | Idemitsu Daphne Super Screw 46 | 45,3 mm²/s | 40,8–49,8 mm²/s | 0,08 mgKOH/g | 0,28 mgKOH/g | [TDS Idemitsu 07/2023](https://ilti.idemitsu.com/media/file/originals/post/2023/07/13/tds_super-screw.pdf); [tính toán của chúng tôi](#cach-tinh) |
 | Idemitsu Daphne Super Screw 32 | 32,5 mm²/s | 29,3–35,8 mm²/s | 0,05 mgKOH/g | 0,25 mgKOH/g | TDS Idemitsu 07/2023; tính toán của chúng tôi |
 | ENEOS Faircol RA 32 | 32,76 mm²/s | 29,5–36,0 mm²/s | 0,04 mgKOH/g | 0,24 mgKOH/g | [TDS ENEOS 08/2017](https://www.eneos.co.jp/english/products/lubricants/pdf/ind-2002-2104e.pdf); tính toán của chúng tôi |
 
-VHP Rosia CPR chưa có trong bảng vì chúng tôi chưa có TDS chính thức của VHP. Với mã này, hãy lấy mẫu dầu mới từ xô chưa mở làm mốc so sánh.
+VHP Rosia CPR chưa có trong bảng vì chúng tôi chưa có TDS chính thức của VHP. Với sản phẩm này, hãy lấy mẫu dầu mới từ xô chưa mở làm mốc so sánh.
 
 <p id="cach-tinh"><small>Cách tính: khoảng độ nhớt = độ nhớt ở 40 °C trên TDS × 0,9 và × 1,1, làm tròn một chữ số thập phân. Mức cảnh báo axit = trị số axit dầu mới trên TDS + 0,2 mgKOH/g. Hãng máy có thể đặt mức khác, khi đó làm theo hãng máy.</small></p>
 

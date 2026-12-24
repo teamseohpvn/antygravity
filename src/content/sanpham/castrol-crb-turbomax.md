@@ -119,7 +119,7 @@ Cấp 20W-50 đặc hơn rõ ở 100 °C (20,5 so với 14,5 mm²/s), nên giữ
 
 ## CRB Turbomax 20W-50 CI-4 hay ENEOS DEO CI-4? {#so-voi-eneos}
 
-Hai mã cùng cấp API CI-4 và cùng có tại kho. Số liệu theo tài liệu của từng hãng, cấp 20W-50:
+Hai loại dầu cùng cấp API CI-4 và cùng có tại kho. Số liệu theo tài liệu của từng hãng, cấp 20W-50:
 
 | Chỉ tiêu (20W-50) | Castrol CRB Turbomax CI-4 | [ENEOS DEO CI-4](/dau-dong-co-diesel/eneos-deo-ci-4) |
 | :--- | :--- | :--- |
@@ -132,7 +132,7 @@ Hai mã cùng cấp API CI-4 và cùng có tại kho. Số liệu theo tài li�
 - **Turbomax đặc hơn một chút ở 100 °C** và có TBN cao hơn, hợp với máy cũ hao dầu, nhiên liệu chất lượng không đều.
 - **ENEOS có cấp SL**, dùng chung được cho động cơ xăng trong đội xe hỗn hợp.
 
-> **Nhận định của HT VINA:** Đội xe chỉ chạy diesel thì hai mã tương đương nhau về cấp. Đội xe có cả máy xăng thì ENEOS DEO CI-4 tiện hơn. Xe có DPF thì không dùng mã nào trong hai mã này, hãy chọn Turbomax 15W-40 CK-4/E11 hoặc [Castrol Vecton 15W-40 CK-4/E9](/dau-dong-co-diesel/castrol-vecton).
+> **Nhận định của HT VINA:** Đội xe chỉ chạy diesel thì hai loại dầu tương đương nhau về cấp. Đội xe có cả máy xăng thì ENEOS DEO CI-4 tiện hơn. Xe có DPF thì không dùng loại dầu nào trong hai sản phẩm này, hãy chọn Turbomax 15W-40 CK-4/E11 hoặc [Castrol Vecton 15W-40 CK-4/E9](/dau-dong-co-diesel/castrol-vecton).
 
 ## Khi nào cần thay dầu CRB Turbomax? {#thay-dau}
 

@@ -68,7 +68,7 @@ updated: "2026-10-14"
 
 **ENEOS Epnoc Grease AP(N)** là mỡ đa dụng chịu cực áp (EP) gốc lithium của ENEOS Nhật Bản. Mỡ màu nâu nhạt, ít mùi, không chứa chì. Mỡ dùng dầu gốc khoáng tinh chế cao và phụ gia chống oxy hóa, chống gỉ. Dòng này có bốn loại theo độ đặc/độ sệt NLGI: 0, 1, 2 và 3. NLGI 0 và 1 đặc biệt hợp với hệ thống bơm mỡ tập trung.
 
-Mã này **có sẵn tại kho**, đóng can, có CO/CQ và hóa đơn VAT. Hàng giao từ ba kho: 108 Thanh Bình, TP Hải Phòng (Hải Dương cũ), 145 Quán Trữ (Kiến An, TP Hải Phòng) và Như Quỳnh (Hưng Yên).
+Sản phẩm này **có sẵn tại kho**, đóng can, có CO/CQ và hóa đơn VAT. Hàng giao từ ba kho: 108 Thanh Bình, TP Hải Phòng (Hải Dương cũ), 145 Quán Trữ (Kiến An, TP Hải Phòng) và Như Quỳnh (Hưng Yên).
 
 ## Epnoc Grease AP(N) có hợp với điểm bôi trơn của bạn không?
 
@@ -114,7 +114,7 @@ Số NLGI càng lớn thì mỡ càng cứng, độ xuyên kim càng nhỏ. Các
 
 Giá theo kg của VHP Lithium Grease L4 và Shell Gadus S2 V220 2 có trong [báo giá mỡ bôi trơn](/bao-gia-mo-boi-tron). Epnoc AP(N) báo giá theo từng đơn, kèm độ đặc/độ sệt NLGI và số lượng.
 
-> **Nhận định của HT VINA:** Nhà máy đang dùng Epnoc trong hệ bơm mỡ tập trung thì đặt tiếp đúng mã và đúng độ đặc/độ sệt NLGI. Không trộn mỡ khác hãng trong hệ tập trung khi chưa xả sạch đường ống.
+> **Nhận định của HT VINA:** Nhà máy đang dùng Epnoc trong hệ bơm mỡ tập trung thì đặt tiếp đúng loại và đúng độ đặc/độ sệt NLGI. Không trộn mỡ khác hãng trong hệ tập trung khi chưa xả sạch đường ống.
 
 ## Khi nào cần bơm bù hoặc thay mỡ?
 

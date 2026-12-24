@@ -65,7 +65,7 @@ Mỗi bộ đủ cho **một lần thử**, thuốc thử đã định lượng 
 
 Dầu làm việc lâu ở nhiệt độ cao sẽ bị **oxy hóa** và sinh ra axit hữu cơ. Axit ăn mòn bề mặt kim loại, tạo cặn và bùn bám van, lọc, bộ làm mát. Trị số axit tăng dần theo thời gian chạy, nên đây là chỉ tiêu tốt để biết **dầu còn dùng được bao lâu nữa**.
 
-TAN đo bằng số miligam KOH cần để trung hòa axit trong 1 gam dầu (mg KOH/g). Dầu mới đã có TAN riêng do phụ gia, nên kết quả luôn phải so với **TAN của dầu mới cùng mã**, không so với số 0.
+TAN đo bằng số miligam KOH cần để trung hòa axit trong 1 gam dầu (mg KOH/g). Dầu mới đã có TAN riêng do phụ gia, nên kết quả luôn phải so với **TAN của dầu mới cùng loại**, không so với số 0.
 
 ## Tới mức nào thì cần lo?
 

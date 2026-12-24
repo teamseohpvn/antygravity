@@ -47,7 +47,7 @@ const sku = d.sku ?? d.packaging?.map((p) => (typeof p === 'string' ? undefined 
 const STOCK_TEXT = {
   'co-san': 'Có sẵn tại kho. Liên hệ để nhận báo giá.',
   'dat-hang': 'Hàng đặt theo yêu cầu. Liên hệ để biết thời gian giao.',
-  'ngung-ban': 'Sản phẩm đã ngừng kinh doanh. Liên hệ để được tư vấn mã thay thế.',
+  'ngung-ban': 'Sản phẩm đã ngừng kinh doanh. Liên hệ để được tư vấn sản phẩm thay thế.',
 } as const;
 // Sản phẩm tương đương: gắn link nếu tên khớp một trang sản phẩm đang bật, còn lại để chữ thường.
 const norm = (t: string) => t.toLowerCase().replace(/^dầu thủy lực\s+/, '').replace(/\s*\(.*\)\s*$/, '').trim();
@@ -351,7 +351,7 @@ const schemaData = [
       {soSanh && (
         <>
           <h2 id="so-sanh-cung-loai">So sánh {d.title} với các {soSanh.tenNhom} khác</h2>
-          <p>Bảng đặt {d.title} cạnh {soSanh.dong.length - 1} mã cùng công dụng đang bán tại HT VINA. Cột "Chọn khi" giúp chọn nhanh; thông số chi tiết xem ở trang từng sản phẩm.</p>
+          <p>Bảng đặt {d.title} cạnh {soSanh.dong.length - 1} sản phẩm cùng công dụng đang bán tại HT VINA. Cột "Chọn khi" giúp chọn nhanh; thông số chi tiết xem ở trang từng sản phẩm.</p>
           <div class="table-wrap">
             <table class="so-sanh">
               <thead><tr><th>Sản phẩm</th>{soSanh.cot.map((c) => <th>{c}</th>)}<th>Chọn khi</th></tr></thead>
@@ -366,7 +366,7 @@ const schemaData = [
               </tbody>
             </table>
           </div>
-          <p class="note">Số liệu lấy từ bảng thông số kỹ thuật (TDS) của từng hãng, giá trị điển hình có thể thay đổi theo lô. Giá trị ghi "tối thiểu", "tối đa" là mức hãng cam kết, không phải giá trị đo điển hình. Dấu "–": hãng không công bố chỉ tiêu này hoặc HT VINA chưa có TDS của mã đó. Luôn chọn theo cấp và tiêu chuẩn ghi trong tài liệu hướng dẫn sử dụng kèm theo máy.</p>
+          <p class="note">Số liệu lấy từ bảng thông số kỹ thuật (TDS) của từng hãng, giá trị điển hình có thể thay đổi theo lô. Giá trị ghi "tối thiểu", "tối đa" là mức hãng cam kết, không phải giá trị đo điển hình. Dấu "–": hãng không công bố chỉ tiêu này hoặc HT VINA chưa có TDS của sản phẩm đó. Luôn chọn theo cấp và tiêu chuẩn ghi trong tài liệu hướng dẫn sử dụng kèm theo máy.</p>
         </>
       )}
       {equivalents.length > 0 && (

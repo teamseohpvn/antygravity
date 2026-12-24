@@ -61,7 +61,7 @@ updated: "2026-10-30"
 
 **Shell Rimula R4 X 15W-40** là dầu động cơ diesel tải nặng của Shell, đạt **API CI-4, ACEA E7, JASO DH-1** và chuẩn của nhiều hãng động cơ như Caterpillar, Cummins, Mack, Volvo. Dầu dùng cho phần lớn động cơ diesel tải nặng chạy đường bộ và địa hình: xe tải, xe khách, máy xúc.
 
-Mã này **có sẵn tại kho** theo phuy 200 L, kèm CO/CQ và hóa đơn VAT. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
+Sản phẩm này **có sẵn tại kho** theo phuy 200 L, kèm CO/CQ và hóa đơn VAT. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
 
 ## Rimula R4 X có hợp với xe của bạn không?
 
@@ -93,7 +93,7 @@ Mã này **có sẵn tại kho** theo phuy 200 L, kèm CO/CQ và hóa đơn VAT.
 | Tro sunphat | 1,45% | 1,5% | 1,45% |
 | Tình trạng kho tháng 10/2026 | Có sẵn | Có sẵn phuy 209 L | Có sẵn |
 
-> **Nhận định của HT VINA:** Ba mã cùng nhóm chất lượng, chọn theo chuẩn mà hướng dẫn sử dụng của xe yêu cầu. Đội xe đang dùng Shell thì đặt tiếp R4 X. Cần dầu ngay thì Vecton 15W-40 có sẵn và có TBN cao hơn; đổi mã ở lần thay dầu toàn bộ, không đổ lẫn thường xuyên.
+> **Nhận định của HT VINA:** Ba loại dầu cùng nhóm chất lượng, chọn theo chuẩn mà hướng dẫn sử dụng của xe yêu cầu. Đội xe đang dùng Shell thì đặt tiếp R4 X. Cần dầu ngay thì Vecton 15W-40 có sẵn và có TBN cao hơn; đổi loại dầu ở lần thay dầu toàn bộ, không đổ lẫn thường xuyên.
 
 ## Kinh nghiệm từ người sử dụng {#kinh-nghiem}
 

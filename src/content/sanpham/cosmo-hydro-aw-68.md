@@ -55,7 +55,7 @@ doc_gia: "Trang này dành cho xưởng đang dùng Cosmo Hydro AW 68, hoặc c�
 tom_tat:
   - "**Dùng được** cho hệ thủy lực yêu cầu ISO 11158 HM, DIN 51524-2 HLP cấp 68, kể cả máy xúc làm việc nóng."
   - "**Tương đương tiêu chuẩn** dầu thủy lực của Denison (HF-0, HF-1, HF-2) và Eaton theo công bố của Cosmo."
-  - "**Đang dùng Cosmo** thì thêm tiếp đúng mã; đổi sang mã khác thì xả hết dầu cũ."
+  - "**Đang dùng Cosmo** thì thêm tiếp đúng loại; đổi sang loại dầu khác thì xả hết dầu cũ."
   - "**Có sẵn tại kho** (phuy 200 L)."
 tags: ["iso-vg-68", "chong-mai-mon", "cosmo"]
 date: "2026-10-12"
@@ -64,7 +64,7 @@ updated: "2026-10-14"
 
 **Cosmo Hydro AW 68** là [dầu thủy lực](/dau-thuy-luc) chống mài mòn loại tuổi thọ dài của Cosmo Oil Lubricants (Nhật Bản). Theo hãng, dầu tương đương các tiêu chuẩn ISO 11158 HM, ASTM D6158 HM và DIN 51524-2 HLP. Dầu cũng tương đương tiêu chuẩn dầu thủy lực của hai hãng bơm Denison và Eaton. Điểm mạnh của dầu là ít tạo cặn khi dùng lâu và chịu được nhiệt độ, áp suất cao.
 
-Mã này **có sẵn tại kho** theo phuy 200 L, có CO/CQ và hóa đơn VAT. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
+Sản phẩm này **có sẵn tại kho** theo phuy 200 L, có CO/CQ và hóa đơn VAT. Hàng giao từ kho tại TP Hải Phòng (Hải Dương cũ).
 
 ## Cosmo Hydro AW 68 có hợp với máy của bạn không?
 
@@ -87,7 +87,7 @@ Mã này **có sẵn tại kho** theo phuy 200 L, có CO/CQ và hóa đơn VAT. 
 
 ## Cosmo Hydro AW 68 hay ENEOS Super Hyrando 68?
 
-Hai mã đều của hãng Nhật, cùng cấp 68, cùng loại HM. ENEOS Super Hyrando 68 có sẵn tại kho. Số liệu theo TDS của từng hãng:
+Hai sản phẩm đều của hãng Nhật, cùng cấp 68, cùng loại HM. ENEOS Super Hyrando 68 có sẵn tại kho. Số liệu theo TDS của từng hãng:
 
 | Chỉ tiêu | Cosmo Hydro AW 68 | [ENEOS Super Hyrando 68](/dau-thuy-luc/eneos-super-hyrando-68) |
 | :--- | :--- | :--- |
@@ -99,7 +99,7 @@ Hai mã đều của hãng Nhật, cùng cấp 68, cùng loại HM. ENEOS Super 
 | Tiêu chuẩn hãng bơm | Tương đương Denison, Eaton | Không công bố |
 | Tình trạng kho tháng 10/2026 | Có sẵn | Có sẵn phuy 200 L |
 
-> **Nhận định của HT VINA:** Thông số chính của hai mã rất gần nhau. Xưởng đang dùng Cosmo thì đặt tiếp đúng mã. Cần hàng ngay cho máy chỉ ghi HM 68 thì ENEOS có sẵn; khi đổi mã, xả hết dầu cũ thay vì đổ lẫn, nhất là với máy áp cao.
+> **Nhận định của HT VINA:** Thông số chính của hai loại dầu rất gần nhau. Xưởng đang dùng Cosmo thì đặt tiếp đúng loại. Cần hàng ngay cho máy chỉ ghi HM 68 thì ENEOS có sẵn; khi đổi loại dầu, xả hết dầu cũ thay vì đổ lẫn, nhất là với máy áp cao.
 
 ## Khi nào cần thay dầu?
 

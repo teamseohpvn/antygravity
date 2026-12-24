@@ -100,7 +100,7 @@ GL-5 có lượng phụ gia cực áp cao hơn, dành cho cầu hypoid tải n�
 | Cầu hypoid tải nặng | Không | Dùng được |
 | Quy cách có sẵn | Phuy 200 L | Xô 18 L |
 
-> **Nhận định của HT VINA:** Đội xe có cả hộp số tay đồng tốc và cầu hypoid thì cần hai loại dầu, không gom về một mã. Dán nhãn rõ ở can rót để thợ không đổ nhầm.
+> **Nhận định của HT VINA:** Đội xe có cả hộp số tay đồng tốc và cầu hypoid thì cần hai loại dầu, không gom về một loại. Dán nhãn rõ ở can rót để thợ không đổ nhầm.
 
 ## Khi nào cần thay dầu?
 

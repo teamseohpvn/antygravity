@@ -99,7 +99,7 @@ Hàng **có sẵn tại kho** gồm **NLGI 3** và **NLGI 2**, đóng **xô 17 k
 - **Nhỏ giọt 152–155 °C, làm việc tới 110 °C.** Khoảng cách giữa hai mức này không lớn. Ổ hay nóng gần 110 °C thì bạn nên đo vỏ ổ thay vì chỉ đọc nhiệt độ nhỏ giọt.
 - **Vết mài mòn bốn bi 0,62–0,65 mm ở 392 N.** Đây là phép đo mài mòn, không phải tải hàn dính, nên không so được với mức "tải 4 bi 200 kg" trên TDS mỡ khác.
 
-**Golden Grease không ghi là mỡ lithium.** TDS chỉ nói "metal soap" (xà phòng kim loại), riêng bản NLGI 2 ghi hàm lượng xà phòng canxi 17,5 %. Vì vậy, khi đổi từ mỡ lithium sang mã này, bạn nên làm sạch mỡ cũ thay vì bơm đè lên.
+**Golden Grease không ghi là mỡ lithium.** TDS chỉ nói "metal soap" (xà phòng kim loại), riêng bản NLGI 2 ghi hàm lượng xà phòng canxi 17,5 %. Vì vậy, khi đổi từ mỡ lithium sang sản phẩm này, bạn nên làm sạch mỡ cũ thay vì bơm đè lên.
 
 ## NLGI 3 hay NLGI 2: chọn loại nào của Golden Grease? {#chon-cap}
 
@@ -123,7 +123,7 @@ Bạn hãy chọn **NLGI 3** cho ổ lớn tốc độ chậm, vị trí dễ ch
 | Nhiệt độ làm việc | -20 đến 110 °C | -20 đến 120 °C | -10 đến 100 °C | -10 đến 120 °C |
 | Có sẵn | Xô 17 kg, phuy 180 kg | Xô 17 kg, phuy 180 kg | Phuy 180 kg | Phuy 180 kg |
 
-Khoảng giá theo kg của cả bốn mã đều có trong [báo giá mỡ bôi trơn (mỡ bò)](/bao-gia-mo-boi-tron).
+Khoảng giá theo kg của cả bốn loại mỡ đều có trong [báo giá mỡ bôi trơn (mỡ bò)](/bao-gia-mo-boi-tron).
 
 Phương pháp đo khác nhau nên chênh lệch nhiệt độ nhỏ giọt chỉ để tham khảo. Nhiệt độ làm việc theo khuyến nghị của từng hãng mới là mốc nên dùng khi chọn mỡ.
 
@@ -131,17 +131,17 @@ Phương pháp đo khác nhau nên chênh lệch nhiệt độ nhỏ giọt ch�
 
 ### Golden Grease có phải EP Golden Grease không? {#ep-golden}
 
-Không. **Sinopec EP Golden Grease** là mỡ khác, có phụ gia cực áp và chống mài mòn. TDS 10/2022 của mã đó ghi tải hàn dính bốn bi PB 618 N, tải Timken OK 178 N, còn TDS Golden Grease không có hai chỉ tiêu này. Nhãn xô và phuy NLGI 3 trong ảnh ghi **Golden Grease NLGI 3**, không có chữ EP. Nếu cần EP Golden Grease, bạn hãy hỏi trước, vì trang này không áp dụng cho mã đó.
+Không. **Sinopec EP Golden Grease** là mỡ khác, có phụ gia cực áp và chống mài mòn. TDS 10/2022 của loại mỡ đó ghi tải hàn dính bốn bi PB 618 N, tải Timken OK 178 N, còn TDS Golden Grease không có hai chỉ tiêu này. Nhãn xô và phuy NLGI 3 trong ảnh ghi **Golden Grease NLGI 3**, không có chữ EP. Nếu cần EP Golden Grease, bạn hãy hỏi trước, vì trang này không áp dụng cho loại mỡ đó.
 
 **Bản TDS mang tên khác.** Bản TDS 08/2019 mang tên *Premium Golden Grease* ghi nhiệt độ làm việc tới 120 °C, nhỏ giọt 165–169 °C và vết mài mòn 0,45–0,48 mm. Các số này khác bản 11/2022, nên không dùng lẫn. Chúng tôi dùng bản 11/2022 vì trùng tên trên nhãn hàng hiện tại. Bạn nên lấy mốc 110 °C để có thêm khoảng an toàn, kể cả khi thấy nơi khác ghi 120 °C.
 
 ## Kinh nghiệm từ người sử dụng {#kinh-nghiem}
 
-Chúng tôi **chưa tìm thấy ý kiến công khai đáng tin về đúng mã Golden Grease**, và chưa có hồ sơ phản hồi của khách HT VINA về mã này. Các ý dưới đây nói về mỡ nói chung, không phải đánh giá riêng sản phẩm.
+Chúng tôi **chưa tìm thấy ý kiến công khai đáng tin về đúng sản phẩm Golden Grease**, và chưa có hồ sơ phản hồi của khách HT VINA về sản phẩm này. Các ý dưới đây nói về mỡ nói chung, không phải đánh giá riêng sản phẩm.
 
 **Chu kỳ bơm ở máy xúc.** Trong [bình luận của một video YouTube](https://www.youtube.com/watch?v=j62gA5fswiQ), người vận hành máy xúc mỗi người một cách: có người bơm ắc gầu mỗi ngày, có người bơm tai gầu ngày hai lần, có người ba ngày một lần. Vì mỗi người không nêu rõ máy và số giờ, các con số này không dùng làm khuyến cáo được.
 
-**Lời khuyên của chúng tôi:** hãy theo tài liệu hướng dẫn sử dụng kèm theo máy, rồi điều chỉnh theo tình trạng chốt và mỡ cũ trào ra. Chốt gầu chịu va đập thì xem lại phần [EP Golden Grease](#ep-golden) trước khi chọn mã này.
+**Lời khuyên của chúng tôi:** hãy theo tài liệu hướng dẫn sử dụng kèm theo máy, rồi điều chỉnh theo tình trạng chốt và mỡ cũ trào ra. Chốt gầu chịu va đập thì xem lại phần [EP Golden Grease](#ep-golden) trước khi chọn sản phẩm này.
 
 **Bơm không vào.** Cũng trong luồng đó, thợ mới vào nghề kể không bơm được mỡ hoặc khó rút đầu bơm, có người giật mạnh làm gãy vú mỡ. **Chúng tôi khuyên** vặn nới đầu vòi bơm trước khi tháo, đúng cách một người trong luồng đã chia sẻ, và nhớ rằng NLGI 3 bơm nặng tay hơn NLGI 2.
 

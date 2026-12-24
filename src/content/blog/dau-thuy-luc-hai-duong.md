@@ -26,7 +26,7 @@ tags: ["dầu thủy lực", "Hải Dương", "giao hàng"]
 
 **Mua dầu thủy lực tại Hải Dương (nay thuộc TP Hải Phòng), bạn có thể lấy hàng ngay ở kho chính của HT VINA tại 108 đường Thanh Bình, P. Lê Thanh Nghị.** Kho có sẵn phuy 200 lít dầu thủy lực 68 và 46 của ENEOS, AIO, APEX cùng các hãng khác trong [danh mục dầu thủy lực](/dau-thuy-luc). Đơn chốt trước 16:00 từ thứ Hai đến thứ Sáu được giao trong ngày tới các KCN Đại An, Nam Sách, Phúc Điền, Tân Trường, Lai Vu, và miễn phí vận chuyển trong 80 km.
 
-Bài này dành cho phòng mua hàng, tổ bảo trì ở các KCN và xưởng cơ khí quanh thành phố Hải Dương cũ, Cẩm Giàng, Nam Sách, Kinh Môn: chọn mã nào theo tầm giá, giấy tờ đi kèm gì, đặt và nhận hàng ra sao.
+Bài này dành cho phòng mua hàng, tổ bảo trì ở các KCN và xưởng cơ khí quanh thành phố Hải Dương cũ, Cẩm Giàng, Nam Sách, Kinh Môn: chọn loại dầu nào theo tầm giá, giấy tờ đi kèm gì, đặt và nhận hàng ra sao.
 
 > **Tóm tắt**
 > - Kho chính 108 Thanh Bình nằm gần QL5; giao trong ngày tới 5 KCN quanh thành phố khi chốt đơn trước 16:00.
@@ -66,7 +66,7 @@ Chưa chắc 46 hay 68, đọc bài [dầu thủy lực 32, 46, 68 khác nhau th
 - **Xưởng cơ khí muốn gom dầu thủy lực và dầu rãnh trượt về một loại:** [ENEOS Super Mulpus DX 68, 46](/dau-thuy-luc/eneos-super-mulpus-dx).
 - **Máy ép gạch, máy cắt đá cũ ở Kinh Môn, Chí Linh hay rò rỉ phải thêm dầu:** [APEX TL 68](/dau-thuy-luc/apex-tl-68), giá thấp nhất kho nhưng chưa có TDS. Máy còn bảo hành hoặc có van servo thì không nên dùng.
 
-Bảng đối chiếu 13 mã dầu thủy lực 68 theo TDS (có cả Shell, Mobil, TotalEnergies để tra cứu) nằm ở [danh mục dầu thủy lực](/dau-thuy-luc). Khác nhau giữa HM và AW xem bài [phân biệt dầu thủy lực HM, HV, HG, HS](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs). Giá phuy, can cập nhật hằng tuần ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc).
+Bảng đối chiếu 13 loại dầu thủy lực 68 theo TDS (có cả Shell, Mobil, TotalEnergies để tra cứu) nằm ở [danh mục dầu thủy lực](/dau-thuy-luc). Khác nhau giữa HM và AW xem bài [phân biệt dầu thủy lực HM, HV, HG, HS](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs). Giá phuy, can cập nhật hằng tuần ở [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc).
 
 ## Đặt dầu thủy lực ở Hải Dương thế nào cho nhanh {#dat-hang}
 

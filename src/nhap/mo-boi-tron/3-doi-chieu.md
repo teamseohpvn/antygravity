@@ -6,7 +6,7 @@ Từ bảng trên, chúng tôi rút ra ba ý khi cân nhắc chi phí:
 
 ## Đang dùng mỡ Mobil? Đối chiếu với Shell Gadus S2, S3 {#doi-chieu-mobil}
 
-Nếu xưởng đang dùng mỡ hãng khác, bảng dưới giúp bạn đối chiếu. Các mã ở hai cột cuối **chúng tôi không kinh doanh**, chỉ ghi để tra cứu. Bảng này so thông số công bố, không có nghĩa thay được ngay cho nhau: trước khi đổi, hãy kiểm tra độ tương thích của chất làm đặc và yêu cầu của hãng sản xuất máy.
+Nếu xưởng đang dùng mỡ hãng khác, bảng dưới giúp bạn đối chiếu. Các loại mỡ ở hai cột cuối **chúng tôi không kinh doanh**, chỉ ghi để tra cứu. Bảng này so thông số công bố, không có nghĩa thay được ngay cho nhau: trước khi đổi, hãy kiểm tra độ tương thích của chất làm đặc và yêu cầu của hãng sản xuất máy.
 
 | Chỉ tiêu | Shell Gadus S2 V220 2 (kho có) | [Mobilux EP 2](https://www.mobil.com/en/lubricants/for-businesses/heavy-duty-lubricants/product-series/mobilux-ep-series) (kho không bán) | Shell Gadus S3 V220C 2 (kho có) | [Mobilgrease XHP 222](https://www.mobil.eg/en-eg/lubricants/industrial-products/mobilgrease-xhp-222) (kho không bán) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -16,4 +16,4 @@ Nếu xưởng đang dùng mỡ hãng khác, bảng dưới giúp bạn đối c
 | Tải hàn dính 4 bi | Có EP, TDS không ghi số | 250 kgf | 315 kg (tối thiểu) | 315 kgf |
 | Làm việc | -20 đến 130 °C | -20 đến 130 °C | -20 đến 140 °C | Tối đa 140 °C |
 
-Khác biệt đáng chú ý là độ nhớt dầu gốc: Mobilux EP 2 thấp hơn Gadus S2 V220 2, nên hai mã này không hẳn là một lựa chọn như nhau. Hai mã lithium complex có cùng độ nhớt dầu gốc và cùng mức làm việc tối đa theo công bố; điểm nhỏ giọt đo theo hai phương pháp khác nhau nên không so trực tiếp. Chúng tôi chưa mở được bảng thông số của Castrol Spheerol nên chưa đưa số vào đây.
+Khác biệt đáng chú ý là độ nhớt dầu gốc: Mobilux EP 2 thấp hơn Gadus S2 V220 2, nên hai sản phẩm này không hẳn là một lựa chọn như nhau. Hai loại mỡ lithium complex có cùng độ nhớt dầu gốc và cùng mức làm việc tối đa theo công bố; điểm nhỏ giọt đo theo hai phương pháp khác nhau nên không so trực tiếp. Chúng tôi chưa mở được bảng thông số của Castrol Spheerol nên chưa đưa số vào đây.

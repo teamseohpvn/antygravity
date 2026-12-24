@@ -41,9 +41,9 @@ Máy ép chạy ba ca thì sau khoảng một giờ khởi động, thùng dầu
 
 Mọi loại dầu đều loãng đi khi nóng và đặc lại khi lạnh. Chỉ số độ nhớt là một con số không có đơn vị, tính từ **hai lần đo độ nhớt ở 40 °C và 100 °C**, để so sánh tốc độ thay đổi đó giữa các loại dầu. Thang VI được đặt ra từ hai loại dầu gốc làm mốc: một loại đổi độ nhớt rất nhanh theo nhiệt độ được gán VI 0, một loại đổi chậm được gán VI 100. Dầu ngày nay tinh chế tốt hơn lại có phụ gia, nên VI vượt 100 là chuyện thường. ASTM D2270 có hai cách tính, cách A cho VI tới 100 và cách B cho VI từ 100 trở lên. Việt Nam áp dụng ASTM D2270 là TCVN 6019:2010.
 
-Bảng dưới là VI của các mã dầu thủy lực 68 đang có tại kho, chép từ TDS của từng hãng:
+Bảng dưới là VI của các loại dầu thủy lực 68 đang có tại kho, chép từ TDS của từng hãng:
 
-| Mã dầu | Độ nhớt 40 °C / 100 °C (mm²/s) | Chỉ số độ nhớt | Loại theo TDS |
+| Tên dầu | Độ nhớt 40 °C / 100 °C (mm²/s) | Chỉ số độ nhớt | Loại theo TDS |
 | :--- | :--- | ---: | :--- |
 | [Castrol Hyspin HLP-Z 68](/dau-thuy-luc/castrol-hyspin-hlpz-68) | 68 / 8,5 | 93 | HM, DIN 51524-2 HLP |
 | [Caltex Hydraulic Oil AW 68](/dau-thuy-luc/caltex-hydraulic-aw-68) | 65 / 8,7 | tối thiểu 95 | AW |
@@ -53,11 +53,11 @@ Bảng dưới là VI của các mã dầu thủy lực 68 đang có tại kho, 
 | [VHP Spinax AW 68](/dau-thuy-luc/vhp-spinax-aw) | 68 / 8,9 | 105 | HM, ISO 11158 |
 | [X-One AW 68](/dau-thuy-luc/x-one-aw-68) | 75,10 / 11,57 | 147 | HM, ISO 6743-4 |
 
-Sáu mã đầu có VI 93–105, đúng mức thông thường của dầu khoáng HM. X-One AW 68 có VI 147, nhưng TDS chỉ công bố loại HM, không công bố HVLP; độ nhớt ở 40 °C của X-One (75,10 mm²/s) cũng nhỉnh hơn cận trên 74,8 mm²/s của cấp VG 68. Vì sao VI cao chưa đủ để gọi là dầu HV, chúng tôi đã giải thích trong bài [phân biệt dầu thủy lực HM, HV, HG, HS](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs).
+Sáu loại dầu đầu có VI 93–105, đúng mức thông thường của dầu khoáng HM. X-One AW 68 có VI 147, nhưng TDS chỉ công bố loại HM, không công bố HVLP; độ nhớt ở 40 °C của X-One (75,10 mm²/s) cũng nhỉnh hơn cận trên 74,8 mm²/s của cấp VG 68. Vì sao VI cao chưa đủ để gọi là dầu HV, chúng tôi đã giải thích trong bài [phân biệt dầu thủy lực HM, HV, HG, HS](/ho-tro-ky-thuat/dau-thuy-luc-hm-hv-hg-hs).
 
 ## VI 93, 104 và 147 khác nhau bao nhiêu khi nhiệt độ đổi? {#so-sanh}
 
-Bảng và biểu đồ dưới do chúng tôi tính theo phương pháp [ASTM D341](https://www.astm.org/Standards/D341.htm) (đường độ nhớt – nhiệt độ), từ độ nhớt ở 40 °C và 100 °C trong TDS của ba mã cùng cấp 68. Số ở các nhiệt độ ngoài 40 °C và 100 °C là ước tính, không phải số đo.
+Bảng và biểu đồ dưới do chúng tôi tính theo phương pháp [ASTM D341](https://www.astm.org/Standards/D341.htm) (đường độ nhớt – nhiệt độ), từ độ nhớt ở 40 °C và 100 °C trong TDS của ba loại dầu cùng cấp 68. Số ở các nhiệt độ ngoài 40 °C và 100 °C là ước tính, không phải số đo.
 
 | Nhiệt độ dầu | HLP-Z 68 (VI 93) | Super Hyrando 68 (VI 104) | X-One AW 68 (VI 147) |
 | :--- | ---: | ---: | ---: |
@@ -70,17 +70,17 @@ Bảng và biểu đồ dưới do chúng tôi tính theo phương pháp [ASTM D
 | 80 °C | khoảng 14 mm²/s | khoảng 15 mm²/s | khoảng 19 mm²/s |
 | Còn 16 mm²/s ở khoảng | 77 °C | 78 °C | 86 °C |
 
-<img src="/images/blog/do-nhot-theo-nhiet-do-chi-so-vi.svg" alt="Biểu đồ độ nhớt theo nhiệt độ từ 0 đến 80 °C của ba mã dầu thủy lực 68 có chỉ số độ nhớt 93, 104 và 147, tính theo ASTM D341" width="760" height="440" loading="lazy" decoding="async" style="width:100%;height:auto" />
+<img src="/images/blog/do-nhot-theo-nhiet-do-chi-so-vi.svg" alt="Biểu đồ độ nhớt theo nhiệt độ từ 0 đến 80 °C của ba loại dầu thủy lực 68 có chỉ số độ nhớt 93, 104 và 147, tính theo ASTM D341" width="760" height="440" loading="lazy" decoding="async" style="width:100%;height:auto" />
 
 Đọc bảng theo cột sẽ thấy rõ ý nghĩa của VI. Từ 40 °C xuống 0 °C, dầu VI 104 đặc lên khoảng 15 lần, dầu VI 147 chỉ đặc lên khoảng 10 lần. Từ 40 °C lên 70 °C, dầu VI 104 còn khoảng 30% độ nhớt ban đầu, dầu VI 147 còn khoảng 34%. Khác biệt lớn nhất nằm ở **đầu lạnh**; ở đầu nóng, VI cao giúp giữ thêm khoảng 8 °C trước khi dầu loãng tới 16 mm²/s.
 
-Hai dầu VI 93 và VI 104 gần như trùng nhau trong khoảng 20–80 °C, nên chênh nhau 10 điểm VI giữa các mã HM không đáng để đổi dầu; cấp độ nhớt và nhiệt độ thùng dầu ảnh hưởng nhiều hơn hẳn. Cách chọn cấp 32, 46 hay 68 theo nhiệt độ có trong bài [dầu thủy lực 32, 46, 68 khác nhau thế nào](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau).
+Hai dầu VI 93 và VI 104 gần như trùng nhau trong khoảng 20–80 °C, nên chênh nhau 10 điểm VI giữa các loại dầu HM không đáng để đổi dầu; cấp độ nhớt và nhiệt độ thùng dầu ảnh hưởng nhiều hơn hẳn. Cách chọn cấp 32, 46 hay 68 theo nhiệt độ có trong bài [dầu thủy lực 32, 46, 68 khác nhau thế nào](/ho-tro-ky-thuat/dau-thuy-luc-32-46-68-khac-nhau).
 
 ## Máy chạy liên tục 24/7: VI có quan trọng không? {#chay-24-7}
 
 Máy ép nhựa, máy đùn, dây chuyền dập chạy ba ca có chung một đặc điểm: qua giai đoạn khởi động, nhiệt độ thùng dầu gần như đứng yên ở một mức. Dầu chỉ làm việc trong một khoảng nhiệt độ hẹp, nên VI 100 hay VI 150 cũng không khác nhau là mấy. Điều quyết định là **nhiệt độ ổn định đó cao hay thấp** và dầu có chịu được nhiệt độ đó lâu dài không.
 
-Theo bài viết của E. C. Fitch trên [Machinery Lubrication](https://www.machinerylubrication.com/Read/367/temperature-stability), dưới 60 °C (140 °F) phản ứng ô xy hóa dầu diễn ra tương đối chậm; trên mức đó, theo phương trình Arrhenius, cứ tăng 10 °C (18 °F) thì tuổi thọ dầu giảm khoảng 50%. Một máy ép giữ thùng dầu ở 70 °C quanh năm sẽ làm dầu già nhanh hơn nhiều so với máy giữ ở 55 °C, dù cả hai dùng cùng một mã dầu.
+Theo bài viết của E. C. Fitch trên [Machinery Lubrication](https://www.machinerylubrication.com/Read/367/temperature-stability), dưới 60 °C (140 °F) phản ứng ô xy hóa dầu diễn ra tương đối chậm; trên mức đó, theo phương trình Arrhenius, cứ tăng 10 °C (18 °F) thì tuổi thọ dầu giảm khoảng 50%. Một máy ép giữ thùng dầu ở 70 °C quanh năm sẽ làm dầu già nhanh hơn nhiều so với máy giữ ở 55 °C, dù cả hai dùng cùng một loại dầu.
 
 Với máy chạy liên tục, chúng tôi khuyên làm theo thứ tự sau:
 
@@ -99,11 +99,11 @@ Bài viết của Mike Johnson trên tạp chí [TLT của STLE (11/2008)](https
 
 - **Dầu 68 VI khoảng 100 ở 10 °C** đặc khoảng 440–460 mm²/s, đã chạm giới hạn 432 mm²/s của loại bơm này. Với các bơm có giới hạn 647–1.000 mm²/s thì vẫn khởi động được.
 - **Dầu 68 VI 147 ở 10 °C** khoảng 370 mm²/s, còn dư dưới giới hạn đó.
-- **Ở 0 °C**, cả ba mã 68 đều vượt 700 mm²/s. Máy phải khởi động ở nhiệt độ quanh 0 °C nên theo hướng dẫn của hãng máy về cấp dầu loãng hơn, dầu HV, hoặc chạy không tải cho dầu ấm lên trước khi tăng tải.
+- **Ở 0 °C**, cả ba loại dầu 68 đều vượt 700 mm²/s. Máy phải khởi động ở nhiệt độ quanh 0 °C nên theo hướng dẫn của hãng máy về cấp dầu loãng hơn, dầu HV, hoặc chạy không tải cho dầu ấm lên trước khi tăng tải.
 
 Với khí hậu miền Bắc, máy đặt ngoài trời hiếm khi khởi động ở 0 °C, nhưng những sáng rét đậm vẫn có thể làm dầu 68 VI 100 tới gần giới hạn của một số bơm. Đó là lúc VI cao đáng tiền nhất. Còn ở đầu nóng, VI cao chỉ giúp giữ độ nhớt thêm vài độ, không thay được một hệ làm mát tốt. Cách chọn dầu theo từng hãng máy công trình có trong bài [chọn dầu thủy lực cho máy xúc](/ho-tro-ky-thuat/dau-thuy-luc-may-xuc).
 
-Khi cần dầu VI cao cho máy ngoài trời, hãy chọn dầu **công bố đạt HV theo ISO 11158 hoặc HVLP theo DIN 51524-3** và xem dòng độ bền cắt trên TDS. [DIN 51524-3](https://www.dinmedia.de/en/standard/din-51524-3/272262707) yêu cầu VI tối thiểu 140 nhưng để nhà cung cấp tự công bố mức giảm độ nhớt sau 20 giờ thử cắt, nên hai dầu cùng ghi HVLP 46 có thể giữ độ nhớt rất khác nhau sau vài tháng. Kho chúng tôi hiện chưa có mã HV/HVLP; X-One AW 68 có VI 147 nhưng TDS không công bố độ bền cắt, nên chưa đủ căn cứ để coi là dầu HVLP.
+Khi cần dầu VI cao cho máy ngoài trời, hãy chọn dầu **công bố đạt HV theo ISO 11158 hoặc HVLP theo DIN 51524-3** và xem dòng độ bền cắt trên TDS. [DIN 51524-3](https://www.dinmedia.de/en/standard/din-51524-3/272262707) yêu cầu VI tối thiểu 140 nhưng để nhà cung cấp tự công bố mức giảm độ nhớt sau 20 giờ thử cắt, nên hai dầu cùng ghi HVLP 46 có thể giữ độ nhớt rất khác nhau sau vài tháng. Kho chúng tôi hiện chưa có loại dầu HV/HVLP; X-One AW 68 có VI 147 nhưng TDS không công bố độ bền cắt, nên chưa đủ căn cứ để coi là dầu HVLP.
 
 ## VI cao nhờ dầu gốc hay nhờ phụ gia? {#nguon-goc-vi}
 
@@ -123,7 +123,7 @@ TDS thường không ghi VI đến từ đâu, nhưng có hai cách để đoán
 | Máy có van servo, van tỷ lệ cần độ nhớt đều để áp ổn định | Theo hãng van, bơm | Giữ nhiệt độ thùng ổn định quan trọng hơn VI |
 | Máy chạy nóng liên tục trên 60 °C | Không giải quyết bằng VI | Sửa làm mát trước; dầu sẽ già nhanh dù VI cao hay thấp |
 
-Danh sách các mã dầu thủy lực theo cấp độ nhớt và tiêu chuẩn có trong mục [dầu thủy lực](/dau-thuy-luc); khoảng giá mỗi phuy, mỗi xô của các mã trong bài có trong [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc), giá chính thức xác nhận khi đặt hàng. Khi đổi sang loại dầu có VI khác (HM sang HV hay ngược lại), đừng đổ trộn vào dầu cũ; cách xả, súc rửa có trong bài [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc).
+Danh sách các loại dầu thủy lực theo cấp độ nhớt và tiêu chuẩn có trong mục [dầu thủy lực](/dau-thuy-luc); khoảng giá mỗi phuy, mỗi xô của các loại dầu trong bài có trong [bảng giá dầu thủy lực](/bao-gia-dau-thuy-luc), giá chính thức xác nhận khi đặt hàng. Khi đổi sang loại dầu có VI khác (HM sang HV hay ngược lại), đừng đổ trộn vào dầu cũ; cách xả, súc rửa có trong bài [hướng dẫn thay dầu thủy lực](/ho-tro-ky-thuat/huong-dan-thay-dau-thuy-luc).
 
 ## Câu hỏi thường gặp {#hoi-dap}
 
