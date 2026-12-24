@@ -12,7 +12,13 @@ Ví dụ vỏ gối đỡ quạt đo được 115 °C thì cần mỡ ghi từ 1
 | Máy quay nhanh, lúc lạnh lúc nóng | Dầu gốc tổng hợp, khoảng 100 mm²/s | Mobilith SHC 100 (−40 đến 150 °C) | TDS Mobil |
 | Lò sấy, lò nung, ổ bi trên 160 °C | Mỡ gốc flo, chất làm đặc PTFE | SKF LGET 2, Klüber BARRIERTA L 55/2, Krytox GPL 227 | TDS SKF, Klüber, Chemours |
 
-**Khi nào không nên dùng mỡ chịu nhiệt trong bảng này:** máy thực phẩm có thể chạm vào sản phẩm (cần mỡ có chứng nhận riêng cho thực phẩm), khớp nối và bánh răng hở cần loại chuyên dùng, hoặc máy mà nhà sản xuất đã chỉ định loại mỡ khác. Nếu hướng dẫn sử dụng của máy* ghi tên mỡ, hãy theo loại đó trước rồi mới tìm loại thay thế.
+**Khi nào không nên dùng các loại mỡ trong bảng này?**
+
+- Máy chế biến thực phẩm mà mỡ có thể dính vào sản phẩm: cần mỡ có chứng nhận riêng cho thực phẩm.
+- Khớp nối, bánh răng hở: cần loại mỡ chuyên dùng.
+- Máy đã được nhà sản xuất chỉ định loại mỡ khác.
+
+Nếu hướng dẫn sử dụng của máy* ghi tên mỡ, hãy theo loại đó trước rồi mới tìm loại thay thế.
 
 ## Đo nhiệt độ ổ bi bằng súng hồng ngoại {#do-nhiet-do}
 
@@ -74,7 +80,7 @@ Mỡ bôi trơn bằng phần dầu bên trong, nên khi dầu đó cạn hoặc
 | Vừa bơm xong ổ bi nóng thêm | Mỡ đầy ổ, bi phải khuấy mỡ | Để mỡ thừa thoát qua lỗ xả, lần sau bơm ít hơn |
 | Mỡ nhão ra sau khi đổi loại | Hai loại mỡ không hợp nhau | Rửa sạch ổ bi rồi chỉ dùng một loại |
 
-Chuyện bơm nhiều hay ít cũng là chủ đề thợ tranh luận nhiều nhất. Một người bình luận dưới [video hướng dẫn tra mỡ](https://www.youtube.com/watch?v=ALvEiR_vCxU) viết "cho nhiều quá không tỏa nhiệt được", và ý này đúng với vòng bi quay nhanh. Số gam cho từng cỡ vòng bi có trong bài [mỡ bôi trơn vòng bi](/ho-tro-ky-thuat/mo-boi-tron-vong-bi), còn cách xử lý từng triệu chứng có trong bài [mỡ bị chảy, khô, tách dầu](/ho-tro-ky-thuat/mo-boi-tron-bi-chay-kho-tach-dau).
+Thợ cũng hay tranh luận chuyện bơm nhiều hay ít. Một người bình luận dưới [video hướng dẫn tra mỡ](https://www.youtube.com/watch?v=ALvEiR_vCxU) viết "cho nhiều quá không tỏa nhiệt được", và ý này đúng với vòng bi quay nhanh. Số gam cho từng cỡ vòng bi có trong bài [mỡ bôi trơn vòng bi](/ho-tro-ky-thuat/mo-boi-tron-vong-bi), còn cách xử lý từng triệu chứng có trong bài [mỡ bị chảy, khô, tách dầu](/ho-tro-ky-thuat/mo-boi-tron-bi-chay-kho-tach-dau).
 
 ## Nóng thêm 15 °C, thời gian giữa hai lần bơm mỡ còn một nửa {#chu-ky}
 
