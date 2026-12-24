@@ -61,7 +61,7 @@ const schemaData = [
   },
   breadcrumbSchema(crumbs),
   {
-    '@context': 'https://schema.org', '@type': 'ItemList', name: `Các mã dầu thủy lực ${cap}`, numberOfItems: maDau.length,
+    '@context': 'https://schema.org', '@type': 'ItemList', name: `Các loại dầu thủy lực ${cap}`, numberOfItems: maDau.length,
     itemListElement: maDau.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.ten, url: absUrl(`/dau-thuy-luc/${m.trang}`) })),
   },
 ];
