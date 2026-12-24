@@ -117,7 +117,7 @@ export default defineConfig({
   vite: {
     // __BUILD_ID__: mã bản build, gắn vào trang bảng giá tĩnh trong KV để bỏ bản cũ sau mỗi lần deploy.
     // __PREVIEW_BUILD__: bản build cho nhánh khác main (link xem trước *.workers.dev của Workers Builds) → mọi trang gắn meta noindex.
-    define: { __PUBLIC_IMAGES__: JSON.stringify(PUBLIC_IMAGES), __BUILD_ID__: JSON.stringify(Date.now().toString(36)), __PREVIEW_BUILD__: JSON.stringify(Boolean(process.env.WORKERS_CI_BRANCH) && process.env.WORKERS_CI_BRANCH !== 'main') },
+    define: { __PUBLIC_IMAGES__: JSON.stringify(PUBLIC_IMAGES), __BUILD_ID__: JSON.stringify(Date.now().toString(36)), __PREVIEW_BUILD__: JSON.stringify(Boolean(process.env.WORKERS_CI_BRANCH) && process.env.WORKERS_CI_BRANCH !== 'main'), __BAN_CHINH__: JSON.stringify(process.env.WORKERS_CI_BRANCH === 'main') },
     // Giữ cú pháp @media (max-width: …) cũ: cú pháp mới (width<=…) không chạy trên iPhone iOS < 16.4
     // và công cụ kiểm tra SEO báo "không dùng media query".
     build: { cssTarget: ['chrome87', 'safari14', 'firefox78', 'edge88'] },
@@ -131,7 +131,7 @@ export default defineConfig({
     sitemap({
       // Trang render phía server (giá đọc từ D1) không tự vào sitemap, phải khai báo tay.
       customPages: [`${SITE}/bao-gia-dau-thuy-luc`],
-      filter: (page) => !page.includes('-test2') && !page.includes('-cong-nghiep-nhap') && !page.includes('/admin') && !page.includes('/bao-gia-thanh-cong') && !page.includes('/api/') && !page.includes('/quan-tri') && !page.includes('/xem-yeu-cau-bao-gia') && !/\/dau-thuy-luc-68\/?$/.test(page) && (!page.includes('/author/') || /\/author\/(vu-minh-toan|nguyen-thi-hong)\/?$/.test(page)),
+      filter: (page) => !page.includes('-test2') && !page.includes('-cong-nghiep-nhap') && !page.includes('/mo-chiu-nhiet-nhap') && !page.includes('/admin') && !page.includes('/bao-gia-thanh-cong') && !page.includes('/api/') && !page.includes('/quan-tri') && !page.includes('/xem-yeu-cau-bao-gia') && !/\/dau-thuy-luc-68\/?$/.test(page) && (!page.includes('/author/') || /\/author\/(vu-minh-toan|nguyen-thi-hong)\/?$/.test(page)),
       serialize(item) {
         const url = item.url.replace(/\/+$/, '');
         const lastmod = LASTMOD.get(url);

@@ -103,7 +103,8 @@ const { ds } = Astro.props;
     nutTai.toggleAttribute('download', tpl.pdfNoiBo);
     if (tpl.pdfNoiBo) nutTai.removeAttribute('target'); else nutTai.target = '_blank';
     nutTai.querySelector('span')!.textContent = tpl.pdfNoiBo || laPdfHang(tpl) ? 'Download TDS' : 'Mở trang TDS của hãng';
-    nutSp.href = tpl.url;
+    nutSp.hidden = !tpl.url;
+    nutSp.href = tpl.url || '#';
     // Tab Xem PDF chỉ có trên máy tính và với PDF lưu trên website (PDF của hãng chặn nhúng khung).
     tab.hidden = !tpl.pdfNoiBo || laDienThoai();
     chonTab('tom-tat');

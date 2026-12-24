@@ -1,0 +1,203 @@
+---
+// NHÁP 24/12/2026: /mo-chiu-nhiet viết lại thành trang báo giá. noindex, không vào sitemap, không có link nội bộ trỏ tới.
+// Khi duyệt: thay giá thật ở src/data/mo-chiu-nhiet-demo.ts, chuyển nội dung sang URL /mo-chiu-nhiet.
+import Layout from '../layouts/Layout.astro';
+import ContentBody from '../components/ContentBody.astro';
+import MucLuc from '../components/MucLuc.astro';
+import MucLucBen from '../components/MucLucBen.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import BangGiaMo from '../components/BangGiaMo.astro';
+import HopTds, { type TdsNhanh } from '../components/HopTds.astro';
+import SoSanhDau from '../components/SoSanhDau.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { mucLuc } from '../lib/muc-luc';
+import { breadcrumbSchema } from '../lib/site';
+import { bangGiaTuJson } from '../lib/gia-json';
+import { getActiveProducts } from '../lib/content';
+import { fmtKhoang, fmtNgay } from '../lib/gia-tinh';
+import { khoaTon, type TonKho } from '../lib/ton-kho';
+import type { DongGiaCongKhai } from '../lib/gia';
+import type { DongSoSanh } from '../lib/so-sanh-bang-gia';
+import { MO_NHIET, NHOM_NHIET, NGAY_XEM_TDS, type MoNhiet } from '../data/mo-chiu-nhiet-demo';
+import { Content, getHeadings } from '../content-nhap/mo-chiu-nhiet.md';
+
+export const prerender = true;
+declare const __BAN_CHINH__: boolean;
+
+const path = '/mo-chiu-nhiet-nhap';
+const title = 'Báo Giá Mỡ Chịu Nhiệt (Mỡ Bò Chịu Nhiệt) Tháng 12/2026';
+const seoTitle = 'Báo Giá Mỡ Chịu Nhiệt (Mỡ Bò Chịu Nhiệt) 12/2026';
+const description = 'Bảng giá mỡ bò chịu nhiệt Shell, Mobil, SKF, Caltex theo nhiệt độ làm việc từ 140 đến 260 °C. Cách chọn theo máy, xem TDS và so giá mỗi kg.';
+
+// Shell Gadus S3 V220C 2: giá và thông số đọc từ dữ liệu thật của site.
+const TRANG_S3 = 'shell-gadus-s3-v220c-2';
+const giaSite = bangGiaTuJson('mo-chiu-nhiet');
+const s3 = (await getActiveProducts()).find((p) => p.id === TRANG_S3);
+const dongS3 = giaSite.rows.find((r) => r.trang === TRANG_S3);
+if (!s3 || !dongS3?.thap || !dongS3.cao) throw new Error('Thiếu dữ liệu Shell Gadus S3 V220C 2');
+const DS: MoNhiet[] = [
+  { khoa: TRANG_S3, ten: 'Shell Gadus S3 V220C 2', hang: 'Shell', nlgi: '2', nhom: 0, demo: false, trang: TRANG_S3, goi: [['Xô 18 kg', 18, dongS3.thap, dongS3.cao]],
+    tds: 'https://www.lubefinder.com/document/Shell_Gadus_S3_V220C_2_TDS.pdf', ban: 'TDS Shell do LubeFinder đăng lại', specs: s3.data.specs ?? [] },
+  // Bản build của nhánh main không bao giờ hiện dòng giá demo.
+  ...(typeof __BAN_CHINH__ !== 'undefined' && __BAN_CHINH__ ? MO_NHIET.filter((m) => !m.demo) : MO_NHIET),
+];
+const coDemo = DS.some((m) => m.demo);
+const lam100 = (n: number) => Math.round(n / 100) * 100;
+const rows: DongGiaCongKhai[] = DS.flatMap((m) => m.goi.map(([qc, kg, thap, cao]) => ({
+  ten: m.ten, hang: m.hang, cap: `NLGI ${m.nlgi}`, nguon: 'nhap-khau' as const, quy_cach: qc, trang: m.trang ?? null,
+  thap, cao, thap_don_vi: lam100(thap / kg), cao_don_vi: lam100(cao / kg), don_vi_do: 'kg' as const,
+})));
+const theoTen = new Map(DS.map((m) => [m.ten, m]));
+const cua = (r: DongGiaCongKhai) => theoTen.get(r.ten)!;
+const mucDich = NHOM_NHIET.filter((_, i) => DS.some((m) => m.nhom === i));
+const MUC_GIA: [number, string][] = [[200000, 'Dưới 200.000 đ/kg'], [500000, '200.000 đến dưới 500.000 đ/kg'], [1000000, '500.000 đến dưới 1.000.000 đ/kg'], [Infinity, 'Từ 1.000.000 đ/kg']];
+// Tồn kho: số mẫu để xem bố cục, chỉ khi còn dòng demo.
+const tonKho: Map<string, TonKho> = coDemo ? new Map(rows.map((r) => [khoaTon(r.ten, r.quy_cach), { so: [3, 5, 8], capNhat: new Date().toISOString() }])) : new Map();
+
+const link = (m: MoNhiet) => (m.trang ? `/mo-chiu-nhiet/${m.trang}` : '');
+const tds: Record<string, TdsNhanh> = Object.fromEntries(DS.map((m) => [m.khoa, {
+  ten: m.ten, url: link(m), tdsUrl: m.tds, pdfNoiBo: false, tdsNgay: `${m.ban}, xem ngày ${fmtNgay(NGAY_XEM_TDS)}`,
+  chuan: m.trang ? s3.data.standards ?? [] : [], specs: m.specs,
+}]));
+const COT: [string, RegExp][] = [
+  ['Nhiệt độ làm việc', /^Nhiệt độ làm việc/], ['Nhiệt độ nhỏ giọt', /^Nhiệt độ nhỏ giọt/], ['Chất làm đặc', /^(Chất làm đặc|Loại xà phòng)/],
+  ['Độ nhớt dầu gốc ở 40 °C', /^Độ nhớt dầu gốc ở 40/], ['Độ xuyên kim (0,1 mm)', /^Độ xuyên kim/], ['Tải 4 bi', /^Tải hàn dính 4 bi/],
+];
+const soCua = (m: MoNhiet, re: RegExp) => m.specs.find((x) => re.test(x.name))?.value.replace(/ \(0,1 mm\)( \(.*\))?$/, '').replace(/ cSt$/, ' mm²/s') ?? '';
+const soSanh: DongSoSanh[] = DS.map((m) => {
+  const gia = (loc: (qc: string) => boolean) => {
+    const ds = rows.filter((r) => r.ten === m.ten && loc(r.quy_cach));
+    return ds.length ? { chu: ds.map((r) => `${fmtKhoang(r.thap_don_vi!, r.cao_don_vi)} (${r.quy_cach.toLowerCase()}${m.demo ? ', demo' : ''})`).join('\n'), thap: Math.min(...ds.map((r) => r.thap_don_vi!)), het: false } : undefined;
+  };
+  return { ten: m.ten, hang: m.hang, nguon: 'Nhập khẩu', vg: m.nlgi, url: link(m) || undefined, phuy: gia((q) => /phuy/i.test(q)), xo: gia((q) => !/phuy/i.test(q)), so: COT.map(([, re]) => soCua(m, re)), tds: m.tds, xemNhanh: m.khoa };
+});
+
+const H2_BANG = 'Bảng giá mỡ chịu nhiệt theo nhiệt độ làm việc';
+const items = mucLuc([{ depth: 2, slug: 'bang-gia', text: H2_BANG }, { depth: 3, slug: 'gui-yeu-cau', text: 'Gửi yêu cầu báo giá' }, ...getHeadings().filter((h) => h.depth === 2)]);
+const crumbs = [{ name: 'Trang chủ', href: '/' }, { name: 'Mỡ bôi trơn (mỡ bò)', href: '/mo-boi-tron-cong-nghiep' }, { name: 'Báo giá mỡ chịu nhiệt (nháp)', href: path }];
+---
+
+<Layout {title} {seoTitle} {description} image="/images/san-pham/shell-gadus-s3-v220c-2-xo.webp" noindex schemaData={[breadcrumbSchema(crumbs)]}>
+  <div class="container blog-container">
+    <Breadcrumbs items={crumbs} />
+    <div class="bai-luoi co-muc-luc-ben">
+    <article class="blog-post">
+      <header class="post-header">
+        <h1>{title}</h1>
+        {coDemo && <p class="nhan-nhap" role="note"><strong>Bản nháp.</strong> Dòng ghi "Giá demo" và cột tồn kho là số mẫu để xem bố cục, chưa phải giá bán. Thông số kỹ thuật chép từ tài liệu của hãng.</p>}
+      </header>
+      <div class="markdown-body">
+        <p><strong>Mỡ chịu nhiệt</strong> (mỡ bò chịu nhiệt) là mỡ được hãng ghi làm việc liên tục từ khoảng 140 °C trở lên. Bảng dưới chia theo nhiệt độ làm việc, vì đây là điều quyết định bạn cần loại nào và phải trả bao nhiêu mỗi kg.</p>
+        <blockquote>
+          <p><strong>Chọn nhanh</strong></p>
+          <ul>
+            <li><strong>Tới 140 °C, tải nặng, có nước:</strong> mỡ lithium complex như Shell Gadus S3 V220C 2.</li>
+            <li><strong>Tới 150–160 °C, động cơ điện, quạt:</strong> mỡ polyurea như Mobil Polyrex EM, SKF LGHP 2.</li>
+            <li><strong>Trên 200 °C, lò sấy, lò nung:</strong> mỡ gốc flo như SKF LGET 2.</li>
+            <li><strong>Đừng chọn theo số "300 độ, 500 độ" trên bao bì.</strong> <a href="#so-do-that">Xem vì sao</a>.</li>
+          </ul>
+        </blockquote>
+        <MucLuc {items} />
+
+        <section class="khung-gia">
+          <h2 id="bang-gia">{H2_BANG}</h2>
+          <p>Bấm "Chọn theo" để xếp theo nhiệt độ, giá mỗi kg hoặc độ đặc NLGI. Bấm "Xem TDS" để xem thông số ngay trên trang.</p>
+          <BangGiaMo {rows} {mucDich} mucDichCua={(r) => NHOM_NHIET[cua(r).nhom]} hrefSp={(r) => link(cua(r)) || undefined} khoaTds={(r) => cua(r).khoa} hetHang={() => false} nhanDat={() => false}
+            gomVat={!!giaSite.cauHinh.gom_vat} category="mo-chiu-nhiet" {tonKho} tonMau={coDemo} tenNhom="Nhiệt độ làm việc" mucGia={MUC_GIA} coBieuDo={false} giaDemo={(r) => cua(r).demo} />
+          <p class="ghi-bang"><em>Giá {giaSite.cauHinh.gom_vat ? 'đã gồm VAT' : 'chưa VAT'}. Giá mỗi kg bằng giá cả gói chia cho khối lượng mỡ. Nhiệt độ làm việc lấy từ tài liệu của hãng, xem ngày {fmtNgay(NGAY_XEM_TDS)}. Nhóm nhiệt độ là cách xếp của chúng tôi.</em></p>
+          <p><strong>Độ đặc NLGI</strong> (còn gọi là độ sệt) cho biết mỡ mềm hay cứng, đo theo <a href="https://www.astm.org/Standards/D217.htm" target="_blank" rel="nofollow noopener">ASTM D217</a>. Phần lớn vòng bi dùng NLGI 2. Độ đặc không cho biết mỡ chịu được bao nhiêu độ.</p>
+          <details class="mo-rong gui-yeu-cau" id="gui-yeu-cau">
+            <summary>Gửi yêu cầu báo giá mỡ chịu nhiệt</summary>
+            <p>Bấm "Báo giá" ở dòng nào thì loại mỡ đó được điền sẵn vào đây. Ghi thêm nhiệt độ đo được, loại máy và số lượng cần mua.</p>
+            <QuoteForm mo />
+          </details>
+        </section>
+
+        <ContentBody><Content /></ContentBody>
+      </div>
+    </article>
+    <aside class="cot-muc-luc"><MucLucBen items={items.filter((i) => i.depth === 2 || i.slug === 'gui-yeu-cau')} /></aside>
+    </div>
+  </div>
+  <SoSanhDau ds={soSanh} cot={COT.map(([t]) => t)} gomVat={giaSite.cauHinh.gom_vat} ten="mỡ chịu nhiệt" donVi="kg" tenCap="Độ đặc NLGI" canhBao="Bạn đang chọn các loại mỡ khác độ đặc NLGI. Hãy chọn độ đặc theo hướng dẫn sử dụng của máy." />
+  <HopTds ds={tds} />
+</Layout>
+
+<script>
+  // Trang nháp có form riêng: nút "Báo giá" cuộn tới form tại chỗ.
+  document.querySelectorAll<HTMLElement>('.blog-post .nut-bao-gia').forEach((b) => { b.dataset.den = '#gui-yeu-cau'; });
+</script>
+
+<style>
+  /* Chiều ngang bằng trang công khai /bao-gia-mo-boi-tron: khung 1200px của .container, lề thẻ 32px. */
+  .blog-container { margin: 40px auto; }
+  /* Mục lục cố định nằm ngoài mép phải bài, chỉ khi lề màn hình đủ chỗ; màn hẹp hơn dùng mục lục trong thân bài. */
+  .cot-muc-luc { display: none; }
+  @media (min-width: 1700px) {
+    .co-muc-luc-ben { position: relative; }
+    .co-muc-luc-ben .cot-muc-luc { display: block; position: absolute; top: 0; bottom: 0; left: calc(100% + 24px); width: 230px; }
+    /* Đã có cột phải thì ẩn mục lục trong thân bài để khỏi lặp. */
+    .co-muc-luc-ben .markdown-body :global(.muc-luc) { display: none; }
+  }
+  .breadcrumbs { margin-bottom: 30px; color: var(--color-text-light); font-size: 0.9rem; }
+  .breadcrumbs a { color: var(--color-primary); }
+  
+  .blog-post { background: white; padding: 50px; border-radius: 8px; border: 1px solid var(--border-color); }
+  .post-header { margin-bottom: 30px; text-align: center; }
+  .post-header h1 { color: var(--color-primary); font-size: 2.5rem; line-height: 1.3; margin-bottom: 15px; }
+  .meta { color: var(--color-text-light); font-size: 0.95rem; margin-bottom: 15px; }
+  
+  
+  
+  /* Markdown Content Styles */
+  .markdown-body { font-size: 1.1rem; line-height: 1.8; color: var(--color-text); }
+  /* Khối "Tóm tắt" viết bằng blockquote trong Markdown. */
+  .markdown-body :global(blockquote) { margin: 20px 0 28px; padding: 14px 18px; background: #f8fafc; border: 1px solid var(--border-color, #e2e8f0); border-left: 4px solid var(--color-primary); border-radius: 6px; }
+  .markdown-body :global(blockquote p) { margin: 0 0 6px; }
+  .markdown-body :global(blockquote ul) { margin: 0 0 0 20px; }
+  .markdown-body :global(blockquote li) { margin-bottom: 6px; }
+  .markdown-body :global(h2) { color: var(--color-primary); margin: 30px 0 15px; font-size: 1.8rem; }
+  .markdown-body :global(h3) { color: var(--color-primary); margin: 25px 0 10px; font-size: 1.4rem; }
+  .markdown-body :global(p) { margin-bottom: 20px; }
+  .markdown-body :global(ul), .markdown-body :global(ol) { margin-left: 20px; margin-bottom: 20px; }
+  .markdown-body :global(li) { margin-bottom: 10px; }
+  .markdown-body :global(strong) { color: #111; }
+
+  /* Bảng trong bài (khung do src/lib/bang-markdown.mjs bọc), cùng kiểu bảng trang /bao-gia-mo-boi-tron. */
+  .markdown-body :global(.table-wrap) { overflow-x: auto; margin: 8px 0 20px; }
+  .markdown-body :global(table.match) { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.55; }
+  .markdown-body :global(.match th), .markdown-body :global(.match td) { border: 1px solid var(--border-color, #e2e8f0); padding: 10px 12px; text-align: left; vertical-align: top; }
+  .markdown-body :global(.match th) { background: #f1f5f9; font-weight: 600; }
+  .markdown-body :global(.match a) { color: var(--color-primary); text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    .blog-container { margin: 16px auto; }
+    .blog-post { padding: 20px 16px; }
+    .post-header h1 { font-size: 1.7rem; }
+    .markdown-body { font-size: 1rem; }
+    .markdown-body :global(h2) { font-size: 1.45rem; }
+    .markdown-body :global(h3) { font-size: 1.2rem; }
+    /* Mỗi dòng bảng thành một thẻ: ô đầu làm tiêu đề thẻ, các ô sau ghi "Tên cột: giá trị". */
+    .markdown-body :global(.match thead) { display: none; }
+    .markdown-body :global(.match), .markdown-body :global(.match tbody), .markdown-body :global(.match tr), .markdown-body :global(.match td) { display: block; width: 100%; }
+    .markdown-body :global(.match tr) { border: 1px solid var(--border-color, #e2e8f0); border-radius: 6px; margin-bottom: 10px; overflow: hidden; }
+    .markdown-body :global(.match td) { border: 0; border-top: 1px solid #eef1f4; padding: 8px 12px; }
+    .markdown-body :global(.match td:first-child) { border-top: 0; background: #f1f5f9; font-weight: 600; color: var(--color-primary); }
+    .markdown-body :global(.match td[data-label]:not(:first-child)::before) { content: attr(data-label) ': '; font-weight: 600; color: #555; }
+  }
+  .markdown-body :global(figure) { margin: 24px 0; }
+  .markdown-body :global(figure img) { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; border-radius: 8px; }
+  .markdown-body :global(figcaption) { margin-top: 8px; text-align: center; font-size: 0.9rem; color: var(--color-text-light); }
+  @media (max-width: 700px) {
+  }
+  /* Bảng giá có kiểu riêng, bỏ lề chữ của thân bài trong bảng. */
+  .khung-gia { font-size: 1rem; line-height: 1.55; }
+  .khung-gia > p { font-size: 1.1rem; line-height: 1.8; }
+  .khung-gia > p.ghi-bang { font-size: .95rem; line-height: 1.6; }
+  .mo-rong { margin: 0 0 20px; padding: 4px 16px; border: 1px solid #e2e8f0; border-radius: 8px; }
+  .mo-rong > summary { min-height: 44px; line-height: 1.5; padding: 10px 0; cursor: pointer; font-weight: 700; color: var(--color-primary); }
+  .gui-yeu-cau { margin-top: 24px; border: 2px solid var(--color-accent); scroll-margin-top: 90px; }
+  @media (min-width: 701px) { .blog-post { padding-inline: clamp(16px, 4vw, 32px); } }
+  .khung-gia > p.cach-xep { font-size: .85rem; line-height: 1.5; margin-bottom: 12px; }
+  .nhan-nhap { margin: 0 auto; padding: 10px 14px; max-width: 760px; border: 1px solid #fca5a5; border-radius: 6px; background: #fef2f2; color: #7f1d1d; font-size: .95rem; }
+</style>
