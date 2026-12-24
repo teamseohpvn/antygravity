@@ -4,6 +4,7 @@
 import { defineMiddleware } from 'astro:middleware';
 import { COOKIE, readSession, sameOrigin } from './lib/admin-auth';
 import { docTrang, ghiTrang, headersTrangTinh, laTrangGia, laXemTruoc } from './lib/trang-tinh';
+import { themNofollow } from './lib/link-ngoai.mjs';
 
 const isAdminPath = (p: string) => p === '/quan-tri' || p.startsWith('/quan-tri/') || p.startsWith('/api/quan-tri/');
 const PUBLIC_ADMIN = new Set(['/quan-tri/dang-nhap', '/api/quan-tri/dang-nhap']);
@@ -12,8 +13,14 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   const path = ctx.url.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
 
   if (laTrangGia(path) && (ctx.request.method === 'GET' || ctx.request.method === 'HEAD')) {
+    // Trang render phía server không qua bước build nên gắn nofollow cho link ngoài tại đây.
+    const render = async () => {
+      const res = await next();
+      if (res.status !== 200 || !(res.headers.get('content-type') ?? '').includes('text/html')) return res;
+      return new Response(themNofollow(await res.text()), { status: 200, headers: res.headers });
+    };
     // Đang xuất bản (gọi từ API quản trị): render mới từ D1.
-    if (ctx.locals.taoLaiTrangTinh || laXemTruoc(ctx.url)) return next();
+    if (ctx.locals.taoLaiTrangTinh || laXemTruoc(ctx.url)) return render();
     try {
       const saved = await docTrang(path);
       if (saved) return new Response(ctx.request.method === 'HEAD' ? null : saved.html, { headers: headersTrangTinh(saved.meta) });
@@ -21,7 +28,7 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
       console.error('trang-tinh: không đọc được KV', e);
     }
     // Chưa có bản tĩnh (lần đầu, hoặc vừa deploy bản mới): render một lần từ D1 rồi lưu lại.
-    const res = await next();
+    const res = await render();
     if (res.status !== 200 || !(res.headers.get('content-type') ?? '').includes('text/html')) return res;
     const html = await res.text();
     try {
