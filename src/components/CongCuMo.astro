@@ -54,7 +54,7 @@ const duLieu = { ds, viTri: VI_TRI, nhaMay: Object.fromEntries(NHA_MAY.map(([k, 
     <fieldset>
       <legend>3. Giá đang mua</legend>
       <label>Giá mỡ hiện tại (đ/kg, chưa VAT)<input name="gia" type="text" inputmode="numeric" placeholder="Ví dụ 180.000" autocomplete="off" /></label>
-      <p class="cc__nho">Để trống nếu bạn chỉ muốn xem mã và giá.</p>
+      <p class="cc__nho">Để trống nếu bạn chỉ muốn xem loại mỡ và giá.</p>
     </fieldset>
   </form>
   <div class="cc__kq" id="cc-kq" aria-live="polite" hidden>
@@ -94,8 +94,8 @@ const duLieu = { ds, viTri: VI_TRI, nhaMay: Object.fromEntries(NHA_MAY.map(([k, 
     const hop = can > 0 ? ds.filter((m) => v.ma.includes(m.ten) && (v.heBom || m.tMax >= nhiet + 20) && (!o('ep').checked || m.ep))
       .map((m) => ({ m, mua: cachMua(m.goi, can) })).sort((a, b) => a.mua.thap - b.mua.thap).slice(0, 4) : [];
     el('cc-ghi').textContent = can <= 0 ? 'Hãy nhập lượng mỡ lớn hơn 0.'
-      : hop.length ? `${v.heBom ? '' : `Các mã dưới đây làm việc được tới ít nhất ${nhiet + 20} °C theo TDS (nhiệt độ vỏ ổ cộng 20 °C). `}${v.ghi}`
-      : 'Không có mã nào trong bảng khớp. Hãy gửi ảnh nhãn mỡ đang dùng để chúng tôi xem giúp.';
+      : hop.length ? `${v.heBom ? '' : `Các loại mỡ dưới đây làm việc được tới ít nhất ${nhiet + 20} °C theo TDS (nhiệt độ vỏ ổ cộng 20 °C). `}${v.ghi}`
+      : 'Không có loại mỡ nào trong bảng khớp. Hãy gửi ảnh nhãn mỡ đang dùng để chúng tôi xem giúp.';
     el('cc-ds').replaceChildren(...hop.map(({ m, mua }) => {
       const li = the('li'), dau = the('div', '', 'cc__dau');
       dau.append(Object.assign(the('a', m.ten), { href: m.url! }), the('span', `NLGI ${m.nlgi}${m.tMax ? `, tới ${m.tMax} °C` : ''}${m.ep ? ', có EP' : ''}`, 'cc__nho'));

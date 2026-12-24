@@ -124,7 +124,7 @@ const chenSau = (slug: string, ...moi: typeof items) => {
   if (i < 0) throw new Error(`Mục lục: không thấy mục #${slug}`);
   items.splice(i + 1, 0, ...moi);
 };
-chenSau('bang-gia', { depth: 3, slug: 'tai-tds', text: 'Tải TDS theo mã' }, { depth: 3, slug: 'thong-so', text: 'Thông số và ngày TDS của từng mã' }, { depth: 3, slug: 'chua-gom', text: 'Những khoản chưa gồm trong bảng giá' });
+chenSau('bang-gia', { depth: 3, slug: 'tai-tds', text: 'Tải TDS theo loại mỡ' }, { depth: 3, slug: 'thong-so', text: 'Thông số và ngày TDS của từng loại mỡ' }, { depth: 3, slug: 'chua-gom', text: 'Những khoản chưa gồm trong bảng giá' });
 chenSau('chon-mo', { depth: 3, slug: 'cong-cu', text: H_CC });
 chenSau('mua-hang', { depth: 3, slug: 'gui-yeu-cau', text: 'Gửi yêu cầu báo giá' });
 items.push(
@@ -230,11 +230,11 @@ const schemaData = [
         <section class="khung-gia">
           <h2 id="bang-gia">{H2_BANG}</h2>
           <p>Chúng tôi thiết kế bảng báo giá giúp bạn xem và chọn nhanh theo mục đích sử dụng, giá mỗi kg, độ đặc NLGI, hãng và quy cách. Hãy bấm menu "Chọn theo" và "Xem theo" ngay dưới đây.</p>
-          <p class="cach-xep"><strong>Cách sắp xếp:</strong> bảng đang xếp theo mục đích sử dụng. Bấm "Giá mỗi kg" để xem từ rẻ đến đắt, hoặc "Độ đặc NLGI" để xem từ mềm đến cứng. Trong mỗi nhóm, mã rẻ hơn đứng trước. Dùng "Xem theo" để lọc phuy, xô, hàng nhập khẩu, trong nước hoặc từng hãng.</p>
+          <p class="cach-xep"><strong>Cách sắp xếp:</strong> bảng đang xếp theo mục đích sử dụng. Bấm "Giá mỗi kg" để xem từ rẻ đến đắt, hoặc "Độ đặc NLGI" để xem từ mềm đến cứng. Trong mỗi nhóm, loại rẻ hơn đứng trước. Dùng "Xem theo" để lọc phuy, xô, hàng nhập khẩu, trong nước hoặc từng hãng.</p>
           <BangGiaMo {rows} mucDich={tenMucDich} {mucDichCua} {hrefSp} {khoaTds} {hetHang} {nhanDat} gomVat={!!cauHinh.gom_vat} category="mo-boi-tron-cong-nghiep" {tonKho} {tonMau} />
           <p class="mua-nhanh">Mọi đơn đều có hóa đơn VAT, giao miễn phí trong 80 km tính từ kho có hàng gần nhất. Xem <a href="#mua-hang">giao hàng, chứng từ và đổi trả</a>.</p>
           <details class="mo-rong" id="tai-tds">
-            <summary>Tải TDS theo mã ({dsTds.length} loại mỡ)</summary>
+            <summary>Tải TDS theo loại mỡ ({dsTds.length} loại)</summary>
             <ul class="ds-tds">
               {dsTds.map((t) => (
                 <li>
@@ -248,8 +248,8 @@ const schemaData = [
             </ul>
           </details>
           <details class="mo-rong" id="thong-so">
-            <summary>Thông số và ngày TDS của từng mã ({thongSo.length} mã)</summary>
-            <p>Trong ngoặc là phép thử ghi trên TDS. Hai phép thử khác nhau thì không so số trực tiếp. "Chưa có số riêng" nghĩa là tài liệu chúng tôi có chưa ghi số cho mã đó.</p>
+            <summary>Thông số và ngày TDS của từng loại mỡ ({thongSo.length} loại)</summary>
+            <p>Trong ngoặc là phép thử ghi trên TDS. Hai phép thử khác nhau thì không so số trực tiếp. "Chưa có số riêng" nghĩa là tài liệu chúng tôi có chưa ghi số cho loại mỡ đó.</p>
             <ul class="ds-ts">
               {thongSo.map((t) => (
                 <li>
@@ -270,7 +270,7 @@ const schemaData = [
           </details>
           <p class="ghi-bang"><em>Nguồn: giá kho HT VINA, {vat}, rà soát ngày {ngay}. Giá mỗi kg bằng giá cả gói chia cho khối lượng mỡ ghi trên bao bì. Thùng 30 ống 400 g tính là 12 kg. Nhóm công dụng là cách xếp của chúng tôi theo TDS, không thay cho hướng dẫn sử dụng của máy.</em></p>
           <p><strong>Độ đặc NLGI</strong> (còn gọi là độ sệt) cho biết mỡ mềm hay cứng, từ 000 gần như lỏng đến 6 rất cứng, đo theo <a href="https://www.astm.org/Standards/D217.htm" target="_blank" rel="noopener">ASTM D217</a>. Vòng bi và gối đỡ trong xưởng thường dùng NLGI 2 và 3. Nếu dòng giá ghi "NLGI 2, NLGI 3", hãy nói rõ độ đặc cần mua.</p>
-          <p>Mã ghi một con số là giá trên báo giá văn bản. Mã ghi khoảng giá thì mức cuối phụ thuộc số lượng, nơi giao và thời hạn thanh toán.</p>
+          <p>Loại mỡ ghi một con số là giá trên báo giá văn bản. Loại ghi khoảng giá thì mức cuối phụ thuộc số lượng, nơi giao và thời hạn thanh toán.</p>
         </section>
 
         <section id="chua-gom">
@@ -280,7 +280,7 @@ const schemaData = [
             <table class="match">
               <tbody>
                 <tr><th scope="row">Thuế VAT</th><td>Toàn bộ giá trong bài là giá <strong>chưa gồm VAT</strong>. Thuế tính theo thuế suất hiện hành và ghi riêng trên hóa đơn VAT điện tử.</td></tr>
-                <tr><th scope="row">Chiết khấu đơn lớn</th><td>Bảng chưa trừ chiết khấu. Đơn nhiều phuy, hợp đồng lấy hàng theo tháng hoặc quý được báo giá riêng theo mã, sản lượng và thời hạn thanh toán.</td></tr>
+                <tr><th scope="row">Chiết khấu đơn lớn</th><td>Bảng chưa trừ chiết khấu. Đơn nhiều phuy, hợp đồng lấy hàng theo tháng hoặc quý được báo giá riêng theo loại mỡ, sản lượng và thời hạn thanh toán.</td></tr>
                 <tr><th scope="row">Bốc xếp đặc biệt</th><td>Phuy mỡ nặng khoảng 180 kg cả bì trở lên. Nếu nơi nhận không có xe nâng, lối vào hẹp hoặc cần đưa hàng lên tầng, vui lòng báo trước để chúng tôi bố trí xe và người bốc xếp phù hợp; chi phí, nếu có, ghi trên báo giá.</td></tr>
                 <tr><th scope="row">Giao ngoài lịch thường</th><td>Giao gấp, giao ngoài giờ làm việc hoặc theo khung giờ riêng của nhà máy: liên hệ để thống nhất thời gian và chi phí, nếu có.</td></tr>
                 <tr><th scope="row">Bảo hiểm hàng hóa</th><td>Chưa gồm. Nếu bạn cần mua bảo hiểm riêng cho đơn hàng, hai bên thỏa thuận trước khi giao.</td></tr>
@@ -298,13 +298,13 @@ const schemaData = [
         <ContentBody phan="truoc"><Content /></ContentBody>
         <section>
           <h3 id="cong-cu">{H_CC}</h3>
-          <p>Chọn nhà máy và vị trí tra mỡ, nhập lượng dùng và giá đang mua. Công cụ gợi ý mã, số xô hoặc phuy cần mua và số tiền chênh lệch. Giá lấy từ bảng ở trên, {vat}.</p>
+          <p>Chọn nhà máy và vị trí tra mỡ, nhập lượng dùng và giá đang mua. Công cụ gợi ý loại mỡ, số xô hoặc phuy cần mua và số tiền chênh lệch. Giá lấy từ bảng ở trên, {vat}.</p>
           <CongCuMo {rows} {sanPham} kg={kgTrongTen} />
         </section>
         <ContentBody phan="giua"><Content /></ContentBody>
         <details class="mo-rong gui-yeu-cau" id="gui-yeu-cau">
           <summary>Gửi yêu cầu báo giá mỡ</summary>
-          <p>Bấm "Báo giá" hoặc "Gửi yêu cầu" ở dòng nào thì mã đó được điền sẵn vào đây. Ghi thêm số xô hoặc phuy cần mua và nơi giao.</p>
+          <p>Bấm "Báo giá" hoặc "Gửi yêu cầu" ở dòng nào thì loại mỡ đó được điền sẵn vào đây. Ghi thêm số xô hoặc phuy cần mua và nơi giao.</p>
           <QuoteForm mo />
         </details>
         <ContentBody phan="sau"><Content /></ContentBody>
@@ -325,7 +325,7 @@ const schemaData = [
               <li><strong>Trách nhiệm:</strong> cam kết hàng chính hãng ghi trong hợp đồng đặt hàng. Xem <a href="#cam-ket">nội dung cam kết</a>, <a href="/chinh-sach-giao-hang">chính sách giao hàng</a> và <a href="/chinh-sach-doi-tra">đổi trả</a></li>
             </ul>
             <p><strong><a href={personUrl(nguoiDuyet)}>{nguoiDuyet.name}</a></strong>, giám đốc và người phụ trách chuyên môn của HT VINA, chịu trách nhiệm bài viết này. Anh Toàn là kỹ sư Công nghệ ô tô, Trường Đại học Công nghiệp Hà Nội. Từ năm 2009, anh phụ trách dầu làm mát và dầu mỡ bôi trơn cho một nhà máy ở Đài Loan, rồi thành lập HT VINA năm 2015. <a href={personUrl(nguoiDuyet)}>Xem hồ sơ anh Toàn</a>.</p>
-            <p><a href={personUrl(nguoiGia)}>{nguoiGia.name}</a> lập giá từ giá bán tại kho, anh Toàn duyệt trước khi đăng. Giá được rà soát mỗi tuần và sửa trong ngày khi có mã đổi giá. Thông số lấy từ TDS của hãng. Nội dung sửa gần nhất ngày <time datetime={ngayCapNhat}>{fmtNgay(ngayCapNhat)}</time>. Xem <a href="/quy-trinh-bien-tap">quy trình biên tập</a>. Thấy chỗ sai, bạn báo theo số điện thoại hoặc email trên.</p>
+            <p><a href={personUrl(nguoiGia)}>{nguoiGia.name}</a> lập giá từ giá bán tại kho, anh Toàn duyệt trước khi đăng. Giá được rà soát mỗi tuần và sửa trong ngày khi có sản phẩm đổi giá. Thông số lấy từ TDS của hãng. Nội dung sửa gần nhất ngày <time datetime={ngayCapNhat}>{fmtNgay(ngayCapNhat)}</time>. Xem <a href="/quy-trinh-bien-tap">quy trình biên tập</a>. Thấy chỗ sai, bạn báo theo số điện thoại hoặc email trên.</p>
           </section>
         </div>
       </div>
@@ -333,7 +333,7 @@ const schemaData = [
     <aside class="cot-muc-luc"><MucLucBen items={itemsBen} /></aside>
     </div>
   </div>
-  <SoSanhDau ds={dsSS} cot={COT_MO} gomVat={cauHinh.gom_vat} ten="mỡ bôi trơn" donVi="kg" tenCap="Độ đặc NLGI" canhBao="Bạn đang chọn các mã khác độ đặc NLGI. Hãy chọn độ đặc theo hướng dẫn sử dụng của máy." />
+  <SoSanhDau ds={dsSS} cot={COT_MO} gomVat={cauHinh.gom_vat} ten="mỡ bôi trơn" donVi="kg" tenCap="Độ đặc NLGI" canhBao="Bạn đang chọn các loại mỡ khác độ đặc NLGI. Hãy chọn độ đặc theo hướng dẫn sử dụng của máy." />
   <HopTds ds={tdsNhanh} />
 </Layout>
 

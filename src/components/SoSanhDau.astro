@@ -21,14 +21,14 @@ const { ds, cot, gomVat, ten, donVi, tenCap, canhBao } = Astro.props;
     <p class="ss-meo">Vuốt ngang để xem hết các cột.</p>
     <div class="ss-cuon" tabindex="0" role="region" aria-labelledby="ss-tieu-de"><table class="ss-bang"><thead><tr></tr></thead><tbody></tbody></table></div>
     <ul class="ss-ghi">
-      <li>Giá mỗi {donVi}, {gomVat ? 'đã gồm' : 'chưa gồm'} VAT. Xếp từ mã có giá phuy thấp nhất, mã tạm hết hàng ở cuối.</li>
+      <li>Giá mỗi {donVi}, {gomVat ? 'đã gồm' : 'chưa gồm'} VAT. Xếp từ loại có giá phuy thấp nhất, loại tạm hết hàng ở cuối.</li>
       <li>Thông số là giá trị điển hình chép từ TDS của hãng. Dấu "–" là hãng không công bố hoặc chúng tôi chưa có số, không có nghĩa là sản phẩm kém hơn.</li>
-      <li>Mỗi hãng có thể đo theo phương pháp khác nhau, chênh lệch nhỏ giữa hai mã chưa nói lên mã nào tốt hơn.</li>
+      <li>Mỗi hãng có thể đo theo phương pháp khác nhau, chênh lệch nhỏ giữa hai loại chưa nói lên loại nào tốt hơn.</li>
     </ul>
   </div>
   <div class="ss-chan">
     <button type="button" class="ss-nut ss-nut--phu" data-ss-xoa>Bỏ chọn tất cả</button>
-    <button type="button" class="ss-nut" data-ss-gui data-track="add_to_quote">Nhận báo giá các mã này</button>
+    <button type="button" class="ss-nut" data-ss-gui data-track="add_to_quote">Nhận báo giá các loại này</button>
   </div>
 </dialog>
 <script type="application/json" id="du-lieu-so-sanh" set:html={JSON.stringify({ cot, ds, ten, donVi, tenCap }).replace(/</g, '\\u003c')} />
@@ -48,7 +48,7 @@ const { ds, cot, gomVat, ten, donVi, tenCap, canhBao } = Astro.props;
       t.classList.toggle('ss-thanh--co', chon.size > 0);
       t.querySelector<HTMLButtonElement>('[data-ss-mo]')!.disabled = chon.size < 2;
       t.querySelector('[data-ss-dem]')!.textContent =
-        chon.size === 0 ? 'Tích từ 2 mã trở lên để so sánh' : chon.size === 1 ? 'Đã chọn 1 mã, chọn thêm 1 mã nữa' : `Đã chọn ${chon.size} mã`;
+        chon.size === 0 ? 'Tích từ 2 loại trở lên để so sánh' : chon.size === 1 ? 'Đã chọn 1 loại, chọn thêm 1 loại nữa' : `Đã chọn ${chon.size} loại`;
       t.querySelector<HTMLElement>('[data-ss-xoa]')!.hidden = chon.size === 0;
     });
   };
@@ -75,8 +75,8 @@ const { ds, cot, gomVat, ten, donVi, tenCap, canhBao } = Astro.props;
     const ds2 = ds.filter((d) => chon.has(d.ten))
       .sort((a, b) => Number(hetCa(a)) - Number(hetCa(b)) || (a.phuy?.thap ?? Infinity) - (b.phuy?.thap ?? Infinity) || (a.xo?.thap ?? Infinity) - (b.xo?.thap ?? Infinity) || a.ten.localeCompare(b.ten));
     document.getElementById('ss-canh-bao')!.hidden = new Set(ds2.map((d) => d.vg)).size < 2;
-    document.getElementById('ss-tieu-de')!.textContent = `So sánh ${ds2.length} mã ${ten}`;
-    bang.tHead!.rows[0].replaceChildren(...['Mã', 'Giá phuy', donVi === 'kg' ? 'Giá xô, ống' : 'Giá xô', tenCap, 'Nguồn hàng', ...cot, 'TDS', 'Bỏ'].map((c) => th(c, 'col')));
+    document.getElementById('ss-tieu-de')!.textContent = `So sánh ${ds2.length} loại ${ten}`;
+    bang.tHead!.rows[0].replaceChildren(...['Sản phẩm', 'Giá phuy', donVi === 'kg' ? 'Giá xô, ống' : 'Giá xô', tenCap, 'Nguồn hàng', ...cot, 'TDS', 'Bỏ'].map((c) => th(c, 'col')));
     bang.tBodies[0].replaceChildren(...ds2.map((d) => {
       const tr = tao('tr');
       const ma = th('', 'row');
