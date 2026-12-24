@@ -55,6 +55,8 @@ const LIST: TieuChuan[] = [
   { code: 'ASTM D217', name: 'Độ xuyên kim của mỡ', url: astm('217') },
   { code: 'ASTM D566', name: 'Nhiệt độ nhỏ giọt của mỡ', url: astm('566') },
   { code: 'ASTM D2265', name: 'Nhiệt độ nhỏ giọt của mỡ (dải rộng)', url: astm('2265') },
+  { code: 'ISO 2176', name: 'Nhiệt độ nhỏ giọt của mỡ', url: isoStd(6975) },
+  { code: 'DIN 51825', name: 'Phân loại và yêu cầu mỡ vòng bi nhóm K', url: 'https://www.dinmedia.de/en/standard/din-51825/64088036' },
   { code: 'ASTM D2596', name: 'Tải hàn dính bốn bi (mỡ)', url: astm('2596') },
   { code: 'ASTM D1264', name: 'Khả năng chống rửa trôi bởi nước của mỡ', url: astm('1264') },
   { code: 'ASTM D1743', name: 'Khả năng chống gỉ của mỡ trong vòng bi', url: astm('1743') },

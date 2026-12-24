@@ -11,7 +11,12 @@ import HopTds, { type TdsNhanh } from '../components/HopTds.astro';
 import SoSanhDau from '../components/SoSanhDau.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { mucLuc } from '../lib/muc-luc';
-import { breadcrumbSchema } from '../lib/site';
+import AnhChoChup, { type AnhCho } from '../components/AnhChoChup.astro';
+import QuoteCta from '../components/QuoteCta.astro';
+import CamKetMuaHang from '../components/CamKetMuaHang.astro';
+import VeChungToi from '../components/VeChungToi.astro';
+import { absUrl, breadcrumbSchema, ORG_ID } from '../lib/site';
+import { timNhanSu, bylineLabel, personUrl, personRef, personSchema } from '../lib/nhan-su';
 import { bangGiaTuJson } from '../lib/gia-json';
 import { getActiveProducts } from '../lib/content';
 import { fmtKhoang, fmtNgay } from '../lib/gia-tinh';
@@ -19,7 +24,7 @@ import { khoaTon, type TonKho } from '../lib/ton-kho';
 import type { DongGiaCongKhai } from '../lib/gia';
 import type { DongSoSanh } from '../lib/so-sanh-bang-gia';
 import { MO_NHIET, NHOM_NHIET, NGAY_XEM_TDS, type MoNhiet } from '../data/mo-chiu-nhiet-demo';
-import { Content, getHeadings } from '../content-nhap/mo-chiu-nhiet.md';
+import { Content, getHeadings, compiledContent } from '../content-nhap/mo-chiu-nhiet.md';
 
 export const prerender = true;
 declare const __BAN_CHINH__: boolean;
@@ -27,7 +32,24 @@ declare const __BAN_CHINH__: boolean;
 const path = '/mo-chiu-nhiet-nhap';
 const title = 'Mỡ Chịu Nhiệt (Mỡ Bò Chịu Nhiệt) Cho Máy Công Nghiệp';
 const seoTitle = 'Mỡ Chịu Nhiệt (Mỡ Bò Chịu Nhiệt) Công Nghiệp 140–288 °C';
-const description = 'Các loại mỡ chịu nhiệt, mỡ bò chịu nhiệt Shell, Mobil, SKF, Caltex xếp theo nhiệt độ làm việc từ 140 đến 288 °C. Cách chọn theo máy, xem TDS và so sánh từng loại.';
+const description = 'Mỡ chịu nhiệt, mỡ bò chịu nhiệt Shell, Mobil, SKF, Caltex xếp theo nhiệt độ làm việc 140–288 °C. Cách đo ổ bi, chọn theo máy và xem TDS từng loại.';
+const NGAY_CAP_NHAT = '2026-12-24';
+const nguoiViet = timNhanSu('nguyen-thi-hong')!;
+const nguoiDuyet = timNhanSu('vu-minh-toan')!;
+// Đổi thành true sau khi Vũ Minh Toàn đọc và duyệt bài: lúc đó byline, khối cuối bài và schema mới ghi người duyệt.
+const DA_DUYET = false;
+// Ảnh thật do chủ site cung cấp: điền src (webp), alt, chuThich, rong, cao. Chú thích chỉ ghi điều có trong ảnh hoặc do người chụp cho biết.
+const ANH_DO: AnhCho = { tieuDe: 'súng hồng ngoại đo vỏ gối đỡ', canChup: [
+  'Chụp gần, thấy rõ số trên màn hình súng và điểm đỏ trên vỏ gối đỡ.',
+  'Ghi kèm: loại máy, ngày đo, nhiệt độ xưởng, mỡ đang dùng. Có hai số trước và sau khi thay mỡ thì càng tốt.',
+] };
+const ANH_KHO: AnhCho[] = [
+  { tieuDe: 'mỡ chịu nhiệt trong kho', canChup: ['Chụp xô, phuy hoặc lon mỡ chịu nhiệt, đọc được tên loại mỡ và độ đặc NLGI trên nhãn.', 'Thêm một ảnh cả dãy hàng trong kho. Ghi kèm tên kho và ngày chụp.'] },
+  { tieuDe: 'giao mỡ tại xưởng của khách', canChup: ['Chụp lúc dỡ hàng ở xưởng, thấy bao bì mỡ.', 'Ghi kèm ngày giao, tỉnh, loại mỡ. Che biển số xe, mặt người và tên khách nếu khách chưa đồng ý.'] },
+];
+const coAnhKho = ANH_KHO.some((a) => a.src);
+const banChinh = typeof __BAN_CHINH__ !== 'undefined' && __BAN_CHINH__;
+const hienKho = coAnhKho || !banChinh;
 
 // Shell Gadus S3 V220C 2: giá và thông số đọc từ dữ liệu thật của site.
 const TRANG_S3 = 'shell-gadus-s3-v220c-2';
@@ -73,35 +95,66 @@ const soSanh: DongSoSanh[] = DS.map((m) => {
 });
 
 const H2_BANG = 'Các loại mỡ chịu nhiệt theo nhiệt độ làm việc';
-const items = mucLuc([{ depth: 2, slug: 'bang-gia', text: H2_BANG }, { depth: 3, slug: 'gui-yeu-cau', text: 'Hỏi mua mỡ chịu nhiệt' }, ...getHeadings().filter((h) => h.depth === 2)]);
+const H2_KHO = 'Mỡ chịu nhiệt trong kho và khi giao tới xưởng';
+const dauBai = getHeadings().filter((h) => h.depth === 2);
+const viTriKho = dauBai.findIndex((h) => h.slug === 'tcvn');
+const items = mucLuc([
+  { depth: 2, slug: 'bang-gia', text: H2_BANG }, { depth: 3, slug: 'gui-yeu-cau', text: 'Hỏi mua mỡ chịu nhiệt' },
+  ...dauBai.slice(0, viTriKho), ...(hienKho ? [{ depth: 2, slug: 'anh-kho', text: H2_KHO }] : []), ...dauBai.slice(viTriKho),
+  { depth: 2, slug: 'cam-ket', text: 'Cam kết khi bán mỡ chịu nhiệt' }, { depth: 2, slug: 've-chung-toi', text: 'Về người viết và HT VINA' },
+]);
 const crumbs = [{ name: 'Trang chủ', href: '/' }, { name: 'Mỡ bôi trơn (mỡ bò)', href: '/mo-boi-tron-cong-nghiep' }, { name: 'Mỡ chịu nhiệt (nháp)', href: path }];
+
+// Schema đọc từ chính bài nên luôn khớp chữ trên trang. Không có Offer vì giá còn là số demo.
+const url = absUrl(path);
+const boThe = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/ ([.,;:])/g, '$1').trim();
+const html = await compiledContent();
+const thanBai = boThe(html.replace(/<!--[\s\S]*?-->/g, ' '));
+const phanFaq = /<h2[^>]*id="hoi-dap"[^>]*>[\s\S]*?<\/h2>([\s\S]*?)(?=<h2|<p id="chu-thich|$)/.exec(html)?.[1] ?? '';
+const faq = [...phanFaq.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3|$)/g)].map((m) => ({ hoi: boThe(m[1]), dap: boThe(m[2]) }));
+if (!faq.length) throw new Error('Không đọc được mục #hoi-dap để làm schema FAQPage');
+const citation = [...new Set([...DS.map((m) => m.tds), ...[...html.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&'))])];
+const nguoi = { author: personRef(nguoiViet), ...(DA_DUYET ? { reviewedBy: personRef(nguoiDuyet) } : {}) };
+const ngay = { datePublished: NGAY_CAP_NHAT, dateModified: NGAY_CAP_NHAT };
+const anhChinh = absUrl('/images/san-pham/shell-gadus-s3-v220c-2-xo.webp');
+const schemaData = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#webpage`, name: seoTitle, description, url, inLanguage: 'vi-VN', ...ngay, ...nguoi,
+    isPartOf: { '@id': absUrl('/') + '#website' }, publisher: { '@id': ORG_ID }, breadcrumb: { '@id': `${url}#breadcrumb` }, mainEntity: { '@id': `${url}#article` } },
+  { '@context': 'https://schema.org', '@type': 'Article', '@id': `${url}#article`, headline: title, description, url, mainEntityOfPage: { '@id': `${url}#webpage` }, image: anhChinh,
+    inLanguage: 'vi-VN', articleSection: 'Mỡ chịu nhiệt', ...ngay, ...nguoi, publisher: { '@id': ORG_ID }, citation, wordCount: thanBai.split(' ').length },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `${url}#faq`, url: `${url}#hoi-dap`, inLanguage: 'vi-VN', isPartOf: { '@id': `${url}#webpage` },
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.hoi, acceptedAnswer: { '@type': 'Answer', text: f.dap } })) },
+  personSchema(nguoiViet), ...(DA_DUYET ? [personSchema(nguoiDuyet)] : []), { ...breadcrumbSchema(crumbs), '@id': `${url}#breadcrumb` },
+];
 ---
 
-<Layout {title} {seoTitle} {description} image="/images/san-pham/shell-gadus-s3-v220c-2-xo.webp" noindex schemaData={[breadcrumbSchema(crumbs)]}>
+<Layout {title} {seoTitle} {description} image="/images/san-pham/shell-gadus-s3-v220c-2-xo.webp" type="article" noindex published={NGAY_CAP_NHAT} modified={NGAY_CAP_NHAT} author={nguoiViet.name} {schemaData}>
   <div class="container blog-container">
     <Breadcrumbs items={crumbs} />
     <div class="bai-luoi co-muc-luc-ben">
     <article class="blog-post">
       <header class="post-header">
         <h1>{title}</h1>
+        <div class="meta">Người viết: <a href={personUrl(nguoiViet)}>{bylineLabel(nguoiViet)}</a> · Duyệt kỹ thuật: <a href={personUrl(nguoiDuyet)}>{bylineLabel(nguoiDuyet)}</a>{!DA_DUYET && ' (chờ duyệt)'} · Cập nhật <time datetime={NGAY_CAP_NHAT}>{fmtNgay(NGAY_CAP_NHAT)}</time></div>
         {coDemo && <p class="nhan-nhap" role="note"><strong>Bản nháp.</strong> Dòng ghi "Giá demo" và cột tồn kho là số mẫu để xem bố cục, chưa phải giá bán. Thông số kỹ thuật chép từ tài liệu của hãng.</p>}
       </header>
       <div class="markdown-body">
-        <p><strong>Mỡ chịu nhiệt</strong> (mỡ bò chịu nhiệt) là mỡ được hãng ghi làm việc liên tục từ khoảng 140 °C trở lên. Bảng dưới chia theo nhiệt độ làm việc, vì đây là điều quyết định bạn cần loại nào và phải trả bao nhiêu mỗi kg.</p>
+        <p><strong>Mỡ chịu nhiệt</strong> (nhiều người gọi là mỡ bò chịu nhiệt) là loại <a href="/mo-boi-tron-cong-nghiep">mỡ bôi trơn</a> dùng được lâu dài ở nơi nóng. Trên trang này, chúng tôi chỉ xếp vào nhóm chịu nhiệt những loại được hãng ghi làm việc từ 140 °C trở lên, vì mỡ thường chỉ tới khoảng 120 °C.</p>
         <blockquote>
-          <p><strong>Chọn nhanh</strong></p>
+          <p><strong>Chọn nhanh theo nhiệt độ</strong></p>
           <ul>
             <li><strong>Tới 140 °C, tải nặng, có nước:</strong> mỡ lithium complex như Shell Gadus S3 V220C 2.</li>
             <li><strong>Tới 150–160 °C, động cơ điện, quạt:</strong> mỡ polyurea như Mobil Polyrex EM, SKF LGHP 2.</li>
-            <li><strong>Trên 200 °C, lò sấy, lò nung:</strong> mỡ gốc flo như SKF LGET 2.</li>
-            <li><strong>Đừng chọn theo số "300 độ, 500 độ" trên bao bì.</strong> <a href="#so-do-that">Xem vì sao</a>.</li>
+            <li><strong>Trên 160 °C, lò sấy, lò nung:</strong> mỡ gốc flo như SKF LGET 2, hãng ghi tới 260 °C.</li>
+            <li><strong>Chưa biết máy nóng bao nhiêu:</strong> <a href="#do-nhiet-do">đo vỏ gối đỡ</a> trước, rồi cộng thêm khoảng 20 °C.</li>
+            <li><strong>Thấy bao bì ghi 300 độ, 500 độ:</strong> <a href="#so-do-that">xem con số đó nghĩa là gì</a> trước khi mua.</li>
           </ul>
         </blockquote>
         <MucLuc {items} />
 
         <section class="khung-gia">
           <h2 id="bang-gia">{H2_BANG}</h2>
-          <p>Bấm "Chọn theo" để xếp theo nhiệt độ, giá mỗi kg hoặc độ đặc NLGI. Bấm "Xem TDS" để xem thông số ngay trên trang.</p>
+          <p>Bảng gồm {DS.length} loại mỡ bôi trơn chịu nhiệt, xếp từ mức nóng thấp đến cao. Bấm "Chọn theo" để xếp theo nhiệt độ, giá mỗi kg hoặc độ đặc NLGI. Bấm "Xem TDS" để xem thông số ngay trên trang.</p>
           <BangGiaMo {rows} {mucDich} mucDichCua={(r) => NHOM_NHIET[cua(r).nhom]} hrefSp={(r) => link(cua(r)) || undefined} khoaTds={(r) => cua(r).khoa} hetHang={() => false} nhanDat={() => false}
             gomVat={!!giaSite.cauHinh.gom_vat} category="mo-chiu-nhiet" {tonKho} tonMau={coDemo} tenNhom="Nhiệt độ làm việc" mucGia={MUC_GIA} coBieuDo={false} giaDemo={(r) => cua(r).demo} />
           <p class="ghi-bang"><em>Giá {giaSite.cauHinh.gom_vat ? 'đã gồm VAT' : 'chưa VAT'}. Giá mỗi kg bằng giá cả gói chia cho khối lượng mỡ. Nhiệt độ làm việc lấy từ tài liệu của hãng, xem ngày {fmtNgay(NGAY_XEM_TDS)}. Nhóm nhiệt độ là cách xếp của chúng tôi.</em></p>
@@ -113,7 +166,33 @@ const crumbs = [{ name: 'Trang chủ', href: '/' }, { name: 'Mỡ bôi trơn (m�
           </details>
         </section>
 
-        <ContentBody><Content /></ContentBody>
+        <ContentBody phan="truoc"><Content /></ContentBody>
+        <AnhChoChup anh={ANH_DO} />
+        <ContentBody phan="giua"><Content /></ContentBody>
+        {hienKho && (
+          <section>
+            <h2 id="anh-kho">{H2_KHO}</h2>
+            <p>Khi nhận mỡ, bạn nên đối chiếu ba thứ trên bao bì với đơn đặt: tên đầy đủ của loại mỡ, độ đặc NLGI và số lô. Xô còn nguyên niêm phong thì mới ký nhận. Nếu sai hàng, hãy báo trong 7 ngày theo <a href="/chinh-sach-doi-tra">chính sách đổi trả</a>.</p>
+            {ANH_KHO.map((a) => <AnhChoChup anh={a} />)}
+          </section>
+        )}
+        <ContentBody phan="sau">
+          <Content />
+          <details class="mo-rong" id="nguon-tds" slot="chen">
+            <summary>Nguồn thông số của {DS.length} loại mỡ trong bảng</summary>
+            <div class="table-wrap"><table class="match">
+              <thead><tr><th>Tài liệu</th><th>Nơi đăng, bản</th><th>Ngày tra cứu</th><th>Liên kết</th></tr></thead>
+              <tbody>{DS.map((m) => <tr><td>{m.ten}</td><td data-label="Nơi đăng, bản">{m.ban}</td><td data-label="Ngày tra cứu">{fmtNgay(NGAY_XEM_TDS)}</td><td data-label="Liên kết"><a href={m.tds} target="_blank" rel="nofollow noopener">Mở tài liệu</a></td></tr>)}</tbody>
+            </table></div>
+          </details>
+        </ContentBody>
+        <QuoteCta item="Mỡ chịu nhiệt" danhMuc="mo-chiu-nhiet" heading="Gửi nhiệt độ đo được, chúng tôi chọn loại mỡ giúp bạn" />
+        <CamKetMuaHang nhom="mỡ chịu nhiệt" />
+        <VeChungToi vaiTro={DA_DUYET ? 'người duyệt nội dung bài này' : 'người phụ trách duyệt kỹ thuật mảng mỡ bôi trơn'} nhom={{ ten: 'mỡ bôi trơn', href: '/mo-boi-tron-cong-nghiep' }} giup={[
+          'chọn loại mỡ theo nhiệt độ đo được, loại máy và cỡ vòng bi;',
+          'so chất làm đặc của mỡ đang dùng với loại định đổi sang, để biết có phải rửa sạch ổ bi hay không;',
+          'giao hàng từ ba kho ở Hải Dương cũ, Kiến An (Hải Phòng) và Như Quỳnh (Hưng Yên), có hóa đơn VAT và TDS khi hãng có phát hành.',
+        ]} />
       </div>
     </article>
     <aside class="cot-muc-luc"><MucLucBen items={items.filter((i) => i.depth === 2 || i.slug === 'gui-yeu-cau')} /></aside>

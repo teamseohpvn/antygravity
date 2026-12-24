@@ -42,6 +42,8 @@ Bảng tra dùng khi viết trang sản phẩm: mỗi phương pháp thử trong
 | [ASTM D217](https://www.astm.org/Standards/D217.htm) | Độ xuyên kim của mỡ | – | Chưa có TCVN tương đương |
 | [ASTM D566](https://www.astm.org/Standards/D566.htm) | Nhiệt độ nhỏ giọt của mỡ | – | Chưa có TCVN tương đương |
 | [ASTM D2265](https://www.astm.org/Standards/D2265.htm) | Nhiệt độ nhỏ giọt của mỡ (dải rộng) | – | Chưa có TCVN tương đương |
+| [ISO 2176](https://www.iso.org/standard/6975.html) | Nhiệt độ nhỏ giọt của mỡ | – | Chưa có TCVN tương đương |
+| [DIN 51825](https://www.dinmedia.de/en/standard/din-51825/64088036) | Phân loại và yêu cầu mỡ vòng bi nhóm K | – | Chưa có TCVN tương đương |
 | [ASTM D2596](https://www.astm.org/Standards/D2596.htm) | Tải hàn dính bốn bi (mỡ) | – | Chưa có TCVN tương đương |
 | [ASTM D1264](https://www.astm.org/Standards/D1264.htm) | Khả năng chống rửa trôi bởi nước của mỡ | – | Chưa có TCVN tương đương |
 | [ASTM D1743](https://www.astm.org/Standards/D1743.htm) | Khả năng chống gỉ của mỡ trong vòng bi | – | Chưa có TCVN tương đương |
