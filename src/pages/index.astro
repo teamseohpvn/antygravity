@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import QuoteCta from '../components/QuoteCta.astro';
 import PromoBanner from '../components/PromoBanner.astro';
+import BaoChi from '../components/BaoChi.astro';
 import MuaHangMinhBach from '../components/MuaHangMinhBach.astro';
 import { getActiveProducts, getActiveCategories, getActivePosts, postPath } from '../lib/content';
 import { AREA_TEXT, BRANDS, KCN_NEAR, KCN_FAR, publicImageExists, webpSrcset, productImages, SITE_NAME, LEGAL_SHORT } from '../lib/site';
@@ -119,6 +120,8 @@ const grade = (p: (typeof products)[number]) =>
     </ul>
     <QuoteCta />
   </section>
+
+  <BaoChi trangChu />
 
   <MuaHangMinhBach />
 

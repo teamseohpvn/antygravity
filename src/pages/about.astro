@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ThongTinDoanhNghiep from '../components/ThongTinDoanhNghiep.astro';
 import QuoteCta from '../components/QuoteCta.astro';
+import BaoChi from '../components/BaoChi.astro';
 import BanDoKho from '../components/BanDoKho.astro';
 import { getActiveCategories } from '../lib/content';
 import {
@@ -19,7 +20,7 @@ const crumbs = [
 ];
 
 // Cập nhật khi nội dung thay đổi thực chất (hãng, địa chỉ, danh mục), không đổi ngày chỉ để "làm mới".
-const UPDATED = '2026-11-06';
+const UPDATED = '2026-12-25';
 
 const schemaData = [
   {
@@ -57,7 +58,7 @@ const initials = (name: string) => name.split(' ').slice(-2).map((w) => w[0]).jo
         Lê Thanh Nghị, gồm nhiều hãng, quy cách phuy và xô, kèm CO/CQ, hóa đơn VAT, bảng thông số kỹ thuật (TDS) và phiếu an toàn (SDS).
       </p>
 
-      <p class="updated">Cập nhật: <time datetime={UPDATED}>06/11/2026</time></p>
+      <p class="updated">Cập nhật: <time datetime={UPDATED}>25/12/2026</time></p>
 
       <ThongTinDoanhNghiep thuongHieuRieng />
 
@@ -176,6 +177,8 @@ const initials = (name: string) => name.split(' ').slice(-2).map((w) => w[0]).jo
         <li><strong>Nhân viên mua hàng:</strong> cần báo giá rõ quy cách, hóa đơn VAT và hồ sơ CO/CQ cho từng lô.</li>
         <li><strong>Chủ xưởng cơ khí, đội máy công trình:</strong> cần tư vấn nhanh qua Zalo và mua số lượng vừa phải.</li>
       </ul>
+
+      <BaoChi />
 
       <h2>Liên hệ {SITE_NAME} và nhận báo giá</h2>
       <p>

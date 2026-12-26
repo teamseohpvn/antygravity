@@ -1,0 +1,46 @@
+---
+// Mục "Báo chí nói gì về…" ở trang chủ và trang giới thiệu (người dùng yêu cầu 25/12/2026).
+// Link ra báo luôn nofollow theo quy định link ra web khác.
+import { BAO_CHI } from '../data/bao-chi';
+import { fmtNgay } from '../lib/gia-tinh';
+import { SITE_NAME, LEGAL_SHORT } from '../lib/site';
+
+interface Props {
+  /** Trang chủ: tiêu đề lớn, căn giữa như các mục khác. Mặc định: kiểu tiêu đề trong bài của trang giới thiệu. */
+  trangChu?: boolean;
+}
+const { trangChu = false } = Astro.props;
+---
+
+<section class:list={['bao-chi', trangChu && 'bao-chi--home container']} aria-labelledby="bao-chi-title">
+  <h2 id="bao-chi-title">Báo chí nói gì về {SITE_NAME} – {LEGAL_SHORT}</h2>
+  <p class="bao-chi__intro">Các bài viết về {SITE_NAME} ({LEGAL_SHORT}) đã đăng trên báo, tạp chí điện tử. Bạn bấm vào từng bài để đọc bản đầy đủ tại trang gốc.</p>
+  <div class="bao-chi__grid">
+    {BAO_CHI.map((b) => (
+      <article class="bao-chi__card">
+        <div class="bao-chi__logo">
+          <img src={b.logo.src} alt={`Logo ${b.bao}`} width={b.logo.width} height={b.logo.height} loading="lazy" decoding="async" />
+        </div>
+        <p class="bao-chi__meta">{b.bao} · <time datetime={b.ngay}>{fmtNgay(b.ngay)}</time></p>
+        <h3>{b.tieuDe}</h3>
+        <p class="bao-chi__sum">{b.tomTat}</p>
+        <a class="btn-primary bao-chi__btn" href={b.url} target="_blank" rel="nofollow noopener" aria-label={`Đọc bài báo trên ${b.bao} (mở tab mới)`}>Đọc bài báo</a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .bao-chi h2 { color: var(--color-primary); font-size: 1.4rem; margin: 32px 0 12px; }
+  .bao-chi__intro { margin-bottom: 16px; }
+  .bao-chi--home h2 { text-align: center; font-size: 2rem; margin: 60px 0 14px; }
+  .bao-chi--home .bao-chi__intro { text-align: center; max-width: 720px; margin: 0 auto 26px; color: var(--color-text-light); }
+  .bao-chi__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+  .bao-chi__card { background: white; border: 1px solid var(--border-color); border-radius: 8px; padding: 24px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .bao-chi__logo { display: flex; align-items: center; justify-content: center; height: 80px; margin-bottom: 14px; }
+  .bao-chi__logo img { height: 80px; width: auto; max-width: 100%; object-fit: contain; }
+  .bao-chi .bao-chi__meta { color: var(--color-text-light); font-size: 0.9rem; margin: 0 0 8px; }
+  .bao-chi__card h3 { color: var(--color-primary); font-size: 1.1rem; line-height: 1.4; margin: 0 0 10px; text-wrap: balance; }
+  .bao-chi .bao-chi__sum { line-height: 1.6; margin: 0 0 18px; }
+  .bao-chi .bao-chi__btn { margin-top: auto; color: white; }
+</style>
