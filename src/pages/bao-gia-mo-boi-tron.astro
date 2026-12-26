@@ -9,6 +9,7 @@ import QuoteForm from '../components/QuoteForm.astro';
 import CachVietBai from '../components/CachVietBai.astro';
 import ChinhSachGiaKho from '../components/ChinhSachGiaKho.astro';
 import ThongTinDoanhNghiep from '../components/ThongTinDoanhNghiep.astro';
+import MucLucBen from '../components/MucLucBen.astro';
 import PriceTable from '../components/PriceTable.astro';
 import DanhGiaGoogle from '../components/DanhGiaGoogle.astro';
 import { getActiveProducts } from '../lib/content';
@@ -115,6 +116,20 @@ const quyTrinh = [
   { buoc: 'Bàn giao chứng từ', viec: 'Hàng giao kèm phiếu giao hàng, hóa đơn VAT điện tử và CO/CQ theo lô với các hãng có cấp chứng từ này.', nguoi: nguoiGia },
 ];
 
+// Mục lục (23/12/2026, người dùng yêu cầu): máy tính là cột phải đi theo khi cuộn; màn hình hẹp là hàng nút dưới tóm tắt (nhãn `ngan`).
+const mucLuc = [
+  { slug: 'bang-gia', text: 'Bảng giá theo độ đặc NLGI', ngan: 'Bảng giá' },
+  { slug: 'chua-gom', text: 'Khoản chưa gồm trong giá', ngan: 'Chưa gồm' },
+  { slug: 'giao-hang', text: 'Giao nhận, vận chuyển', ngan: 'Giao hàng' },
+  { slug: 'vi-sao-chenh', text: 'Vì sao giá chênh nhau', ngan: 'Vì sao chênh' },
+  { slug: 'phuy-hay-xo', text: 'Mua phuy hay xô', ngan: 'Phuy hay xô' },
+  { slug: 'doc-thong-so', text: 'Đọc thông số kỹ thuật', ngan: 'Đọc thông số' },
+  { slug: 'dat-hang', text: 'Quy trình đặt hàng', ngan: 'Đặt hàng' },
+  { slug: 'cach-lap-gia', text: 'Cách lập giá', ngan: 'Cách lập giá' },
+  { slug: 'hoi-dap', text: 'Câu hỏi thường gặp', ngan: 'Hỏi đáp' },
+  { slug: 'thong-tin-doanh-nghiep', text: 'Liên hệ báo giá', ngan: 'Liên hệ' },
+].map((m) => ({ ...m, depth: 2 }));
+
 const crumbs = [
   { name: 'Trang chủ', href: '/' },
   { name: 'Mỡ bôi trơn (mỡ bò)', href: HUB },
@@ -156,6 +171,8 @@ const schemaData = [
   <div class="container price-page">
     <Breadcrumbs items={crumbs} />
 
+    <div class="luoi-gia">
+    <div class="cot-bai">
     <NoiDungBai articleId={ARTICLE_ID}>
     <header class="price-hero">
       <h1>{title}</h1>
@@ -179,49 +196,16 @@ const schemaData = [
         </ul>
       </div>
       <nav class="muc-luc" aria-label="Mục lục">
-        <a href="#cach-lap-gia">1. Cách lập giá</a>
-        <a href="#bang-gia">2. Bảng giá</a>
-        <a href="#chua-gom">3. Chưa gồm</a>
-        <a href="#giao-hang">4. Giao hàng</a>
-        <a href="#vi-sao-chenh">5. Vì sao chênh</a>
-        <a href="#phuy-hay-xo">6. Phuy hay xô</a>
-        <a href="#doc-thong-so">7. Đọc thông số</a>
-        <a href="#dat-hang">8. Đặt hàng</a>
-        <a href="#hoi-dap">9. Hỏi đáp</a>
-        <a href="#thong-tin-doanh-nghiep">10. Liên hệ</a>
+        {mucLuc.map((m) => <a href={`#${m.slug}`}>{m.ngan}</a>)}
       </nav>
     </header>
 
-    <section class="price-body" id="cach-lap-gia">
-      <h2>1. Cách lập giá và điều kiện áp dụng</h2>
-      <div class="minh-bach" data-nosnippet>
-        <p><strong>Minh bạch thương mại.</strong> Bảng giá và bài viết này do HT VINA lập với mục đích thương mại: cung cấp thông tin kỹ thuật tham khảo và chào giá trực tiếp từ kho của chính chúng tôi. Nội dung phản ánh mức giá tại kho HT VINA, <strong>không phải bảng khảo sát giá trung lập của một tổ chức độc lập</strong>. Chúng tôi công khai nguồn hàng, chứng từ CO/CQ và cách tính giá để bạn tự đối chiếu trước khi quyết định.</p>
-      </div>
-      <p>Để phòng vật tư và ban lãnh đạo nhà máy dễ đối chiếu, HT VINA công khai cách lập bảng giá này:</p>
-      <ul>
-        <li><strong>Nguồn giá:</strong> giá bán tại kho của HT VINA vào ngày rà soát {ngay}, không lấy từ giá niêm yết của hãng hay giá của nơi bán khác. Bảng trên trang ghi khoảng giá; giá từng mã theo đơn lẻ có trong <a href="#top-bao-gia">ảnh báo giá văn bản ngày 01/12/2026</a> ở đầu trang (chưa VAT). Đơn nhiều phuy hoặc giao xa được báo giá riêng.</li>
-        <li><strong>Đơn vị tính:</strong> mỗi mức giá tính cho <strong>một đơn vị đóng gói</strong> (một phuy, một xô hoặc một thùng ống). <strong>Không có đơn tối thiểu</strong>; quy cách nhỏ nhất là thùng 30 ống 400 g.</li>
-        <li><strong>Giá công bố không phải giá hợp đồng:</strong> mỡ bôi trơn làm từ dầu gốc và xà phòng kim loại (lithium, canxi), giá nguyên liệu đổi theo thị trường. Giá chính thức được chốt trên báo giá bằng văn bản có thời hạn do HT VINA gửi vào lúc chốt đơn.</li>
-      </ul>
-      <p><strong>Khi nào giá gần mức thấp, khi nào gần mức cao của khoảng:</strong></p>
-      <div class="table-wrap">
-        <table class="match">
-          <thead><tr><th scope="col">Giá chốt gần mức thấp khi</th><th scope="col">Giá chốt gần mức cao khi</th></tr></thead>
-          <tbody>
-            <tr><td>Mua nhiều phuy một lần, hoặc có hợp đồng lấy hàng định kỳ</td><td>Mua lẻ một xô hoặc một thùng</td></tr>
-            <tr><td>Nhận hàng tại kho hoặc giao gần kho có hàng</td><td>Giao xa, giao gấp hoặc giao theo khung giờ riêng</td></tr>
-            <tr><td>Thanh toán ngay khi nhận hàng</td><td>Thanh toán sau theo thời hạn dài</td></tr>
-            <tr><td>Lô đang có sẵn trong kho</td><td>Lô mới nhập sau khi giá dầu gốc hoặc tỷ giá tăng</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
     <section class="price-body" id="bang-gia">
-      <h2>2. Bảng giá mỡ bôi trơn theo độ đặc NLGI</h2>
+      <h2>Bảng giá mỡ bôi trơn theo độ đặc NLGI</h2>
       <p>Độ đặc NLGI (còn gọi là độ sệt) cho biết mỡ mềm hay cứng, từ 000 (gần như lỏng) tới 6 (rất cứng), xếp theo độ xuyên kim đo bằng phương pháp <a href="https://www.astm.org/Standards/D217.htm" target="_blank" rel="noopener">ASTM D217</a>. Vòng bi và gối đỡ trong nhà xưởng dùng nhiều nhất là mỡ có độ đặc <strong>NLGI 2</strong> và <strong>NLGI 3</strong>. Bảng dưới xếp từ mềm đến cứng; bấm nút lọc để chỉ xem phuy, xô, hàng nhập khẩu hoặc trong nước. Bấm tên mã để xem thông số, bấm "Tải TDS" hoặc "Xem TDS" để mở bảng thông số kỹ thuật của hãng.</p>
       <PriceTable rows={rows} {activePages} category="mo-boi-tron-cong-nghiep" gomVat={cauHinh.gom_vat} tds={tdsTheoTrang} {hrefSp} nhanPhuy="Phuy 180 kg" nhanXo="Xô 15–18 kg" boLoc gon />
       <ul class="notes">
+        <li>Mỗi mã ghi một khoảng giá: đơn của bạn gần mức thấp hay mức cao tùy số lượng, nơi giao và cách thanh toán, xem <a href="#cach-lap-gia">cách lập giá</a>.</li>
         <li>Cột "Quy đổi" là giá cả gói chia cho khối lượng tịnh ghi trên bao bì, làm tròn tới trăm đồng. Thùng 30 ống 400 g được tính là 12 kg.</li>
         <li>NLGI 2 thường dùng cho vòng bi, moay-ơ, gối đỡ; NLGI 3 cho vòng bi trục đứng, chỗ rung lắc; T3 (loại riêng của Sinopec, giữa NLGI 3 và 4) và NLGI 4 cho vòng bi quay chậm, chỗ cần mỡ ít chảy.</li>
         <li>Mã ghi "NLGI 2, 3" có cùng khoảng giá cho hai độ đặc. Khi hỏi giá, hãy ghi rõ độ đặc cần mua.</li>
@@ -251,7 +235,7 @@ const schemaData = [
     </section>
 
     <section class="price-body" id="chua-gom">
-      <h2>3. Những khoản chưa gồm trong bảng giá</h2>
+      <h2>Những khoản chưa gồm trong bảng giá</h2>
       <p>Để bộ phận mua hàng lập dự toán sát hơn, xin lưu ý các khoản dưới đây. Khoản nào phát sinh sẽ được ghi rõ trên báo giá chính thức trước khi bạn xác nhận đơn.</p>
       <div class="table-wrap">
         <table class="match">
@@ -269,7 +253,7 @@ const schemaData = [
     </section>
 
     <section class="price-body" id="giao-hang">
-      <h2>4. Giao nhận và vận chuyển</h2>
+      <h2>Giao nhận và vận chuyển</h2>
       <div class="table-wrap">
         <table class="match">
           <tbody>
@@ -285,7 +269,7 @@ const schemaData = [
     </section>
 
     <section class="price-body" id="vi-sao-chenh">
-      <h2>5. Vì sao giá mỡ bôi trơn chênh nhau gần sáu lần?</h2>
+      <h2>Vì sao giá mỡ bôi trơn chênh nhau gần sáu lần?</h2>
       <p>Nhìn vào cột quy đổi, giá đi từ <strong>{nghin(tatCa.kgThap)} đ/kg</strong> (PVOIL phuy) tới <strong>{nghin(tatCa.kgCao)} đ/kg</strong> (Shell Gadus S2 xô), chênh khoảng 5,8 lần. Chênh lệch này đến từ ba yếu tố.</p>
 
       <h3>Thương hiệu quốc tế và chi phí nhập khẩu</h3>
@@ -307,7 +291,7 @@ const schemaData = [
     </section>
 
     <section class="price-body" id="phuy-hay-xo">
-      <h2>6. Mua phuy 180 kg hay xô 17 kg: tính dòng tiền và kỹ thuật</h2>
+      <h2>Mua phuy 180 kg hay xô 17 kg: tính dòng tiền và kỹ thuật</h2>
       <p>Nhiều quản đốc xưởng chọn mua xô vì số tiền bỏ ra mỗi lần ít hơn. Nhưng tính trên tổng chi phí cả năm, quy cách đóng gói có thể tạo ra khoản chênh đáng kể, tùy hãng:</p>
       <div class="table-wrap">
         <table class="match">
@@ -357,7 +341,7 @@ const schemaData = [
     </section>
 
     <section class="price-body" id="doc-thong-so">
-      <h2>7. Đọc thông số kỹ thuật khi xem báo giá</h2>
+      <h2>Đọc thông số kỹ thuật khi xem báo giá</h2>
       <p>Để bảng giá thành công cụ chọn mỡ đúng, bộ phận mua hàng nên đối chiếu ba thông số sau trước khi chốt mã:</p>
       <ol class="steps">
         <li>
@@ -377,7 +361,7 @@ const schemaData = [
     </section>
 
     <section class="price-body" id="dat-hang">
-      <h2>8. Quy trình đặt hàng tại HT VINA</h2>
+      <h2>Quy trình đặt hàng tại HT VINA</h2>
       <p>Mọi bước đều liên hệ qua số <a href={`tel:${BUSINESS.phone}`} data-track="click_tel">{BUSINESS.phoneDisplay}</a> (gọi hoặc Zalo) và email <a href={`mailto:${BUSINESS.email}`} data-track="click_email">{BUSINESS.email}</a>.</p>
       <ol class="steps">
         {quyTrinh.map((b) => (
@@ -391,14 +375,39 @@ const schemaData = [
       <QuoteCta heading="Gửi yêu cầu báo giá mỡ" item="Mỡ bôi trơn (mỡ bò)" danhMuc="mo-boi-tron-cong-nghiep" />
     </section>
 
+    <section class="price-body" id="cach-lap-gia">
+      <h2>Cách lập giá và điều kiện áp dụng</h2>
+      <div class="minh-bach" data-nosnippet>
+        <p><strong>Minh bạch thương mại.</strong> Bảng giá và bài viết này do HT VINA lập với mục đích thương mại: cung cấp thông tin kỹ thuật tham khảo và chào giá trực tiếp từ kho của chính chúng tôi. Nội dung phản ánh mức giá tại kho HT VINA, <strong>không phải bảng khảo sát giá trung lập của một tổ chức độc lập</strong>. Chúng tôi công khai nguồn hàng, chứng từ CO/CQ và cách tính giá để bạn tự đối chiếu trước khi quyết định.</p>
+      </div>
+      <p>Để phòng vật tư và ban lãnh đạo nhà máy dễ đối chiếu, HT VINA công khai cách lập bảng giá này:</p>
+      <ul>
+        <li><strong>Nguồn giá:</strong> giá bán tại kho của HT VINA vào ngày rà soát {ngay}, không lấy từ giá niêm yết của hãng hay giá của nơi bán khác. Bảng trên trang ghi khoảng giá; giá từng mã theo đơn lẻ có trong <a href="#top-bao-gia">ảnh báo giá văn bản ngày 01/12/2026</a> ở đầu trang (chưa VAT). Đơn nhiều phuy hoặc giao xa được báo giá riêng.</li>
+        <li><strong>Đơn vị tính:</strong> mỗi mức giá tính cho <strong>một đơn vị đóng gói</strong> (một phuy, một xô hoặc một thùng ống). <strong>Không có đơn tối thiểu</strong>; quy cách nhỏ nhất là thùng 30 ống 400 g.</li>
+        <li><strong>Giá công bố không phải giá hợp đồng:</strong> mỡ bôi trơn làm từ dầu gốc và xà phòng kim loại (lithium, canxi), giá nguyên liệu đổi theo thị trường. Giá chính thức được chốt trên báo giá bằng văn bản có thời hạn do HT VINA gửi vào lúc chốt đơn.</li>
+      </ul>
+      <p><strong>Khi nào giá gần mức thấp, khi nào gần mức cao của khoảng:</strong></p>
+      <div class="table-wrap">
+        <table class="match">
+          <thead><tr><th scope="col">Giá chốt gần mức thấp khi</th><th scope="col">Giá chốt gần mức cao khi</th></tr></thead>
+          <tbody>
+            <tr><td>Mua nhiều phuy một lần, hoặc có hợp đồng lấy hàng định kỳ</td><td>Mua lẻ một xô hoặc một thùng</td></tr>
+            <tr><td>Nhận hàng tại kho hoặc giao gần kho có hàng</td><td>Giao xa, giao gấp hoặc giao theo khung giờ riêng</td></tr>
+            <tr><td>Thanh toán ngay khi nhận hàng</td><td>Thanh toán sau theo thời hạn dài</td></tr>
+            <tr><td>Lô đang có sẵn trong kho</td><td>Lô mới nhập sau khi giá dầu gốc hoặc tỷ giá tăng</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="price-body" id="hoi-dap">
-      <h2>9. Câu hỏi thường gặp về giá mỡ bôi trơn</h2>
+      <h2>Câu hỏi thường gặp về giá mỡ bôi trơn</h2>
       <h3>Giá trên bảng đã gồm VAT và cước vận chuyển chưa?</h3>
       <p>Giá trên bảng <strong>chưa gồm VAT</strong>. Cước vận chuyển được miễn trong bán kính 80 km tính từ kho có hàng gần nhất, không yêu cầu số lượng tối thiểu; đơn từ 3 phuy được miễn phí tới 150 km.</p>
       <h3>Nhà máy ở các KCN Hải Phòng đặt hàng bao lâu thì nhận được?</h3>
       <p>Với các KCN dọc đường 5 cũ, nếu mã có sẵn ở kho và đơn chốt trước 16h ngày làm việc, hàng được giao trong ngày. Các nơi khác chúng tôi hẹn ngày giao khi gửi báo giá.</p>
       <h3>Vì sao mỗi mã có một khoảng giá chứ không phải một con số?</h3>
-      <p>Giá chốt cho từng đơn phụ thuộc số lượng, nơi giao, thời hạn thanh toán và lô hàng (xem bảng ở mục 1). Mỡ nhập khẩu còn chịu ảnh hưởng của tỷ giá và cước vận chuyển quốc tế. Khoảng giá của Sinopec hẹp hơn các mã khác (khoảng 3–8%) vì do giám đốc chốt riêng. Giá chính xác được xác nhận trên báo giá văn bản vào ngày đặt hàng.</p>
+      <p>Giá chốt cho từng đơn phụ thuộc số lượng, nơi giao, thời hạn thanh toán và lô hàng (xem bảng ở mục <a href="#cach-lap-gia">Cách lập giá</a>). Mỡ nhập khẩu còn chịu ảnh hưởng của tỷ giá và cước vận chuyển quốc tế. Khoảng giá của Sinopec hẹp hơn các mã khác (khoảng 3–8%) vì do giám đốc chốt riêng. Giá chính xác được xác nhận trên báo giá văn bản vào ngày đặt hàng.</p>
       <h3>Mỡ đắt hơn có bền hơn không?</h3>
       <p>Không chắc, nếu xét ở đúng vị trí của bạn. Mỡ đắt thường có điểm nhỏ giọt cao hơn, chịu tải tốt hơn hoặc đến từ hãng lớn, nhưng nếu vòng bi chỉ chạy ở nhiệt độ thường thì mỡ lithium-canxi giá rẻ vẫn làm tốt việc. Hãy chọn theo nhiệt độ làm việc, tải và môi trường nước của điểm bôi trơn, rồi mới so giá trong nhóm mỡ đạt yêu cầu. Trang <a href={HUB}>mỡ bôi trơn (mỡ bò)</a> có bảng so sánh thông số TDS của các mã đang bán.</p>
 
@@ -426,17 +435,20 @@ const schemaData = [
             </svg>
             <figcaption>Tỷ lệ sản lượng mỡ toàn cầu năm 2024 theo chất làm đặc. Nguồn: khảo sát NLGI 2024, Lubes'N'Greases tổng hợp (cập nhật 10/02/2026). "Loại khác" gồm mỡ canxi, canxi sulfonate, nhôm phức và các loại còn lại.</figcaption>
           </figure>
-          <p>Con số này giải thích vì sao mỡ lithium dễ mua và có nhiều hãng để so giá: trong bảng giá ở mục 2, phần lớn các mã là mỡ lithium hoặc lithium-canxi. Cũng theo khảo sát đó, sản lượng mỡ canxi sulfonate tăng 7,7% trong năm 2024.</p>
+          <p>Con số này giải thích vì sao mỡ lithium dễ mua và có nhiều hãng để so giá: trong <a href="#bang-gia">bảng giá</a> ở đầu trang, phần lớn các mã là mỡ lithium hoặc lithium-canxi. Cũng theo khảo sát đó, sản lượng mỡ canxi sulfonate tăng 7,7% trong năm 2024.</p>
           <p>Về giá nguyên liệu, tạp chí TLT của Hiệp hội các nhà ma sát học và kỹ sư bôi trơn Hoa Kỳ (STLE) số tháng 12/2024 cho biết giá lithium hydroxide đã giảm mạnh từ cuối năm 2023 và gần về mức trước đại dịch, khiến một số nhà sản xuất chuyển lại sang mỡ lithium (<a href="https://www.stle.org/files/TLTArchives/2024/12_December/Cover_Story.aspx" target="_blank" rel="noopener">STLE, TLT 12/2024</a>). Theo nhận định của chúng tôi, mỡ lithium và lithium-canxi sẽ vẫn là nhóm có nhiều lựa chọn và giá dễ so sánh nhất ở thị trường Việt Nam trong thời gian tới.</p>
         </div>
       </details>
     </section>
 
-    <ThongTinDoanhNghiep tieuDe="10. Đơn vị phát hành và liên hệ báo giá" />
+    <ThongTinDoanhNghiep tieuDe="Đơn vị phát hành và liên hệ báo giá" />
     <CachVietBai tacGia={nguoiGia} nguoiDuyet={nguoiDuyet} ngayGia={cauHinh.ngay_ra_soat || undefined} ngayCapNhat={ngayCapNhat} />
     <ChinhSachGiaKho />
     <p class="small">Thấy giá hoặc thông số chưa đúng, bạn gọi, nhắn Zalo hoặc gửi email cho chúng tôi; chúng tôi kiểm tra lại với bảng giá kho và TDS, sửa bài và ghi ngày cập nhật. Đăng ngày <time datetime={NGAY_DANG}>{fmtNgay(NGAY_DANG)}</time>, cập nhật ngày <time datetime={ngayCapNhat}>{fmtNgay(ngayCapNhat)}</time>.</p>
     </NoiDungBai>
+    </div>
+    <aside class="cot-muc-luc"><MucLucBen items={mucLuc} /></aside>
+    </div>
   </div>
 </Layout>
 
@@ -479,6 +491,14 @@ const schemaData = [
   .muc-luc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
   .price-hero .muc-luc a { display: inline-block; padding: 6px 12px; border: 1px solid var(--border-color, #e2e8f0); border-radius: 999px; font-size: 0.88rem; text-decoration: none; background: #f8fafc; }
   .price-hero .muc-luc a:hover { border-color: var(--color-primary); }
+  .cot-muc-luc { display: none; }
+  .cot-bai { min-width: 0; }
+  @media (min-width: 1100px) {
+    .price-page { max-width: 1360px; }
+    .luoi-gia { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 24px; }
+    .cot-muc-luc { display: block; }
+    .price-hero .muc-luc { display: none; }
+  }
   .price-body h2 { color: var(--color-primary); margin-bottom: 16px; }
   .price-body h3 { color: var(--color-primary); margin: 18px 0 6px; font-size: 1.05rem; }
   .price-body p, .price-body li { margin-bottom: 8px; }
