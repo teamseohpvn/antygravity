@@ -1,6 +1,7 @@
 import type { APIContext, APIRoute } from 'astro';
 import { db, docCauHinh, type GiaRow } from '../../../lib/gia';
-import { TRANG_GIA, ghiTrang, laXemTruoc, thongTinXuatBan } from '../../../lib/trang-tinh';
+import { TRANG_GIA, thongTinXuatBan } from '../../../lib/trang-tinh';
+import { xuatBan } from '../../../lib/xuat-ban';
 import { damBaoCsdl } from '../../../lib/khoi-tao';
 
 export const prerender = false;
@@ -10,30 +11,6 @@ const json = (status: number, body: unknown) =>
 
 /** Ngày hôm nay theo giờ Việt Nam (UTC+7), dạng YYYY-MM-DD. */
 const homNay = () => new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10);
-/**
- * Xuất bản tĩnh: render lại các trang bảng giá từ D1 (một lần) và lưu HTML vào KV.
- * Khách truy cập sau đó nhận nguyên HTML này, không đọc D1.
- */
-async function xuatBan(ctx: APIContext, nguoi: string) {
-  const ketQua: Array<{ path: string; ok: boolean; luc?: string; loi?: string }> = [];
-  for (const path of TRANG_GIA) {
-    try {
-      if (laXemTruoc(ctx.url)) throw new Error('Đang mở bằng link xem trước: hãy lưu giá trên tên miền chính.');
-      ctx.locals.taoLaiTrangTinh = true;
-      const res = await ctx.rewrite(new Request(new URL(path, ctx.url), { method: 'GET' }));
-      const html = await res.text();
-      if (res.status !== 200 || !html.includes('</html>')) throw new Error(`render trả ${res.status}`);
-      const meta = await ghiTrang(path, html, nguoi);
-      ketQua.push({ path, ok: true, luc: meta.luc });
-    } catch (e: any) {
-      console.error('xuat-ban', path, e);
-      ketQua.push({ path, ok: false, loi: String(e?.message ?? e) });
-    } finally {
-      ctx.locals.taoLaiTrangTinh = false;
-    }
-  }
-  return ketQua;
-}
 
 const nowIso = () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
 
@@ -213,6 +190,6 @@ export const POST: APIRoute = async (ctx) => {
   if (res.status !== 200) return res;
   const body = await res.json();
   if (body.changed === 0) return json(200, body); // Không có gì đổi thì không xuất bản lại.
-  const xuatBanKq = await xuatBan(ctx, user);
+  const xuatBanKq = await xuatBan(ctx, user, TRANG_GIA);
   return json(200, { ...body, xuatBan: xuatBanKq });
 };

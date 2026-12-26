@@ -1,0 +1,253 @@
+---
+// Một bảng giá mỡ duy nhất, chia nhóm bên trong. Khách đổi cách nhóm: mục đích sử dụng (mặc định), giá mỗi kg, độ đặc NLGI.
+// Không có JavaScript thì bảng vẫn đủ dòng, nhóm theo mục đích sử dụng; nút sắp xếp và lọc không hiện.
+import type { DongGiaCongKhai } from '../lib/gia';
+import { fmtKhoang } from '../lib/gia-tinh';
+import NutBaoGia from './NutBaoGia.astro';
+import { lichSuGia, veBieuDo, MINH_HOA } from '../data/lich-su-gia-mo';
+import { KHO, gioCapNhat, khoaTon, type TonKho } from '../lib/ton-kho';
+
+interface Props {
+  rows: DongGiaCongKhai[];
+  /** Các mục đích theo thứ tự hiện trên bảng. */
+  mucDich: string[];
+  mucDichCua: (r: DongGiaCongKhai) => string;
+  hrefSp: (r: DongGiaCongKhai) => string | undefined;
+  khoaTds: (r: DongGiaCongKhai) => string | undefined;
+  hetHang: (r: DongGiaCongKhai) => boolean;
+  /** Mã nhận đặt theo yêu cầu: nút ghi "Gửi yêu cầu", cùng đưa tới form báo giá. */
+  nhanDat: (r: DongGiaCongKhai) => boolean;
+  gomVat: boolean;
+  category: string;
+  /** Tồn kho theo khóa khoaTon(). Dòng chưa có số thì ghi "Hỏi kho". */
+  tonKho: Map<string, TonKho>;
+  /** Số mẫu trên link xem trước khi D1 chưa có số nào. */
+  tonMau?: boolean;
+}
+const { rows, mucDich, mucDichCua, hrefSp, khoaTds, hetHang, nhanDat, gomVat, category, tonKho, tonMau } = Astro.props;
+const tonCua = (r: DongGiaCongKhai) => tonKho.get(khoaTon(r.ten, r.quy_cach));
+// Giờ mới nhất trong các dòng đang hiện.
+const tonMoiNhat = rows.map((r) => tonCua(r)?.capNhat ?? '').sort().at(-1) || null;
+const NGUON = { 'nhap-khau': 'Nhập khẩu', 'trong-nuoc': 'Trong nước' } as const;
+const MUC_GIA: [number, string][] = [[50000, 'Dưới 50.000 đ/kg'], [70000, '50.000 đến dưới 70.000 đ/kg'], [100000, '70.000 đến dưới 100.000 đ/kg'], [Infinity, 'Từ 100.000 đ/kg']];
+const giaKg = (r: DongGiaCongKhai) => r.thap_don_vi ?? Infinity;
+const iGia = (r: DongGiaCongKhai) => MUC_GIA.findIndex(([den]) => giaKg(r) < den || den === Infinity);
+// Mềm đến cứng: 00, 0, 2, "2, 3", 3, T3, 4.
+const tenNlgi = (r: DongGiaCongKhai) => (r.cap?.startsWith('T3') ? r.cap : `NLGI ${(r.cap ?? '').replace('NLGI ', '')}`);
+const thuTu = (t: string) => (t === 'NLGI 00' ? -1 : t.startsWith('T3') ? 3.5 : t === 'NLGI 2, 3' ? 2.5 : Number(/\d+/.exec(t)?.[0] ?? 99));
+const nlgi = [...new Set(rows.map(tenNlgi))].sort((a, b) => thuTu(a) - thuTu(b));
+const nhom = { 'muc-dich': mucDich, gia: MUC_GIA.map(([, t]) => t), nlgi };
+const theoMucDich = mucDich.map((ten, i) => ({ ten, i, ds: rows.filter((r) => mucDichCua(r) === ten).sort((a, b) => giaKg(a) - giaKg(b)) }));
+const hang = [...new Set(rows.map((r) => r.hang))];
+const nhan = (r: DongGiaCongKhai) => [/phuy/i.test(r.quy_cach) ? 'phuy' : /xô/i.test(r.quy_cach) ? 'xo' : '', r.nguon, `hang-${hang.indexOf(r.hang)}`].join(' ');
+const dem = (n: string) => rows.filter((r) => nhan(r).split(' ').includes(n)).length;
+const bieuDo = (r: DongGiaCongKhai) => { const ds = lichSuGia(r.ten); return ds && veBieuDo(ds); };
+const coThuc = rows.some((r) => lichSuGia(r.ten)?.thuc);
+const coMinhHoa = rows.some((r) => lichSuGia(r.ten) && !lichSuGia(r.ten)!.thuc);
+const donVi = (r: DongGiaCongKhai) => r.quy_cach.split(' ')[0].toLowerCase();
+const loc = [['tat-ca', 'Tất cả', rows.length], ['phuy', 'Phuy 180 kg', dem('phuy')], ['xo', 'Xô 15–18 kg', dem('xo')], ['nhap-khau', 'Hàng nhập khẩu', dem('nhap-khau')], ['trong-nuoc', 'Hàng trong nước', dem('trong-nuoc')], ...hang.map((h, i) => [`hang-${i}`, h, dem(`hang-${i}`)] as const)] as const;
+---
+
+<div class="bgm" data-nhom={JSON.stringify(nhom)}>
+  <script is:inline>document.currentScript.parentElement.classList.add('co-js');</script>
+  <div class="bgm__nut" role="group" aria-label="Sắp xếp bảng giá">
+    <span>Chọn theo:</span>
+    <button type="button" data-xep="muc-dich" aria-pressed="true">Mục đích sử dụng</button>
+    <button type="button" data-xep="gia" aria-pressed="false">Giá mỗi kg</button>
+    <button type="button" data-xep="nlgi" aria-pressed="false">Độ đặc NLGI</button>
+  </div>
+  <div class="bgm__nut bgm__loc" role="group" aria-label="Lọc bảng giá">
+    <span>Xem theo:</span>
+    {loc.map(([id, ten, so], i) => <button type="button" data-loc={id} aria-pressed={i === 0 ? 'true' : 'false'} data-track="filter_price_table">{ten} ({so})</button>)}
+  </div>
+  <p class="sr-only" role="status" data-kq></p>
+  {(coThuc || coMinhHoa) && (
+    <div class="bgm__chu-bd">
+      <p><svg viewBox="0 0 120 40" width="36" height="12" aria-hidden="true"><path d="M0 34 L30 30 L60 24 L90 18 L120 8" /></svg> Đường mờ trong cột "Khoảng giá" là diễn biến giá khoảng 12 tháng (11/2025–12/2026).</p>
+      {coMinhHoa && MINH_HOA && <p><strong>Mỡ trong nước và Sinopec: số liệu hiện là minh họa, chưa phải giá thật.</strong></p>}
+    </div>
+  )}
+  {tonMoiNhat && <p class="kho-di-dong">Tồn kho cập nhật gần nhất <time datetime={tonMoiNhat}>{gioCapNhat(tonMoiNhat)}</time>{tonMau && <b> (số mẫu)</b>}</p>}
+  <table>
+    <caption class="sr-only">Giá mỡ bôi trơn công nghiệp, chia nhóm theo mục đích sử dụng, giá mỗi kg hoặc độ đặc NLGI</caption>
+    <thead>
+      <tr>
+        <th scope="col">Sản phẩm</th>
+        <th scope="col">Mục đích sử dụng</th>
+        <th scope="col">Quy cách</th>
+        <th scope="col">Khoảng giá ({gomVat ? 'đã gồm VAT' : 'chưa VAT'})</th>
+        <th scope="col">Giá mỗi kg</th>
+        <th scope="col">Có sẵn tại kho {tonMoiNhat && <small class="kho-gio">Cập nhật gần nhất <time datetime={tonMoiNhat}>{gioCapNhat(tonMoiNhat)}</time>{tonMau && <b> (số mẫu)</b>}</small>}</th>
+        <th scope="col">Báo giá</th>
+      </tr>
+    </thead>
+    {theoMucDich.map((g) => (
+      <tbody>
+        <tr class="bgm__ten"><th colspan="7" scope="rowgroup">{g.ten}</th></tr>
+        {g.ds.map((r) => (
+          <tr class="bgm__dong" data-nhan={nhan(r)} data-muc-dich={g.i} data-gia={iGia(r)} data-nlgi={nlgi.indexOf(tenNlgi(r))} data-kg={giaKg(r)}>
+            <td class="o-sp">
+              {hrefSp(r) ? <a href={hrefSp(r)}>{r.ten}</a> : <strong>{r.ten}</strong>}
+              <small>{r.hang} · {NGUON[r.nguon]} · {tenNlgi(r)}</small>
+              <span class="o-nut">
+                {khoaTds(r) && <button type="button" data-tds-sp={khoaTds(r)} aria-haspopup="dialog">Xem TDS</button>}
+                <label class="bgm__tich"><input type="checkbox" data-so-sanh={r.ten} autocomplete="off" aria-label={`Chọn ${r.ten} để so sánh`} />So sánh</label>
+              </span>
+            </td>
+            <td class="o-md">{g.ten}</td>
+            <td class="o-qc">{r.quy_cach}</td>
+            <td class="o-gia">
+              {(() => { const b = bieuDo(r); return b && (
+                <svg class="o-gia__bd" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><path class="o-gia__vung" d={b.vung} /><path class="o-gia__duong" d={b.duong} /></svg>
+              ); })()}
+              <span class="o-gia__so">{fmtKhoang(r.thap, r.cao)} đ</span>
+              {(() => { const b = bieuDo(r); return b && (
+                <small class:list={['o-gia__xu', { 'o-gia__xu--mh': !b.thuc }]} title={b.nguon ? `Giá bán lẻ ${b.nguon.goi} tại ${b.nguon.noiBan}, ${b.nguon.tien}` : 'Số minh họa'}>{b.thuc ? 'Giá Úc ' : ''}{b.doi > 0 ? '▲' : b.doi < 0 ? '▼' : '■'} {Math.abs(b.doi)}% {b.thuc ? `từ ${b.tuThang}` : '(minh họa)'}</small>
+              ); })()}
+            </td>
+            <td class="o-kg">{r.thap_don_vi ? <>{fmtKhoang(r.thap_don_vi, r.cao_don_vi)} đ/kg</> : '–'}</td>
+            <td class="o-kho">
+              {(() => { const t = tonCua(r); return t
+                ? <><span class="o-kho__nhan">Có sẵn tại kho ({donVi(r)})</span><ul>{t.so.map((n, i) => <li class:list={[{ 'o-kho--het': !n }]}><span>{KHO[i]}</span> <strong>{n || 'Hết'}</strong></li>)}</ul><small class="o-kho__gio">Cập nhật {gioCapNhat(t.capNhat)}{tonMau && <b> (số mẫu)</b>}</small></>
+                : 'Hỏi kho'; })()}
+            </td>
+            <td class="o-bg">
+              {hetHang(r)
+                ? <span class="het">Hết hàng</span>
+                : <NutBaoGia sp={`${r.ten} – ${r.quy_cach}`} danhMuc={category} class:list={['bgm__bg', { 'bgm__bg--dat': nhanDat(r) }]}>{nhanDat(r) ? 'Gửi yêu cầu' : 'Báo giá'}</NutBaoGia>}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    ))}
+  </table>
+  <div class="ss-thanh">
+    <span data-ss-dem role="status">Tích từ 2 loại trở lên để so sánh</span>
+    <button type="button" class="ss-thanh__xoa" data-ss-xoa hidden>Bỏ chọn</button>
+    <button type="button" class="ss-thanh__mo" data-ss-mo disabled>So sánh các loại mỡ đã chọn</button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.bgm').forEach((box) => {
+    const nhom = JSON.parse(box.dataset.nhom!) as Record<string, string[]>;
+    const khoa: Record<string, string> = { 'muc-dich': 'mucDich', gia: 'gia', nlgi: 'nlgi' };
+    const table = box.querySelector('table')!;
+    const dong = [...box.querySelectorAll<HTMLTableRowElement>('.bgm__dong')];
+    const mauTen = box.querySelector<HTMLTableRowElement>('.bgm__ten')!;
+    let xep = 'muc-dich';
+    let loc = 'tat-ca';
+    const ve = () => {
+      const hien = dong.filter((d) => loc === 'tat-ca' || d.dataset.nhan!.split(' ').includes(loc));
+      const moi = nhom[xep].flatMap((ten, i) => {
+        const ds = hien.filter((d) => Number(d.dataset[khoa[xep]]) === i).sort((a, b) => Number(a.dataset.kg) - Number(b.dataset.kg));
+        if (!ds.length) return [];
+        const tb = document.createElement('tbody');
+        const t = mauTen.cloneNode(true) as HTMLTableRowElement;
+        t.querySelector('th')!.textContent = ten;
+        tb.append(t, ...ds);
+        return [tb];
+      });
+      table.querySelectorAll('tbody').forEach((t) => t.remove());
+      table.append(...moi);
+    };
+    box.addEventListener('click', (e) => {
+      const nut = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-xep], [data-loc]');
+      if (!nut) return;
+      if (nut.dataset.xep) xep = nut.dataset.xep; else loc = nut.dataset.loc!;
+      nut.parentElement!.querySelectorAll('button').forEach((n) => n.setAttribute('aria-pressed', String(n === nut)));
+      ve();
+      box.querySelector('[data-kq]')!.textContent = `Đang hiện ${table.querySelectorAll('.bgm__dong').length} dòng`;
+    });
+  });
+</script>
+
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .bgm { margin: 0 0 20px; position: relative; }
+  .bgm__nut { display: none; }
+  .co-js .bgm__nut { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 10px; font-size: .9rem; }
+  .bgm__nut button { min-height: 40px; padding: 5px 14px; border: 1px solid var(--color-primary); border-radius: 999px; background: #fff; color: var(--color-primary); font: inherit; font-weight: 600; cursor: pointer; }
+  .bgm__loc button { min-height: 36px; padding: 3px 11px; border-color: #94a3b8; font-weight: 400; }
+  .bgm__nut button[aria-pressed='true'] { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: .9rem; line-height: 1.45; table-layout: fixed; }
+  th, td { border: 1px solid #e2e8f0; padding: 8px; text-align: left; vertical-align: middle; overflow-wrap: break-word; }
+  thead th { background: #f1f5f9; font-weight: 600; }
+  thead th:nth-child(1) { width: 23%; }
+  thead th:nth-child(2) { width: 13%; }
+  thead th:nth-child(3) { width: 8%; }
+  thead th:nth-child(4) { width: 16%; }
+  thead th:nth-child(5) { width: 12%; }
+  thead th:nth-child(6) { width: 16%; }
+  thead th:nth-child(7) { width: 12%; text-align: center; }
+  .kho-gio { display: block; font-size: .75rem; font-weight: 400; color: var(--color-text-light); }
+  .o-kho__gio { display: block; margin-top: 3px; font-size: .75rem; line-height: 1.35; color: var(--color-text-light); }
+  .kho-gio b, .kho-di-dong b, .o-kho__gio b { color: #b91c1c; }
+  .kho-di-dong, .o-kho__nhan { display: none; }
+  .o-kho ul { list-style: none; margin: 0; padding: 0; font-size: .82rem; }
+  .o-kho li { display: flex; justify-content: space-between; gap: 6px; margin: 0; }
+  .o-kho strong { color: #15803d; font-variant-numeric: tabular-nums; }
+  .o-kho .o-kho--het strong { color: #b91c1c; }
+  .o-bg { text-align: center; padding-inline: 4px; }
+  .bgm__ten th { background: #e8eff8; color: var(--color-primary); font-size: 1rem; font-weight: 700; }
+  .o-sp a { display: block; color: var(--color-primary); font-weight: 600; text-decoration: underline; }
+  .o-sp small { display: block; color: var(--color-text-light); font-size: .8rem; }
+  .o-nut { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; }
+  .o-nut button { padding: 1px 9px; border: 1px solid var(--color-primary); border-radius: 999px; background: var(--color-primary); color: #fff; font: inherit; font-size: .78rem; cursor: pointer; }
+  .bgm__tich { display: none; }
+  .co-js .bgm__tich { display: inline-flex; align-items: center; gap: 5px; padding: 1px 9px; border: 1px solid #94a3b8; border-radius: 999px; font-size: .78rem; cursor: pointer; }
+  .bgm__tich input { width: 15px; height: 15px; margin: 0; accent-color: #c2410c; }
+  .bgm__tich:has(:checked) { border-color: #c2410c; background: #fff7ed; font-weight: 600; }
+  .o-gia { font-weight: 600; }
+  /* Biểu đồ giá 12 tháng nằm mờ phía sau khoảng giá. Chỉ hiện trên máy tính (từ 701px). */
+  .o-gia { position: relative; isolation: isolate; min-width: 190px; }
+  .o-gia__bd { position: absolute; inset: 6px 4px; width: calc(100% - 8px); height: calc(100% - 12px); z-index: -1; pointer-events: none; }
+  .o-gia__vung { fill: #f97316; opacity: .10; }
+  .o-gia__duong { fill: none; stroke: #ea580c; stroke-width: 1.5; opacity: .45; vector-effect: non-scaling-stroke; }
+  .o-gia__so { display: block; }
+  .bgm__chu-bd { margin: 6px 0 10px; font-size: .85rem; color: var(--color-text-light); }
+  .bgm__chu-bd p { margin: 2px 0; }
+  .bgm__chu-bd p:first-child { display: flex; align-items: center; gap: 8px; }
+  .o-gia__xu--mh { color: #b91c1c; font-weight: 400; }
+  .bgm__chu-bd svg path { fill: none; stroke: #ea580c; stroke-width: 2.5; }
+  .bgm__chu-bd strong { color: #b91c1c; }
+  .o-gia__xu { display: block; margin-top: 2px; font-size: .75rem; font-weight: 500; color: #9a3412; }
+  .o-gia, .o-kg { font-variant-numeric: tabular-nums; }
+  .o-bg .het { color: #b91c1c; font-weight: 700; white-space: nowrap; }
+  .bgm__bg { padding: 7px 8px; border: 0; border-radius: 6px; background: var(--color-accent); color: #fff; font: inherit; font-size: .84rem; font-weight: 600; white-space: nowrap; cursor: pointer; text-decoration: none; }
+  .bgm__bg--dat { border: 1px solid #6d28d9; background: #fff; color: #6d28d9; }
+  .ss-thanh { display: none; }
+  .co-js .ss-thanh { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; margin: 10px 0 0; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; font-size: .92rem; }
+  .ss-thanh [data-ss-dem] { margin-right: auto; }
+  .ss-thanh--co { position: sticky; bottom: 8px; z-index: 5; box-shadow: 0 4px 16px rgba(15, 23, 42, .18); }
+  .ss-thanh button { min-height: 44px; padding: 8px 16px; border-radius: 6px; font: inherit; font-weight: 700; cursor: pointer; }
+  .ss-thanh__mo { border: 1px solid #c2410c; background: #c2410c; color: #fff; }
+  .ss-thanh__mo:disabled { border-color: #cbd5e1; background: #e2e8f0; color: #475569; cursor: not-allowed; }
+  .ss-thanh__xoa { border: 0; background: none; color: var(--color-primary); text-decoration: underline; }
+  .ss-thanh__xoa[hidden] { display: none; }
+  @media (max-width: 1000px) { .ss-thanh--co { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); } }
+  /* Điện thoại: mỗi dòng thành một thẻ, không cuộn ngang. */
+  @media (max-width: 700px) {
+    thead { display: none; }
+    table, tbody, .bgm__ten, .bgm__ten th { display: block; width: 100%; }
+    .bgm__ten th { border: 0; border-radius: 6px; margin: 14px 0 8px; }
+    .bgm__dong { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; align-items: center; margin-bottom: 8px; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 8px; }
+    td { border: 0; padding: 0; }
+    .o-sp, .o-md { grid-column: 1 / -1; }
+    .o-md { font-size: .85rem; }
+    .o-md::before { content: 'Mục đích: '; color: var(--color-text-light); }
+    .o-qc { grid-column: 1 / -1; font-weight: 600; }
+    .o-gia { grid-column: 1 / -1; font-size: 1rem; font-weight: 700; }
+    .o-gia { min-width: 0; }
+    .o-gia__bd, .o-gia__xu, .bgm__chu-bd { display: none; }
+    .o-kg { grid-column: 1; font-size: .85rem; color: var(--color-text-light); }
+    .o-bg { grid-column: 2; }
+    .o-kho { grid-column: 1 / -1; order: 1; margin-top: 4px; padding-top: 6px; border-top: 1px solid #eef1f4; font-size: .85rem; }
+    .o-kho__nhan { display: block; color: var(--color-text-light); }
+    .o-kho ul { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: .85rem; }
+    .kho-di-dong { display: block; margin: 0 0 8px; font-size: .85rem; }
+    .o-nut button, .bgm__tich { min-height: 34px; padding: 3px 12px; }
+    .bgm__bg { padding: 9px 14px; }
+    .ss-thanh__mo { flex: 1 0 100%; }
+  }
+</style>

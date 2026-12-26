@@ -8,9 +8,14 @@ import { BUSINESS } from '../lib/site';
 interface Props {
   /** true trên /bao-gia: ô "page" ghi trang khách vừa rời. Mặc định ghi chính trang chứa form. */
   ghiTrangTruoc?: boolean;
+  /** true trên trang báo giá mỡ: quy cách tính theo kg, chữ gợi ý nói về mỡ. */
+  mo?: boolean;
 }
 
-const { ghiTrangTruoc = false } = Astro.props;
+const { ghiTrangTruoc = false, mo = false } = Astro.props;
+const quyCach = mo
+  ? ['Phuy 180 kg', 'Xô 18 kg', 'Xô 17 kg', 'Xô 15 kg', 'Thùng 30 ống 400 g (12 kg)', 'Khác']
+  : ['Phuy 209L', 'Xô 18–20L', 'Phuy 180kg (mỡ)', 'Xô 16–18kg (mỡ)', 'Khác'];
 const categories = (await getActiveCategories()).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 const products = await getActiveProducts();
 const suggestions = [
@@ -27,16 +32,12 @@ const suggestions = [
     <div id="items">
       <div class="item-row">
         <label>Sản phẩm <span aria-hidden="true">*</span>
-          <input name="product" list="product-suggestions" required placeholder="VD: Shell Tellus S2 MX 68" />
+          <input name="product" list="product-suggestions" required placeholder={mo ? 'VD: VHP MP Grease L3' : 'VD: Shell Tellus S2 MX 68'} />
         </label>
         <label>Quy cách
           <select name="packaging">
             <option value="">Chọn</option>
-            <option>Phuy 209L</option>
-            <option>Xô 18–20L</option>
-            <option>Phuy 180kg (mỡ)</option>
-            <option>Xô 16–18kg (mỡ)</option>
-            <option>Khác</option>
+            {quyCach.map((q) => <option>{q}</option>)}
           </select>
         </label>
         <label>Số lượng
@@ -73,7 +74,7 @@ const suggestions = [
         <input id="f-deadline" name="deadline" placeholder="VD: trong tuần này" />
       </label>
     </div>
-    <label>Ghi chú (máy đang dùng, tên dầu hiện tại, yêu cầu giấy tờ…)
+    <label>Ghi chú (máy đang dùng, {mo ? 'tên mỡ' : 'tên dầu'} hiện tại, yêu cầu giấy tờ…)
       <textarea id="f-note" name="note" rows="4"></textarea>
     </label>
     <label class="hp" aria-hidden="true">Website

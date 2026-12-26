@@ -1,4 +1,4 @@
-// Đăng nhập trang xem yêu cầu báo giá (/xem-yeu-cau-bao-gia).
+// Đăng nhập trang nội bộ: /xem-yeu-cau-bao-gia, /admin, /admin/kho (một phiên dùng chung).
 // Mật khẩu: secret XEM_YC_PASSWORD (đặt bằng `npx wrangler secret put XEM_YC_PASSWORD`).
 // Chưa đặt secret thì dùng mật khẩu mặc định, chỉ lưu dạng băm PBKDF2 (không có mật khẩu gốc trong code).
 // Giới hạn: tối đa 3 lần nhập sai / 1 phút / IP (và 20 lần / 1 phút toàn site), lưu trong D1.
@@ -7,7 +7,8 @@ import { tachCauLenh } from './khoi-tao';
 import bangSql from '../../migrations/0003_xem_yeu_cau.sql?raw';
 import bangYeuCauSql from '../../migrations/0002_yeu_cau_bao_gia.sql?raw';
 
-export const COOKIE_XEM = 'xem_yc';
+// Tên mới (23/12/2026) vì cookie cũ 'xem_yc' chỉ có hiệu lực ở /xem-yeu-cau-bao-gia, trùng tên sẽ che cookie mới.
+export const COOKIE_XEM = 'hp_quan_tri';
 export const DUONG_DAN = '/xem-yeu-cau-bao-gia';
 export const SO_LAN_TOI_DA = 3;
 const SO_LAN_TOAN_SITE = 20;
@@ -38,6 +39,9 @@ function bangNhau(a: string, b: string): boolean {
   for (let i = 0; i < Math.min(a.length, b.length); i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return diff === 0;
 }
+
+/** Chưa đặt secret XEM_YC_PASSWORD (trang quản trị hiện cảnh báo). */
+export const dungMatKhauMacDinh = () => !cfg().XEM_YC_PASSWORD;
 
 async function dungMatKhau(pw: string): Promise<boolean> {
   const secret = cfg().XEM_YC_PASSWORD;
@@ -119,7 +123,7 @@ export const cookieXem = (secure: boolean) => ({
   httpOnly: true,
   secure,
   sameSite: 'strict' as const,
-  path: DUONG_DAN,
+  path: '/',
   maxAge: PHIEN_MS / 1000,
 });
 

@@ -131,7 +131,7 @@ export default defineConfig({
     sitemap({
       // Trang render phía server (giá đọc từ D1) không tự vào sitemap, phải khai báo tay.
       customPages: [`${SITE}/bao-gia-dau-thuy-luc`],
-      filter: (page) => !page.includes('-test2') && !page.includes('/bao-gia-thanh-cong') && !page.includes('/api/') && !page.includes('/quan-tri') && !page.includes('/xem-yeu-cau-bao-gia') && !/\/dau-thuy-luc-68\/?$/.test(page) && (!page.includes('/author/') || /\/author\/(vu-minh-toan|nguyen-thi-hong)\/?$/.test(page)),
+      filter: (page) => !page.includes('-test2') && !page.includes('-cong-nghiep-nhap') && !page.includes('/admin') && !page.includes('/bao-gia-thanh-cong') && !page.includes('/api/') && !page.includes('/quan-tri') && !page.includes('/xem-yeu-cau-bao-gia') && !/\/dau-thuy-luc-68\/?$/.test(page) && (!page.includes('/author/') || /\/author\/(vu-minh-toan|nguyen-thi-hong)\/?$/.test(page)),
       serialize(item) {
         const url = item.url.replace(/\/+$/, '');
         const lastmod = LASTMOD.get(url);

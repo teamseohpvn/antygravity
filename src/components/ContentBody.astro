@@ -7,15 +7,24 @@ import { getHiddenPaths } from '../lib/content';
 import { doiKhoiXemThem } from '../lib/xem-them';
 
 interface Props {
-  /** Bài chia hai phần bằng dòng <!-- phan-sau -->: 'truoc' lấy phần trên, 'sau' lấy phần dưới. Bỏ trống = cả bài. */
-  phan?: 'truoc' | 'sau';
+  /**
+   * Bài chia phần bằng dòng <!-- phan-sau -->: 'truoc' lấy phần trên, 'sau' lấy phần dưới. Bỏ trống = cả bài.
+   * Có thêm dòng <!-- phan-giua --> phía trên thì 'giua' lấy đoạn nằm giữa hai dòng, 'truoc' dừng ở <!-- phan-giua -->.
+   */
+  phan?: 'truoc' | 'giua' | 'sau';
 }
 const { phan } = Astro.props;
 const DAU_TACH = '<!-- phan-sau -->';
 const hidden = await getHiddenPaths();
 const toanBai = await Astro.slots.render('default');
+const DAU_GIUA = '<!-- phan-giua -->';
 const viTriTach = toanBai.indexOf(DAU_TACH);
-const html = !phan || viTriTach < 0 ? toanBai : phan === 'truoc' ? toanBai.slice(0, viTriTach) : toanBai.slice(viTriTach + DAU_TACH.length);
+const viTriGiua = toanBai.indexOf(DAU_GIUA);
+if (phan === 'giua' && !(viTriGiua >= 0 && viTriGiua < viTriTach)) throw new Error('phan="giua" cần dòng <!-- phan-giua --> nằm trên <!-- phan-sau -->');
+const html = !phan || viTriTach < 0 ? toanBai
+  : phan === 'truoc' ? toanBai.slice(0, viTriGiua >= 0 ? viTriGiua : viTriTach)
+  : phan === 'giua' ? toanBai.slice(viTriGiua + DAU_GIUA.length, viTriTach)
+  : toanBai.slice(viTriTach + DAU_TACH.length);
 const clean = (href: string) => href.split(/[?#]/)[0].replace(/\.html$/, '').replace(/\/+$/, '') || '/';
 // Slot "sau-doan-dau" (ví dụ mục lục) chèn ngay sau đoạn văn đầu tiên của thân bài.
 const sauDoanDau = Astro.slots.has('sau-doan-dau') ? await Astro.slots.render('sau-doan-dau') : '';

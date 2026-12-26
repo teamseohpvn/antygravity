@@ -11,7 +11,9 @@ export const BUILD_ID = typeof __BUILD_ID__ === 'undefined' ? 'dev' : __BUILD_ID
 
 /** Các trang bảng giá được xuất bản tĩnh. Thêm trang mới: thêm đường dẫn vào đây. */
 export const TRANG_GIA = ['/bao-gia-dau-thuy-luc'] as const;
-export const laTrangGia = (path: string) => (TRANG_GIA as readonly string[]).includes(path);
+/** Trang có cột tồn kho đọc từ D1 (ton_kho), đăng lại khi bấm "Áp dụng" ở /admin/kho. Đổi URL trang báo giá mỡ thì đổi ở đây. */
+export const TRANG_KHO = ['/bao-gia-mo-boi-tron-cong-nghiep-nhap'] as const;
+export const laTrangGia = (path: string) => ([...TRANG_GIA, ...TRANG_KHO] as string[]).includes(path);
 
 export interface TrangMeta {
   build: string;
@@ -46,10 +48,10 @@ export async function ghiTrang(path: string, html: string, nguoi: string): Promi
   return meta;
 }
 
-export async function thongTinXuatBan(): Promise<Array<{ path: string; meta: TrangMeta | null }>> {
+export async function thongTinXuatBan(trang: readonly string[] = TRANG_GIA): Promise<Array<{ path: string; meta: TrangMeta | null }>> {
   const store = kv();
   return Promise.all(
-    TRANG_GIA.map(async (path) => {
+    trang.map(async (path) => {
       if (!store) return { path, meta: null };
       const { metadata } = await store.getWithMetadata<TrangMeta>(key(path));
       return { path, meta: metadata ?? null };

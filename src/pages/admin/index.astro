@@ -1,0 +1,92 @@
+---
+// Trang quản trị: tổng quan yêu cầu báo giá và tồn kho. Cổng đăng nhập chung: src/lib/cong-quan-tri.ts.
+import AdminShell from '../../components/AdminShell.astro';
+import AdminDangNhap from '../../components/AdminDangNhap.astro';
+import AdminMenu from '../../components/AdminMenu.astro';
+import { moCong } from '../../lib/cong-quan-tri';
+import { docTonKho, gioCapNhat, khoaTon } from '../../lib/ton-kho';
+import { dongGiaMo } from '../../lib/dong-gia-mo';
+import { TRANG_KHO, laXemTruoc, thongTinXuatBan } from '../../lib/trang-tinh';
+
+export const prerender = false;
+
+const cong = await moCong(Astro, '/admin');
+if (cong instanceof Response) return cong;
+const { d, daDangNhap, loi, cho } = cong;
+
+type Moi = { id: number; gui_luc: string; ho_ten: string; dien_thoai: string; cong_ty: string; san_pham: string };
+let moi: Moi[] = [];
+let tong = 0, bayNgay = 0;
+let ton = new Map<string, { so: number[]; capNhat: string }>();
+let trang: Awaited<ReturnType<typeof thongTinXuatBan>> = [];
+const khoa = dongGiaMo().map((r) => khoaTon(r.ten, r.quy_cach));
+const xemTruoc = laXemTruoc(Astro.url);
+
+if (daDangNhap) {
+  const tu = new Date(Date.now() - 7 * 86400e3).toISOString();
+  const [ds, dem, t, tr] = await Promise.all([
+    d.prepare('SELECT id, gui_luc, ho_ten, dien_thoai, cong_ty, san_pham FROM yeu_cau_bao_gia ORDER BY id DESC LIMIT 5').all<Moi>(),
+    d.prepare('SELECT count(*) AS tong, sum(CASE WHEN gui_luc >= ? THEN 1 ELSE 0 END) AS bay_ngay FROM yeu_cau_bao_gia').bind(tu).first<{ tong: number; bay_ngay: number | null }>(),
+    docTonKho(d),
+    xemTruoc ? [] : thongTinXuatBan(TRANG_KHO).catch(() => []),
+  ]);
+  moi = ds.results;
+  tong = dem?.tong ?? 0;
+  bayNgay = dem?.bay_ngay ?? 0;
+  ton = t;
+  trang = tr;
+}
+const daNhap = khoa.map((k) => ton.get(k)).filter((x) => !!x);
+const het = daNhap.filter((x) => x!.so.every((n) => n === 0)).length;
+const cuNhat = daNhap.map((x) => x!.capNhat).sort()[0];
+const moiNhat = daNhap.map((x) => x!.capNhat).sort().at(-1);
+const tenSp = (s: string) => { try { return JSON.parse(s).map((x: { product: string }) => x.product).join(', '); } catch { return ''; } };
+---
+
+<AdminShell title="Quản trị HP">
+  {!daDangNhap ? <AdminDangNhap tieuDe="Quản trị HP" {loi} {cho} /> : (
+    <>
+      <AdminMenu dang="/admin" />
+      <main>
+        <section>
+          <h1>Yêu cầu báo giá</h1>
+          <p><b>{bayNgay}</b> yêu cầu trong 7 ngày qua, tổng cộng <b>{tong}</b>.</p>
+          {moi.length ? (
+            <ul>
+              {moi.map((x) => (
+                <li>
+                  <span><b>{x.ho_ten}</b> · {x.cong_ty}</span>
+                  <a href={`tel:${x.dien_thoai}`}>{x.dien_thoai}</a>
+                  <small>{gioCapNhat(x.gui_luc)}{tenSp(x.san_pham) && ` · ${tenSp(x.san_pham)}`}</small>
+                </li>
+              ))}
+            </ul>
+          ) : <p class="mo">Chưa có yêu cầu nào.</p>}
+          <a class="nut" href="/xem-yeu-cau-bao-gia">Xem tất cả yêu cầu</a>
+        </section>
+        <section>
+          <h1>Kho hàng (mỡ bôi trơn)</h1>
+          <p>Đã nhập số cho <b>{daNhap.length}/{khoa.length}</b> mặt hàng{het > 0 && <>, trong đó <b class="het">{het}</b> mặt hàng hết ở cả 3 kho</>}.</p>
+          {moiNhat && <p>Cập nhật gần nhất: {gioCapNhat(moiNhat)}.<br />Dòng cũ nhất: {gioCapNhat(cuNhat!)}.</p>}
+          {xemTruoc
+            ? <p class="mo">Đang mở bằng link xem trước: trang báo giá luôn đọc số mới nhất.</p>
+            : trang.map((t) => <p class="mo">Trang <a href={t.path} target="_blank" rel="noopener">{t.path}</a> {t.meta ? `đăng lại lúc ${gioCapNhat(t.meta.luc)}` : 'chưa có bản lưu, sẽ tự tạo khi có khách mở'}.</p>)}
+          <a class="nut" href="/admin/kho">Cập nhật số lượng</a>
+        </section>
+      </main>
+    </>
+  )}
+</AdminShell>
+
+<style>
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; padding: 20px; max-width: 1100px; margin: 0 auto; align-items: start; }
+  section { background: white; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; display: grid; gap: 12px; }
+  h1 { font-size: 1.15rem; color: #003366; }
+  ul { list-style: none; }
+  li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 9px 0; border-top: 1px solid #e2e8f0; }
+  li small { grid-column: 1 / -1; color: #64748b; }
+  a { color: #1d4ed8; }
+  .nut { justify-self: start; background: #003366; color: white; font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 6px; }
+  .mo { color: #64748b; font-size: .9rem; }
+  .het { color: #b91c1c; }
+</style>
