@@ -53,9 +53,9 @@ warnings:
 storage: "Để nơi thoáng mát, tránh nắng trực tiếp. Phuy đã mở phải đậy kín nắp."
 
 images:
-  - { src: "/images/san-pham/eneos-super-mulpus-dx-68-phuy-200l.webp", alt: "Phuy 200 lít dầu đa dụng ENEOS Super Mulpus DX 68 tại kho Hải Phòng" }
-  - { src: "/images/san-pham/eneos-super-mulpus-dx-46-phuy-200l.webp", alt: "Phuy 200 lít ENEOS Super Mulpus DX 46" }
-  - { src: "/images/san-pham/eneos-super-mulpus-dx-nhan.webp", alt: "Nhãn phuy ENEOS Super Mulpus DX ghi cấp độ nhớt ISO VG" }
+  - { src: "/images/san-pham/eneos-phuy-200l-kho-ht-vina-t12-2026.webp", alt: "Hai phuy dầu ENEOS 200 lít đỏ trắng, bọc màng co, trong kho HT VINA tháng 12/2026" }
+  - { src: "/images/san-pham/eneos-phuy-200l-kho-ht-vina-21-12-2026-1.webp", alt: "Phuy 200 lít ENEOS Formulated in Japan đặt trên nền kho HT VINA, ngày 21/12/2026" }
+  - { src: "/images/san-pham/eneos-phuy-200l-kho-ht-vina-21-12-2026-2.webp", alt: "Hàng phuy dầu ENEOS 200 lít nắp trắng xếp sát tường kho HT VINA, ngày 21/12/2026" }
 
 doc_gia: "Trang này dành cho xưởng cơ khí muốn gom dầu thủy lực, hộp số, ổ đỡ và rãnh trượt của máy công cụ về một mã dầu."
 tom_tat:
