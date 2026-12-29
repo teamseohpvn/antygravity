@@ -19,7 +19,7 @@ import { absUrl, breadcrumbSchema, ORG_ID, BUSINESS, ADDRESS_TEXT, KHO_GIAO_HANG
 
 export const prerender = true;
 
-const pagePath = '/bao-gia-dau-cau-140';
+const pagePath = '/dau-85w-140';
 const HUB = '/dau-cau-hop-so';
 const FORM = `${pagePath}#gui-yeu-cau`;
 const IMAGE = '/images/san-pham/shell-spirax-s2-a-85w-140-xo-20l.webp';
@@ -77,6 +77,9 @@ const TDS_S6 = 'https://www.shell.com.mx/business-customers/lubricants-for-busin
 const TDS_SHELL = 'https://raizenlubrificantes.shell.com.br/shell/uploads/downloads_item/1359-shell_spirax_s2_a85_w-140.pdf';
 const TDS_SPADILA = 'https://hoadauvhp.com/spadilagl-nid18.html';
 const TDS_CASTROL = 'https://msdspds.castrol.com/bpglis/FusionPDS.nsf/Files/54F170AF7C9E7BC2802583660008D73D/$File/Transmax%20Axle%2085W-140%5Fvn.pdf';
+const TDS_CRB = 'https://msdspds.castrol.com/bpglis/FusionPDS.nsf/Files/A5DDE90BF57C449E80258440003840BF/$File/bpxe-bedv9n.pdf';
+const FUCHS = 'https://www.fuchs.com/us/en/gear-oil-vs-engine-oil-why-sae-viscosity-grades-cant-be-compared-directly/';
+const SAE_J300 = traTieuChuan('SAE J300')!;
 const BITOG = 'https://bobistheoilguy.com/forums/threads/anyone-run-80w140-or-85w140-with-long-term-success.140604/';
 const SAE_J306 = 'https://www.sae.org/standards/j306_202502-automotive-driveline-lubricant-viscosity-classification';
 const SAE_J306_2019 = 'https://www.sae.org/standards/j306_201902-automotive-gear-lubricant-viscosity-classification';
@@ -88,6 +91,14 @@ const THONG_SO = [
   { ten: 'EMI Gear EP 85W-140', trang: 'emi-gear-ep-gl-5', v40: '377', v100: '28,9', vi: '106', dd: '−26 °C', nguon: 'In trên vỏ xô', url: '#anh-kho' },
   { ten: 'Shell Spirax S6 AXME 80W-140', trang: null, v40: '271', v100: '30,5', vi: '146', dd: 'dưới −40 °C', nguon: 'TDS Shell Mexico', url: TDS_S6 },
 ];
+// So dầu động cơ với dầu cầu: mỗi nhóm lấy hai cấp trong cùng một dòng dầu, cùng một TDS.
+const SO_CAP = [
+  { cap: '15W-40', nhom: 'Dầu động cơ', ten: 'Castrol CRB CF-4', trang: '/dau-dong-co-diesel/castrol-crb-cf-4', v40: 105, v100: 14.3, vi: 137, nguon: 'TDS 06/2025', url: TDS_CRB },
+  { cap: '20W-50', nhom: 'Dầu động cơ', ten: 'Castrol CRB CF-4', trang: '/dau-dong-co-diesel/castrol-crb-cf-4', v40: 164, v100: 18.7, vi: 128, nguon: 'TDS 06/2025', url: TDS_CRB },
+  { cap: '80W-90', nhom: 'Dầu cầu, hộp số', ten: 'VHP Spadila GL-5', trang: `${HUB}/vhp-spadila-gl5`, v40: 146, v100: 14.7, vi: 100, nguon: 'TDS 06/2023', url: TDS_SPADILA },
+  { cap: '85W-140', nhom: 'Dầu cầu, hộp số', ten: 'VHP Spadila GL-5', trang: `${HUB}/vhp-spadila-gl5`, v40: 358, v100: 25.6, vi: 94, nguon: 'TDS 06/2023', url: TDS_SPADILA },
+];
+const so = (n: number) => n.toLocaleString('vi-VN');
 const PHEP_DO = [
   { ma: 'ASTM D445', y: 'Thời gian dầu chảy qua ống mao quản ở 40 °C và 100 °C. Số càng lớn dầu càng đặc.' },
   { ma: 'ASTM D2270', y: 'Dầu loãng đi nhiều hay ít khi nóng lên. Số càng cao, độ đặc càng ít đổi.' },
@@ -115,6 +126,7 @@ const mucLuc = [
   { slug: 'bang-gia', text: 'Bảng giá dầu cầu 140', ngan: 'Bảng giá' },
   { slug: 'xe-nao', text: 'Xe nào dùng 140, xe nào dùng 90', ngan: 'Xe nào dùng' },
   { slug: 'phan-biet', text: '80W-140, 85W-140, SAE 140', ngan: 'Phân biệt' },
+  { slug: 'so-sanh-cap', text: 'So với dầu 15W-40, 20W-50', ngan: 'So 15W-40, 20W-50' },
   { slug: 'hop-so', text: 'Có đổ vào hộp số được không?', ngan: 'Hộp số' },
   { slug: 'bao-nhieu-lit', text: 'Cầu xe hết bao nhiêu lít', ngan: 'Bao nhiêu lít' },
   { slug: 'khi-nao-thay', text: 'Khi nào thay dầu cầu', ngan: 'Khi nào thay' },
@@ -138,7 +150,7 @@ const schemaData = [
   {
     '@context': 'https://schema.org', '@type': 'Article', '@id': ARTICLE_ID, headline: seoTitle, description, url: absUrl(pagePath),
     mainEntityOfPage: absUrl(pagePath), image: absUrl(IMAGE), inLanguage: 'vi-VN', author: personRef(tacGia), contributor: personRef(nguoiGia),
-    citation: [FREIGHTLINER, ISUZU, SAE_J306, TDS_SPADILA, TDS_SHELL, TDS_CASTROL, TDS_S6],
+    citation: [FREIGHTLINER, ISUZU, SAE_J306, SAE_J300.url, FUCHS, TDS_CRB, TDS_SPADILA, TDS_SHELL, TDS_CASTROL, TDS_S6],
     datePublished: NGAY_DANG, dateModified: ngayCapNhat, publisher: { '@id': ORG_ID },
   },
   personSchema(tacGia),
@@ -192,7 +204,7 @@ const NGOAI = { target: '_blank', rel: 'noopener nofollow' };
       <h2>Nhớt 140 là gì, dùng để làm gì?</h2>
       <p>Nhớt 140 là dầu bánh răng cho cầu xe, vi sai và một số hộp số cơ khí. Dầu bám thành lớp dày giữa các răng, giúp bánh răng chịu tải nặng mà không cọ trực tiếp vào nhau.</p>
       <p>Số 140 là <strong>tên cấp độ nhớt</strong> theo tiêu chuẩn <a href={SAE_J306} {...NGOAI}>SAE J306</a> dành cho dầu truyền động ô tô, không phải độ nhớt 140 cSt. Bốn loại 85W-140 trong bài này có độ nhớt thật từ 358 đến 377 mm²/s ở 40 °C, và từ 25,6 đến 28,9 mm²/s ở 100 °C (<a href="#phan-biet">bảng thông số bên dưới</a>).</p>
-      <p>Vì vậy <strong>đừng đổ nhớt 140 vào động cơ</strong>. Dầu động cơ dùng thang cấp khác, ví dụ 15W-40 hoặc 20W-50. Nếu bạn đang tìm dầu máy, hãy xem trang <a href="/dau-dong-co-diesel">dầu động cơ diesel</a>.</p>
+      <p>Vì vậy <strong>đừng đổ nhớt 140 vào động cơ</strong>. Dầu động cơ dùng thang cấp khác, ví dụ 15W-40 hoặc 20W-50 (<a href="#so-sanh-cap">xem so sánh</a>). Nếu bạn đang tìm dầu máy, hãy xem trang <a href="/dau-dong-co-diesel">dầu động cơ diesel</a>.</p>
     </section>
 
     <section class="price-body" id="bang-gia">
@@ -281,6 +293,52 @@ const NGOAI = { target: '_blank', rel: 'noopener nofollow' };
         </table>
       </div>
       <p class="small">TDS của Shell Spirax S2 A ghi phương pháp ISO 3104, ISO 2909 và ISO 3016, là các phép đo cùng chỉ tiêu.</p>
+    </section>
+
+    <section class="price-body" id="so-sanh-cap">
+      <h2>So sánh dầu 15W-40, 20W-50 với 80W-90, 85W-140: khác nhau thế nào?</h2>
+      <p><strong>15W-40 và 20W-50 là dầu động cơ, còn 80W-90 và 85W-140 là dầu cầu, dầu hộp số.</strong> Hai nhóm được xếp cấp theo hai tiêu chuẩn riêng, nên số 140 không có nghĩa là đặc gần gấp ba lần số 50.</p>
+      <div class="table-wrap">
+        <table class="match">
+          <thead><tr><th scope="col">Cấp dầu</th><th scope="col">Độ nhớt 40 °C (mm²/s)</th><th scope="col">Độ nhớt 100 °C (mm²/s)</th><th scope="col">Chỉ số độ nhớt</th><th scope="col">Nguồn</th></tr></thead>
+          <tbody>
+            {SO_CAP.map((t) => (
+              <tr>
+                <td><strong class="nowrap">{t.cap}</strong><br /><small>{t.nhom}<br /><a href={t.trang}>{t.ten}</a></small></td>
+                <td>{so(t.v40)}</td><td>{so(t.v100)}</td><td>{t.vi}</td>
+                <td><a href={t.url} {...NGOAI}>{t.nguon}</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>Đây là thông số của từng loại dầu cụ thể, loại khác cùng cấp có thể chênh ít nhiều. Từ bảng có thể thấy:</p>
+      <ul>
+        <li><strong>80W-90 không đặc hơn 20W-50 khi nóng.</strong> Ở 100 °C, 80W-90 là 14,7 mm²/s, gần bằng 15W-40 (14,3) và loãng hơn 20W-50 (18,7), dù số 90 lớn hơn hẳn.</li>
+        <li><strong>85W-140 đặc nhất bảng.</strong> So với 20W-50, dầu này đặc gấp khoảng {so(Math.round(358 / 164 * 10) / 10)} lần ở 40 °C và {so(Math.round(25.6 / 18.7 * 10) / 10)} lần ở 100 °C.</li>
+        <li><strong>Dầu cầu loãng đi nhanh hơn khi nóng lên.</strong> Chỉ số độ nhớt của hai cấp dầu cầu là 94 và 100, của hai cấp dầu động cơ là 128 và 137.</li>
+      </ul>
+      <blockquote class="trich">
+        <p>SAE J300 dành cho dầu động cơ, SAE J306 dành cho dầu bánh răng. Hai tiêu chuẩn đánh giá những đặc tính khác nhau, nên không so trực tiếp các con số cấp độ nhớt với nhau được.</p>
+        <footer>Lược dịch từ <a href={FUCHS} {...NGOAI}>FUCHS, Gear Oil vs. Engine Oil</a></footer>
+      </blockquote>
+      <p>Với xe của bạn, điều này nghĩa là: muốn biết dầu nào đặc hơn thì so độ nhớt mm²/s trên TDS, còn muốn biết dùng dầu nào thì xem hướng dẫn sử dụng của xe.</p>
+
+      <h3>Mỗi loại dùng cho bộ phận nào của xe?</h3>
+      <div class="table-wrap">
+        <table class="match">
+          <thead><tr><th scope="col"></th><th scope="col">15W-40, 20W-50</th><th scope="col">80W-90, 85W-140</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Dùng cho</th><td>Động cơ</td><td>Cầu xe, vi sai, một số hộp số sàn</td></tr>
+            <tr><th scope="row">Tiêu chuẩn cấp độ nhớt</th><td><a href={SAE_J300.url} {...NGOAI}>SAE J300</a></td><td><a href={SAE_J306} {...NGOAI}>SAE J306</a></td></tr>
+            <tr><th scope="row">Cấp API trên nhãn</th><td>CF-4, CI-4, CK-4 (dầu diesel)</td><td>GL-4, GL-5</td></tr>
+            <tr><th scope="row">Xem hàng</th><td><a href="/dau-dong-co-diesel">Dầu động cơ diesel</a></td><td><a href={HUB}>Dầu cầu, dầu hộp số</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Có dùng thay cho nhau được không?</h3>
+      <p><strong>Không tự ý thay.</strong> Dầu động cơ không có cấp GL-5 mà nhiều cầu xe yêu cầu, còn dầu cầu không có cấp API dành cho động cơ. Nếu hướng dẫn sử dụng của xe ghi hộp số dùng dầu động cơ, bạn làm đúng theo đó. Đã lỡ đổ nhầm thì đừng nổ máy, hãy xả ra và hỏi thợ trước khi chạy tiếp.</p>
     </section>
 
     <section class="price-body" id="hop-so">
