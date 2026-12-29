@@ -1,0 +1,580 @@
+---
+// BẢN NHÁP 29/12/2026, chờ người dùng duyệt: trang báo giá dầu cầu 140 (nhớt 140), 85W-140. noindex, không vào sitemap.
+// Đề bài: briefs/bao-gia-dau-cau-140-brief.md; căn cứ: du-lieu-noi-bo/y-kien-nguoi-dung/dau-80w-140.md (ngoài repo).
+// Giá đọc từ gia-cong-khai.json. Khi phát hành: bỏ `noindex`, bỏ dòng loại trừ trong filter sitemap (astro.config.mjs).
+import Layout from '../layouts/Layout.astro';
+import NoiDungBai from '../components/NoiDungBai.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import MucLucBen from '../components/MucLucBen.astro';
+import VeChungToi from '../components/VeChungToi.astro';
+import DanhGiaGoogle from '../components/DanhGiaGoogle.astro';
+import { fmtNgay, fmtVnd, fmtKhoang } from '../lib/gia-tinh';
+import { bangGiaTuJson } from '../lib/gia-json';
+import { timNhanSu, bylineLabel, personUrl, personRef, personSchema } from '../lib/nhan-su';
+import { traTieuChuan } from '../lib/tieu-chuan';
+import { PROMO } from '../lib/promo';
+import { CHUYEN_GIAO } from '../data/bao-gia-dau-thuy-luc';
+import { absUrl, breadcrumbSchema, ORG_ID, BUSINESS, ADDRESS_TEXT, KHO_GIAO_HANG, KCN_THEO_KHO, LEGAL_NAME, TAX_ID, DKKD } from '../lib/site';
+
+export const prerender = true;
+
+const pagePath = '/bao-gia-dau-cau-140';
+const HUB = '/dau-cau-hop-so';
+const FORM = `${pagePath}#gui-yeu-cau`;
+const IMAGE = '/images/san-pham/shell-spirax-s2-a-85w-140-xo-20l.webp';
+const IMAGE_ALT = 'Xô 20 lít dầu cầu Shell Spirax S2 A 85W-140 đặt cạnh thẻ thông tin Dầu Công Nghiệp HP';
+
+const tacGia = timNhanSu('vu-minh-toan')!;
+const nguoiGia = timNhanSu('nguyen-thi-hong')!;
+
+// Chỉ lấy các dòng cấp 140 (SAE 140, 85W-140), xếp theo giá mỗi lít.
+const { rows: tatCa, cauHinh } = bangGiaTuJson('dau-cau-hop-so');
+const rows = tatCa.filter((r) => /140/.test(r.cap ?? '') && r.thap && r.cao && r.thap_don_vi && r.cao_don_vi)
+  .sort((a, b) => a.thap_don_vi! - b.thap_don_vi!);
+const tim = (trang: string) => {
+  const r = rows.find((x) => x.trang === trang);
+  if (!r) throw new Error(`Thiếu giá cấp 140 của ${trang} trong gia-cong-khai.json`);
+  return r as typeof r & { thap: number; cao: number; thap_don_vi: number; cao_don_vi: number };
+};
+const P140 = tim('vhp-p140');
+const SPADILA = tim('vhp-spadila-gl5');
+const EMI = tim('emi-gear-ep-gl-5');
+const SHELL = tim('shell-spirax-s2-a');
+const CASTROL = tim('castrol-transmax-axle-85w-140');
+const gl5 = rows.filter((r) => /85W/.test(r.cap ?? ''));
+const xoGl5 = gl5.filter((r) => /xô/i.test(r.quy_cach));
+const xoGl5Thap = Math.min(...xoGl5.map((r) => r.thap!));
+const xoGl5Cao = Math.max(...xoGl5.map((r) => r.cao!));
+const litThap = Math.min(...rows.map((r) => r.thap_don_vi!));
+const litCao = Math.max(...rows.map((r) => r.cao_don_vi!));
+const litGl5Thap = Math.min(...gl5.map((r) => r.thap_don_vi!));
+const gapLan = (litCao / litThap).toLocaleString('vi-VN', { maximumFractionDigits: 1 });
+const API: Record<string, string> = {
+  'vhp-p140': 'Chưa có tài liệu', 'vhp-spadila-gl5': 'GL-5', 'emi-gear-ep-gl-5': 'GL-5', 'shell-spirax-s2-a': 'GL-5', 'castrol-transmax-axle-85w-140': 'GL-5',
+};
+const href = (trang?: string | null) => `${HUB}/${trang}`;
+const vat = cauHinh.gom_vat ? 'đã gồm VAT' : 'chưa VAT';
+const ngayGia = fmtNgay(cauHinh.ngay_ra_soat);
+
+// Ví dụ lượng mua: cầu đôi Meritor RT-40-145 = 14,3 + 12,2 lít (tài liệu Freightliner).
+const LIT_CAU_DOI = 26.5;
+const soXo = Math.ceil(LIT_CAU_DOI / 18);
+const duXo = (soXo * 18 - LIT_CAU_DOI).toLocaleString('vi-VN');
+const soXeMotPhuy = Math.floor(209 / LIT_CAU_DOI);
+
+const title = 'Báo giá dầu cầu 140 (nhớt 140), 85W-140 và cách chọn đúng cho xe';
+const seoTitle = 'Báo Giá Dầu Cầu 140 (Nhớt 140), 85W-140 – Xô, Phuy';
+const trieu = (n: number) => (n / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 2 });
+const description = `Giá dầu cầu 140, 85W-140 GL-5: xô 18 L từ ${fmtVnd(SPADILA.thap)} đ, Castrol phuy 209 L từ ${trieu(CASTROL.thap)} triệu, ${vat}. Có hóa đơn, miễn phí giao trong 80 km.`;
+const NGAY_DANG = '2026-12-29';
+const ngayCapNhat = NGAY_DANG;
+const ARTICLE_ID = absUrl(pagePath) + '#article';
+
+const FREIGHTLINER = 'https://www.dtnatechlit.com/portal-public/0000119608-108sd-and-114sd-maintenance-manual/0000119608.xml/$/0000120038';
+const ISUZU = 'https://www.isuzucv.com/pdfs/manuals/2007_N_Series_Diesel_NPR.pdf';
+const TDS_S6 = 'https://www.shell.com.mx/business-customers/lubricants-for-business/mining/spirax-s6-axme/_jcr_content/root/main/section_copy_copy_co/simple_copy/text.multi.stream/1718268368255/a9449633f74d616a4c09ffc8d3108e479df93e84/spirax-s6-axme-80w140-shell.pdf';
+const TDS_SHELL = 'https://raizenlubrificantes.shell.com.br/shell/uploads/downloads_item/1359-shell_spirax_s2_a85_w-140.pdf';
+const TDS_SPADILA = 'https://hoadauvhp.com/spadilagl-nid18.html';
+const TDS_CASTROL = 'https://msdspds.castrol.com/bpglis/FusionPDS.nsf/Files/54F170AF7C9E7BC2802583660008D73D/$File/Transmax%20Axle%2085W-140%5Fvn.pdf';
+const BITOG = 'https://bobistheoilguy.com/forums/threads/anyone-run-80w140-or-85w140-with-long-term-success.140604/';
+const SAE_J306 = 'https://www.sae.org/standards/j306_202502-automotive-driveline-lubricant-viscosity-classification';
+const SAE_J306_2019 = 'https://www.sae.org/standards/j306_201902-automotive-gear-lubricant-viscosity-classification';
+
+const THONG_SO = [
+  { ten: 'VHP Spadila GL-5 85W-140', trang: 'vhp-spadila-gl5', v40: '358', v100: '25,6', vi: '94', dd: 'dưới −12 °C', nguon: 'TDS 06/2023', url: TDS_SPADILA },
+  { ten: 'Shell Spirax S2 A 85W-140', trang: 'shell-spirax-s2-a', v40: '358', v100: '25,6', vi: '94', dd: '−15 °C', nguon: 'TDS 08/2023', url: TDS_SHELL },
+  { ten: 'Castrol Transmax Axle 85W-140', trang: 'castrol-transmax-axle-85w-140', v40: '365', v100: '26,4', vi: '96', dd: '−15 °C', nguon: 'TDS 12/2018', url: TDS_CASTROL },
+  { ten: 'EMI Gear EP 85W-140', trang: 'emi-gear-ep-gl-5', v40: '377', v100: '28,9', vi: '106', dd: '−26 °C', nguon: 'In trên vỏ xô', url: '#anh-kho' },
+  { ten: 'Shell Spirax S6 AXME 80W-140', trang: null, v40: '271', v100: '30,5', vi: '146', dd: 'dưới −40 °C', nguon: 'TDS Shell Mexico', url: TDS_S6 },
+];
+const PHEP_DO = [
+  { ma: 'ASTM D445', y: 'Thời gian dầu chảy qua ống mao quản ở 40 °C và 100 °C. Số càng lớn dầu càng đặc.' },
+  { ma: 'ASTM D2270', y: 'Dầu loãng đi nhiều hay ít khi nóng lên. Số càng cao, độ đặc càng ít đổi.' },
+  { ma: 'ASTM D97', y: 'Nhiệt độ thấp nhất mà dầu còn chảy được.' },
+].map((p) => ({ ...p, tc: traTieuChuan(p.ma)! }));
+
+const ANH_KHO = [
+  { src: '/images/blog/kho-ht-vina-15-11-toan-canh.webp', w: 1200, h: 900, alt: 'Góc kho HT VINA ngày 15/11/2026, bên phải là chồng xô EMI Gear EP 85W-140 API GL-5 màu xanh lá', chu: 'Kho ngày 15/11/2026: chồng xô xanh lá bên phải là EMI Gear EP 85W-140.' },
+  { src: '/images/blog/kho-ht-vina-thanh-binh-1.webp', w: 1200, h: 900, alt: 'Lối đi trong kho chính Thanh Bình của HT VINA với xe nâng tay, phuy dầu bên trái và xô EMI Gear EP 85W-140 bên phải', chu: 'Kho chính Thanh Bình: xô dầu cầu 85W-140 xếp bên phải lối đi.' },
+  { src: '/images/blog/kho-ht-vina-t12-2026-phuy-emi-eneos-shell.webp', w: 1200, h: 900, alt: 'Phuy dầu trong kho HT VINA tháng 12/2026, góc phải là xô đỏ Shell Spirax 85W-140', chu: 'Kho tháng 12/2026: xô đỏ góc phải là Shell Spirax 85W-140.' },
+  { src: '/images/san-pham/emi-gear-ep-85w-140-xo-18l.webp', w: 1200, h: 900, alt: 'Xô 18 lít dầu cầu EMI Gear EP API GL-5 cạnh thẻ thông tin Dầu Công Nghiệp HP', chu: 'Xô 18 L EMI Gear EP cạnh thẻ thông tin của chúng tôi.' },
+  { src: '/images/san-pham/emi-gear-ep-85w-140-nhan.webp', w: 1200, h: 900, alt: 'Tem trên xô EMI ghi Gear EP 85W-140, số lô và ngày đóng', chu: 'Tem ghi rõ cấp 85W-140, số lô, ngày đóng.' },
+  { src: '/images/san-pham/emi-gear-ep-85w-140-bang-thong-so.webp', w: 960, h: 1280, alt: 'Bảng thông số in trên vỏ xô EMI Gear EP: 85W-140 có độ nhớt 377 mm²/s ở 40 °C và 28,9 mm²/s ở 100 °C', chu: 'Bảng thông số in trên vỏ xô, nguồn số liệu EMI trong bài.' },
+];
+
+const quyTrinh = [
+  { buoc: 'Gửi thông tin xe', viec: 'Đời xe, tải trọng và dòng chữ về dầu cầu trong hướng dẫn sử dụng của xe. Không còn giấy tờ thì chụp nhãn xô dầu đang dùng.' },
+  { buoc: 'Đối chiếu loại dầu', viec: 'Chúng tôi so cấp SAE (90, 140, 80W-140, 85W-140) và cấp API (GL-4, GL-5) với hàng trong kho. Xe không nên dùng 140 thì chúng tôi nói ngay ở bước này.' },
+  { buoc: 'Nhận báo giá bằng văn bản', viec: `Ghi tên dầu, quy cách, số lượng, nơi giao, giá ${vat}, tiền thuế và thời hạn hiệu lực.` },
+  { buoc: 'Kiểm hàng rồi mới ký nhận', viec: 'So tên dầu, chữ 85W-140, chữ API GL-5, nắp và niêm phong với đơn hàng. Có sai lệch thì ghi ngay lên phiếu giao hàng.' },
+];
+
+const mucLuc = [
+  { slug: 'la-gi', text: 'Nhớt 140 là gì?', ngan: 'Là gì' },
+  { slug: 'bang-gia', text: 'Bảng giá dầu cầu 140', ngan: 'Bảng giá' },
+  { slug: 'xe-nao', text: 'Xe nào dùng 140, xe nào dùng 90', ngan: 'Xe nào dùng' },
+  { slug: 'phan-biet', text: '80W-140, 85W-140, SAE 140', ngan: 'Phân biệt' },
+  { slug: 'hop-so', text: 'Có đổ vào hộp số được không?', ngan: 'Hộp số' },
+  { slug: 'bao-nhieu-lit', text: 'Cầu xe hết bao nhiêu lít', ngan: 'Bao nhiêu lít' },
+  { slug: 'khi-nao-thay', text: 'Khi nào thay dầu cầu', ngan: 'Khi nào thay' },
+  { slug: 'cau-hu', text: 'Cầu xe bị hú', ngan: 'Cầu hú' },
+  { slug: 'dat-mua', text: 'Đặt hàng, giao hàng', ngan: 'Đặt mua' },
+  { slug: 'ht-vina', text: 'Kho thật, báo giá có dấu, chính hãng', ngan: 'Kho, chứng từ' },
+  { slug: 'hoi-dap', text: 'Câu hỏi thường gặp', ngan: 'Hỏi đáp' },
+  { slug: 've-chung-toi', text: 'Về người viết', ngan: 'Người viết' },
+].map((m) => ({ ...m, depth: 2 }));
+
+const crumbs = [
+  { name: 'Trang chủ', href: '/' },
+  { name: 'Dầu cầu, hộp số', href: HUB },
+  { name: 'Báo giá dầu cầu 140', href: pagePath },
+];
+const schemaData = [
+  {
+    '@context': 'https://schema.org', '@type': 'WebPage', name: seoTitle, description, url: absUrl(pagePath), inLanguage: 'vi-VN',
+    datePublished: NGAY_DANG, dateModified: ngayCapNhat, author: personRef(tacGia), isPartOf: { '@id': absUrl('/') + '#website' }, publisher: { '@id': ORG_ID },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'Article', '@id': ARTICLE_ID, headline: seoTitle, description, url: absUrl(pagePath),
+    mainEntityOfPage: absUrl(pagePath), image: absUrl(IMAGE), inLanguage: 'vi-VN', author: personRef(tacGia), contributor: personRef(nguoiGia),
+    citation: [FREIGHTLINER, ISUZU, SAE_J306, TDS_SPADILA, TDS_SHELL, TDS_CASTROL, TDS_S6],
+    datePublished: NGAY_DANG, dateModified: ngayCapNhat, publisher: { '@id': ORG_ID },
+  },
+  personSchema(tacGia),
+  breadcrumbSchema(crumbs),
+];
+const srcset = (src: string, w: number) => `${src.replace('.webp', '-600.webp')} 600w, ${src} ${w}w`;
+const NGOAI = { target: '_blank', rel: 'noopener nofollow' };
+---
+
+<Layout {title} {seoTitle} {description} type="article" image={IMAGE} published={NGAY_DANG} modified={ngayCapNhat} author={tacGia.name} {schemaData} noindex>
+  <div class="container price-page">
+    <Breadcrumbs items={crumbs} />
+    <div class="luoi-gia">
+    <div class="cot-bai">
+    <NoiDungBai articleId={ARTICLE_ID}>
+    <header class="price-hero">
+      <h1>{title}</h1>
+      <p class="dong-duyet">
+        Người viết và duyệt giá: <a href="#ve-chung-toi">{tacGia.name}</a> ({tacGia.role} HT VINA) · Lập bảng giá: <a href={personUrl(nguoiGia)}>{bylineLabel(nguoiGia)}</a> · Giá rà soát <time datetime={cauHinh.ngay_ra_soat}>{ngayGia}</time> · Cập nhật <time datetime={ngayCapNhat}>{fmtNgay(ngayCapNhat)}</time>
+      </p>
+      <div class="dau-trang">
+        <div>
+          <p class="sapo"><strong>Dầu cầu 140 (nhiều nơi gọi là nhớt 140) là dầu bánh răng đặc, dùng cho cầu sau và vi sai của xe tải nặng, xe ben, máy công trình.</strong> Tại kho HT VINA, xô 85W-140 đạt API GL-5 có giá từ <strong>{fmtVnd(xoGl5Thap)} đến {fmtVnd(xoGl5Cao)} đ</strong>, tùy hãng ({vat}).</p>
+          <p class="sapo">Không phải xe tải nào cũng cần dầu đặc như vậy. Trước khi so giá, bạn nên xem hướng dẫn sử dụng của xe<sup><a href="#chu-thich-hdsd" aria-label="Chú thích: hướng dẫn sử dụng của xe">*</a></sup> ghi 90 hay 140, GL-4 hay GL-5.</p>
+          <div class="nut-dau">
+            <a href={`tel:${BUSINESS.phone}`} class="btn-primary" data-track="click_tel">Gọi {BUSINESS.phoneDisplay}</a>
+            <a href="#gui-yeu-cau" class="btn-secondary" data-track="add_to_quote">Nhận báo giá</a>
+            <a href={BUSINESS.zaloUrl} class="btn-secondary" target="_blank" rel="noopener" data-track="click_zalo">Gửi ảnh nhãn qua Zalo</a>
+          </div>
+        </div>
+        <figure>
+          <img src={IMAGE} srcset={srcset(IMAGE, 1200)} sizes="(max-width: 760px) 100vw, 300px" alt={IMAGE_ALT} width="1200" height="1200" loading="eager" fetchpriority="high" decoding="async" />
+          <figcaption>Xô 20 L Shell Spirax S2 A 85W-140 tại kho HT VINA.</figcaption>
+        </figure>
+      </div>
+      <div class="summary">
+        <p class="summary__label">Tóm tắt</p>
+        <ul>
+          <li><strong>Giá rẻ nhất:</strong> VHP P140 đơn cấp, xô 18 L {fmtKhoang(P140.thap, P140.cao)} đ. Loại này chưa có tài liệu ghi cấp API.</li>
+          <li><strong>Xe yêu cầu GL-5:</strong> chọn 85W-140, từ {fmtVnd(litGl5Thap)} đ/lít.</li>
+          <li><strong>Xe ghi 80W-140:</strong> chỉ thay bằng 85W-140 khi hãng xe cho phép. Kho không có sẵn 80W-140.</li>
+          <li><strong>Mua ở HT VINA:</strong> <a href="#ht-vina">xem ảnh kho, mẫu báo giá có dấu, giấy tờ giao kèm</a>. Miễn phí vận chuyển trong 80 km.</li>
+        </ul>
+      </div>
+      <nav class="muc-luc" aria-label="Mục lục">
+        {mucLuc.map((m) => <a href={`#${m.slug}`}>{m.ngan}</a>)}
+      </nav>
+    </header>
+
+    <section class="price-body" id="la-gi">
+      <h2>Nhớt 140 là gì, dùng để làm gì?</h2>
+      <p>Nhớt 140 là dầu bánh răng cho cầu xe, vi sai và một số hộp số cơ khí. Dầu bám thành lớp dày giữa các răng, giúp bánh răng chịu tải nặng mà không cọ trực tiếp vào nhau.</p>
+      <p>Số 140 là <strong>tên cấp độ nhớt</strong> theo tiêu chuẩn <a href={SAE_J306} {...NGOAI}>SAE J306</a> dành cho dầu truyền động ô tô, không phải độ nhớt 140 cSt. Bốn loại 85W-140 trong bài này có độ nhớt thật từ 358 đến 377 mm²/s ở 40 °C, và từ 25,6 đến 28,9 mm²/s ở 100 °C (<a href="#phan-biet">bảng thông số bên dưới</a>).</p>
+      <p>Vì vậy <strong>đừng đổ nhớt 140 vào động cơ</strong>. Dầu động cơ dùng thang cấp khác, ví dụ 15W-40 hoặc 20W-50. Nếu bạn đang tìm dầu máy, hãy xem trang <a href="/dau-dong-co-diesel">dầu động cơ diesel</a>.</p>
+    </section>
+
+    <section class="price-body" id="bang-gia">
+      <h2>Bảng giá dầu cầu 140, 85W-140 theo xô và phuy</h2>
+      <p>Bảng xếp theo giá mỗi lít, từ thấp đến cao. Giá {vat}, rà soát ngày {ngayGia}; giá chính thức xác nhận khi đặt hàng.</p>
+      <div class="table-wrap">
+        <table class="match bang-140">
+          <thead><tr><th scope="col">Loại dầu</th><th scope="col">Cấp SAE</th><th scope="col">API</th><th scope="col">Quy cách</th><th scope="col">Giá ({vat})</th><th scope="col">Mỗi lít</th><th scope="col"><span class="sr-only">Báo giá</span></th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <td data-label="Loại dầu"><a href={href(r.trang)}>{r.ten}</a></td>
+                <td data-label="Cấp SAE" class="nowrap">{(r.cap ?? '').replace('SAE ', '')}</td>
+                <td data-label="API">{API[r.trang ?? ''] ?? '–'}</td>
+                <td data-label="Quy cách" class="nowrap">{r.quy_cach}</td>
+                <td data-label="Giá" class="nowrap"><strong>{fmtKhoang(r.thap, r.cao)} đ</strong></td>
+                <td data-label="Mỗi lít" class="nowrap">{fmtKhoang(r.thap_don_vi, r.cao_don_vi)} đ</td>
+                <td class="o-nut"><button type="button" class="nut-bao-gia hoi-gia" data-den={FORM} data-sp={`${r.ten} – ${r.quy_cach}`} data-track="add_to_quote">Báo giá<span class="sr-only"> {r.ten}</span></button></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Mỗi loại ghi một khoảng giá vì đơn hàng khác nhau về số lượng, nơi giao và cách thanh toán. Hãy gọi hỏi kho trước khi chốt đơn. Cần cấp 80W-90 hoặc dầu hộp số tự động ATF, bạn xem ở trang <a href={HUB}>dầu cầu, dầu hộp số</a>.</p>
+
+      <h3>Vì sao giá mỗi lít chênh hơn 4 lần?</h3>
+      <p>Lít rẻ nhất {fmtVnd(litThap)} đ, lít đắt nhất {fmtVnd(litCao)} đ, chênh khoảng {gapLan} lần. Có hai lý do chính:</p>
+      <ul>
+        <li><strong>Loại dầu khác nhau.</strong> VHP P140 là dầu đơn cấp. Bốn loại còn lại là dầu đa cấp 85W-140, có ghi đạt API GL-5.</li>
+        <li><strong>Thương hiệu.</strong> VHP Spadila và Shell Spirax S2 A cùng công bố 358 mm²/s ở 40 °C, 25,6 mm²/s ở 100 °C và chỉ số độ nhớt 94, nhưng Shell đắt hơn khoảng {Math.round((SHELL.thap_don_vi / SPADILA.thap_don_vi - 1) * 100)}% mỗi lít.</li>
+      </ul>
+      <p>Ba con số trùng nhau không có nghĩa hai loại dầu giống hệt nhau, vì TDS không công bố đủ loại phụ gia. Nếu xe chỉ yêu cầu GL-5 cấp 85W-140 thì cả hai đều đúng cấp; nếu hãng xe chỉ định thương hiệu, bạn nên theo hãng.</p>
+
+      <h3>VHP P140 rẻ hơn hẳn, khi nào nên mua?</h3>
+      <p>P140 hợp với cầu, hộp số đời cũ mà hướng dẫn sử dụng chỉ ghi <strong>dầu SAE 140</strong>, không kèm GL-5. Chúng tôi chưa nhận được bảng thông số (TDS) của loại này từ nhà sản xuất nên chưa xác nhận được cấp API. Xe ghi GL-5 thì bạn hãy chọn 85W-140, đừng chọn P140 chỉ vì giá.</p>
+    </section>
+
+    <section class="price-body" id="xe-nao">
+      <h2>Xe nào dùng nhớt 140, xe nào nên dùng nhớt 90?</h2>
+      <p>Nhớt 140 dành cho cầu chịu tải nặng, còn nhiều xe tải nhẹ chỉ cần nhớt 90. Dưới đây là yêu cầu trong tài liệu hãng xe mà chúng tôi đã mở và đối chiếu.</p>
+      <div class="table-wrap">
+        <table class="match">
+          <thead><tr><th scope="col">Xe hoặc cầu xe</th><th scope="col">Hãng ghi dùng dầu</th><th scope="col">Nhớt 140?</th><th scope="col">Nguồn</th></tr></thead>
+          <tbody>
+            <tr><td>Xe tải nhẹ Isuzu NPR (bản 2007 bán tại Mỹ)</td><td>SAE 90, GL-5</td><td>Không, dùng 90</td><td><a href={ISUZU} {...NGOAI}>Isuzu, trang 5-7</a></td></tr>
+            <tr><td>Cầu Dana Spicer, xe chạy đường trường</td><td>75W-90</td><td>Không</td><td><a href={FREIGHTLINER} {...NGOAI}>Freightliner</a></td></tr>
+            <tr><td>Cầu Dana Spicer, xe chạy ngoài đường nhựa hoặc chở rất nặng</td><td>80W-140</td><td>Có, đúng cấp 80W-140</td><td><a href={FREIGHTLINER} {...NGOAI}>Freightliner</a></td></tr>
+            <tr><td>Cầu Meritor</td><td>85W-140 khi trời từ −12,2 °C trở lên; 80W-140 từ −26,1 °C</td><td>Có</td><td><a href={FREIGHTLINER} {...NGOAI}>Freightliner</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Bảng cho thấy cùng là cầu Dana Spicer nhưng xe chạy đường trường và xe chạy công trường dùng hai loại dầu khác nhau. Vì thế đừng chọn chỉ theo số tấn, và đừng lấy bảng này thay cho hướng dẫn sử dụng của chính chiếc xe bạn đang chạy.</p>
+      <h3>Đang dùng 90, đổi sang 140 có được không?</h3>
+      <p>Chỉ nên đổi khi hãng xe cho phép. Dầu 140 đặc hơn nhiều: trong cùng dòng VHP Spadila, cấp 80W-90 là 146 mm²/s ở 40 °C, cấp 85W-140 là 358, đặc gấp khoảng 2,5 lần. <a href={SAE_J306_2019} {...NGOAI}>SAE</a> cho biết xu hướng dùng dầu loãng hơn là để giảm phần công suất mất đi do bánh răng phải khuấy dầu. Nói cách khác, xe không cần dầu đặc mà vẫn đổ dầu đặc thì chỉ tốn thêm sức kéo.</p>
+      <p>Khi được phép đổi, hãy xả hết dầu cũ rồi mới thêm dầu mới, không đổ lẫn hai loại.</p>
+    </section>
+
+    <section class="price-body" id="phan-biet">
+      <h2>Phân biệt 80W-140, 85W-140 và SAE 140 để không mua nhầm</h2>
+      <p>Cả ba cùng là cấp 140 khi dầu nóng, khác nhau ở lúc lạnh. Số đứng trước chữ W càng nhỏ thì dầu càng dễ chảy khi trời lạnh, nên 80W-140 chịu lạnh tốt hơn 85W-140. SAE 140 không có chữ W, tức là không công bố khả năng chảy lạnh.</p>
+      <div class="table-wrap">
+        <table class="match">
+          <thead><tr><th scope="col">Loại dầu</th><th scope="col">Độ nhớt 40 °C (mm²/s)</th><th scope="col">Độ nhớt 100 °C (mm²/s)</th><th scope="col">Chỉ số độ nhớt</th><th scope="col">Điểm đông đặc</th><th scope="col">Nguồn</th></tr></thead>
+          <tbody>
+            {THONG_SO.map((t) => (
+              <tr>
+                <td>{t.trang ? <a href={href(t.trang)}>{t.ten}</a> : <>{t.ten} <small>(kho không bán, chỉ để so sánh)</small></>}</td>
+                <td>{t.v40}</td><td>{t.v100}</td><td>{t.vi}</td><td>{t.dd}</td>
+                <td>{t.url.startsWith('#') ? <a href={t.url}>{t.nguon}</a> : <a href={t.url} {...NGOAI}>{t.nguon}</a>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>Loại 80W-140 trong bảng loãng hơn khi nguội nhưng lại đặc hơn khi nóng, do chỉ số độ nhớt cao hơn hẳn (146 so với 94). Ở đồng bằng miền Bắc trời không lạnh tới −12 °C, nên khả năng chảy lạnh của 85W-140 ít khi là trở ngại. Điều cần xem là hãng xe có cho dùng 85W-140 hay không: cầu Meritor cho cả hai, còn cầu Dana Spicer trong bảng trên chỉ ghi 80W-140.</p>
+      <p><strong>Khi mua, hãy đọc nhãn chứ đừng chỉ đọc tên hàng.</strong> Chúng tôi từng thấy một trang bán hàng đặt tên sản phẩm là 80W-140 nhưng bảng thông số cùng trang lại ghi 85W-140.</p>
+      <h3 id="tcvn">Các con số trên được đo thế nào?</h3>
+      <div class="table-wrap">
+        <table class="match">
+          <thead><tr><th scope="col">Phép đo</th><th scope="col">Cho biết điều gì</th><th scope="col">TCVN tương ứng</th></tr></thead>
+          <tbody>
+            {PHEP_DO.map((p) => (
+              <tr><td><a href={p.tc.url} {...NGOAI}>{p.ma}</a><br /><small>{p.tc.name}</small></td><td>{p.y}</td><td>{p.tc.tcvn ? <a href={p.tc.tcvnUrl} {...NGOAI}>{p.tc.tcvn}</a> : 'Chưa có TCVN'}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small">TDS của Shell Spirax S2 A ghi phương pháp ISO 3104, ISO 2909 và ISO 3016, là các phép đo cùng chỉ tiêu.</p>
+    </section>
+
+    <section class="price-body" id="hop-so">
+      <h2>Dầu cầu 140 có đổ vào hộp số được không?</h2>
+      <p>Chỉ đổ được khi hướng dẫn sử dụng của xe ghi hộp số dùng đúng cấp đó. Cầu và hộp số là hai cụm riêng, thường dùng hai loại dầu khác nhau, nên đừng mua một xô rồi đổ chung cho cả hai.</p>
+      <div class="table-wrap">
+        <table class="match">
+          <thead><tr><th scope="col">Hộp số của bạn</th><th scope="col">Dùng dầu cầu 85W-140 GL-5?</th></tr></thead>
+          <tbody>
+            <tr><td>Hộp số sàn, hãng ghi GL-5 cấp 85W-140</td><td><strong>Được.</strong></td></tr>
+            <tr><td>Hộp số sàn có đồng tốc, hãng chỉ ghi GL-4</td><td><strong>Không.</strong> Xem <a href={`${HUB}/pv-transmission-ep-gl4`}>PV Transmission EP GL-4</a>.</td></tr>
+            <tr><td>Hộp số sàn ghi 75W-90 hoặc 80W-90</td><td><strong>Không,</strong> dầu 140 quá đặc so với yêu cầu.</td></tr>
+            <tr><td>Hộp số tự động</td><td><strong>Không.</strong> Dùng dầu ATF đúng loại hãng ghi.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>GL-4 và GL-5 không phải hai mức chất lượng thấp và cao. GL-5 dành cho bánh răng cầu chịu áp lực lớn, còn nhiều hộp số có vòng đồng tốc bằng đồng lại cần GL-4. Số lớn hơn không tự động tốt hơn cho xe của bạn.</p>
+    </section>
+
+    <section class="price-body" id="bao-nhieu-lit">
+      <h2>Cầu xe tải hết bao nhiêu lít dầu: số tham khảo và cách tính</h2>
+      <p>Mỗi cầu một khác: chiếc xe tải nhẹ dưới đây hết 10 lít, còn cầu đôi của xe tải nặng hết 26,5 lít. Con số đúng cho xe bạn nằm trong hướng dẫn sử dụng, mục dung tích dầu cầu.</p>
+      <div class="table-wrap">
+        <table class="match">
+          <thead><tr><th scope="col">Xe hoặc cầu</th><th scope="col">Lượng dầu</th><th scope="col">Cần mua</th><th scope="col">Nguồn</th></tr></thead>
+          <tbody>
+            <tr><td>Isuzu NPR 2007 (bản Mỹ), dùng dầu 90</td><td>10 L</td><td>1 xô 18 L</td><td><a href={ISUZU} {...NGOAI}>Isuzu, trang 6-3</a></td></tr>
+            <tr><td>Cầu đôi Meritor RT-40-145, dùng được 85W-140</td><td>14,3 + 12,2 = 26,5 L</td><td>{soXo} xô 18 L, dư {duXo} L</td><td><a href={FREIGHTLINER} {...NGOAI}>Freightliner</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Thêm dầu tới đâu là đủ?</h3>
+      <p>Đỗ xe trên nền phẳng, mở nút lỗ thêm dầu bên hông cầu rồi thêm tới khi dầu ngang mép dưới của lỗ. Freightliner ghi mức ngang mép lỗ, Isuzu cho phép thấp hơn mép lỗ tối đa 10 mm. Nhờ vậy, dù chưa biết số lít, bạn vẫn biết khi nào đủ.</p>
+      <h3>Nên mua xô hay mua phuy?</h3>
+      <p>Lấy cầu đôi 26,5 lít ở trên làm ví dụ, tính bằng giá {vat}:</p>
+      <ul>
+        <li><strong>1 xe:</strong> {soXo} xô VHP Spadila 85W-140 hết {fmtKhoang(SPADILA.thap * soXo, SPADILA.cao * soXo)} đ, còn dư {duXo} lít để thêm dần.</li>
+        <li><strong>2 xe thay cùng lúc:</strong> cần 53 lít, 3 xô 18 L là 54 lít, gần như không dư.</li>
+        <li><strong>Từ {soXeMotPhuy} xe trở lên:</strong> một phuy Castrol 209 L đủ thay {soXeMotPhuy} lần, giá {fmtKhoang(CASTROL.thap, CASTROL.cao)} đ.</li>
+      </ul>
+      <p>Tính theo lít, phuy Castrol ({fmtKhoang(CASTROL.thap_don_vi, CASTROL.cao_don_vi)} đ) không rẻ hơn xô Spadila ({fmtKhoang(SPADILA.thap_don_vi, SPADILA.cao_don_vi)} đ). Phuy hợp với đội xe đông vì đỡ phải mở nhiều xô, không phải vì rẻ hơn.</p>
+    </section>
+
+    <section class="price-body" id="khi-nao-thay">
+      <h2>Khi nào thay dầu cầu và dấu hiệu phải thay sớm</h2>
+      <p>Thay theo mốc ghi trong hướng dẫn sử dụng của xe, và thay sớm nếu dầu có dấu hiệu hỏng. Mốc của mỗi hãng khác nhau, ví dụ dưới đây là của Isuzu:</p>
+      <blockquote class="trich">
+        <p>Thay dầu vi sai mỗi 48.000 km. Kiểm tra mức dầu mỗi 16.000 km hoặc 12 tháng, thiếu thì thêm.</p>
+        <footer>Lược dịch từ <a href={ISUZU} {...NGOAI}>hướng dẫn sử dụng Isuzu N-Series 2007, bản Mỹ, trang 5-12</a></footer>
+      </blockquote>
+      <p>Với xe của bạn, điều đáng học là khoảng cách giữa hai lần kiểm tra ngắn hơn nhiều so với hai lần thay. Dầu rò qua phớt có thể cạn dần từ lâu trước khi tới mốc thay. Nên kiểm tra và thay sớm khi thấy:</p>
+      <ul>
+        <li><strong>Dầu đục như sữa:</strong> nước đã vào cầu, hay gặp sau khi xe lội nước. Cần tìm chỗ nước vào rồi mới thay dầu.</li>
+        <li><strong>Dầu có ánh kim loại hoặc nam châm ở nút xả bám nhiều mạt:</strong> bánh răng hoặc vòng bi đang mòn, cần kiểm tra cầu.</li>
+        <li><strong>Mức dầu tụt, vỏ cầu hoặc mâm bánh ướt dầu:</strong> phớt bị rò. Chỉ thêm dầu mà không thay phớt thì sẽ lại thiếu.</li>
+        <li><strong>Dầu đen đặc, mùi khét:</strong> cầu đã quá nóng.</li>
+      </ul>
+    </section>
+
+    <section class="price-body" id="cau-hu">
+      <h2>Cầu xe bị hú, đổi sang nhớt 140 có hết không?</h2>
+      <p>Không chắc hết. Dầu đặc hơn có thể làm tiếng kêu nhỏ đi, nhưng không sửa được bánh răng mòn hay vòng bi hỏng. Trên diễn đàn <a href={BITOG} {...NGOAI}>Bob Is The Oil Guy</a>, một chủ xe chạy khoảng 350.000 km kể đã thay phớt cầu và đổi sang dầu cấp 140, tiếng rít vẫn không hết. Đây là chuyện của một chiếc xe, không phải kết quả thử nghiệm.</p>
+      <p>Trước khi mua dầu đặc hơn, bạn nên kiểm tra theo thứ tự từ dễ đến khó:</p>
+      <ol>
+        <li><strong>Mức dầu.</strong> Cầu thiếu dầu cũng hú, chỉ cần mở nút là biết.</li>
+        <li><strong>Phớt và vỏ cầu.</strong> Tìm vết dầu rò để biết vì sao thiếu.</li>
+        <li><strong>Mạt kim loại trong dầu xả.</strong> Có mảnh vụn thì dừng, không chạy tiếp.</li>
+        <li><strong>Vòng bi và khe hở bánh răng.</strong> Việc này cần thợ có đồ đo.</li>
+      </ol>
+      <p>Nếu dầu đang đủ, đúng cấp mà cầu vẫn hú, tiền nên dành cho việc kiểm tra cầu hơn là mua dầu khác.</p>
+    </section>
+
+    <section class="price-body" id="dat-mua">
+      <h2>Mua dầu cầu 140 tại kho Hải Phòng: đặt hàng, giao hàng, đổi trả</h2>
+      <h3>Bốn bước để đặt đúng loại</h3>
+      <ol class="steps">
+        {quyTrinh.map((b) => <li><strong>{b.buoc}</strong><p>{b.viec}</p></li>)}
+      </ol>
+      <details class="gui-yeu-cau" id="gui-yeu-cau">
+        <summary>
+          <span class="gui-yeu-cau__tieu-de">Gửi yêu cầu báo giá dầu cầu 140</span>
+          <span class="gui-yeu-cau__goi-y">Ghi loại dầu, số xô hoặc phuy, nơi nhận. Chưa rõ loại nào thì ghi đời xe vào ô ghi chú.</span>
+          <span class="gui-yeu-cau__nut" aria-hidden="true"><span class="mo">Mở mẫu gửi yêu cầu ▾</span><span class="dong">Thu gọn ▴</span></span>
+        </summary>
+        <QuoteForm />
+      </details>
+      <h3>Giao hàng và đổi trả</h3>
+      <div class="table-wrap">
+        <table class="match">
+          <tbody>
+            <tr><th scope="row">Phí vận chuyển</th><td>Miễn phí trong <strong>80 km</strong> tính từ kho có hàng gần nơi nhận nhất, không yêu cầu đơn tối thiểu. Đơn từ <strong>3 phuy</strong> được miễn phí tới 150 km. Xa hơn thì phí ghi rõ trong báo giá.</td></tr>
+            <tr><th scope="row">Giao trong ngày</th><td>Khi chốt đơn trước {PROMO.sameDayCutoff}, thứ Hai đến thứ Sáu, hàng có sẵn: {KCN_THEO_KHO.map((k, i) => <>{i > 0 && '; '}{k.kho} giao KCN {k.kcn.join(', ')}</>)}. Nơi khác giao theo lịch hẹn.</td></tr>
+            <tr><th scope="row">Đổi trả</th><td>Trong <strong>7 ngày</strong> từ ngày nhận, khi giao sai hàng, hư hỏng do vận chuyển hoặc lỗi chất lượng của nhà sản xuất. Xem <a href="/chinh-sach-doi-tra">chính sách đổi trả</a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Giá được lập thế nào, chưa gồm khoản nào?</h3>
+      <p>Bảng giá lấy từ giá bán tại kho HT VINA, do {bylineLabel(nguoiGia)} lập và {tacGia.name} duyệt, rà soát gần nhất ngày {ngayGia}. Đây là giá chào của chúng tôi, không phải khảo sát giá thị trường. Giá chưa gồm VAT, bốc xếp đặc biệt và giao gấp; khoản nào phát sinh đều ghi trên báo giá trước khi bạn xác nhận.</p>
+    </section>
+
+    <section class="price-body" id="ht-vina">
+      <h2>Dầu Công Nghiệp HP (HT VINA): kho thật, báo giá có dấu, cam kết hàng chính hãng</h2>
+      <p>Dầu cầu khó phân biệt thật giả bằng mắt, nên trước khi đặt hàng bạn có quyền biết mình mua của ai. Dưới đây là những thứ bạn có thể tự kiểm tra.</p>
+
+      <h3 id="anh-kho">Dầu cầu 85W-140 trong kho của chúng tôi</h3>
+      <div class="luoi-anh">
+        {ANH_KHO.map((a) => (
+          <figure>
+            <a href={a.src} target="_blank" rel="noopener"><img src={a.src} srcset={srcset(a.src, a.w)} sizes="(max-width: 700px) 50vw, 300px" alt={a.alt} width={a.w} height={a.h} loading="lazy" decoding="async" /></a>
+            <figcaption>{a.chu}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p>Hàng xuất từ ba kho: kho chính {ADDRESS_TEXT} (Hải Dương cũ); {KHO_GIAO_HANG.map((k) => `${k.name}, ${k.addressText}`).join('; ')}. Bạn có thể tới kho xem hàng, nên gọi trước để chúng tôi chuẩn bị đúng loại.</p>
+
+      <h3 id="bao-gia-co-dau">Báo giá bằng văn bản, có dấu công ty và chữ ký giám đốc</h3>
+      <div class="bao-gia-mau">
+        <figure>
+          <a href="/images/bao-gia/bao-gia-dau-thuy-luc-ht-vina-01-12-2026.webp" target="_blank" rel="noopener"><img src="/images/bao-gia/bao-gia-dau-thuy-luc-ht-vina-01-12-2026-800.webp" alt="Mẫu báo giá văn bản của HT VINA ngày 01/12/2026 cho dầu thủy lực, có dấu công ty và chữ ký giám đốc Vũ Minh Toàn" width="800" height="598" loading="lazy" decoding="async" /></a>
+          <figcaption>Báo giá <strong>dầu thủy lực</strong> ngày 01/12/2026, đưa lên để bạn xem mẫu văn bản. Bảng này không có giá dầu cầu. <a href="/tai-lieu/bao-gia/bao-gia-dau-thuy-luc.pdf">Xem bản PDF</a>.</figcaption>
+        </figure>
+        <div>
+          <p>Khi đặt dầu cầu, bạn nhận báo giá riêng cho đơn của mình, ghi:</p>
+          <ul>
+            <li>tên dầu, cấp SAE, quy cách, số lượng;</li>
+            <li>giá chưa thuế, tiền thuế, phí vận chuyển nếu có;</li>
+            <li>nơi giao và thời hạn hiệu lực của giá.</li>
+          </ul>
+          <p>Phòng mua hàng cần bản có dấu để làm hồ sơ thì báo ngay khi gửi yêu cầu.</p>
+        </div>
+      </div>
+
+      <h3 id="cam-ket">Cam kết hàng chính hãng, ghi trong hợp đồng</h3>
+      <ul>
+        <li><strong>Hàng chính hãng</strong> là một điều khoản trong hợp đồng đặt hàng, không chỉ là lời nói. HT VINA là đại lý dầu mỡ VHP.</li>
+        <li><strong>Giao sai thì đổi.</strong> Sai tên dầu, sai cấp, sai quy cách hoặc thiếu hàng, chúng tôi đổi, giao bù hoặc hoàn tiền và chịu toàn bộ chi phí, khi bạn báo trong 7 ngày từ ngày nhận.</li>
+        <li><strong>Chịu trách nhiệm trước pháp luật</strong> nếu cung cấp hàng sai với hợp đồng đã ký.</li>
+      </ul>
+
+      <h3 id="giay-to">Giấy tờ giao kèm đơn hàng</h3>
+      <div class="table-wrap">
+        <table class="match">
+          <thead><tr><th scope="col">Giấy tờ</th><th scope="col">Dùng để làm gì</th><th scope="col">Khi nào có</th></tr></thead>
+          <tbody>
+            <tr><td>Hóa đơn VAT điện tử</td><td>Hạch toán chi phí, chứng minh nơi mua</td><td>Mọi đơn</td></tr>
+            <tr><td>Phiếu giao hàng</td><td>Ghi tên hàng, quy cách, số lượng để đối chiếu lúc nhận</td><td>Mọi đơn</td></tr>
+            <tr><td>CO, CQ</td><td>Chứng nhận xuất xứ, chứng nhận chất lượng</td><td>Theo lô, với hãng có cấp. Hồ sơ bắt buộc có thì hỏi trước khi đặt</td></tr>
+            <tr><td>TDS, SDS</td><td>Bảng thông số kỹ thuật, phiếu an toàn hóa chất</td><td>Khi bạn yêu cầu và hãng có phát hành. VHP P140 hiện chưa có TDS</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      {CHUYEN_GIAO?.video && (
+        <>
+          <h3 id="chuyen-giao">Một chuyến giao hàng có quay video</h3>
+          <div class="bao-gia-mau">
+            <figure>
+              <a href={`https://www.youtube.com/watch?v=${CHUYEN_GIAO.video.youtubeId}`} {...NGOAI}><img src="/images/blog/giao-dau-nhom-dong-a-3-600.webp" alt="Hai người hạ phuy dầu màu đỏ từ thùng xe tải trong nhà xưởng" width="600" height="450" loading="lazy" decoding="async" /></a>
+              <figcaption>Hạ phuy dầu thủy lực tại xưởng của khách, ngày 31/10/2026.</figcaption>
+            </figure>
+            <p>Ngày 31/10/2026, HT VINA giao 25 phuy dầu thủy lực X-One cho nhà máy Nhôm Đông Á. Đây là đơn dầu thủy lực, không phải dầu cầu; chúng tôi để ở đây để bạn thấy cách bốc dỡ và bàn giao thực tế. <a href={`https://www.youtube.com/watch?v=${CHUYEN_GIAO.video.youtubeId}`} {...NGOAI}>Xem video trên YouTube</a>.</p>
+          </div>
+        </>
+      )}
+
+      <DanhGiaGoogle level={3} heading="Khách hàng đánh giá trên Google" chuDe={['giao-hang', 'phuc-vu', 'chat-luong']} moTaNhom="nói về giao hàng, phục vụ và chất lượng hàng" />
+
+      <h3 id="phap-nhan">Đơn vị bán hàng</h3>
+      <p><strong>{LEGAL_NAME}</strong>, mã số thuế {TAX_ID}, {DKKD.noiCap} cấp đăng ký lần đầu ngày {fmtNgay(DKKD.lanDau)}. Điện thoại, Zalo: <a href={`tel:${BUSINESS.phone}`} data-track="click_tel">{BUSINESS.phoneDisplay}</a>. Email: <a href={`mailto:${BUSINESS.email}`} data-track="click_email">{BUSINESS.email}</a>. Xem thêm <a href="/about">giới thiệu công ty</a> và <a href="/chinh-sach">các chính sách bán hàng</a>.</p>
+    </section>
+
+    <section class="price-body" id="hoi-dap">
+      <h2>Câu hỏi thường gặp về nhớt 140</h2>
+      <h3>Giá nhớt 140 Castrol là bao nhiêu?</h3>
+      <p>Castrol Transmax Axle 85W-140 phuy 209 L tại kho HT VINA có giá {fmtKhoang(CASTROL.thap, CASTROL.cao)} đ, tức {fmtKhoang(CASTROL.thap_don_vi, CASTROL.cao_don_vi)} đ/lít, {vat}. Giá rà soát ngày {ngayGia}, xác nhận lại khi đặt hàng.</p>
+      <h3>Nhớt 140 bao nhiêu tiền một lít?</h3>
+      <p>Từ {fmtVnd(litThap)} đến {fmtVnd(litCao)} đ/lít ({vat}), tính theo giá xô và phuy. Riêng loại 85W-140 GL-5 thấp nhất là {fmtVnd(litGl5Thap)} đ/lít.</p>
+      <h3>Trộn dầu 90 với dầu 140 được không?</h3>
+      <p>Không nên. Dầu trộn ra không còn đúng cấp 90 cũng không đúng cấp 140, và hai loại có thể dùng phụ gia khác nhau. Nếu đang thiếu dầu giữa đường, hãy thêm đúng loại đang có trong cầu; khi về thì xả ra thay mới nếu đã lỡ trộn.</p>
+      <h3>Nhớt 140 dùng cho xe tay ga được không?</h3>
+      <p>Chỉ dùng khi hướng dẫn sử dụng của xe ghi cấp này cho hộp số (láp). Hộp số xe tay ga chỉ cần một lượng dầu rất nhỏ, trong khi chúng tôi bán theo xô 18 L trở lên, nên bạn mua chai nhỏ ở cửa hàng xe máy sẽ hợp hơn.</p>
+      <h3>Kho có bán can 4 lít không?</h3>
+      <p>Bảng giá hiện chỉ có xô 18 L, xô 20 L và phuy 209 L. Nếu cần quy cách khác, bạn gọi <a href={`tel:${BUSINESS.phone}`} data-track="click_tel">{BUSINESS.phoneDisplay}</a> để hỏi trước.</p>
+    </section>
+
+    <VeChungToi
+      vaiTro="người viết bài và duyệt bảng giá trên trang này"
+      nhom={{ ten: 'dầu cầu, dầu hộp số', href: HUB }}
+      giup={[
+        'đọc yêu cầu dầu cầu trong hướng dẫn sử dụng của xe và chọn loại đúng cấp SAE, API;',
+        'tính số xô, số phuy cần mua theo số xe và dung tích cầu;',
+        'giao hàng từ ba kho ở Hải Dương cũ, Kiến An (Hải Phòng) và Như Quỳnh (Hưng Yên), có hóa đơn VAT.',
+      ]}
+    />
+    <p class="small">Thấy giá hoặc thông số chưa đúng, bạn gọi hoặc nhắn Zalo cho chúng tôi; chúng tôi kiểm tra lại với bảng giá kho và tài liệu của hãng, sửa bài rồi ghi ngày cập nhật.</p>
+    <p id="chu-thich-hdsd"><small>* Hướng dẫn sử dụng của xe là gì? Là tài liệu hãng xe giao kèm theo xe, thường ở dạng sách, đôi khi kèm cả file PDF. Bạn có thể tìm trên trang chủ của hãng xe, hoặc liên hệ đại lý của hãng để xin lại nếu bị mất.</small></p>
+    </NoiDungBai>
+    </div>
+    <aside class="cot-muc-luc"><MucLucBen items={mucLuc} /></aside>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .price-page { margin-bottom: 60px; }
+  .price-hero, .price-body { background: white; border: 1px solid var(--border-color, #e2e8f0); border-radius: 8px; padding: clamp(16px, 4vw, 32px); margin-bottom: 24px; }
+  .price-hero h1 { color: var(--color-primary); font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.25; margin-bottom: 10px; }
+  .dong-duyet { margin: -4px 0 12px; font-size: 0.85rem; line-height: 1.5; color: var(--color-text-light); }
+  .summary { background: #f1f5f9; border-left: 4px solid var(--color-primary); border-radius: 4px; padding: 14px 18px; margin-bottom: 14px; }
+  .summary__label { font-weight: 700; color: var(--color-primary); margin-bottom: 6px; }
+  .summary ul { margin: 0 0 0 20px; }
+  .summary li { margin-bottom: 4px; }
+  .muc-luc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .price-hero .muc-luc a { display: inline-block; padding: 6px 12px; border: 1px solid var(--border-color, #e2e8f0); border-radius: 999px; font-size: 0.88rem; text-decoration: none; background: #f8fafc; }
+  .price-hero .muc-luc a:hover { border-color: var(--color-primary); }
+  .cot-muc-luc { display: none; }
+  .cot-bai { min-width: 0; }
+  @media (min-width: 1100px) {
+    .price-page { max-width: 1360px; }
+    .luoi-gia { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 24px; }
+    .cot-muc-luc { display: block; }
+    .price-hero .muc-luc { display: none; }
+  }
+  .price-body h2 { color: var(--color-primary); margin-bottom: 16px; }
+  .price-body h3 { color: var(--color-primary); margin: 18px 0 6px; font-size: 1.05rem; }
+  .price-body p, .price-body li { margin-bottom: 8px; }
+  .price-body ul, .price-body ol { margin-left: 20px; }
+  .price-body a, .price-hero a { color: var(--color-primary); text-decoration: underline; }
+  .gui-yeu-cau { margin-top: 24px; padding: clamp(16px, 3vw, 24px); border: 2px solid var(--color-accent); border-radius: 8px; background: #fff; scroll-margin-top: 90px; }
+  /* Form thu gọn mặc định (17/11/2026); tự mở khi vào bằng #gui-yeu-cau hoặc bấm nút Báo giá (script trong Layout). */
+  .gui-yeu-cau > summary { list-style: none; cursor: pointer; display: grid; gap: 4px; }
+  .gui-yeu-cau > summary::-webkit-details-marker { display: none; }
+  .gui-yeu-cau__tieu-de { color: var(--color-primary); font-size: 1.2rem; font-weight: 700; }
+  .gui-yeu-cau__goi-y { color: var(--color-text-light); font-size: 0.95rem; }
+  .gui-yeu-cau__nut { justify-self: start; margin-top: 6px; padding: 8px 16px; border-radius: 6px; background: var(--color-accent); color: #fff; font-weight: 600; }
+  .gui-yeu-cau__nut .dong, .gui-yeu-cau[open] .gui-yeu-cau__nut .mo { display: none; }
+  .gui-yeu-cau[open] .gui-yeu-cau__nut .dong { display: inline; }
+  .gui-yeu-cau[open] .gui-yeu-cau__nut { background: #fff; color: var(--color-primary); border: 1px solid var(--color-primary); }
+  .gui-yeu-cau[open] > summary { margin-bottom: 14px; }
+  .gui-yeu-cau > p { color: var(--color-text-light); font-size: 0.95rem; margin-bottom: 14px; }
+  .small { font-size: 0.93rem; color: var(--color-text-light); margin-top: 12px; }
+  .table-wrap { overflow-x: auto; margin: 8px 0 12px; }
+  .match { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .match th, .match td { border: 1px solid var(--border-color, #e2e8f0); padding: 10px 12px; text-align: left; vertical-align: top; }
+  .match th { background: #f1f5f9; font-weight: 600; }
+  .match tbody th[scope="row"] { width: 28%; }
+  .match td.num { white-space: nowrap; }
+  .price-page section[id] { scroll-margin-top: 90px; }
+  .price-body ol.steps { list-style: none; margin: 16px 0 0; padding: 0; counter-reset: b; }
+  .steps li { counter-increment: b; position: relative; padding: 0 0 14px 44px; margin: 0; }
+  .steps li::before { content: counter(b); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--color-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; }
+  .steps li p { margin: 2px 0 6px; }
+  @media (max-width: 640px) {
+    .match { font-size: 0.88rem; }
+    .match th, .match td { padding: 8px; }
+    .match tbody th[scope="row"] { width: auto; }
+    /* Bảng 2 cột dạng "nhãn – nội dung": xếp dọc trên điện thoại để không phải cuộn ngang. */
+    .match:not(:has(thead)) tr { display: block; border: 1px solid var(--border-color, #e2e8f0); border-radius: 6px; margin-bottom: 8px; }
+    .match:not(:has(thead)) th, .match:not(:has(thead)) td { display: block; border: 0; }
+    .match:not(:has(thead)) th { border-bottom: 1px solid var(--border-color, #e2e8f0); }
+    .price-body ul, .price-body ol { margin-left: 16px; }
+  }
+  .dau-trang { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; margin-bottom: 16px; }
+  .dau-trang figure { margin: 0; }
+  .dau-trang img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+  .price-page figcaption { font-size: .85rem; line-height: 1.45; color: var(--color-text-light); margin-top: .4rem; }
+  .sapo { margin-bottom: 12px; }
+  .nut-dau { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .price-hero .nut-dau .btn-primary { color: #fff; text-decoration: none; }
+  .price-hero .nut-dau .btn-secondary { text-decoration: none; }
+  .nowrap { white-space: nowrap; }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .hoi-gia { padding: 6px 12px; border: 1px solid var(--color-primary); border-radius: 6px; background: #fff; color: var(--color-primary); font-weight: 600; white-space: nowrap; cursor: pointer; }
+  .hoi-gia:hover { background: #f1f5f9; }
+  .trich { margin: 12px 0; padding: 12px 16px; border-left: 4px solid var(--color-primary); background: #f8fafc; border-radius: 4px; }
+  .trich footer { font-size: .88rem; color: var(--color-text-light); }
+  .luoi-anh { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 12px 0 16px; }
+  .luoi-anh figure { margin: 0; }
+  .luoi-anh img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+  .bao-gia-mau { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; margin: 12px 0 16px; }
+  .bao-gia-mau figure { margin: 0; }
+  .bao-gia-mau img { display: block; width: 100%; height: auto; border: 1px solid var(--border-color, #e2e8f0); border-radius: 6px; }
+  @media (max-width: 760px) {
+    .dau-trang, .bao-gia-mau { grid-template-columns: minmax(0, 1fr); }
+    .luoi-anh { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* Bảng giá: mỗi loại dầu một thẻ, không phải cuộn ngang. */
+    .bang-140 thead { display: none; }
+    .bang-140, .bang-140 tbody, .bang-140 tr, .bang-140 td { display: block; }
+    .bang-140 tr { border: 1px solid var(--border-color, #e2e8f0); border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; }
+    .bang-140 td { border: 0; padding: 4px 0; display: flex; justify-content: space-between; gap: 12px; text-align: right; }
+    .bang-140 td[data-label]::before { content: attr(data-label); color: var(--color-text-light); text-align: left; }
+    .bang-140 td:first-child { font-weight: 700; text-align: left; }
+    .bang-140 td:first-child::before { display: none; }
+    .bang-140 .o-nut { padding-top: 8px; }
+    .bang-140 .hoi-gia { width: 100%; padding: 10px; text-align: center; }
+  }
+</style>
