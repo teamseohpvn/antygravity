@@ -5,7 +5,7 @@ loai: "kien-thuc"
 title: "Chọn Dầu Thủy Lực Cho Máy Xúc Và Máy Công Trình: Theo Hãng Máy, 46 Hay 68"
 seo_title: "Dầu Thủy Lực Máy Xúc, Máy Công Trình: Chọn 46, 68 Hay 10W?"
 description: "Cách chọn dầu thủy lực máy xúc Komatsu, Hitachi, Hyundai, CAT, xe bơm bê tông: đọc ký hiệu HO46-HM, JCMAS HK, SAE 10W; khi nào dùng 46, khi nào dùng 68."
-keywords: ["dầu thủy lực máy xúc", "dầu thủy lực cho máy xúc", "dầu thủy lực komatsu", "dầu thủy lực máy công trình", "dầu thủy lực máy đào", "nhớt thủy lực máy xúc", "dầu thủy lực 46", "dầu thủy lực 68", "nhớt 10 thủy lực"]
+keywords: ["dầu thủy lực máy xúc", "dầu thủy lực cho máy xúc", "dầu thủy lực komatsu", "dầu thủy lực máy công trình", "dầu thủy lực máy đào", "nhớt thủy lực máy xúc", "dầu thủy lực 46", "dầu thủy lực 68"]
 category: "dau-thuy-luc"
 related_products: ["eneos-super-hyrando-68", "castrol-hyspin-aws-68", "eneos-super-mulpus-dx", "castrol-hyspin-hlpz-68"]
 author: "nguyen-thiet-lap"
@@ -214,7 +214,7 @@ Cách đo cả ba chỉ tiêu ngay tại công trường có trong bài [hướn
 
 ### Máy xúc dùng nhớt 10 cho hệ thủy lực được không?
 
-Chỉ khi hướng dẫn sử dụng của máy ghi SAE 10W hoặc EO10-CD, như một số máy xúc lật, máy ủi Komatsu và máy CAT. Với máy xúc đào ghi HO46-HM hay ISO VG 46 thì đừng thêm dầu động cơ, vì dầu động cơ diesel thông thường có phụ gia tẩy rửa, đúng loại mà Komatsu Mỹ cho biết họ không khuyên dùng cho hệ thủy lực.
+Chỉ khi hướng dẫn sử dụng của máy ghi SAE 10W hoặc EO10-CD, như một số máy xúc lật, máy ủi Komatsu và máy CAT. Với máy xúc đào ghi HO46-HM hay ISO VG 46 thì đừng thêm dầu động cơ, vì dầu động cơ diesel thông thường có phụ gia tẩy rửa, đúng loại mà Komatsu Mỹ cho biết họ không khuyên dùng cho hệ thủy lực. Vì sao dầu thủy lực hay bị gọi là "nhớt 10" và cách quy đổi sang cấp VG có trong bài [nhớt 10 là gì](/ho-tro-ky-thuat/nhot-10-la-gi-co-phai-dau-thuy-luc-vg-10).
 
 ### Máy ghi dầu 46 mà dùng dầu 68 có hại không?
 
