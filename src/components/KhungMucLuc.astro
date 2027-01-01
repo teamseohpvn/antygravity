@@ -1,0 +1,27 @@
+---
+// Khung 2 cột cho trang dài: mục lục "Nội dung chính" dính cột trái trên máy tính (≥ 1024px), nội dung bên phải.
+// Màn hẹp hơn: một cột, hiện mục lục trong thân bài (MucLuc.astro, class .muc-luc) do trang tự đặt trong slot.
+// Không có mục nào (trang ngắn, muc_luc: false) thì giữ một cột như cũ. Dùng cho danh mục có bảng giá, trang sản phẩm, hub mỡ.
+import MucLucBen from './MucLucBen.astro';
+import type { MucLucItem } from '../lib/muc-luc';
+
+interface Props {
+  items: MucLucItem[];
+}
+const { items } = Astro.props;
+---
+
+<div class:list={['khung-muc-luc', { 'hai-cot': items.length > 0 }]}>
+  {items.length > 0 && <aside class="cot-muc-luc"><MucLucBen items={items} /></aside>}
+  <div class="cot-chinh"><slot /></div>
+</div>
+
+<style>
+  .cot-chinh { min-width: 0; }
+  .cot-muc-luc { display: none; }
+  @media (min-width: 1024px) {
+    .hai-cot { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 26px; }
+    .hai-cot > .cot-muc-luc { display: block; align-self: stretch; } /* cột cao bằng nội dung để mục lục bên trong (sticky) dính theo khi cuộn */
+    .hai-cot > .cot-chinh :global(.muc-luc) { display: none; }
+  }
+</style>

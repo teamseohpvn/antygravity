@@ -235,8 +235,9 @@ Bài dài **bắt buộc có mục lục** để người đọc bấm nhảy t�
 | Loại trang | Khi nào hiện | Gồm | Vị trí |
 |---|---|---|---|
 | Bài viết (`blog/`) | Từ 4 mục H2 trở lên | H2 và H3 (trừ các câu hỏi con trong mục "Câu hỏi thường gặp") | Màn hình ≥ 1100px: **cột phải cố định** (`src/components/MucLucBen.astro`), mục đang đọc tô đậm theo vị trí cuộn, có nút "Lên đầu trang"; mục lục trong thân bài ẩn đi. Màn hình hẹp hơn: ngay sau đoạn mở đầu |
-| Sản phẩm (`sanpham/`) | Từ 4 mục H2 trở lên (tính cả các mục cố định của template) | H2 | Ngay dưới khối ảnh và nút báo giá |
-| Danh mục (`danhmuc/`) | Chưa áp dụng | | |
+| Sản phẩm (`sanpham/`) | Từ 4 mục H2 trở lên (tính cả các mục cố định của template) | H2 | Màn hình ≥ 1024px: **cột trái cố định**, bắt đầu dưới khối ảnh và nút báo giá (`src/components/KhungMucLuc.astro`). Màn hình hẹp hơn: trong bài, ngay dưới khối ảnh và nút báo giá |
+| Danh mục có `bang_gia` (`danhmuc/`), `/mo-boi-tron-cong-nghiep` | Từ 4 mục H2 trở lên | H2, kèm bảng giá, sản phẩm, cam kết | Như trang sản phẩm. Trang có cột mục lục thì bỏ bộ lọc sản phẩm bên trái |
+| Danh mục khác | Chưa áp dụng | | |
 
 Để mục lục dùng được, người viết cần:
 - Đặt H2 ngắn, nói rõ nội dung đoạn (vd "Nên dùng dầu thủy lực 68 hay 46?"), không đặt "Phần 1", "Thông tin chi tiết".

@@ -4,6 +4,7 @@
 // Thân bài nằm ở src/nhap/mo-boi-tron/; src/content/danhmuc/mo-boi-tron-cong-nghiep.md chỉ còn giữ frontmatter cho menu và sitemap.
 import Layout from '../layouts/Layout.astro';
 import NoiDungBai from '../components/NoiDungBai.astro';
+import KhungMucLuc from '../components/KhungMucLuc.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import QuoteCta from '../components/QuoteCta.astro';
 import NutBaoGia from '../components/NutBaoGia.astro';
@@ -240,6 +241,7 @@ const schemaData = [
         </script>
       </section>
 
+      <KhungMucLuc items={MUC_LUC.map(([slug, text]) => ({ depth: 2, slug, text }))}>
       <div class="seo-content markdown-body" id="huong-dan">
         <blockquote class="tom-tat">
           <p><strong>Tóm tắt cách chọn mỡ bôi trơn</strong></p>
@@ -294,6 +296,7 @@ const schemaData = [
 
         <ThongTinDoanhNghiep />
       </div>
+      </KhungMucLuc>
     </NoiDungBai>
   </div>
 </Layout>
@@ -310,7 +313,7 @@ const schemaData = [
   .dau nav.menu-nhanh a.link-gia { color: #c2410c; }
   .dau nav.menu-nhanh a.link-chon { color: #1d4ed8; }
   .dau nav.menu-nhanh a.link-nhanh:hover, .dau nav.menu-nhanh a.link-nhanh:focus-visible { text-decoration-thickness: 2px; }
-  #san-pham, #huong-dan { scroll-margin-top: 90px; }
+  #san-pham, #huong-dan, .seo-content :global(#cach-viet-bai) { scroll-margin-top: 90px; }
   .xem-them { display: block; min-height: 44px; margin: 14px auto 0; padding: 8px 22px; background: white; border: 1px solid var(--color-primary); border-radius: 22px; color: var(--color-primary); font: inherit; font-weight: 600; cursor: pointer; }
   .xem-them[hidden] { display: none; }
   .sp { margin-bottom: 28px; }
